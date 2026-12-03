@@ -40,7 +40,7 @@ window.MASGraphBackground = (function () {
       repelDist: 72,
       overscan: 80,
       baseSpeed: 0.42,
-      visualOpacity: 0.8,
+      visualOpacity: 0.56,
       edgeFadeRate: 0.055,
       formationGain: 0.035,
       onStats: null

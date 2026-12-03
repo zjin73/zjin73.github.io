@@ -442,7 +442,7 @@ assets/js/topology.js
 - `stopDelayMs`：鼠标停止多久后进入静止拓扑。
 - `waveSpeedPxPerSec`：锁定波传播速度。
 - `baseSpeed`：节点基础运动速度。
-- `visualOpacity`：整个拓扑动画的显示强度，当前为 `0.8`。
+- `visualOpacity`：整个拓扑动画的显示强度，当前为 `0.56`（上一版强度的 70%）。
 - `formationGain`：拓扑锁定后的编队保持增益。
 
 只想调淡背景时修改 `visualOpacity`，不要分别修改所有节点和连线颜色。
