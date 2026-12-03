@@ -5,7 +5,8 @@ permalink: /
 
 <section id="about-me" class="site-section">
   <h2>About me</h2>
-  {% include about.md %}
+  {% capture about_content %}{% include about.md %}{% endcapture %}
+  {{ about_content | markdownify }}
 </section>
 
 <section id="publication" class="site-section">
