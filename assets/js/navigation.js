@@ -17,14 +17,9 @@
   });
 
   var homeLinks = Array.from(document.querySelectorAll('.nav-links > a[data-nav-target]'));
-  var pageLinks = Array.from(document.querySelectorAll('.nav-links > a[data-page]'));
   var targets = homeLinks.map(function (link) {
     return document.getElementById(link.dataset.navTarget);
   });
-
-  function normalizedPath(path) {
-    return path.replace(/index\.html$/, '').replace(/\/+$/, '') + '/';
-  }
 
   function updateActive() {
     var active = -1;
@@ -33,13 +28,13 @@
       if (target && target.getBoundingClientRect().top <= 130) active = index;
     });
 
+    var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom && targets.length && targets[targets.length - 1]) {
+      active = targets.length - 1;
+    }
+
     homeLinks.forEach(function (link, index) {
       link.classList.toggle('active', index === active);
-    });
-
-    var currentPath = normalizedPath(window.location.pathname);
-    pageLinks.forEach(function (link) {
-      link.classList.toggle('active', currentPath === normalizedPath(link.dataset.page));
     });
   }
 

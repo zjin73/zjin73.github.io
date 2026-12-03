@@ -30,7 +30,9 @@ templates/                   可复制的 Markdown 模板
 - Open source：编辑 `_includes/open-source.md`
 - News：编辑 `_data/news.yml`，最新内容放在最上方
 
-News 显示在首页 `About me` 与 `Publication` 之间。首页只展示 `_data/news.yml` 最上方的 3 条；`All news >>` 会进入不在导航栏中的 `/news/` 完整列表页，完整页可通过 `<< Back to homepage` 返回首页。更新时继续把最新内容放在 YAML 最上方。\n\n导航栏按首页内容分组：`About me`；`Research`（Publication、Presentations）；`Experience`（Education、Experiences）；`Projects`（Open source）；以及独立页面 `Teaching`、`Blog`。首页滚动时按照这些分组连续高亮。左侧个人栏的地区（`location`）直接在 `_config.yml` 中修改即可。
+News 显示在首页 `About me` 与 `Publication` 之间。首页只展示 `_data/news.yml` 最上方的 3 条；`All news >>` 会进入不在导航栏中的 `/news/` 完整列表页，完整页可通过 `<< Back to homepage` 返回首页。更新时继续把最新内容放在 YAML 最上方。
+
+导航栏按首页内容分组：`About me`；`Research`（Publication、Presentations）；`Experience`（Education、Experiences）；`Projects`（Open source）；`Teaching`；`Blog`。六项全部对应首页栏目，并随首页滚动连续高亮。左侧个人栏的地区（`location`）直接在 `_config.yml` 中修改即可。
 
 ### Publication：论文资源与回放
 
@@ -140,7 +142,7 @@ cover: /assets/blog/graph-symmetry/cover.jpg
 English title（中文标题）
 ```
 
-进入文章后，可通过 `English / 中文` 按钮切换语言。若暂时只上传英文文件，文章仍会正常显示，只是不出现中文标题和语言切换按钮。
+首页 Blog 栏目按日期仅显示最新 4 篇，`All blogs >>` 进入 `/blog/` 完整列表页，完整页通过 `<< Back to homepage` 返回首页 Blog 栏目。进入文章后，可通过 `English / 中文` 按钮切换语言。若暂时只上传英文文件，文章仍会正常显示，只是不出现中文标题和语言切换按钮。
 
 ### Blog 配图
 
@@ -188,6 +190,7 @@ materials_url: https://github.com/zjin73/Control-Theory-Slides/tree/main/root-lo
 
 ### Teaching 自动功能
 
+- 首页 Teaching 当前只筛选并完整展示 `Automatic Control Theory`，不显示搜索框或折叠区域。
 - `course` 相同的 Markdown 会自动归到同一课程下；名称必须保持完全一致。
 - 搜索框会同时搜索课程名、视频标题和 `topics`。
 - 填写 `youtube_url` 后显示 YouTube 按钮。

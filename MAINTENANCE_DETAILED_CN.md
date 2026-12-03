@@ -176,7 +176,9 @@ _data/news.yml
 - 日期统一使用 `YYYY-MM-DD`。
 - 每条只写一件事。
 - 保持一句话长度。
-- News 位于 About me 与 Publication 之间，不属于导航栏。\n- 首页只显示最上方 3 条；`All news >>` 进入 `/news/` 完整列表页。\n- `/news/` 不进入导航栏，并提供 `<< Back to homepage` 返回首页。
+- News 位于 About me 与 Publication 之间，不属于导航栏。
+- 首页只显示最上方 3 条；`All news >>` 进入 `/news/` 完整列表页。
+- `/news/` 不进入导航栏，并提供 `<< Back to homepage` 返回首页。
 
 ## 8. 更新 Publication
 
@@ -357,6 +359,7 @@ cover: /assets/blog/graph-symmetry/cover.jpg
 3. 英文文件决定文章是否出现在列表中。
 4. 中文文件用于生成中文标题和语言切换。
 5. 文章图片放在独立目录。
+6. 首页 Blog 仅显示最新 4 篇；`All blogs >>` 进入 `/blog/` 完整列表页，`<< Back to homepage` 返回首页。
 
 ```text
 assets/blog/graph-symmetry/
@@ -373,7 +376,7 @@ assets/blog/graph-symmetry/
 
 ## 13. Teaching：个人分享页面
 
-Teaching 页面用于个人课程讲解、视频和讲义分享，不等于履历中的 Teaching Experience。
+Teaching 首页栏目用于个人课程讲解、视频和讲义分享，不等于履历中的 Teaching Experience。当前首页只完整展示 `Automatic Control Theory`，不使用搜索或折叠。
 
 每个 Markdown 表示一项课程资源：
 
@@ -405,7 +408,7 @@ materials_url: https://github.com/zjin73/Control-Theory-Slides/tree/main/root-lo
 - 没有的平台字段直接删除或留空。
 - 讲义优先存放在 GitHub 课件仓库，网站只维护链接。
 
-## 14. 导航栏与 More
+## 14. 导航栏
 
 导航栏目定义在：
 
@@ -413,22 +416,16 @@ materials_url: https://github.com/zjin73/Control-Theory-Slides/tree/main/root-lo
 _includes/navigation.html
 ```
 
-当前主栏目：
+当前六个导航项全部对应首页滚动栏目：
 
 - About me
-- Publication
-- Presentations
-- Education
-- Experiences
-- Open source
-- More
+- Research：覆盖 Publication 与 Presentations
+- Experience：覆盖 Education 与 Experiences
+- Projects：对应 Open source
+- Teaching：首页完整展示 Automatic Control Theory
+- Blog：首页展示最新 4 篇
 
-More 下包含：
-
-- Blog
-- Teaching
-
-导航栏比例与配色对标 Mao 的网站；当前栏目只使用文字/下划线状态，不使用背景填充切换。
+Research 与 Experience 会在各自覆盖的两个栏目范围内连续保持下划线状态。Teaching 和 Blog 不再从导航栏直接跳转独立列表页；Blog 完整列表通过首页的 `All blogs >>` 进入。News 完整页不进入导航栏。
 
 ## 15. 背景拓扑动画
 

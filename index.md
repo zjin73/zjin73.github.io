@@ -34,3 +34,12 @@ permalink: /
   {{ open_source_content | markdownify }}
 </section>
 
+<section id="teaching" class="site-section">
+  {% include teaching-home.html %}
+</section>
+
+<section id="blog" class="site-section">
+  {% include blog-home.html %}
+</section>
+
+<div class="home-end-space" aria-hidden="true"></div>

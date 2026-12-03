@@ -1231,3 +1231,8 @@ body {
   }
 }
 
+/* Leave breathing room after the final homepage section so Blog can reach the active scroll state. */
+.home-end-space {
+  height: 33vh;
+  min-height: 200px;
+}
