@@ -25,7 +25,7 @@
     var active = -1;
 
     targets.forEach(function (target, index) {
-      if (target && target.getBoundingClientRect().top <= 130) active = index;
+      if (target && target.getBoundingClientRect().top <= 180) active = index;
     });
 
     var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
