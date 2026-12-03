@@ -47,7 +47,7 @@ html.motion .topnav .nav-links > a::after {
   position: absolute;
   left: 16%;
   right: 16%;
-  bottom: 3px;
+  bottom: 9px;
   height: 2px;
   background: #ffffff;
   transform: scaleX(0);

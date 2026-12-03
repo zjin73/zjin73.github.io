@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Zhiheng Jin H mark</title>
+  <rect x="8" y="8" width="496" height="496" rx="62" fill="#ffffff" stroke="#e5e7eb" stroke-width="8"/>
+  <path fill="#202124" d="M104 140h30v112h108V140h30v276h-30V282H134v134h-30z"/>
+  <path d="M306 298l59-148 59 148" fill="none" stroke="#2474dc" stroke-width="24" stroke-linecap="square" stroke-linejoin="miter"/>
+  <circle cx="365" cy="360" r="30" fill="#167b38"/>
+</svg>

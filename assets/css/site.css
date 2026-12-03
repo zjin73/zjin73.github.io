@@ -1097,21 +1097,7 @@ body {
   }
 }
 
-/* Compact classic navigation: no filled active/hover blocks. */
-@media (min-width: 981px) {
-  .topnav,
-  .nav-links {
-    min-height: 32px;
-  }
-
-  .nav-links > a,
-  .nav-more > button {
-    min-height: 32px;
-    padding: 0 16px;
-    font-size: 14.5px;
-  }
-}
-
+/* Mao navigation proportions and palette, with classic non-filled switching. */
 .nav-links > a:hover,
 .nav-links > a.active,
 .nav-more > button:hover,
@@ -1130,27 +1116,4 @@ body {
   }
 }
 
-@media (max-width: 980px) {
-  .topnav {
-    min-height: 44px;
-  }
-
-  .nav-toggle {
-    min-height: 44px;
-    padding: 10px 14px;
-  }
-
-  .nav-links {
-    top: 44px;
-  }
-}
-
-/* Place the Chinese name after the English name at 60% of its former size. */
-.profile-panel .chinese-name {
-  display: inline-block;
-  margin: 0 0 0 0.38em;
-  font-size: 0.372em;
-  line-height: 1;
-  vertical-align: baseline;
-}
 
