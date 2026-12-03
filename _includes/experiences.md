@@ -3,7 +3,7 @@
 <h3 class="experience-subheading">Internship Experience</h3>
 <div class="timeline-list">
   <article class="timeline-item highlight">
-    <div class="timeline-date">2025–Present</div>
+    <div class="timeline-date">Oct 2025 – Present</div>
     <div><h3>Jiangsu Industrial Technology Research Institute</h3><p>Research Intern · Taixing, China</p></div>
   </article>
   <article class="timeline-item">
@@ -15,7 +15,7 @@
 <h3 class="experience-subheading">Teaching Experience</h3>
 <div class="timeline-list">
   <article class="timeline-item highlight">
-    <div class="timeline-date">2025–2026</div>
+    <div class="timeline-date">Fall 2025, Fall 2026</div>
     <div><h3>Teaching Assistant · Automatic Control Theory</h3><p>Supported instruction covering transfer functions, time-domain analysis, root locus, frequency-domain methods, compensation, discrete control, nonlinear systems, and introductory modern control.</p></div>
   </article>
   <article class="timeline-item">
