@@ -10,8 +10,8 @@
       <div class="presentation-actions" aria-label="Presentation resources">
         <a class="presentation-link youtube" href="YOUTUBE_URL"><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</a>
         <a class="presentation-link bilibili" href="BILIBILI_URL"><i class="fa-solid fa-play" aria-hidden="true"></i> Bilibili</a>
-        <a class="presentation-link slides" href="/assets/presentations/intelligent-robotic-arm/slides.pdf"><i class="fa-regular fa-file-powerpoint" aria-hidden="true"></i> Slides</a>
-        <a class="presentation-link poster" href="/assets/presentations/intelligent-robotic-arm/poster.pdf"><i class="fa-regular fa-image" aria-hidden="true"></i> Poster</a>
+        <a class="presentation-link slides" href="assets/presentations/24-10-XiAn/presentation_end.pdf"><i class="fa-regular fa-file-powerpoint" aria-hidden="true"></i> Slides</a>
+        <a class="presentation-link poster" href="assets/presentations/24-10-XiAn/poster_end4.pdf"><i class="fa-regular fa-image" aria-hidden="true"></i> Poster</a>
       </div>
       -->
     </div>
