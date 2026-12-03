@@ -1,4 +1,4 @@
-# Zhiheng Jin 个人学术网站：详细中文维护手册
+# 个人学术网站：详细中文维护手册
 
 > 本手册是独立的进阶维护文档，不替代现有的 `MAINTENANCE.md`。  
 > 日常更新优先修改 Markdown、YAML 和资源文件；除非需要改变样式或功能，不要直接修改布局、CSS 与 JavaScript。
