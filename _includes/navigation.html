@@ -1,0 +1,18 @@
+<nav class="topnav" aria-label="Primary navigation">
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><i class="fa fa-bars"></i><span class="sr-only">Menu</span></button>
+  <div class="nav-links" id="nav-links">
+    <a href="{{ '/#about-me' | relative_url }}">About me</a>
+    <a href="{{ '/#publication' | relative_url }}">Publication</a>
+    <a href="{{ '/#presentations' | relative_url }}">Presentations</a>
+    <a href="{{ '/#education' | relative_url }}">Education</a>
+    <a href="{{ '/#experiences' | relative_url }}">Experiences</a>
+    <a href="{{ '/#open-source' | relative_url }}">Open source</a>
+    <div class="nav-more">
+      <button type="button" aria-expanded="false">More <i class="fa fa-chevron-down"></i></button>
+      <div class="more-menu">
+        <a href="{{ '/blog/' | relative_url }}">Blog</a>
+        <a href="{{ '/teaching/' | relative_url }}">Teaching</a>
+      </div>
+    </div>
+  </div>
+</nav>

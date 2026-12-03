@@ -1,0 +1,26 @@
+---
+layout: homepage
+---
+{% assign zh_posts = site.blog_zh | where: 'pair_id', page.pair_id %}
+{% assign zh = zh_posts | first %}
+<article class="blog-post">
+  <p class="back-link"><a href="{{ '/blog/' | relative_url }}">← All posts</a></p>
+  <div class="post-header">
+    <p class="post-date">{{ page.date | date: '%B %-d, %Y' }}</p>
+    <h1>{{ page.title }}{% if zh %}<span class="paired-title">（{{ zh.title }}）</span>{% endif %}</h1>
+    {% if page.tags %}<p class="tag-row">{% for tag in page.tags %}<span>{{ tag }}</span>{% endfor %}</p>{% endif %}
+  </div>
+  {% if zh %}<div class="language-switch" role="tablist" aria-label="Article language"><button class="active" type="button" data-language="en">English</button><button type="button" data-language="zh">中文</button></div>{% endif %}
+  <div class="language-panel active" data-panel="en">{{ content }}</div>
+  {% if zh %}<div class="language-panel" data-panel="zh">{{ zh.content }}</div>{% endif %}
+</article>
+<script>
+document.querySelectorAll('.language-switch button').forEach(function (button) {
+  button.addEventListener('click', function () {
+    document.querySelectorAll('.language-switch button').forEach(function (item) { item.classList.remove('active'); });
+    document.querySelectorAll('.language-panel').forEach(function (item) { item.classList.remove('active'); });
+    button.classList.add('active');
+    document.querySelector('[data-panel="' + button.dataset.language + '"]').classList.add('active');
+  });
+});
+</script>

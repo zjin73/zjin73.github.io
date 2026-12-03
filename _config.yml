@@ -1,51 +1,59 @@
-# Basic Information
-title: Your Name
-position: Ph.D. Student
-affiliation: Your Affiliation
-affiliation_link: https://www.example.edu/
-email: yourname (at) example.edu
+# Identity
+title: Zhiheng Jin
+site_name: "Zhiheng Jin ｜ NUAA"
+position: MSc Student in Control Science and Engineering
+affiliation: Nanjing University of Aeronautics and Astronautics (NUAA)
+affiliation_link: https://www.nuaa.edu.cn/
+email: zjin73@nuaa.edu.cn
 
-# Search Engine Optimization (SEO)
-# The following information is used to improve the website traffic from search engines, e.g., Google.
-keywords: minimal light
-description: The Minimal Light is a simple and elegant Jekyll theme for an academic personal homepage.
-canonical: https://minimal-light-theme.yliu.me/
+# Search Engine Optimization
+url: https://zjin73.github.io
+baseurl: ""
+canonical: https://zjin73.github.io/
+keywords: Zhiheng Jin, control theory, multi-agent systems, system identification, process control, robotics, AI agents, NUAA
+description: Academic homepage of Zhiheng Jin, an MSc student at NUAA working on systems and control, autonomous systems, robotics, and AI agents for automation.
 
-# Links
-# If you don't need one of them, you may delete the corresponding line.
-google_scholar: https://scholar.google.com/
-cv_link: assets/files/curriculum_vitae.pdf
-github_link: https://github.com/
-linkedin: https://www.linkedin.com/
-twitter: https://twitter.com/
+# Profile links
+cv_link: assets/files/cv.pdf
+github_link: https://github.com/zjin73
+linkedin: https://www.linkedin.com/in/zjin73/
+youtube: https://www.youtube.com/@zjin73
+bilibili: https://space.bilibili.com/352777465
+substack: https://substack.com/@zjin73
 
-# Images (e.g., your profile picture and your website's favicon)
-# "favicon" and "favicon_dark" are used for the light and dark modes, respectively.
-avatar: ./assets/img/avatar.png
-favicon: ./assets/img/favicon.png
-favicon_dark: ./assets/img/favicon-dark.png
+# Images
+avatar: assets/img/avatar.JPG
+favicon: assets/img/favicon.png
+favicon_dark: assets/img/favicon-dark.png
 
-# Footnote
-# You may use this option to disable the footnote, "Powered by Jekyll and Minimal Light theme."
+# Theme
 enable_footnote: true
-
-# Auto Dark Mode
-# You may use this option to disable the automatic dark theme.
 auto_dark_mode: true
-
-# Font
-# You may use this option to choose between Serif and Sans Serif fonts.
-font: "Serif" # or "Sans Serif"
-
-# Google Analytics ID
-# Uncomment the line below and fill in your Google Analytics 4 measurement ID (G-XXXXXXXXXX) to enable it.
-# google_analytics: G-XXXXXXXXXX
-
-# Use this project as a remote theme for GitHub Pages
-# See the guide here: https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/adding-a-theme-to-your-github-pages-site-using-jekyll
+font: "Sans Serif"
 remote_theme: yaoyao-liu/minimal-light
 
-# The following files will be removed from the generated website.
+# Automatically loaded content collections
+collections:
+  blog_en:
+    output: true
+    permalink: /blog/:name/
+  blog_zh:
+    output: false
+  teaching:
+    output: false
+
+defaults:
+  - scope:
+      path: ""
+      type: blog_en
+    values:
+      layout: blog-post
+  - scope:
+      path: ""
+      type: teaching
+    values:
+      layout: homepage
+
 exclude:
   - Gemfile
   - Gemfile.lock
@@ -56,3 +64,5 @@ exclude:
   - LICENSE
   - minimal-light.gemspec
   - html_source_file/
+  - MAINTENANCE.md
+  - templates/

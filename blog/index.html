@@ -1,0 +1,27 @@
+---
+layout: homepage
+title: Blog
+permalink: /blog/
+description: Bilingual technical writing by Zhiheng Jin.
+---
+<section class="page-intro">
+  <p class="eyebrow">Writing</p>
+  <h1>Blog</h1>
+  <p>Notes on control, autonomous systems, engineering practice, and technology. Bilingual articles are paired automatically as <strong>English（中文）</strong>.</p>
+</section>
+
+<div class="blog-list">
+{% assign posts = site.blog_en | sort: 'date' | reverse %}
+{% for post in posts %}
+  {% assign zh_posts = site.blog_zh | where: 'pair_id', post.pair_id %}
+  {% assign zh = zh_posts | first %}
+  <article class="blog-card">
+    <p class="post-date">{{ post.date | date: '%B %-d, %Y' }}</p>
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}{% if zh %}（{{ zh.title }}）{% endif %}</a></h2>
+    {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
+    {% if post.tags %}<p class="tag-row">{% for tag in post.tags %}<span>{{ tag }}</span>{% endfor %}</p>{% endif %}
+  </article>
+{% else %}
+  <div class="empty-state"><h2>Articles are being prepared.</h2><p>New English and Chinese Markdown files will appear here automatically.</p></div>
+{% endfor %}
+</div>

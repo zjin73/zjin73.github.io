@@ -1,23 +1,29 @@
 ---
 layout: homepage
+permalink: /
 ---
 
-## About Me
+<section id="about-me" class="site-section">
+  <h2>About me</h2>
+  {% include about.md %}
+</section>
 
-I am a Ph.D. student at ...
+<section id="publication" class="site-section">
+  {% include publications.md %}
+</section>
 
-## Research Interests
+<section id="presentations" class="site-section">
+  {% include presentations.md %}
+</section>
 
-- **Computer Vision:** image recognition, image generation, video captioning
-- **Machine Learning:** meta-learning, incremental learning, transfer learning
+<section id="education" class="site-section">
+  {% include education.md %}
+</section>
 
-## News
+<section id="experiences" class="site-section">
+  {% include experiences.md %}
+</section>
 
-- **[Feb. 2020]** Our paper about incremental learning is accepted to CVPR 2020.
-- **[Feb. 2020]** We will host the ACM Multimedia Asia 2020 conference in Singapore!
-- **[Sept. 2019]** Our paper about few-shot learning is accepted to NeurIPS 2019.
-- **[Mar. 2019]** Our paper about few-shot learning is accepted to CVPR 2019.
-
-{% include_relative _includes/publications.md %}
-
-{% include_relative _includes/service.md %}
+<section id="open-source" class="site-section">
+  {% include open-source.md %}
+</section>
