@@ -16,10 +16,13 @@
     {% endif %}
   </div>
   <div class="col-sm-9">
-    <div class="title">{% if link.pdf %}<a href="{{ link.pdf }}">{{ link.title }}</a>{% else %}{{ link.title }}{% endif %}</div>
+    <div class="title">{% if link.pdf %}<a href="{{ link.pdf }}">{{ link.title }}</a>{% elsif link.arxiv %}<a href="{{ link.arxiv }}">{{ link.title }}</a>{% elsif link.page %}<a href="{{ link.page }}">{{ link.title }}</a>{% else %}{{ link.title }}{% endif %}</div>
     <div class="author">{{ link.authors }}</div>
     <div class="periodical"><em>{{ link.conference }}</em></div>
     <div class="links">
+      {% if link.arxiv %}
+      <a href="{{ link.arxiv }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">arXiv</a>
+      {% endif %}
       {% if link.pdf %}
       <a href="{{ link.pdf }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">PDF</a>
       {% endif %}
@@ -29,8 +32,32 @@
       {% if link.page %}
       <a href="{{ link.page }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Project Page</a>
       {% endif %}
+      {% if link.doi %}
+      <a href="{{ link.doi }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">DOI</a>
+      {% endif %}
+      {% if link.dataset %}
+      <a href="{{ link.dataset }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Dataset</a>
+      {% endif %}
+      {% if link.demo %}
+      <a href="{{ link.demo }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Demo</a>
+      {% endif %}
+      {% if link.supplement %}
+      <a href="{{ link.supplement }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Supplement</a>
+      {% endif %}
+      {% if link.slides %}
+      <a href="{{ link.slides }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Slides</a>
+      {% endif %}
+      {% if link.poster %}
+      <a href="{{ link.poster }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Poster</a>
+      {% endif %}
       {% if link.bibtex %}
-      <a href="{{ link.bibtex }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">BibTex</a>
+      <a href="{{ link.bibtex }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">BibTeX</a>
+      {% endif %}
+      {% if link.youtube %}
+      <a href="{{ link.youtube }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">YouTube Replay</a>
+      {% endif %}
+      {% if link.bilibili %}
+      <a href="{{ link.bilibili }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Bilibili Replay</a>
       {% endif %}
       {% if link.notes %}
       <strong><i class="notes">{{ link.notes }}</i></strong>
@@ -39,6 +66,9 @@
       {{ link.others }}
       {% endif %}
     </div>
+    {% if link.keywords %}
+    <div class="pub-keywords"><strong>Keywords:</strong> {{ link.keywords | join: " · " }}</div>
+    {% endif %}
   </div>
 </div>
 </li>
@@ -48,4 +78,5 @@
 
 </ol>
 </div>
+
 

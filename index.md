@@ -30,5 +30,7 @@ permalink: /
 </section>
 
 <section id="open-source" class="site-section">
-  {% include open-source.md %}
+  {% capture open_source_content %}{% include open-source.md %}{% endcapture %}
+  {{ open_source_content | markdownify }}
 </section>
+

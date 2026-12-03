@@ -432,14 +432,16 @@ window.MASGraphBackground = (function () {
 
         const lockEdge = Math.min(a.lockLevel, b.lockLevel);
         const excite = Math.min(1, Math.max((a.state + b.state) * 0.5, lockEdge * 0.85));
-        const baseA = e.alpha * (isDark ? 0.35 : 0.29);
+        const stillnessFade = mouse.isStopped ? 0.42 : 1;
+        const baseA = e.alpha * (isDark ? 0.35 : 0.29) * stillnessFade;
 
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
         ctx.lineWidth = 1.15 + lockEdge * 0.35;
         if (excite > 0.16) {
-          ctx.strokeStyle = `rgba(${activeRgb},${Math.min(0.66, baseA + excite * 0.28).toFixed(3)})`;
+          const activeBoost = mouse.isStopped ? 0.10 : 0.28;
+          ctx.strokeStyle = `rgba(${activeRgb},${Math.min(0.66, baseA + excite * activeBoost).toFixed(3)})`;
         } else {
           ctx.strokeStyle = `rgba(${edgeRgb},${baseA.toFixed(3)})`;
         }
@@ -544,3 +546,4 @@ window.MASGraphBackground = (function () {
 
 // Auto-initialize MARK-V1 Σ(G, U, Y) topology background
 MASGraphBackground.init('topology-background');
+

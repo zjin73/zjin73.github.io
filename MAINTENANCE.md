@@ -13,6 +13,8 @@ _blog_en/                    Blog 英文 Markdown
 _blog_zh/                    Blog 中文 Markdown
 _teaching/                   Teaching 课程与视频 Markdown
 assets/blog/<文章ID>/         Blog 配图
+assets/presentations/<项目ID>/ Presentation 的 Slides 与 Poster
+assets/publications/<论文ID>/ Publication 的 PDF、BibTeX、补充材料等
 assets/files/                CV 等文件
 assets/img/                  头像、favicon
 templates/                   可复制的 Markdown 模板
@@ -29,6 +31,79 @@ templates/                   可复制的 Markdown 模板
 - News：编辑 `_data/news.yml`，最新内容放在最上方
 
 News 显示在首页 `About me` 与 `Publication` 之间；左侧个人栏的地区（`location`）和快捷跳转（`quick_links`）直接在 `_config.yml` 中修改即可，无需改动 HTML/CSS。
+
+### Publication：论文资源与回放
+
+论文继续在 `_data/publications.yml` 中维护。原有必填信息不变，以下字段全部可选；只有填写后才会显示对应入口：
+
+```yaml
+- title: Paper title
+  authors: <strong>Zhiheng Jin</strong>, Coauthor
+  conference_short: RA-L
+  conference: "IEEE Robotics and Automation Letters, 2027."
+  image: ./assets/img/paper-teaser.png
+  notes: Accepted
+  keywords: [Multi-Agent Systems, Motion Planning, Diffusion Models]
+  arxiv: https://arxiv.org/abs/XXXX.XXXXX
+  pdf: /assets/publications/paper-id/paper.pdf
+  code: https://github.com/zjin73/REPOSITORY
+  page: https://example.com/project-page
+  doi: https://doi.org/10.xxxx/xxxxx
+  dataset: https://example.com/dataset
+  demo: https://example.com/demo
+  supplement: /assets/publications/paper-id/supplement.pdf
+  slides: /assets/publications/paper-id/slides.pdf
+  poster: /assets/publications/paper-id/poster.pdf
+  bibtex: /assets/publications/paper-id/citation.bib
+  youtube: https://www.youtube.com/watch?v=VIDEO_ID
+  bilibili: https://www.bilibili.com/video/BV_ID
+```
+
+推荐按钮顺序为：arXiv、PDF、Code、Project Page、DOI、Dataset、Demo、Supplement、Slides、Poster、BibTeX、YouTube Replay、Bilibili Replay。没有的字段直接不写，不会出现空按钮。
+
+若论文文件由本站托管，按论文建立独立目录：
+
+```text
+assets/publications/paper-id/
+├── paper.pdf
+├── citation.bib
+├── supplement.pdf
+├── slides.pdf
+└── poster.pdf
+```
+
+`keywords` 使用 YAML 数组，网页会以简洁的文字行显示，不做标签卡片。论文标题的默认跳转优先级为 PDF → arXiv → Project Page。
+
+### Presentations：视频、Slides 与 Poster
+
+每条 Presentation 仍在 `_includes/presentations.md` 中维护。条目内已经预留四类链接按钮：
+
+- `YouTube`：填写 YouTube 视频链接。
+- `Bilibili`：填写哔哩哔哩视频链接。
+- `Slides`：填写 GitHub 文件链接，或上传 PDF 到本站。
+- `Poster`：填写 GitHub 文件链接，或上传 PDF/图片到本站。
+
+若文件由本站托管，建议每个 Presentation 使用独立目录：
+
+```text
+assets/presentations/intelligent-robotic-arm/
+├── slides.pdf
+├── poster.pdf
+└── preview.jpg
+```
+
+然后在条目的 `presentation-actions` 中填写链接。尚未准备好的链接保持在 HTML 注释中，不会显示空按钮；准备好某个资源后，只保留对应的 `<a>` 并填写真实地址。例如：
+
+```html
+<div class="presentation-actions" aria-label="Presentation resources">
+  <a class="presentation-link youtube" href="https://www.youtube.com/watch?v=VIDEO_ID">YouTube</a>
+  <a class="presentation-link bilibili" href="https://www.bilibili.com/video/BV_ID">Bilibili</a>
+  <a class="presentation-link slides" href="/assets/presentations/item-id/slides.pdf">Slides</a>
+  <a class="presentation-link poster" href="/assets/presentations/item-id/poster.pdf">Poster</a>
+</div>
+```
+
+按钮顺序固定为 YouTube、Bilibili、Slides、Poster；没有的资源直接删掉对应链接即可，不需要修改 CSS 或页面布局。
 
 ## Blog：上传中英文 Markdown
 
@@ -136,3 +211,4 @@ materials_url: https://github.com/zjin73/Control-Theory-Slides/tree/main/root-lo
 3. URL 必须以 `https://` 开头。
 4. 文件名使用英文小写、数字和连字符，避免空格。
 5. 提交到 `main` 后，在 GitHub Actions 中确认 Pages 构建成功。
+
