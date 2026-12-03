@@ -2,6 +2,8 @@
 
 [![LICENSE](https://img.shields.io/github/license/yaoyao-liu/minimal-light?style=flat-square&logo=creative-commons&color=EF9421)](LICENSE)
 
+[无敌全的维护手册！！！](MAINTENANCE_DETAILED_CN.md)
+
 \[[Demo the theme](https://minimal-light-theme.yliu.me/)\]  \[[简体中文](README_zh_Hans.md) | [繁體中文](README_zh_Hant.md) | [Deutsch](README_de.md)\]
 
 *This is the source code of my homepage. I built this website based on [minimal](https://github.com/orderedlist/minimal).*
