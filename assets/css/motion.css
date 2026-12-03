@@ -17,7 +17,7 @@ html.motion .rv.in {
 /* Heading left accent bar draw-in */
 html.motion .site-section h2 {
   position: relative;
-  padding-left: 0;
+  padding-left: 12px;
   border-bottom: 0;
 }
 
