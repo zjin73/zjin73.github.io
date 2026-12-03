@@ -1236,3 +1236,59 @@ body {
   height: 33vh;
   min-height: 200px;
 }
+
+
+/* Square outline resource buttons inspired by the supplied reference. */
+.presentation-actions {
+  gap: 8px;
+}
+
+.presentation-link,
+.presentation-link.youtube,
+.presentation-link.bilibili,
+.publications ol.bibliography li .links a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0.24rem 0.72rem;
+  border: 1.5px solid #111111;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #111111;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.presentation-link:hover,
+.presentation-link.youtube:hover,
+.presentation-link.bilibili:hover,
+.publications ol.bibliography li .links a.btn:hover {
+  border-color: #111111;
+  background: #111111;
+  color: #ffffff;
+  transform: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .presentation-link,
+  .presentation-link.youtube,
+  .presentation-link.bilibili,
+  .publications ol.bibliography li .links a.btn {
+    border-color: #f2f2f2;
+    background: transparent;
+    color: #f2f2f2;
+  }
+
+  .presentation-link:hover,
+  .presentation-link.youtube:hover,
+  .presentation-link.bilibili:hover,
+  .publications ol.bibliography li .links a.btn:hover {
+    border-color: #f2f2f2;
+    background: #f2f2f2;
+    color: #20212b;
+  }
+}
