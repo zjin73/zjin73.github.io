@@ -47,7 +47,7 @@ html.motion .topnav .nav-links > a::after {
   position: absolute;
   left: 16%;
   right: 16%;
-  bottom: 9px;
+  bottom: 3px;
   height: 2px;
   background: #ffffff;
   transform: scaleX(0);
@@ -82,3 +82,4 @@ html.motion .topnav .nav-links > a:hover::after {
     transition: none;
   }
 }
+
