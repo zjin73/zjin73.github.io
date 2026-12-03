@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/style-no-dark-mode.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/publications-no-dark-mode.css' | relative_url }}">
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=3">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=4">
 </head>
 <body>
   <canvas id="topology-background" aria-hidden="true"></canvas>
@@ -34,7 +34,7 @@
   <div class="wrapper site-shell">
     <header class="profile-panel">
       {% if site.avatar %}<a class="image avatar"><img src="{{ site.avatar | relative_url }}" alt="Portrait of {{ site.title }}"></a>{% endif %}
-      <h1>{{ site.title }}{% if site.name_zh %}<span class="chinese-name">（{{ site.name_zh }}）</span>{% endif %}</h1>
+      <h1>{{ site.title }}{% if site.name_zh %}<span class="chinese-name">{{ site.name_zh }}</span>{% endif %}</h1>
       {% if site.position %}<p class="profile-role">{{ site.position }}</p>{% endif %}
       {% if site.affiliation %}<p class="profile-affiliation"><a href="{{ site.affiliation_link }}" rel="noopener">{{ site.affiliation }}</a></p>{% endif %}
       {% if site.email %}<p class="profile-email"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>{% endif %}
