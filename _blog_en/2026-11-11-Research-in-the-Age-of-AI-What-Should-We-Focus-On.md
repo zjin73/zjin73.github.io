@@ -4,7 +4,7 @@ pair_id: research-in-the-age-of-ai
 date: 2026-11-11
 summary: "In less than a year, I have gone from a clumsy student who did everything by hand to a clumsy student who can use AI tools with ease. Research seems to have accelerated, yet many things have quietly undergone profound changes. AI has fundamentally reshaped the research paradigm—especially after the major development this October in which OpenAI solved the Navier–Stokes equations. So what should we be paying more attention to? And how will AI change our lives?"
 tags: [Technology, Artificial Intelligence, Research]
-cover: /assets/blog/research-in-the-age-of-ai/cover.jpg
+cover: /assets/blog/research-in-the-age-of-ai/cover.png
 ---
 
 <!-- Copy this template into a new .md file; update the date and category, write the article, and then set published to true. -->
