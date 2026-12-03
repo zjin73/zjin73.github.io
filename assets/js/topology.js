@@ -40,6 +40,7 @@ window.MASGraphBackground = (function () {
       repelDist: 72,
       overscan: 80,
       baseSpeed: 0.42,
+      visualOpacity: 0.8,
       edgeFadeRate: 0.055,
       formationGain: 0.035,
       onStats: null
@@ -159,6 +160,7 @@ window.MASGraphBackground = (function () {
       lastFrameTime = now;
 
       ctx.clearRect(0, 0, width, height);
+      ctx.globalAlpha = opts.visualOpacity;
 
       const isDark = document.documentElement.classList.contains('dark') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
       const pad = opts.overscan;
