@@ -30,7 +30,7 @@ favicon_dark: assets/img/favicon-dark.png
 # Theme
 enable_footnote: true
 auto_dark_mode: true
-font: "Sans Serif"
+font: "Serif"
 remote_theme: yaoyao-liu/minimal-light
 
 # Automatically loaded content collections
