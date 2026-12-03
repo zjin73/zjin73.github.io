@@ -17,16 +17,16 @@ html.motion .rv.in {
 /* Heading left accent bar draw-in */
 html.motion .site-section h2 {
   position: relative;
-  padding-left: 14px;
+  padding-left: 0;
   border-bottom: 0;
 }
 
 html.motion .site-section h2::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 2px;
-  width: 4px;
+  left: -5px;
+  top: 0;
+  width: 5px;
   height: 0;
   border-radius: 2px;
   background: currentColor;
@@ -34,7 +34,7 @@ html.motion .site-section h2::before {
 }
 
 html.motion .site-section h2.in::before {
-  height: calc(100% - 4px);
+  height: 100%;
 }
 
 /* Active & hover menu underline */
@@ -75,7 +75,7 @@ html.motion .topnav .nav-links > a:hover::after {
     transition: none;
   }
   html.motion .site-section h2::before {
-    height: calc(100% - 4px);
+    height: 100%;
     transition: none;
   }
   html.motion .topnav .nav-links > a::after {

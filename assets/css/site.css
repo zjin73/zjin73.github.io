@@ -1116,4 +1116,78 @@ body {
   }
 }
 
+/* Main-content rhythm aligned with liranmao.github.io.
+   This intentionally leaves the sidebar and navigation unchanged. */
+@media (min-width: 981px) {
+  main.content-panel {
+    padding-top: 34px;
+  }
+}
+
+.site-section {
+  margin-bottom: 36px;
+}
+
+.site-section h2 {
+  margin: 2px 0 15px;
+}
+
+.news-row {
+  padding: 8px 0;
+}
+
+.timeline-item,
+.timeline-item.highlight {
+  grid-template-columns: 120px 1fr;
+  gap: 18px;
+  padding: 12px 0;
+}
+
+.experience-subheading {
+  margin-top: 22px !important;
+  margin-bottom: 6px !important;
+}
+
+.publications ol.bibliography li {
+  min-height: 110px;
+  margin-bottom: 8px;
+  padding: 5px 0;
+}
+
+.project-card,
+.blog-card,
+.lesson-card,
+.empty-state {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+#open-source h3 {
+  margin: 18px 0 8px;
+}
+
+#open-source ul {
+  margin-bottom: 20px;
+  padding-left: 40px;
+}
+
+#open-source ul li {
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.page-intro {
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+}
+
+@media (max-width: 640px) {
+  .timeline-item,
+  .timeline-item.highlight {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 12px 0;
+  }
+}
+
 
