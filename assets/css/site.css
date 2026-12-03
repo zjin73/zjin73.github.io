@@ -162,3 +162,198 @@ main.content-panel { min-width: 0; padding-bottom: 56px; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: .01ms !important; } #topology-background { display: none; } }
+
+/* Classic Minimal Light presentation
+   Keep the wider layout and new functions, but remove card/pill styling. */
+.profile-panel .image.avatar {
+  width: 150px;
+  height: 150px;
+}
+
+.profile-panel .image.avatar img {
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.profile-panel .social-icons {
+  gap: 14px;
+}
+
+.profile-panel .social-icons a {
+  display: inline-flex;
+  width: auto;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 1.08rem;
+}
+
+.profile-panel .social-icons a:hover {
+  transform: none;
+  background: transparent;
+}
+
+.more-menu {
+  border-radius: 0;
+  box-shadow: 0 8px 18px rgba(7, 28, 57, .08);
+}
+
+.more-menu a {
+  border-radius: 0;
+}
+
+.interest-list {
+  gap: 0;
+}
+
+.interest-list span,
+.tag-row span {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--blue);
+  font-size: .86rem;
+  font-weight: 600;
+}
+
+.interest-list span:not(:last-child)::after,
+.tag-row span:not(:last-child)::after {
+  content: " · ";
+  margin: 0 8px;
+  color: var(--muted);
+}
+
+.timeline-list {
+  gap: 0;
+}
+
+.timeline-item,
+.timeline-item.highlight {
+  padding: 20px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.timeline-item:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.project-grid {
+  display: block;
+}
+
+.project-card {
+  padding: 22px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.project-card:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.project-card:hover {
+  transform: none;
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.project-card p {
+  min-height: 0;
+  max-width: 720px;
+}
+
+.project-badge {
+  margin-bottom: 6px;
+}
+
+.page-intro {
+  margin-bottom: 36px;
+  padding: 0 0 24px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.blog-list {
+  gap: 0;
+}
+
+.blog-card,
+.lesson-card,
+.empty-state {
+  padding: 22px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.blog-card:first-child,
+.lesson-card:first-of-type {
+  border-top: 1px solid var(--line);
+}
+
+.language-switch {
+  gap: 16px;
+  padding: 0 0 8px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.language-switch button {
+  padding: 6px 0;
+  border-radius: 0;
+}
+
+.language-switch button.active {
+  border-bottom: 2px solid var(--blue);
+  background: transparent;
+  color: var(--blue);
+}
+
+.course-search input {
+  border-radius: 0;
+  background: transparent;
+}
+
+.platform-button {
+  padding: 5px 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+}
+
+.platform-button:hover {
+  transform: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .interest-list span,
+  .tag-row span {
+    background: transparent;
+  }
+
+  .page-intro {
+    background: transparent;
+  }
+}
+
+@media (max-width: 980px) {
+  .profile-panel .image.avatar {
+    width: 130px;
+    height: 130px;
+  }
+}
