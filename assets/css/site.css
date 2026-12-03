@@ -126,6 +126,38 @@ main.content-panel { min-width: 0; padding-bottom: 56px; }
   .interest-list span, .tag-row span { background:rgba(62,183,240,.08); color:#73cff6; }
 }
 
+/* Match the source proportions used by liranmao.github.io. */
+.wrapper.site-shell {
+  width: 1160px;
+  grid-template-columns: 232px 850px;
+  column-gap: 78px;
+  padding-top: 4em;
+}
+
+.site-shell .profile-panel {
+  width: 232px;
+}
+
+main.content-panel {
+  width: 850px;
+}
+
+@media print, screen and (max-width: 960px) {
+  .wrapper.site-shell {
+    width: auto;
+    max-width: 850px;
+    grid-template-columns: 1fr;
+    column-gap: 0;
+    margin: 0 20px;
+    padding-top: 5em;
+  }
+
+  .site-shell .profile-panel,
+  main.content-panel {
+    width: auto;
+  }
+}
+
 @media (max-width: 980px) {
   .topnav { min-height: 54px; padding: 0 18px; }
   .nav-toggle { display: block; margin-left: auto; padding: 14px; cursor: pointer; }
