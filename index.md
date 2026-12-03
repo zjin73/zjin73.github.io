@@ -9,6 +9,10 @@ permalink: /
   {{ about_content | markdownify }}
 </section>
 
+<section id="news" class="site-section">
+  {% include news.html %}
+</section>
+
 <section id="publication" class="site-section">
   {% include publications.md %}
 </section>

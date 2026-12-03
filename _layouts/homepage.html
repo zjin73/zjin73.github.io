@@ -25,7 +25,9 @@
   <link rel="stylesheet" href="{{ '/assets/css/style-no-dark-mode.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/publications-no-dark-mode.css' | relative_url }}">
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=5">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=6">
+  <link rel="stylesheet" href="{{ '/assets/css/motion.css' | relative_url }}?v=1">
+  <script>if ("IntersectionObserver" in window) document.documentElement.classList.add("motion");</script>
 </head>
 <body>
   <canvas id="topology-background" aria-hidden="true"></canvas>
@@ -37,7 +39,7 @@
       <h1>{{ site.title }}{% if site.name_zh %}<span class="chinese-name">{{ site.name_zh }}</span>{% endif %}</h1>
       {% if site.position %}<p class="profile-role">{{ site.position }}</p>{% endif %}
       {% if site.affiliation %}<p class="profile-affiliation"><a href="{{ site.affiliation_link }}" rel="noopener">{{ site.affiliation }}</a></p>{% endif %}
-      {% if site.email %}<p class="profile-email"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>{% endif %}
+      {% if site.email %}<p class="profile-email"><button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></p>{% endif %}
       <div class="social-icons" aria-label="Profile links">
         {% if site.cv_link %}<a href="{{ site.cv_link | relative_url }}" aria-label="CV"><i class="ai ai-cv"></i></a>{% endif %}
         {% if site.github_link %}<a href="{{ site.github_link }}" aria-label="GitHub"><i class="fab fa-github"></i></a>{% endif %}
@@ -46,7 +48,19 @@
         {% if site.bilibili %}<a href="{{ site.bilibili }}" aria-label="Bilibili"><i class="fab fa-bilibili"></i></a>{% endif %}
         {% if site.substack %}<a href="{{ site.substack }}" aria-label="Substack"><i class="fa-regular fa-newspaper"></i></a>{% endif %}
       </div>
-      {% include news.html %}
+      {% if site.location %}
+      <div class="sidebar-location" aria-label="Location">
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+        <span>{{ site.location }}</span>
+      </div>
+      {% endif %}
+      {% if site.quick_links %}
+      <nav class="sidebar-quick-links" aria-label="Quick links">
+        {% for item in site.quick_links %}
+        <a href="{% if item.external %}{{ item.url }}{% else %}{{ item.url | relative_url }}{% endif %}"{% if item.external %} target="_blank" rel="noopener"{% endif %}>{{ item.title }} <span class="ql-arrow" aria-hidden="true">&#8599;</span></a>
+        {% endfor %}
+      </nav>
+      {% endif %}
     </header>
     <main class="content-panel">
       {{ content }}
@@ -54,7 +68,77 @@
     </main>
   </div>
   <script src="{{ '/assets/js/navigation.js' | relative_url }}" defer></script>
-  <script src="{{ '/assets/js/topology.js' | relative_url }}?v=2" defer></script>
+  <script src="{{ '/assets/js/topology.js' | relative_url }}?v=3" defer></script>
   {% if page.teaching_search %}<script src="{{ '/assets/js/teaching.js' | relative_url }}" defer></script>{% endif %}
+  <script>
+    (function () {
+      if (!document.documentElement.classList.contains("motion")) return;
+      var revealItems = document.querySelectorAll(
+        ".site-section > p, .site-section > ul > li, .publications li, .timeline-item, .project-card, .news-row"
+      );
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealItems.forEach(function (el) {
+        el.classList.add("rv");
+        io.observe(el);
+      });
+      document.querySelectorAll(".site-section h2").forEach(function (el) {
+        io.observe(el);
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      document.querySelectorAll('.copy-email-btn').forEach(function (btn) {
+        var timer = null;
+        btn.addEventListener('click', function () {
+          var email = btn.getAttribute('data-email');
+          if (!email) return;
+          function showCopied() {
+            var label = btn.querySelector('.email-text');
+            var icon = btn.querySelector('.copy-icon');
+            btn.classList.add('copied');
+            if (label) label.textContent = 'Copied · ' + email;
+            if (icon) icon.className = 'fa-solid fa-check copy-icon';
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+              btn.classList.remove('copied');
+              if (label) label.textContent = email;
+              if (icon) icon.className = 'fa-regular fa-copy copy-icon';
+            }, 1800);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(showCopied).catch(function () {
+              var ta = document.createElement('textarea');
+              ta.value = email;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); } catch (e) {}
+              document.body.removeChild(ta);
+              showCopied();
+            });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = email;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            showCopied();
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -20,7 +20,7 @@ a { transition: color .2s ease, background-color .2s ease, transform .2s ease, b
 .topnav { position: fixed; inset: 0 0 auto 0; z-index: 1000; min-height: 58px; display: flex; justify-content: flex-end; align-items: center; padding: 0 max(4vw, 24px); background: rgba(4, 51, 97, .96); border-bottom: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(14px); }
 .nav-links { display: flex; align-items: stretch; min-height: 58px; }
 .nav-links > a, .nav-more > button { display: flex; align-items: center; padding: 0 16px; border: 0; background: transparent; color: #fff; font: inherit; font-size: .94rem; font-weight: 600; cursor: pointer; text-decoration: none; }
-.nav-links > a:hover, .nav-links > a.active, .nav-more > button:hover { color: #9de0ff; background: rgba(255,255,255,.06); }
+.nav-links > a:hover, .nav-links > a.active, .nav-more > button:hover { color: #3eb7f0; background: rgba(255,255,255,.06); }
 .nav-more { position: relative; display: flex; }
 .nav-more button i { margin-left: 7px; font-size: .7em; transition: transform .2s ease; }
 .nav-more.open button i { transform: rotate(180deg); }
@@ -502,5 +502,483 @@ body {
   .page-intro h1,
   .blog-post .post-header h1 {
     color: rgb(62, 183, 240);
+  }
+}
+
+
+/* ==========================================================================
+   Liran Mao Visual Style Integration (Typography, Palette, Centered Sidebar,
+   Main-Column News, & Minimal Light Proportions)
+   ========================================================================== */
+:root {
+  --navy: #043361;
+  --blue: #39c;
+  --cyan: #3eb7f0;
+  --ink: #595959;
+  --muted: #444;
+}
+
+.topnav {
+  min-height: 52px;
+  background: rgba(4, 51, 97, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-links {
+  min-height: 52px;
+}
+
+.nav-links > a,
+.nav-more > button {
+  font-size: 15.5px;
+  font-weight: 500;
+  padding: 0 18px;
+}
+
+.nav-links > a:hover,
+.nav-links > a.active,
+.nav-more > button:hover {
+  background-color: #069;
+  color: #ffffff;
+}
+
+/* Liran Mao centered sticky left sidebar */
+.site-shell .profile-panel {
+  text-align: center;
+  top: 76px;
+}
+
+.profile-panel .image.avatar {
+  width: 142px;
+  height: 142px;
+  margin: 0 auto 18px;
+}
+
+.profile-panel .image.avatar img {
+  border-radius: 100%;
+}
+
+.profile-panel h1 {
+  color: #043361;
+  margin-bottom: 10px;
+}
+
+.profile-panel .chinese-name {
+  display: inline-block;
+}
+
+.profile-panel .profile-role {
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.profile-panel .profile-email {
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 14px;
+}
+
+.profile-panel .social-icons {
+  justify-content: center;
+  gap: 14px;
+  margin: 18px 0 12px;
+}
+
+.profile-panel .social-icons a {
+  color: #043361 !important;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.profile-panel .social-icons a:hover {
+  transform: scale(1.2);
+  color: #043361 !important;
+}
+
+/* Main column headings matching Liran Mao #043361 & motion bar */
+.content-panel h2,
+.content-panel h3,
+.publications .title,
+.page-intro h1,
+.blog-post .post-header h1 {
+  color: #043361;
+}
+
+.site-section {
+  margin-bottom: 52px;
+}
+
+.site-section h2 {
+  margin: 2px 0 18px;
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-size: 157%;
+  font-weight: 500;
+}
+
+/* Main-column News (between About me and Publication) */
+.news-list-main {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.news-row {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.news-row:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.news-row time {
+  color: #043361;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.news-row span {
+  color: var(--ink);
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+/* Publications matching Liran Mao publications.css */
+.publications .badge {
+  background-color: #043361;
+}
+
+.publications ol.bibliography li .links a.btn {
+  color: #043361;
+  border: 1px solid #043361;
+  padding: 0.12rem 0.55rem;
+  font-size: 0.85rem;
+  border-radius: 2px;
+}
+
+.publications ol.bibliography li .links a.btn:hover {
+  background-color: #043361;
+  color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .topnav {
+    background: rgba(32, 33, 43, 0.96);
+    border-bottom: 1px solid #3eb7f0;
+  }
+  .nav-links > a:hover,
+  .nav-links > a.active,
+  .nav-more > button:hover {
+    background-color: #20212b;
+    color: #3eb7f0;
+  }
+  .profile-panel h1,
+  .content-panel h2,
+  .content-panel h3,
+  .publications .title,
+  .news-row time {
+    color: #3eb7f0;
+  }
+  .profile-panel .social-icons a {
+    color: #3eb7f0 !important;
+  }
+  .profile-panel .social-icons a:hover {
+    color: #ffffff !important;
+  }
+  .news-row span {
+    color: #dadbdf;
+  }
+  .publications .badge {
+    background-color: rgb(36, 150, 203);
+  }
+  .publications ol.bibliography li .links a.btn {
+    color: #ffffff;
+    border-color: #ffffff;
+  }
+  .publications ol.bibliography li .links a.btn:hover {
+    color: #3eb7f0;
+    border-color: #3eb7f0;
+    background-color: transparent;
+  }
+}
+
+@media (max-width: 980px) {
+  .site-shell .profile-panel {
+    text-align: left;
+  }
+  .profile-panel .social-icons {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-shell .profile-panel {
+    text-align: center;
+  }
+  .profile-panel .social-icons {
+    justify-content: center;
+  }
+  .news-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+
+/* Click-to-copy email & minimal sidebar location */
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 2px 6px;
+  margin: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.copy-email-btn .copy-icon {
+  font-size: 0.78em;
+  opacity: 0.52;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.copy-email-btn:hover {
+  color: #39c;
+}
+
+.copy-email-btn:hover .copy-icon {
+  opacity: 0.95;
+}
+
+.copy-email-btn.copied {
+  color: #043361;
+  font-weight: 600;
+}
+
+.sidebar-location {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.sidebar-location i {
+  color: #043361;
+  font-size: 0.82rem;
+  opacity: 0.88;
+}
+
+@media (prefers-color-scheme: dark) {
+  .copy-email-btn:hover,
+  .copy-email-btn.copied {
+    color: #3eb7f0;
+  }
+  .sidebar-location i {
+    color: #3eb7f0;
+  }
+}
+
+@media (max-width: 980px) and (min-width: 641px) {
+  .sidebar-location {
+    justify-content: flex-start;
+  }
+}
+
+
+/* ==========================================================================
+   Strict Liran Mao Publications, Open Source, Sidebar Line-Breaks & Quick Links
+   ========================================================================== */
+.profile-panel h1 {
+  line-height: 1.25;
+}
+
+.profile-panel .chinese-name {
+  display: block;
+  margin-left: 0;
+  margin-top: 5px;
+  font-size: 0.62em;
+  font-weight: 500;
+}
+
+.profile-role,
+.profile-affiliation,
+.profile-email {
+  max-width: 224px;
+  margin-left: auto;
+  margin-right: auto;
+  word-wrap: break-word;
+}
+
+.sidebar-quick-links {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.sidebar-quick-links a {
+  display: block;
+  padding: 2px 0;
+  color: #39c;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.sidebar-quick-links a .ql-arrow {
+  display: inline-block;
+  margin-left: 3px;
+  font-size: 0.88em;
+  transition: transform 0.18s ease;
+}
+
+.sidebar-quick-links a:hover {
+  color: #069;
+}
+
+.sidebar-quick-links a:hover .ql-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Strict Liran Mao Publication Row + Teaser Image + Badge */
+.publications .pub-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.publications .abbr {
+  position: relative;
+  width: 270px !important;
+  flex-shrink: 0;
+  height: auto !important;
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+}
+
+.publications .abbr .teaser {
+  display: block;
+  width: 270px;
+  height: 123px;
+  margin: 4px 0;
+  border-radius: 8px;
+  box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.28);
+  object-fit: cover;
+}
+
+.publications .abbr abbr.badge {
+  position: absolute;
+  top: 12px;
+  left: 10px;
+  padding: 0.28em 0.65em;
+  font-size: 74%;
+  font-weight: 700;
+  background-color: #002D72;
+  color: #ffffff !important;
+  border-radius: 0.15rem;
+}
+
+.publications .abbr abbr.badge.badge-static {
+  position: static;
+}
+
+.publications .col-sm-9 {
+  flex: 1;
+  min-width: 0;
+  width: auto !important;
+  padding-left: 6px !important;
+}
+
+.publications ol.bibliography li {
+  padding: 18px 0;
+  margin-bottom: 0;
+}
+
+.publications ol.bibliography li .links {
+  margin-top: 6px;
+}
+
+.publications ol.bibliography li .links .notes {
+  color: #e74d3c;
+  font-size: 0.9rem;
+}
+
+/* Liran Mao style Open Source subheadings & list */
+#open-source h3 {
+  margin: 22px 0 10px;
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: #043361;
+}
+
+#open-source ul {
+  margin: 0 0 16px;
+  padding-left: 20px;
+}
+
+#open-source ul li {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  .sidebar-quick-links a {
+    color: #3eb7f0;
+  }
+  .sidebar-quick-links a:hover {
+    color: #3eb7f0;
+  }
+  #open-source h3 {
+    color: #3eb7f0;
+  }
+  .publications .abbr abbr.badge {
+    background-color: rgb(36, 150, 203);
+  }
+}
+
+@media (max-width: 980px) and (min-width: 641px) {
+  .sidebar-quick-links {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .publications .pub-row {
+    display: block;
+  }
+  .publications .abbr {
+    width: 100% !important;
+    max-width: 290px;
+    margin-bottom: 12px !important;
+  }
+  .publications .abbr .teaser {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 270 / 123;
+  }
+  .publications .col-sm-9 {
+    padding-left: 0 !important;
   }
 }

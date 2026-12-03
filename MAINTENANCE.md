@@ -6,7 +6,7 @@
 
 ```text
 _config.yml                  个人资料、链接和网站设置
-_data/news.yml               左侧 News
+_data/news.yml               首页 News（位于 About me 与 Publication 之间）
 _data/publications.yml       Publication
 _includes/                   首页各栏目内容
 _blog_en/                    Blog 英文 Markdown
@@ -28,7 +28,7 @@ templates/                   可复制的 Markdown 模板
 - Open source：编辑 `_includes/open-source.md`
 - News：编辑 `_data/news.yml`，最新内容放在最上方
 
-News 只显示在左侧个人信息栏下方，不属于导航栏目。建议最多维护 5–8 条，日期格式统一为 `YYYY-MM-DD`。
+News 显示在首页 `About me` 与 `Publication` 之间；左侧个人栏的地区（`location`）和快捷跳转（`quick_links`）直接在 `_config.yml` 中修改即可，无需改动 HTML/CSS。
 
 ## Blog：上传中英文 Markdown
 

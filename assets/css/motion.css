@@ -1,0 +1,84 @@
+/* Liran Mao inspired page motion: scroll reveal, heading bar draw-in, active menu underline */
+html.motion {
+  scroll-behavior: smooth;
+}
+
+html.motion .rv {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+html.motion .rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Heading left accent bar draw-in */
+html.motion .site-section h2 {
+  position: relative;
+  padding-left: 14px;
+  border-bottom: 0;
+}
+
+html.motion .site-section h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 4px;
+  height: 0;
+  border-radius: 2px;
+  background: currentColor;
+  transition: height 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html.motion .site-section h2.in::before {
+  height: calc(100% - 4px);
+}
+
+/* Active & hover menu underline */
+html.motion .topnav .nav-links > a {
+  position: relative;
+}
+
+html.motion .topnav .nav-links > a::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 9px;
+  height: 2px;
+  background: #ffffff;
+  transform: scaleX(0);
+  transition: transform 0.28s ease;
+}
+
+html.motion .topnav .nav-links > a.active::after,
+html.motion .topnav .nav-links > a:hover::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-color-scheme: dark) {
+  html.motion .topnav .nav-links > a::after {
+    background: #3eb7f0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion {
+    scroll-behavior: auto;
+  }
+  html.motion .rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html.motion .site-section h2::before {
+    height: calc(100% - 4px);
+    transition: none;
+  }
+  html.motion .topnav .nav-links > a::after {
+    transition: none;
+  }
+}

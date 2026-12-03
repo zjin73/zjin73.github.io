@@ -1,8 +1,11 @@
-<h2>Open source</h2>
+<h2 id="open-source">Open source</h2>
 
-<div class="project-grid">
-  <a class="project-card" href="https://github.com/zjin73/Agent-Control-and-Grid"><span class="project-badge">AI Agent</span><h3>Control Theory Agent</h3><p>Experimental work integrating AI agents with control theory and industrial automation workflows.</p><strong>Explore project</strong></a>
-  <a class="project-card" href="https://github.com/zjin73/Control-Theory-Slides"><span class="project-badge">Courseware</span><h3>Control Theory Slides</h3><p>Structured lecture slides and reference materials accompanying control theory video lectures.</p><strong>View materials</strong></a>
-  <a class="project-card" href="https://github.com/zjin73/Motion-Planning"><span class="project-badge">Robotics</span><h3>Motion Planning</h3><p>Implementations and design ideas for motion planning and trajectory tracking of robotic manipulators.</p><strong>Open repository</strong></a>
-  <a class="project-card" href="https://substack.com/@zjin73"><span class="project-badge">Writing</span><h3>HenTalk & Substack</h3><p>Essays and notes about dynamical systems, control engineering, and technology.</p><strong>Read writing</strong></a>
-</div>
+### AI Agents & Control
+- **[Control Theory Agent](https://github.com/zjin73/Agent-Control-and-Grid)** <img src="https://img.shields.io/github/stars/zjin73/Agent-Control-and-Grid?style=social" alt="GitHub stars" style="vertical-align: middle;"> <br> Experimental work integrating AI agents with control theory and industrial automation workflows.
+
+### Robotics & Courseware
+- **[Motion Planning](https://github.com/zjin73/Motion-Planning)** <img src="https://img.shields.io/github/stars/zjin73/Motion-Planning?style=social" alt="GitHub stars" style="vertical-align: middle;"> <br> Implementations and design ideas for motion planning and trajectory tracking of robotic manipulators.
+- **[Control Theory Slides](https://github.com/zjin73/Control-Theory-Slides)** <img src="https://img.shields.io/github/stars/zjin73/Control-Theory-Slides?style=social" alt="GitHub stars" style="vertical-align: middle;"> <br> Structured lecture slides and reference materials accompanying control theory video lectures.
+
+### Writing & Notes
+- **[HenTalk & Substack](https://substack.com/@zjin73)** <br> Essays and notes about dynamical systems, control engineering, and technology.
