@@ -1,0 +1,24 @@
+---
+layout: homepage
+title: News
+permalink: /news/
+description: News and updates from Zhiheng Jin.
+---
+<section class="page-intro">
+  <p class="eyebrow">Updates</p>
+  <h1>News</h1>
+  <p>Research, presentations, teaching, and other academic updates.</p>
+</section>
+
+{% if site.data.news %}
+<ul class="news-list-main news-list-full">
+  {% for item in site.data.news %}
+  <li class="news-row">
+    <time datetime="{{ item.date }}">{{ item.date | date: '%b %d, %Y' }}</time>
+    <span>{{ item.title }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<p class="news-page-actions"><a class="news-nav-button" href="{{ '/#news' | relative_url }}">&lt;&lt; Back to homepage</a></p>

@@ -176,7 +176,7 @@ _data/news.yml
 - 日期统一使用 `YYYY-MM-DD`。
 - 每条只写一件事。
 - 保持一句话长度。
-- News 位于 About me 与 Publication 之间，不属于导航栏。
+- News 位于 About me 与 Publication 之间，不属于导航栏。\n- 首页只显示最上方 3 条；`All news >>` 进入 `/news/` 完整列表页。\n- `/news/` 不进入导航栏，并提供 `<< Back to homepage` 返回首页。
 
 ## 8. 更新 Publication
 

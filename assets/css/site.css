@@ -1190,4 +1190,44 @@ body {
   }
 }
 
+/* News archive navigation: homepage preview and full unlisted page. */
+.news-page-actions {
+  margin: 14px 0 0;
+  text-align: right;
+}
+
+.news-nav-button {
+  display: inline-block;
+  padding: 0.24rem 0.68rem;
+  border: 1px solid #060771;
+  border-radius: 2px;
+  color: #060771;
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.news-nav-button:hover {
+  background: #060771;
+  color: #ffffff;
+}
+
+.news-list-full + .news-page-actions {
+  margin-top: 24px;
+  text-align: left;
+}
+
+@media (prefers-color-scheme: dark) {
+  .news-nav-button {
+    border-color: #3eb7f0;
+    color: #3eb7f0;
+  }
+
+  .news-nav-button:hover {
+    background: #3eb7f0;
+    color: #20212b;
+  }
+}
 

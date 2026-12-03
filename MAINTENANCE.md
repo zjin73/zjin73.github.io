@@ -30,7 +30,7 @@ templates/                   可复制的 Markdown 模板
 - Open source：编辑 `_includes/open-source.md`
 - News：编辑 `_data/news.yml`，最新内容放在最上方
 
-News 显示在首页 `About me` 与 `Publication` 之间；左侧个人栏的地区（`location`）和快捷跳转（`quick_links`）直接在 `_config.yml` 中修改即可，无需改动 HTML/CSS。
+News 显示在首页 `About me` 与 `Publication` 之间。首页只展示 `_data/news.yml` 最上方的 3 条；`All news >>` 会进入不在导航栏中的 `/news/` 完整列表页，完整页可通过 `<< Back to homepage` 返回首页。更新时继续把最新内容放在 YAML 最上方。\n\n导航栏按首页内容分组：`About me`；`Research`（Publication、Presentations）；`Experience`（Education、Experiences）；`Projects`（Open source）；以及独立页面 `Teaching`、`Blog`。首页滚动时按照这些分组连续高亮。左侧个人栏的地区（`location`）直接在 `_config.yml` 中修改即可。
 
 ### Publication：论文资源与回放
 
