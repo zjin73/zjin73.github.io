@@ -57,7 +57,7 @@
     </header>
     <main class="content-panel">
       {{ content }}
-      {% if site.enable_footnote %}<p class="site-footnote"><small>© 2026 Zhiheng Jin · Built on GitHub Pages with the <a href="https://github.com/yaoyao-liu/minimal-light">Minimal Light</a> theme.</small></p>{% endif %}
+      {% if page.url == '/' %}<p class="site-footnote"><small>“What I cannot create, I do not understand.” — Richard Feynman</small></p>{% endif %}
     </main>
   </div>
   <script src="{{ '/assets/js/navigation.js' | relative_url }}?v=4" defer></script>
