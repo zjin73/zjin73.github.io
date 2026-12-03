@@ -183,11 +183,21 @@ main.content-panel { min-width: 0; padding-bottom: 56px; }
   display: inline-flex;
   width: auto;
   height: auto;
+  min-width: 0;
+  padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   font-size: 1.08rem;
+  line-height: 1;
 }
+
+.profile-panel .social-icons a:nth-child(1) { font-size: 1.18rem; }
+.profile-panel .social-icons a:nth-child(2) { font-size: 1.12rem; }
+.profile-panel .social-icons a:nth-child(3) { font-size: 1.1rem; }
+.profile-panel .social-icons a:nth-child(4) { font-size: 1.08rem; }
+.profile-panel .social-icons a:nth-child(5) { font-size: 1.12rem; }
+.profile-panel .social-icons a:nth-child(6) { font-size: 1.02rem; }
 
 .profile-panel .social-icons a:hover {
   transform: none;
