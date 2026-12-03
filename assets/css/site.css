@@ -1003,3 +1003,97 @@ body {
   }
 }
 
+/* Mao source palette: preserve the original Minimal Light color relationships. */
+:root {
+  --navy: #060771;
+  --blue: #39c;
+  --cyan: #3eb7f0;
+  --ink: #595959;
+  --muted: #444;
+}
+
+.topnav {
+  background: #060771;
+  border-bottom-color: transparent;
+  backdrop-filter: none;
+}
+
+.nav-links > a:hover,
+.nav-links > a.active,
+.nav-more > button:hover {
+  background-color: #0d2b54;
+  color: #ffffff;
+}
+
+.profile-panel h1,
+.content-panel h2,
+.content-panel h3,
+.publications .title,
+.page-intro h1,
+.blog-post .post-header h1,
+.news-row time,
+#open-source h3,
+.publications .pub-keywords strong,
+.sidebar-location i {
+  color: #060771;
+}
+
+.publications ol.bibliography li .links a.btn {
+  color: #060771;
+  border-color: #060771;
+}
+
+.publications ol.bibliography li .links a.btn:hover {
+  background-color: #060771;
+  color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #dadbdf;
+    --muted: #dadbdf;
+  }
+
+  .topnav {
+    background: #20212b;
+    border-bottom-color: #3eb7f0;
+  }
+
+  .nav-links > a,
+  .nav-more > button {
+    color: #dadbdf;
+  }
+
+  .nav-links > a:hover,
+  .nav-links > a.active,
+  .nav-more > button:hover {
+    background-color: #20212b;
+    color: #3eb7f0;
+  }
+
+  .profile-panel h1,
+  .content-panel h2,
+  .content-panel h3,
+  .publications .title,
+  .page-intro h1,
+  .blog-post .post-header h1,
+  .news-row time,
+  #open-source h3,
+  .publications .pub-keywords strong,
+  .sidebar-location i {
+    color: #3eb7f0;
+  }
+}
+
+@media (max-width: 980px) {
+  .nav-links {
+    background: #060771;
+  }
+}
+
+@media (max-width: 980px) and (prefers-color-scheme: dark) {
+  .nav-links {
+    background: #20212b;
+  }
+}
+
