@@ -7,6 +7,6 @@
   </article>
   <article class="timeline-item">
     <div class="timeline-date">Sept 2019 – Jun 2023</div>
-    <div><h3>Shenyang Aerospace University</h3><p>B.Eng. in Aircraft Design and Engineering · Shenyang, China</p><p>Thesis: <em>Comparative Study of Population-Based Metaheuristic Algorithms</em><br>Supervisor: Associate Prof. Yiming Du</p></div>
+    <div><h3>Shenyang Aerospace University</h3><p>B.Eng. in Aircraft Design and Engineering · Shenyang, China</p><p>Thesis: <em>Comparative Study of Population-Based Metaheuristic Algorithms</em><br>Supervisor: Associate Prof. <a href="https://yjs.sau.edu.cn/info/1030/1233.htm" target="_blank" rel="noopener noreferrer">Yiming Du</a></p></div>
   </article>
 </div>
