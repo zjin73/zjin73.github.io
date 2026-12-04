@@ -65,8 +65,8 @@
 }
 
 .about-interests .interest-term {
-  font-weight: 600;
-  color: #060771;
+  font-weight: 400;
+  color: inherit;
   white-space: nowrap;
 }
 
@@ -266,8 +266,7 @@
 @media (prefers-color-scheme: dark) {
   .copy-email-btn:hover,
   .copy-email-btn.copied,
-  .sidebar-location i,
-  .about-interests .interest-term {
+  .sidebar-location i {
     color: #3eb7f0;
   }
 
