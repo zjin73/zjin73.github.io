@@ -1,12 +1,15 @@
-/* Liran Mao inspired page motion: scroll reveal, heading bar draw-in, active menu underline */
+/* Page motion: scroll reveal, heading bar draw-in, active menu underline, smooth scroll.
+   Classes are only applied when JavaScript runs (html.motion), so content stays visible without JS. */
+
 html.motion {
   scroll-behavior: smooth;
 }
 
+/* 1. Fade-in on scroll */
 html.motion .rv {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
 html.motion .rv.in {
@@ -14,53 +17,51 @@ html.motion .rv.in {
   transform: none;
 }
 
-/* Heading left accent bar draw-in */
-html.motion .site-section h2 {
+/* 2. Heading bar draws in */
+html.motion section h2 {
   position: relative;
-  padding-left: 12px;
-  border-bottom: 0;
+  border-left-color: transparent !important;
 }
 
-html.motion .site-section h2::before {
+html.motion section h2::before {
   content: "";
   position: absolute;
   left: -5px;
   top: 0;
   width: 5px;
   height: 0;
-  border-radius: 2px;
   background: currentColor;
-  transition: height 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-html.motion .site-section h2.in::before {
+html.motion section h2.in::before {
   height: 100%;
 }
 
-/* Active & hover menu underline */
-html.motion .topnav .nav-links > a {
+/* 4. Active menu underline */
+html.motion .topnav a.normal {
   position: relative;
 }
 
-html.motion .topnav .nav-links > a::after {
+html.motion .topnav a.normal::after {
   content: "";
   position: absolute;
-  left: 16%;
-  right: 16%;
-  bottom: 9px;
+  left: 20%;
+  right: 20%;
+  bottom: 6px;
   height: 2px;
-  background: #ffffff;
+  background: #fff;
   transform: scaleX(0);
-  transition: transform 0.28s ease;
+  transition: transform 0.3s ease;
 }
 
-html.motion .topnav .nav-links > a.active::after,
-html.motion .topnav .nav-links > a:hover::after {
+html.motion .topnav a.normal.active::after,
+html.motion .topnav a.normal:hover::after {
   transform: scaleX(1);
 }
 
 @media (prefers-color-scheme: dark) {
-  html.motion .topnav .nav-links > a::after {
+  html.motion .topnav a.normal::after {
     background: #3eb7f0;
   }
 }
@@ -69,17 +70,19 @@ html.motion .topnav .nav-links > a:hover::after {
   html.motion {
     scroll-behavior: auto;
   }
+
   html.motion .rv {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  html.motion .site-section h2::before {
+
+  html.motion section h2::before {
     height: 100%;
     transition: none;
   }
-  html.motion .topnav .nav-links > a::after {
+
+  html.motion .topnav a.normal::after {
     transition: none;
   }
 }
-

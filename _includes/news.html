@@ -1,5 +1,5 @@
 {% if site.data.news %}
-<h2>News</h2>
+<h2 id="news">News</h2>
 <ul class="news-list-minimal">
   {% for item in site.data.news limit: 3 %}
   <li><strong>[{{ item.date | date: '%b %Y' }}]</strong> {{ item.title }}</li>

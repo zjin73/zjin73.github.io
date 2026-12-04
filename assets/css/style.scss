@@ -2,3 +2,26 @@
 ---
 
 @import "minimal-light";
+
+// Heading hierarchy: section titles get a left accent bar, sub-titles are smaller and gray
+section h2 {
+  font-size: 165%;
+  font-weight: 600;
+  padding-left: 12px;
+  border-left: 5px solid currentColor;
+  margin-top: 36px !important;
+  scroll-margin-top: 72px;
+}
+
+section h3 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #555;
+  margin: 20px 0 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  section h3 {
+    color: #bbb;
+  }
+}

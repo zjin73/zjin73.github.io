@@ -11,12 +11,9 @@ description: News and updates from Zhiheng Jin.
 </section>
 
 {% if site.data.news %}
-<ul class="news-list-main news-list-full">
+<ul class="news-list-full">
   {% for item in site.data.news %}
-  <li class="news-row">
-    <time datetime="{{ item.date }}">{{ item.date | date: '%b %d, %Y' }}</time>
-    <span>{{ item.title }}</span>
-  </li>
+  <li><strong>[{{ item.date | date: '%b %d, %Y' }}]</strong> {{ item.title }}</li>
   {% endfor %}
 </ul>
 {% endif %}

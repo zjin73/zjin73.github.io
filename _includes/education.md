@@ -1,4 +1,4 @@
-<h2>Education</h2>
+<h2 id="education">Education</h2>
 
 <ul>
   <li><strong>M.Eng. in Control Science and Engineering</strong> <br> <em>Nanjing University of Aeronautics and Astronautics</em> (Oct 2024 – Present) <br> Nanjing, China · Supervisor: Dan Yu</li>

@@ -1,12 +1,14 @@
-<nav class="topnav" aria-label="Primary navigation">
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><i class="fa fa-bars"></i><span class="sr-only">Menu</span></button>
-  <div class="nav-links" id="nav-links">
-    <a href="{{ '/#about-me' | relative_url }}" data-nav-target="about-me">About me</a>
-    <a href="{{ '/#publication' | relative_url }}" data-nav-target="publication">Publication</a>
-    <a href="{{ '/#presentations' | relative_url }}" data-nav-target="presentations">Presentations</a>
-    <a href="{{ '/#experiences' | relative_url }}" data-nav-target="experiences">Experience</a>
-    <a href="{{ '/#education' | relative_url }}" data-nav-target="education">Education</a>
-    <a href="{{ '/#projects' | relative_url }}" data-nav-target="projects">Projects</a>
-    <a href="{{ '/blog/' | relative_url }}" data-nav-target="blog" data-page="/blog/">Blog</a>
+<div class="topnav" id="myTopnav">
+  <div id="myLinks">
+    <a class="normal" href="{{ '/#about-me' | relative_url }}">About me</a>
+    <a class="normal" href="{{ '/#publication' | relative_url }}">Publication</a>
+    <a class="normal" href="{{ '/#presentations' | relative_url }}">Presentations</a>
+    <a class="normal" href="{{ '/#experience' | relative_url }}">Experience</a>
+    <a class="normal" href="{{ '/#education' | relative_url }}">Education</a>
+    <a class="normal" href="{{ '/#projects' | relative_url }}">Projects</a>
+    <a class="normal" href="{{ '/blog/' | relative_url }}" data-page="/blog/">Blog</a>
   </div>
-</nav>
+  <a href="javascript:void(0);" class="icon" onclick="myFunction()" aria-label="Toggle navigation">
+    <i class="fa fa-bars"></i>
+  </a>
+</div>
