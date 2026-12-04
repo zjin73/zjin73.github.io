@@ -31,11 +31,12 @@ permalink: /
 
 <section id="projects" class="site-section">
   <span id="open-source" class="section-anchor-alias" aria-hidden="true"></span>
-  {% capture open_source_content %}{% include open-source.md %}{% endcapture %}
-  {{ open_source_content | markdownify }}
+  <h2>Projects</h2>
   <div id="teaching" class="projects-teaching">
     {% include teaching-home.html %}
   </div>
+  {% capture open_source_content %}{% include open_source.md %}{% endcapture %}
+  {{ open_source_content | markdownify }}
 </section>
 
 <section id="blog" class="site-section">
