@@ -53,7 +53,7 @@ email {
 }
 
 autocolor {
-  color: #595959;
+  color: #000000;
 }
 
 lightonly {
@@ -247,13 +247,13 @@ header {
 }
 
 strong {
-  color: #222;
-  font-weight: 500;
+  color: #000000;
+  font-weight: 700;
 }
 
 @media (prefers-color-scheme: dark) {
   strong {
-    color: #eeeff0;
+    color: #ffffff;
   }
 }
 

@@ -42,7 +42,7 @@
 .sidebar-location {
   margin-top: 8px;
   font-size: 0.85rem;
-  color: #666;
+  color: #000000;
 }
 
 .sidebar-location i {
@@ -167,7 +167,7 @@
 .tag-row span:not(:last-child)::after {
   content: " · ";
   margin-left: 6px;
-  color: #888;
+  color: #000000;
 }
 
 .back-link {
@@ -196,7 +196,7 @@
   padding: 6px 0;
   border: 0;
   background: transparent;
-  color: #666;
+  color: #000000;
   font-family: inherit;
   font-size: 18px;
   line-height: 1.4;
@@ -206,7 +206,7 @@
 .language-switch button.active {
   color: #060771;
   border-bottom: 2px solid #060771;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .language-panel {
@@ -240,7 +240,8 @@
 }
 
 .blog-post .language-panel strong {
-  font-weight: 600;
+  font-weight: 700;
+  color: #000000;
 }
 
 .blog-post .language-panel hr {
@@ -277,8 +278,14 @@
     color: #3eb7f0;
   }
 
-  .sidebar-location {
-    color: #b7c8d5;
+  .sidebar-location,
+  .tag-row span:not(:last-child)::after,
+  .language-switch button {
+    color: #e2e4e8;
+  }
+
+  .blog-post .language-panel strong {
+    color: #ffffff;
   }
 
   .news-nav-button {
