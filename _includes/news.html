@@ -1,11 +1,8 @@
 {% if site.data.news %}
 <h2>News</h2>
-<ul class="news-list-main">
+<ul class="news-list-minimal">
   {% for item in site.data.news limit: 3 %}
-  <li class="news-row">
-    <time datetime="{{ item.date }}">{{ item.date | date: '%b %d, %Y' }}</time>
-    <span>{{ item.title }}</span>
-  </li>
+  <li><strong>[{{ item.date | date: '%b %Y' }}]</strong> {{ item.title }}</li>
   {% endfor %}
 </ul>
 <p class="news-page-actions"><a class="news-nav-button" href="{{ '/news/' | relative_url }}" aria-label="View all news">All news &gt;&gt;</a></p>

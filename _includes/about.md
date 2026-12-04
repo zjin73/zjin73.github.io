@@ -4,8 +4,6 @@ My research interests lie in **Systems and Control**, **Automation**, and **AI A
 
 Previously, I earned my bachelor’s degree in **Aircraft Design and Engineering** from **Shenyang Aerospace University** in June 2023. I was born and raised in [Tai’an, Shandong](https://www.google.com/maps/search/Tai'an,+Shandong,+China), China.
 
-<div class="interest-list">
-  <span>Control Theory</span><span>Multi-Agent Systems</span><span>System Identification</span><span>Process Control</span><span>AI Agents</span><span>Robotics</span>
-</div>
+**Research Interests:** Control Theory · Multi-Agent Systems · System Identification · Process Control · AI Agents · Robotics
 
 *I’m open to research discussions and collaboration—please feel free to get in touch!*

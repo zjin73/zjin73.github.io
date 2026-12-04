@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/style-no-dark-mode.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/publications-no-dark-mode.css' | relative_url }}">
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=17">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=18">
   <link rel="stylesheet" href="{{ '/assets/css/motion.css' | relative_url }}?v=5">
   <script>if ("IntersectionObserver" in window) document.documentElement.classList.add("motion");</script>
 </head>
@@ -67,7 +67,7 @@
     (function () {
       if (!document.documentElement.classList.contains("motion")) return;
       var revealItems = document.querySelectorAll(
-        ".site-section > p, .site-section > ul > li, .publications li, .timeline-item, .project-card, .news-row, .blog-card, .lesson-card"
+        ".site-section > p, .site-section ul > li, .publications li, .timeline-item, .project-card, .news-row, .blog-card, .lesson-card"
       );
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {

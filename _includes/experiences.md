@@ -1,25 +1,13 @@
 <h2>Experiences</h2>
 
-<h3 class="experience-subheading">Internship Experience</h3>
-<div class="timeline-list">
-  <article class="timeline-item highlight">
-    <div class="timeline-date">Oct 2025 – Present</div>
-    <div><h3>Jiangsu Industrial Technology Research Institute</h3><p>Research Intern · Taixing, China</p></div>
-  </article>
-  <article class="timeline-item">
-    <div class="timeline-date">Aug 2021</div>
-    <div><h3>Liaoning General Aviation Research Institute</h3><p>Engineering Intern · Shenyang, China</p></div>
-  </article>
-</div>
+<h3>Internship Experience</h3>
+<ul>
+  <li><strong>Research Intern</strong> <br> <em>Jiangsu Industrial Technology Research Institute</em> (Oct 2025 – Present) <br> Taixing, China</li>
+  <li><strong>Engineering Intern</strong> <br> <em>Liaoning General Aviation Research Institute</em> (Aug 2021) <br> Shenyang, China</li>
+</ul>
 
-<h3 class="experience-subheading">Teaching Experience</h3>
-<div class="timeline-list">
-  <article class="timeline-item highlight">
-    <div class="timeline-date">Fall 2025, Fall 2026</div>
-    <div><h3>Teaching Assistant · Automatic Control Theory</h3><p>Supported instruction covering transfer functions, time-domain analysis, root locus, frequency-domain methods, compensation, discrete control, nonlinear systems, and introductory modern control.</p></div>
-  </article>
-  <article class="timeline-item">
-    <div class="timeline-date">Spring 2020</div>
-    <div><h3>Peer Tutor · Academic Development Center</h3><p>Tutored Linear Algebra and Theoretical Mechanics, supporting more than 20 students.</p></div>
-  </article>
-</div>
+<h3>Teaching Experience</h3>
+<ul>
+  <li><strong>Teaching Assistant · Automatic Control Theory</strong> (Fall 2025, Fall 2026) <br> Supported instruction covering transfer functions, time-domain analysis, root locus, frequency-domain methods, compensation, discrete control, nonlinear systems, and introductory modern control.</li>
+  <li><strong>Peer Tutor · Academic Development Center</strong> (Spring 2020) <br> Tutored Linear Algebra and Theoretical Mechanics, supporting more than 20 students.</li>
+</ul>

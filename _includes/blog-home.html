@@ -1,18 +1,19 @@
 <h2>Blog</h2>
 
-<div class="blog-list">
 {% assign posts = site.blog_en | sort: 'date' | reverse %}
+{% if posts.size > 0 %}
+<ul class="blog-list-minimal">
 {% for post in posts limit: 4 %}
   {% assign zh_posts = site.blog_zh | where: 'pair_id', post.pair_id %}
   {% assign zh = zh_posts | first %}
-  <article class="blog-card">
-    <p class="post-date">{{ post.date | date: '%B %-d, %Y' }}</p>
-    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}{% if zh %}（{{ zh.title }}）{% endif %}</a></h3>
-    {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
-    {% if post.tags %}<p class="tag-row">{% for tag in post.tags %}<span>{{ tag }}</span>{% endfor %}</p>{% endif %}
-  </article>
-{% else %}
-  <div class="empty-state"><h3>Articles are being prepared.</h3><p>New English and Chinese Markdown files will appear here automatically.</p></div>
+  <li>
+    <a href="{{ post.url | relative_url }}"><strong>{{ post.title }}{% if zh %}（{{ zh.title }}）{% endif %}</strong></a> <br>
+    <em>{{ post.date | date: '%B %-d, %Y' }}{% if post.tags %} · {{ post.tags | join: ' · ' }}{% endif %}</em>{% if post.summary %} <br>
+    {{ post.summary }}{% endif %}
+  </li>
 {% endfor %}
-</div>
+</ul>
+{% else %}
+<div class="empty-state"><h3>Articles are being prepared.</h3><p>New English and Chinese Markdown files will appear here automatically.</p></div>
+{% endif %}
 <p class="news-page-actions"><a class="news-nav-button" href="{{ '/blog/' | relative_url }}" aria-label="View all blog posts">All blogs &gt;&gt;</a></p>

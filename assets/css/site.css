@@ -1278,3 +1278,88 @@ body {
   height: 33vh;
   min-height: 200px;
 }
+
+/* Liran Mao puzzle-piece layout alignment (preserving relative proportions) */
+.topnav {
+  padding: 0 5% 0 max(4vw, 24px);
+}
+
+.nav-links > a {
+  padding: 0 20px;
+}
+
+@media (min-width: 981px) {
+  .site-shell .profile-panel {
+    top: 72px;
+    padding-top: 0;
+  }
+
+  main.content-panel {
+    padding-top: 0;
+  }
+}
+
+.sidebar-location {
+  margin-top: 6px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.site-section {
+  margin-bottom: 28px;
+}
+
+.site-section h3,
+#projects > h3,
+#projects .projects-subheading {
+  margin: 18px 0 10px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #060771;
+}
+
+.site-section ul {
+  margin: 0 0 18px;
+  padding-left: 40px;
+}
+
+.site-section ul li {
+  margin-bottom: 8px;
+  line-height: 1.55;
+}
+
+.presentation-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 4px;
+}
+
+.publications ol.bibliography li {
+  border-bottom: 0;
+  margin-bottom: 14px;
+}
+
+.news-page-actions {
+  margin: 8px 0 0;
+}
+
+.site-footnote {
+  margin-top: 32px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .site-section h3,
+  #projects > h3,
+  #projects .projects-subheading {
+    color: #3eb7f0;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-section ul {
+    padding-left: 22px;
+  }
+}
