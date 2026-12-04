@@ -8,6 +8,10 @@ permalink: /
 {% capture about_content %}{% include about.md %}{% endcapture %}
 {{ about_content | markdownify }}
 
+<h2 id="research-interests">Research Interests</h2>
+
+{% include research-interests.md %}
+
 {% include news.html %}
 
 {% include publications.md %}
