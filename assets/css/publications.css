@@ -133,6 +133,11 @@
   font-style: normal;
 }
 
+.publications ol.bibliography li .author strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .publications ol.bibliography li .links {
   margin-top: 4px;
 }
