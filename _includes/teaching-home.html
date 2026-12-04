@@ -18,9 +18,7 @@
   </div>
   <div class="col-sm-9">
     {% if lesson.note_url %}
-      {% assign note_file = lesson.note_url | relative_url | url_encode %}
-      {% assign note_title = lesson.course | append: ' — Handwritten Notes' | url_encode %}
-      {% assign note_href = '/viewer/?file=' | append: note_file | append: '&title=' | append: note_title | relative_url %}
+      {% assign note_href = lesson.note_url | relative_url | append: '#view=Fit' %}
     {% endif %}
     <div class="title">{% if lesson.note_url %}<a href="{{ note_href }}" target="_blank" rel="noopener">{{ lesson.course }} — {{ lesson.title }}</a>{% else %}{{ lesson.course }} — {{ lesson.title }}{% endif %}</div>
     <div class="author">{{ lesson.period }}</div>

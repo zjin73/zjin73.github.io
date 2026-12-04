@@ -133,26 +133,6 @@
       });
     })();
   </script>
-  <script>
-    (function () {
-      var viewerBase = "{{ '/viewer/' | relative_url }}";
-      document.querySelectorAll('a[href]').forEach(function (a) {
-        var raw = a.getAttribute('href') || '';
-        if (!raw || raw.indexOf(viewerBase) !== -1) return;
-        try {
-          var u = new URL(raw, window.location.origin);
-          if (u.origin === window.location.origin && /\.pdf$/i.test(u.pathname)) {
-            var title = (a.textContent || '').trim() || 'Document';
-            a.setAttribute('href', viewerBase + '?file=' + encodeURIComponent(u.pathname) + '&title=' + encodeURIComponent(title));
-            if (!a.getAttribute('target')) {
-              a.setAttribute('target', '_blank');
-              a.setAttribute('rel', 'noopener');
-            }
-          }
-        } catch (e) {}
-      });
-    })();
-  </script>
 </body>
 </html>
 
