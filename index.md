@@ -21,12 +21,12 @@ permalink: /
   {% include presentations.md %}
 </section>
 
-<section id="education" class="site-section">
-  {% include education.md %}
-</section>
-
 <section id="experiences" class="site-section">
   {% include experiences.md %}
+</section>
+
+<section id="education" class="site-section">
+  {% include education.md %}
 </section>
 
 <section id="open-source" class="site-section">
