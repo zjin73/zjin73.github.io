@@ -20,6 +20,15 @@ section h3 {
   margin: 20px 0 8px;
 }
 
+// Body prose paragraphs only: 16px * 1.25 = 20px (preserve headings, lists, metadata, buttons, and blog articles)
+section p:not(.eyebrow):not(.post-date):not(.lesson-meta):not(.tag-row):not(.news-page-actions):not(.back-link):not(.site-footnote) {
+  font-size: 20px;
+}
+
+section .blog-post .language-panel p {
+  font-size: inherit;
+}
+
 @media (prefers-color-scheme: dark) {
   section h3 {
     color: #ffffff;
