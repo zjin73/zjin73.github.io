@@ -57,6 +57,19 @@
   visibility: hidden;
 }
 
+.about-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: baseline;
+}
+
+.about-interests .interest-term {
+  font-weight: 600;
+  color: #060771;
+  white-space: nowrap;
+}
+
 .teaching-intro {
   margin: 0 0 12px;
 }
@@ -228,7 +241,8 @@
 @media (prefers-color-scheme: dark) {
   .copy-email-btn:hover,
   .copy-email-btn.copied,
-  .sidebar-location i {
+  .sidebar-location i,
+  .about-interests .interest-term {
     color: #3eb7f0;
   }
 

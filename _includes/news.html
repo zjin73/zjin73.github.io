@@ -2,7 +2,7 @@
 <h2 id="news">News</h2>
 <ul class="news-list-minimal">
   {% for item in site.data.news limit: 3 %}
-  <li><strong>[{{ item.date | date: '%b %Y' }}]</strong> {{ item.title }}</li>
+  <li><strong>[{{ item.date | date: '%b %-d, %Y' }}]</strong> {{ item.title }}</li>
   {% endfor %}
 </ul>
 <p class="news-page-actions"><a class="news-nav-button" href="{{ '/news/' | relative_url }}" aria-label="View all news">All news &gt;&gt;</a></p>
