@@ -1,23 +1,42 @@
-<h2>Teaching</h2>
+<h3 class="projects-subheading">Teaching</h3>
 
-<p>Personal sharing in control theory, including video lectures, course materials, worked examples, and reference resources.</p>
+<p class="teaching-intro">Personal sharing in control theory, including video lectures, handwritten lecture notes, course materials, worked examples, and reference resources.</p>
 
 {% assign control_lessons = site.teaching | where: 'course', 'Automatic Control Theory' %}
-<div class="teaching-home-list">
+<div class="publications teaching-publications">
+<ol class="bibliography">
 {% for lesson in control_lessons %}
-  <article class="lesson-card">
-    <div>
-      <p class="lesson-meta">{{ lesson.period }}</p>
-      <h3>{{ lesson.course }}</h3>
-      <p><strong>{{ lesson.title }}</strong></p>
-      {{ lesson.content }}
-      {% if lesson.topics %}<p class="lesson-topics">{{ lesson.topics }}</p>{% endif %}
+<li>
+<div class="pub-row">
+  <div class="col-sm-3 abbr{% unless lesson.image %} no-teaser{% endunless %}">
+    {% if lesson.image %}
+    <img src="{{ lesson.image | relative_url }}" class="teaser img-fluid z-depth-1" alt="{{ lesson.course }} — {{ lesson.title }}" loading="lazy">
+    {% endif %}
+    {% if lesson.badge %}
+    <abbr class="badge{% unless lesson.image %} badge-static{% endunless %}">{{ lesson.badge }}</abbr>
+    {% endif %}
+  </div>
+  <div class="col-sm-9">
+    {% if lesson.note_url %}
+      {% assign note_file = lesson.note_url | relative_url | url_encode %}
+      {% assign note_title = lesson.course | append: ' — Handwritten Notes' | url_encode %}
+      {% assign note_href = '/viewer/?file=' | append: note_file | append: '&title=' | append: note_title | relative_url %}
+    {% endif %}
+    <div class="title">{% if lesson.note_url %}<a href="{{ note_href }}" target="_blank" rel="noopener">{{ lesson.course }} — {{ lesson.title }}</a>{% else %}{{ lesson.course }} — {{ lesson.title }}{% endif %}</div>
+    <div class="author">{{ lesson.period }}</div>
+    <div class="periodical"><em>{{ lesson.content | strip_html | strip }}</em></div>
+    <div class="links">
+      {% if lesson.youtube_url %}<a href="{{ lesson.youtube_url }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">YouTube</a>{% endif %}
+      {% if lesson.bilibili_url %}<a href="{{ lesson.bilibili_url }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Bilibili</a>{% endif %}
+      {% if lesson.materials_url %}<a href="{{ lesson.materials_url }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Materials</a>{% endif %}
+      {% if lesson.note_url %}<a href="{{ note_href }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Note</a>{% endif %}
     </div>
-    <div class="platform-actions">
-      {% if lesson.youtube_url %}<a class="platform-button youtube" href="{{ lesson.youtube_url }}" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> YouTube</a>{% endif %}
-      {% if lesson.bilibili_url %}<a class="platform-button bilibili" href="{{ lesson.bilibili_url }}" target="_blank" rel="noopener"><span class="bilibili-mark">B</span> Bilibili</a>{% endif %}
-      {% if lesson.materials_url %}<a class="platform-button materials" href="{{ lesson.materials_url }}" target="_blank" rel="noopener"><i class="fab fa-github"></i> Materials</a>{% endif %}
-    </div>
-  </article>
+    {% if lesson.topics %}
+    <div class="pub-keywords"><strong>Topics:</strong> {{ lesson.topics }}</div>
+    {% endif %}
+  </div>
+</div>
+</li>
 {% endfor %}
+</ol>
 </div>

@@ -942,20 +942,28 @@ body {
   font-size: 0.9rem;
 }
 
-/* Liran Mao style Open Source subheadings & list */
-#open-source h3 {
+/* Projects section (formerly Open source) & embedded Teaching */
+.section-anchor-alias {
+  display: block;
+  position: relative;
+  top: -82px;
+  visibility: hidden;
+}
+
+#projects > h3,
+#projects .projects-subheading {
   margin: 22px 0 10px;
   font-size: 1.04rem;
   font-weight: 600;
   color: #043361;
 }
 
-#open-source ul {
+#projects > ul {
   margin: 0 0 16px;
   padding-left: 20px;
 }
 
-#open-source ul li {
+#projects > ul li {
   margin-bottom: 10px;
   line-height: 1.6;
 }
@@ -967,7 +975,8 @@ body {
   .sidebar-quick-links a:hover {
     color: #3eb7f0;
   }
-  #open-source h3 {
+  #projects > h3,
+  #projects .projects-subheading {
     color: #3eb7f0;
   }
   .publications .abbr abbr.badge {
@@ -1032,7 +1041,8 @@ body {
 .page-intro h1,
 .blog-post .post-header h1,
 .news-row time,
-#open-source h3,
+#projects > h3,
+#projects .projects-subheading,
 .publications .pub-keywords strong,
 .sidebar-location i {
   color: #060771;
@@ -1078,7 +1088,8 @@ body {
   .page-intro h1,
   .blog-post .post-header h1,
   .news-row time,
-  #open-source h3,
+  #projects > h3,
+  #projects .projects-subheading,
   .publications .pub-keywords strong,
   .sidebar-location i {
     color: #3eb7f0;
@@ -1162,18 +1173,44 @@ body {
   padding-bottom: 16px;
 }
 
-#open-source h3 {
+#projects > h3,
+#projects .projects-subheading {
   margin: 18px 0 8px;
 }
 
-#open-source ul {
+#projects > ul {
   margin-bottom: 20px;
   padding-left: 40px;
 }
 
-#open-source ul li {
+#projects > ul li {
   margin-bottom: 6px;
   line-height: 1.5;
+}
+
+.projects-teaching {
+  margin-top: 22px;
+}
+
+.teaching-intro {
+  margin: 0 0 10px;
+}
+
+.teaching-publications {
+  margin-top: 0;
+}
+
+.teaching-publications .abbr .teaser {
+  height: 168px;
+  background: #142638;
+  object-fit: contain;
+}
+
+@media (max-width: 640px) {
+  .teaching-publications .abbr .teaser {
+    height: auto;
+    aspect-ratio: 320 / 200;
+  }
 }
 
 .page-intro {

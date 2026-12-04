@@ -7,7 +7,7 @@
     var query = input.value.trim().toLowerCase();
     var visibleGroups = 0;
     groups.forEach(function (group) {
-      var lessons = Array.from(group.querySelectorAll('.lesson-card'));
+      var lessons = Array.from(group.querySelectorAll('.lesson-card, .lesson-card-item'));
       var visibleLessons = 0;
       lessons.forEach(function (lesson) {
         var match = !query || lesson.dataset.search.indexOf(query) !== -1 || group.dataset.course.indexOf(query) !== -1;

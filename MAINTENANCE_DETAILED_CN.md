@@ -418,14 +418,14 @@ _includes/navigation.html
 当前七个导航项与首页栏目顺序一一对应：
 
 - About me
-- Research：覆盖 Publication 与 Presentations
+- Publication：对应 Publication
+- Presentations：对应 Presentations
 - Experience：对应 Experiences
 - Education：对应 Education
-- Open source：对应 Open source
-- Teaching：对应首页 Teaching 栏目（完整展示 Automatic Control Theory）
+- Projects：对应 Projects（包含原 Open source 列表与 Teaching 子栏目）
 - Blog：点击直接跳转 `/blog/` 完整列表页；在首页滚动至底部 Blog 栏目时同样会高亮
 
-Research 会在其覆盖的两个栏目（Publication 与 Presentations）范围内连续保持下划线状态。Teaching 不从导航栏直接跳转 `/teaching/` 独立页面；首页 Blog 栏目展示最新 4 篇，并通过 `All blogs >>` 进入 `/blog/`。News 完整页不进入导航栏。
+Teaching 现已并入 Projects 栏目下方（以类似 Publication 的图文条目展示，含 `YouTube`、`Bilibili`、`Materials`、`Note` 按钮）；所有站内 PDF 链接统一通过 `/viewer/` 以整页自适应比例打开，避免大屏下横向铺满失真。News 完整页不进入导航栏。
 
 ## 15. 背景拓扑动画
 

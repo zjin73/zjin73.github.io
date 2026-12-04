@@ -16,7 +16,7 @@
     {% endif %}
   </div>
   <div class="col-sm-9">
-    <div class="title">{% if link.pdf %}<a href="{{ link.pdf }}">{{ link.title }}</a>{% elsif link.arxiv %}<a href="{{ link.arxiv }}">{{ link.title }}</a>{% elsif link.page %}<a href="{{ link.page }}">{{ link.title }}</a>{% else %}{{ link.title }}{% endif %}</div>
+    <div class="title">{% if link.pdf %}<a href="{% include pdf-href.html url=link.pdf title=link.title %}" target="_blank" rel="noopener">{{ link.title }}</a>{% elsif link.arxiv %}<a href="{{ link.arxiv }}" target="_blank" rel="noopener">{{ link.title }}</a>{% elsif link.page %}<a href="{{ link.page }}" target="_blank" rel="noopener">{{ link.title }}</a>{% else %}{{ link.title }}{% endif %}</div>
     <div class="author">{{ link.authors }}</div>
     <div class="periodical"><em>{{ link.conference }}</em></div>
     <div class="links">
@@ -24,7 +24,7 @@
       <a href="{{ link.arxiv }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">arXiv</a>
       {% endif %}
       {% if link.pdf %}
-      <a href="{{ link.pdf }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">PDF</a>
+      <a href="{% include pdf-href.html url=link.pdf title=link.title %}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">PDF</a>
       {% endif %}
       {% if link.code %}
       <a href="{{ link.code }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Code</a>
@@ -42,13 +42,16 @@
       <a href="{{ link.demo }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Demo</a>
       {% endif %}
       {% if link.supplement %}
-      <a href="{{ link.supplement }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Supplement</a>
+      {% assign supp_title = link.title | append: ' — Supplement' %}
+      <a href="{% include pdf-href.html url=link.supplement title=supp_title %}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Supplement</a>
       {% endif %}
       {% if link.slides %}
-      <a href="{{ link.slides }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Slides</a>
+      {% assign slides_title = link.title | append: ' — Slides' %}
+      <a href="{% include pdf-href.html url=link.slides title=slides_title %}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Slides</a>
       {% endif %}
       {% if link.poster %}
-      <a href="{{ link.poster }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Poster</a>
+      {% assign poster_title = link.title | append: ' — Poster' %}
+      <a href="{% include pdf-href.html url=link.poster title=poster_title %}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Poster</a>
       {% endif %}
       {% if link.bibtex %}
       <a href="{{ link.bibtex }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">BibTeX</a>

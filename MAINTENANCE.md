@@ -27,12 +27,12 @@ templates/                   可复制的 Markdown 模板
 - Presentations：编辑 `_includes/presentations.md`
 - Education：编辑 `_includes/education.md`
 - Experiences：编辑 `_includes/experiences.md`
-- Open source：编辑 `_includes/open-source.md`
+- Open source / Projects（含 Teaching）：编辑 `_includes/open-source.md` 与 `_teaching/`
 - News：编辑 `_data/news.yml`，最新内容放在最上方
 
 News 显示在首页 `About me` 与 `Publication` 之间。首页只展示 `_data/news.yml` 最上方的 3 条；`All news >>` 会进入不在导航栏中的 `/news/` 完整列表页，完整页可通过 `<< Back to homepage` 返回首页。更新时继续把最新内容放在 YAML 最上方。
 
-导航栏按首页内容分组：`About me`；`Research`（Publication、Presentations）；`Experience`（Experiences）；`Education`（Education）；`Open source`（Open source）；`Teaching`；`Blog`（点击进入 `/blog/` 完整列表页）。七项在首页滚动时会随对应栏目位置连续高亮。左侧个人栏的地区（`location`）直接在 `_config.yml` 中修改即可。
+导航栏按首页内容分组：`About me`；`Publication`；`Presentations`；`Experience`（Experiences）；`Education`；`Projects`（包含 Open source 与 Teaching）；`Blog`（点击进入 `/blog/` 完整列表页）。七项在首页滚动时会随对应栏目位置连续高亮。所有站内 PDF 链接会默认通过 `/viewer/` 按整页自适应比例打开，避免横向强行铺满。左侧个人栏的地区（`location`）直接在 `_config.yml` 中修改即可。
 
 ### Publication：论文资源与回放
 

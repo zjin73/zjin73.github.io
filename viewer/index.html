@@ -1,0 +1,50 @@
+---
+layout: null
+title: Document Viewer
+permalink: /viewer/
+---
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document Viewer | {{ site.site_name }}</title>
+  <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark | relative_url }}" type="image/svg+xml">
+  <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon | relative_url }}" type="image/svg+xml">
+  <script src="{{ '/assets/js/favicon-switcher.js' | relative_url }}" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="{{ '/assets/css/font.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/viewer.css' | relative_url }}?v=1">
+</head>
+<body class="viewer-body">
+  <header class="viewer-toolbar">
+    <div class="viewer-group viewer-left">
+      <a class="viewer-btn" id="viewer-back" href="{{ '/' | relative_url }}" title="Back to site"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Back</span></a>
+      <h1 class="viewer-title" id="viewer-title">Document</h1>
+    </div>
+    <div class="viewer-group viewer-center" aria-label="Page navigation">
+      <button class="viewer-btn icon-only" id="prev-page" type="button" title="Previous page" aria-label="Previous page"><i class="fa-solid fa-chevron-left"></i></button>
+      <span class="viewer-status" id="page-indicator">– / –</span>
+      <button class="viewer-btn icon-only" id="next-page" type="button" title="Next page" aria-label="Next page"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+    <div class="viewer-group viewer-right" aria-label="Zoom and file actions">
+      <button class="viewer-btn icon-only" id="zoom-out" type="button" title="Zoom out" aria-label="Zoom out"><i class="fa-solid fa-minus"></i></button>
+      <span class="viewer-status" id="zoom-indicator">Fit</span>
+      <button class="viewer-btn icon-only" id="zoom-in" type="button" title="Zoom in" aria-label="Zoom in"><i class="fa-solid fa-plus"></i></button>
+      <button class="viewer-btn active" id="fit-page" type="button" title="Fit whole page proportionally">Fit Page</button>
+      <button class="viewer-btn" id="fit-width" type="button" title="Comfortable reading width">Comfort Width</button>
+      <a class="viewer-btn" id="raw-link" href="#" target="_blank" rel="noopener" title="Open original PDF"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="hide-sm">Raw</span></a>
+      <a class="viewer-btn" id="download-link" href="#" download title="Download PDF"><i class="fa-solid fa-download" aria-hidden="true"></i><span class="hide-sm">Download</span></a>
+    </div>
+  </header>
+
+  <main class="viewer-stage" id="viewer-stage">
+    <div class="viewer-message" id="viewer-message">Loading document…</div>
+    <div class="viewer-pages" id="viewer-pages"></div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="{{ '/assets/js/pdf-viewer.js' | relative_url }}?v=1"></script>
+</body>
+</html>

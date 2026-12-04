@@ -29,13 +29,13 @@ permalink: /
   {% include education.md %}
 </section>
 
-<section id="open-source" class="site-section">
+<section id="projects" class="site-section">
+  <span id="open-source" class="section-anchor-alias" aria-hidden="true"></span>
   {% capture open_source_content %}{% include open-source.md %}{% endcapture %}
   {{ open_source_content | markdownify }}
-</section>
-
-<section id="teaching" class="site-section">
-  {% include teaching-home.html %}
+  <div id="teaching" class="projects-teaching">
+    {% include teaching-home.html %}
+  </div>
 </section>
 
 <section id="blog" class="site-section">

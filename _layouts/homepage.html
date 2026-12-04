@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/style-no-dark-mode.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/publications-no-dark-mode.css' | relative_url }}">
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=15">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=16">
   <link rel="stylesheet" href="{{ '/assets/css/motion.css' | relative_url }}?v=5">
   <script>if ("IntersectionObserver" in window) document.documentElement.classList.add("motion");</script>
 </head>
@@ -41,7 +41,7 @@
       {% if site.affiliation %}<p class="profile-affiliation"><a href="{{ site.affiliation_link }}" rel="noopener">{{ site.affiliation }}</a></p>{% endif %}
       {% if site.email %}<p class="profile-email"><button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></p>{% endif %}
       <div class="social-icons" aria-label="Profile links">
-        {% if site.cv_link %}<a href="{{ site.cv_link | relative_url }}" aria-label="CV"><i class="ai ai-cv"></i></a>{% endif %}
+        {% if site.cv_link %}<a href="{% include pdf-href.html url=site.cv_link title='Curriculum Vitae' %}" target="_blank" rel="noopener" aria-label="CV"><i class="ai ai-cv"></i></a>{% endif %}
         {% if site.github_link %}<a href="{{ site.github_link }}" aria-label="GitHub"><i class="fab fa-github"></i></a>{% endif %}
         {% if site.linkedin %}<a href="{{ site.linkedin }}" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>{% endif %}
         {% if site.youtube %}<a href="{{ site.youtube }}" aria-label="YouTube"><i class="fab fa-youtube"></i></a>{% endif %}
@@ -130,6 +130,26 @@
             showCopied();
           }
         });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var viewerBase = "{{ '/viewer/' | relative_url }}";
+      document.querySelectorAll('a[href]').forEach(function (a) {
+        var raw = a.getAttribute('href') || '';
+        if (!raw || raw.indexOf(viewerBase) !== -1) return;
+        try {
+          var u = new URL(raw, window.location.origin);
+          if (u.origin === window.location.origin && /\.pdf$/i.test(u.pathname)) {
+            var title = (a.textContent || '').trim() || 'Document';
+            a.setAttribute('href', viewerBase + '?file=' + encodeURIComponent(u.pathname) + '&title=' + encodeURIComponent(title));
+            if (!a.getAttribute('target')) {
+              a.setAttribute('target', '_blank');
+              a.setAttribute('rel', 'noopener');
+            }
+          }
+        } catch (e) {}
       });
     })();
   </script>

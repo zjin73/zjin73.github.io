@@ -1,0 +1,10 @@
+{%- assign raw_url = include.url | strip -%}
+{%- if raw_url contains '://' -%}
+  {{- raw_url -}}
+{%- elsif raw_url contains '.pdf' -%}
+  {%- assign encoded_file = raw_url | relative_url | url_encode -%}
+  {%- assign encoded_title = include.title | default: 'Document' | url_encode -%}
+  {{- '/viewer/?file=' | append: encoded_file | append: '&title=' | append: encoded_title | relative_url -}}
+{%- else -%}
+  {{- raw_url | relative_url -}}
+{%- endif -%}
