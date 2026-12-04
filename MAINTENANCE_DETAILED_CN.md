@@ -84,7 +84,6 @@ location: "Nanjing, Jiangsu, China"
 - `affiliation`：学校或机构。
 - `email`：点击后复制。
 - `location`：左栏地区信息。
-- `quick_links` 目前保留在配置中，但左栏不渲染它。
 
 ## 5. 头像、CV 和浏览器图标
 
@@ -422,10 +421,10 @@ _includes/navigation.html
 - Research：覆盖 Publication 与 Presentations
 - Experience：覆盖 Education 与 Experiences
 - Projects：对应 Open source
-- Teaching：首页完整展示 Automatic Control Theory
-- Blog：首页展示最新 4 篇
+- Teaching：对应首页 Teaching 栏目（完整展示 Automatic Control Theory）
+- Blog：点击直接跳转 `/blog/` 完整列表页；在首页滚动至底部 Blog 栏目时同样会高亮
 
-Research 与 Experience 会在各自覆盖的两个栏目范围内连续保持下划线状态。Teaching 和 Blog 不再从导航栏直接跳转独立列表页；Blog 完整列表通过首页的 `All blogs >>` 进入。News 完整页不进入导航栏。
+Research 与 Experience 会在各自覆盖的两个栏目范围内连续保持下划线状态。Teaching 不从导航栏直接跳转 `/teaching/` 独立页面；首页 Blog 栏目展示最新 4 篇，并通过 `All blogs >>` 进入 `/blog/`。News 完整页不进入导航栏。
 
 ## 15. 背景拓扑动画
 

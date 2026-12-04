@@ -8,14 +8,6 @@ affiliation_link: https://www.nuaa.edu.cn/
 email: zjin73@nuaa.edu.cn
 location: "Nanjing, Jiangsu, China"
 
-quick_links:
-  - title: Control Theory Agent
-    url: https://github.com/zjin73/Agent-Control-and-Grid
-    external: true
-  - title: Control Theory Lectures
-    url: /teaching/
-    external: false
-
 # Search Engine Optimization
 url: https://zjin73.github.io
 baseurl: ""
