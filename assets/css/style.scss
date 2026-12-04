@@ -3,9 +3,18 @@
 
 @import "minimal-light";
 
-// Heading hierarchy: section titles get a left accent bar, sub-titles are smaller and gray
+// Main content box scaled 1.25x (integers floored); heading hierarchy preserved
+section {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+section h1 {
+  font-size: 35px;
+}
+
 section h2 {
-  font-size: 165%;
+  font-size: 33px;
   font-weight: 600;
   padding-left: 12px;
   border-left: 5px solid currentColor;
@@ -14,10 +23,14 @@ section h2 {
 }
 
 section h3 {
-  font-size: 1.02rem;
+  font-size: 20px;
   font-weight: 700;
   color: #000000;
   margin: 20px 0 8px;
+}
+
+section small {
+  font-size: 13px;
 }
 
 @media (prefers-color-scheme: dark) {
