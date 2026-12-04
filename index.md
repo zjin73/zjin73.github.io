@@ -35,7 +35,7 @@ permalink: /
   <div id="teaching" class="projects-teaching">
     {% include teaching-home.html %}
   </div>
-  {% capture open_source_content %}{% include open_source.md %}{% endcapture %}
+  {% capture open_source_content %}{% include open-source.md %}{% endcapture %}
   {{ open_source_content | markdownify }}
 </section>
 
