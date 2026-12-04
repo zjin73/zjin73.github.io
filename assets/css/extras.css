@@ -197,7 +197,9 @@
   border: 0;
   background: transparent;
   color: #666;
-  font: inherit;
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 1.4;
   cursor: pointer;
 }
 
@@ -220,8 +222,13 @@
 }
 
 .blog-post h2 {
-  font-size: 1.38rem;
+  font-size: 1.45rem;
   margin: 28px 0 14px !important;
+}
+
+.blog-post .language-panel {
+  font-size: 18px;
+  line-height: 1.65;
 }
 
 .blog-post .language-panel p {
