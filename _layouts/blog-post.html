@@ -8,19 +8,24 @@ layout: homepage
   <div class="post-header">
     <p class="post-date">{{ page.date | date: '%B %-d, %Y' }}</p>
     <h1>{{ page.title }}{% if zh %}<span class="paired-title">（{{ zh.title }}）</span>{% endif %}</h1>
-    {% if page.tags %}<p class="tag-row">{% for tag in page.tags %}<span>{{ tag }}</span>{% endfor %}</p>{% endif %}
+    {% if page.tags %}<p class="tag-row language-panel active" data-panel="en">{% for tag in page.tags %}<span>{{ tag }}</span>{% endfor %}</p>{% endif %}
+    {% if zh.tags %}<p class="tag-row language-panel" data-panel="zh">{% for tag in zh.tags %}<span>{{ tag }}</span>{% endfor %}</p>{% endif %}
   </div>
   {% if zh %}<div class="language-switch" role="tablist" aria-label="Article language"><button class="active" type="button" data-language="en">English</button><button type="button" data-language="zh">中文</button></div>{% endif %}
   <div class="language-panel active" data-panel="en">{{ content }}</div>
-  {% if zh %}<div class="language-panel" data-panel="zh">{{ zh.content }}</div>{% endif %}
+  {% if zh %}<div class="language-panel" data-panel="zh" lang="zh-CN">{{ zh.content | markdownify }}</div>{% endif %}
 </article>
 <script>
 document.querySelectorAll('.language-switch button').forEach(function (button) {
   button.addEventListener('click', function () {
+    var lang = button.dataset.language;
     document.querySelectorAll('.language-switch button').forEach(function (item) { item.classList.remove('active'); });
     document.querySelectorAll('.language-panel').forEach(function (item) { item.classList.remove('active'); });
     button.classList.add('active');
-    document.querySelector('[data-panel="' + button.dataset.language + '"]').classList.add('active');
+    document.querySelectorAll('[data-panel="' + lang + '"]').forEach(function (panel) {
+      panel.classList.add('active');
+      panel.querySelectorAll('h2').forEach(function (h) { h.classList.add('in'); });
+    });
   });
 });
 </script>

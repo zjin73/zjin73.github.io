@@ -215,6 +215,31 @@
   display: block;
 }
 
+.tag-row.language-panel.active {
+  display: flex;
+}
+
+.blog-post h2 {
+  font-size: 1.38rem;
+  margin: 28px 0 14px !important;
+}
+
+.blog-post .language-panel p {
+  margin: 0 0 16px;
+}
+
+.blog-post .language-panel[data-panel="zh"] {
+  line-height: 1.8;
+}
+
+.blog-post .language-panel strong {
+  font-weight: 600;
+}
+
+.blog-post .language-panel hr {
+  margin: 24px 0;
+}
+
 .course-search {
   margin-bottom: 24px;
 }
