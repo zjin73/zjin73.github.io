@@ -10,7 +10,7 @@
 <div class="pub-row">
   <div class="col-sm-3 abbr{% unless lesson.image %} no-teaser{% endunless %}">
     {% if lesson.image %}
-    <img src="{{ lesson.image | relative_url }}" class="teaser img-fluid z-depth-1" alt="{{ lesson.course }} — {{ lesson.title }}" loading="lazy">
+    <img src="{{ lesson.image | relative_url }}" class="teaser img-fluid z-depth-1" alt="{{ lesson.course }} — {{ lesson.title }}" width="270" height="168" loading="lazy" decoding="async">
     {% endif %}
     {% if lesson.badge %}
     <abbr class="badge{% unless lesson.image %} badge-static{% endunless %}">{{ lesson.badge }}</abbr>

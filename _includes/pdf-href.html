@@ -4,7 +4,11 @@
 {%- elsif raw_url contains '.pdf' -%}
   {%- assign encoded_file = raw_url | relative_url | url_encode -%}
   {%- assign encoded_title = include.title | default: 'Document' | url_encode -%}
-  {{- '/viewer/?file=' | append: encoded_file | append: '&title=' | append: encoded_title | relative_url -}}
+  {%- assign ratio_param = '' -%}
+  {%- if include.ratio -%}
+    {%- assign ratio_param = '&ratio=' | append: include.ratio -%}
+  {%- endif -%}
+  {{- '/viewer/?file=' | append: encoded_file | append: '&title=' | append: encoded_title | append: ratio_param | relative_url -}}
 {%- else -%}
   {{- raw_url | relative_url -}}
 {%- endif -%}

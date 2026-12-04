@@ -15,7 +15,7 @@ permalink: /viewer/
   <script src="{{ '/assets/js/favicon-switcher.js' | relative_url }}" defer></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="{{ '/assets/css/font.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/viewer.css' | relative_url }}?v=1">
+  <link rel="stylesheet" href="{{ '/assets/css/viewer.css' | relative_url }}?v=2">
 </head>
 <body class="viewer-body">
   <header class="viewer-toolbar">
@@ -23,28 +23,20 @@ permalink: /viewer/
       <a class="viewer-btn" id="viewer-back" href="{{ '/' | relative_url }}" title="Back to site"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Back</span></a>
       <h1 class="viewer-title" id="viewer-title">Document</h1>
     </div>
-    <div class="viewer-group viewer-center" aria-label="Page navigation">
-      <button class="viewer-btn icon-only" id="prev-page" type="button" title="Previous page" aria-label="Previous page"><i class="fa-solid fa-chevron-left"></i></button>
-      <span class="viewer-status" id="page-indicator">– / –</span>
-      <button class="viewer-btn icon-only" id="next-page" type="button" title="Next page" aria-label="Next page"><i class="fa-solid fa-chevron-right"></i></button>
-    </div>
-    <div class="viewer-group viewer-right" aria-label="Zoom and file actions">
-      <button class="viewer-btn icon-only" id="zoom-out" type="button" title="Zoom out" aria-label="Zoom out"><i class="fa-solid fa-minus"></i></button>
-      <span class="viewer-status" id="zoom-indicator">Fit</span>
-      <button class="viewer-btn icon-only" id="zoom-in" type="button" title="Zoom in" aria-label="Zoom in"><i class="fa-solid fa-plus"></i></button>
-      <button class="viewer-btn active" id="fit-page" type="button" title="Fit whole page proportionally">Fit Page</button>
-      <button class="viewer-btn" id="fit-width" type="button" title="Comfortable reading width">Comfort Width</button>
-      <a class="viewer-btn" id="raw-link" href="#" target="_blank" rel="noopener" title="Open original PDF"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="hide-sm">Raw</span></a>
+    <div class="viewer-group viewer-right" aria-label="Proportion and file actions">
+      <button class="viewer-btn" type="button" data-ratio="poster" title="Poster / tall frame">Poster</button>
+      <button class="viewer-btn" type="button" data-ratio="portrait" title="Standard A4 reading proportion">Portrait</button>
+      <button class="viewer-btn" type="button" data-ratio="slides" title="Landscape slide proportion">Slides</button>
+      <a class="viewer-btn" id="raw-link" href="#" title="Open native PDF tab"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="hide-sm">Native Tab</span></a>
       <a class="viewer-btn" id="download-link" href="#" download title="Download PDF"><i class="fa-solid fa-download" aria-hidden="true"></i><span class="hide-sm">Download</span></a>
     </div>
   </header>
 
   <main class="viewer-stage" id="viewer-stage">
-    <div class="viewer-message" id="viewer-message">Loading document…</div>
-    <div class="viewer-pages" id="viewer-pages"></div>
+    <iframe class="native-pdf-frame" id="pdf-frame" title="PDF Document"></iframe>
+    <p class="viewer-message" id="viewer-message" hidden></p>
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="{{ '/assets/js/pdf-viewer.js' | relative_url }}?v=1"></script>
+  <script src="{{ '/assets/js/pdf-viewer.js' | relative_url }}?v=2"></script>
 </body>
 </html>

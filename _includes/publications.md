@@ -9,7 +9,7 @@
 <div class="pub-row">
   <div class="col-sm-3 abbr{% unless link.image %} no-teaser{% endunless %}">
     {% if link.image %}
-    <img src="{{ link.image }}" class="teaser img-fluid z-depth-1" alt="{{ link.title | strip_html | escape }}" loading="lazy">
+    <img src="{{ link.image }}" class="teaser img-fluid z-depth-1" alt="{{ link.title | strip_html | escape }}" width="270" height="123" loading="lazy" decoding="async">
     {% endif %}
     {% if link.conference_short %}
     <abbr class="badge{% unless link.image %} badge-static{% endunless %}">{{ link.conference_short }}</abbr>

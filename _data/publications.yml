@@ -4,11 +4,11 @@ main:
     conference_short: PIMechE Part I
     conference: "PIMechE Part I: Journal of Systems and Control Engineering, 2026."
     notes: Under Review
-    image: ./assets/img/pub-multiarm.png
+    image: ./assets/img/pub-multiarm.webp
 
   - title: Diffusion-Initialized Payload Identification for Predictive Control
     authors: <strong>Zhiheng Jin</strong>
     conference_short: CTT
     conference: "Control Theory and Technology, 2026."
     notes: Under Review
-    image: ./assets/img/pub-identification.png
+    image: ./assets/img/pub-identification.webp
