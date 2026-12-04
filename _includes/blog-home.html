@@ -8,7 +8,8 @@
   {% assign zh = zh_posts | first %}
   <li>
     <a href="{{ post.url | relative_url }}"><strong>{{ post.title }}{% if zh %}（{{ zh.title }}）{% endif %}</strong></a> <br>
-    <em>{{ post.date | date: '%B %-d, %Y' }}{% if post.tags %} · {{ post.tags | join: ' · ' }}{% endif %}</em>{% if post.summary %} <br>
+    <em>{{ post.date | date: '%B %-d, %Y' }}</em>{% if post.tags %} <br>
+    <span>{{ post.tags | join: ' · ' }}</span>{% endif %}{% if post.summary %} <br>
     {{ post.summary }}{% endif %}
   </li>
 {% endfor %}

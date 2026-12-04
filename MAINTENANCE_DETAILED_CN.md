@@ -425,7 +425,7 @@ _includes/navigation.html
 - Projects：对应 Projects（包含原 Open source 列表与 Teaching 子栏目）
 - Blog：点击直接跳转 `/blog/` 完整列表页；在首页滚动至底部 Blog 栏目时同样会高亮
 
-Teaching 现已置于 Projects 栏目最上方（以类似 Publication 的图文条目展示，含 `YouTube`、`Bilibili`、`Materials`、`Note` 按钮），其下依次为 `AI Agents & Control`、`Robotics`、`Courseware` 与 `Writing & Notes`；所有站内 PDF 链接均直接以原生 PDF 打开并附带 `#view=Fit` 参数。News 完整页不进入导航栏。
+Teaching 现已置于 Projects 栏目最上方（以类似 Publication 的图文条目展示，含 `YouTube`、`Bilibili`、`Materials` 按钮）；自动控制原理手写讲义 `Note` 按钮放在 `Experience → Teaching Experience` 的 `Automatic Control Theory` 条目下；所有站内 PDF 链接均直接以原生 PDF 打开并附带 `#view=Fit` 参数。News 完整页不进入导航栏。
 
 ## 15. 背景拓扑动画
 
