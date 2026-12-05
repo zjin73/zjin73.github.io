@@ -318,8 +318,8 @@
   margin: 28px 0 14px !important;
 }
 
-.blog-post .language-panel {
-  font-size: 18px;
+.blog-post > .language-panel {
+  font-size: 20.7px;
   line-height: 1.65;
 }
 
