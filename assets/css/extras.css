@@ -79,14 +79,19 @@
   margin: 12px 0 6px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 860px) {
   .profile-name {
     font-size: 32px;
+    text-align: center;
   }
 
   .profile-hero {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .profile-hero-card {
+    order: -1;
   }
 }
 
