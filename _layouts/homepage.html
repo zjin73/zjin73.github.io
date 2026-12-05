@@ -29,11 +29,10 @@
   <link rel="stylesheet" href="{{ '/assets/css/style-no-dark-mode.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/publications-no-dark-mode.css' | relative_url }}">
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/nav.css' | relative_url }}?v=5">
   {% if site.enable_motion %}
   <link rel="stylesheet" href="{{ '/assets/css/motion.css' | relative_url }}?v=6">
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}?v=8">
+  <link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}?v=9">
   {% if site.enable_motion %}
   <script>if ("IntersectionObserver" in window) document.documentElement.classList.add("motion");</script>
   {% endif %}
@@ -42,8 +41,6 @@
   {% if site.enable_topology_bg %}
   <canvas id="topology-background" aria-hidden="true"></canvas>
   {% endif %}
-
-  {% include navigation.html %}
 
   <div class="wrapper">
     <section>
@@ -75,79 +72,6 @@
     })();
   </script>
   {% endif %}
-  <script>
-    (function () {
-      var menuRoot = document.getElementById("floatingMenu");
-      var menuToggle = document.getElementById("menuToggle");
-      var menuDropdown = document.getElementById("menuDropdown");
-      var links = [].slice.call(document.querySelectorAll(".menu-dropdown .menu-item"));
-
-      function setMenuOpen(open) {
-        if (!menuToggle || !menuDropdown) return;
-        menuDropdown.hidden = !open;
-        menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
-      }
-
-      if (menuToggle && menuDropdown) {
-        menuToggle.addEventListener("click", function (e) {
-          e.stopPropagation();
-          setMenuOpen(menuDropdown.hidden);
-        });
-        document.addEventListener("click", function (e) {
-          if (menuRoot && !menuRoot.contains(e.target)) setMenuOpen(false);
-        });
-        document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape") setMenuOpen(false);
-        });
-      }
-
-      links.forEach(function (a) {
-        a.addEventListener("click", function () {
-          setMenuOpen(false);
-        });
-      });
-
-      var secs = links.map(function (a) {
-        var href = a.getAttribute("href") || "";
-        var idx = href.indexOf("#");
-        return idx === -1 ? null : document.getElementById(href.slice(idx + 1));
-      });
-
-      function normalizePath(p) {
-        return p.replace(/index\.html$/, "").replace(/\/+$/, "") + "/";
-      }
-
-      function updateActive() {
-        var y = window.scrollY + 140;
-        var k = -1;
-        secs.forEach(function (s, i) {
-          if (s && s.getBoundingClientRect().top + window.scrollY <= y) k = i;
-        });
-
-        var hasHomeSections = secs.some(Boolean);
-        if (hasHomeSections && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-          var blogSec = document.getElementById("blog");
-          if (blogSec) {
-            links.forEach(function (a, i) {
-              if (a.dataset.page === "/blog/") k = i;
-            });
-          }
-        }
-
-        if (k !== -1) {
-          links.forEach(function (a, i) { a.classList.toggle("active", i === k); });
-        } else {
-          var cur = normalizePath(window.location.pathname);
-          links.forEach(function (a) {
-            var p = a.dataset.page ? normalizePath(a.dataset.page) : "";
-            a.classList.toggle("active", Boolean(p) && cur.indexOf(p) === 0);
-          });
-        }
-      }
-      window.addEventListener("scroll", updateActive, { passive: true });
-      updateActive();
-    })();
-  </script>
   <script>
     (function () {
       document.querySelectorAll('.copy-email-btn').forEach(function (btn) {
