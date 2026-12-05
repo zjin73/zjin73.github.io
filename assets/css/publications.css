@@ -108,6 +108,7 @@
 }
 
 .publications ol.bibliography li .title {
+  font-size: 19.2px;
   font-weight: bolder;
 }
 
@@ -117,6 +118,11 @@
 
 .publications ol.bibliography li .title a:hover {
   color: #39c;
+}
+
+.publications ol.bibliography li .author,
+.publications ol.bibliography li .periodical {
+  font-size: 19.2px;
 }
 
 .publications ol.bibliography li .author a {
@@ -146,7 +152,7 @@
   color: #000000;
   border: 1px solid #000000;
   padding: 0.1rem 0.5rem;
-  font-size: 12px;
+  font-size: 14.4px;
   border-radius: 2px;
   margin-right: 4px;
 }
@@ -165,6 +171,7 @@
 
 .publications ol.bibliography li .links .notes {
   color: #e74d3c;
+  font-size: 19.2px;
 }
 
 .publications ol.bibliography li .teaser {
@@ -180,7 +187,7 @@
 
 .publications .pub-keywords {
   margin-top: 6px;
-  font-size: 0.85rem;
+  font-size: 1.02rem;
   color: #000000;
 }
 

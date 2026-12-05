@@ -36,6 +36,9 @@
 .social-icons a:hover {
   background-color: white;
   color: black;
+}
+
+html.motion .social-icons a:hover {
   transform: scale(1.2);
 }
 
@@ -43,6 +46,9 @@
   .social-icons a:hover {
     background-color: #20212b;
     color: white !important;
+  }
+
+  html.motion .social-icons a:hover {
     transform: scale(1.2);
   }
 }
@@ -327,7 +333,7 @@ footer {
   }
 
   header {
-    padding: 48px 0 0;
+    padding: 24px 0 0;
   }
 
   section {

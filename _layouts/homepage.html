@@ -23,32 +23,27 @@
   <link rel="stylesheet" href="{{ '/assets/css/font.css' | relative_url }}?v=2">
   {% endif %}
   {% if site.auto_dark_mode %}
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=2">
-  <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=3">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=5">
+  <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=4">
   {% else %}
   <link rel="stylesheet" href="{{ '/assets/css/style-no-dark-mode.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/publications-no-dark-mode.css' | relative_url }}">
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/nav.css' | relative_url }}?v=1">
+  <link rel="stylesheet" href="{{ '/assets/css/nav.css' | relative_url }}?v=4">
+  {% if site.enable_motion %}
   <link rel="stylesheet" href="{{ '/assets/css/motion.css' | relative_url }}?v=6">
-  <link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}?v=6">
+  {% endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}?v=7">
+  {% if site.enable_motion %}
   <script>if ("IntersectionObserver" in window) document.documentElement.classList.add("motion");</script>
+  {% endif %}
 </head>
 <body>
+  {% if site.enable_topology_bg %}
   <canvas id="topology-background" aria-hidden="true"></canvas>
+  {% endif %}
 
   {% include navigation.html %}
-
-  <script>
-    function myFunction() {
-      var x = document.getElementById("myTopnav");
-      if (x.className === "topnav") {
-        x.className += " responsive";
-      } else {
-        x.className = "topnav";
-      }
-    }
-  </script>
 
   <div class="wrapper">
     <header>
@@ -98,8 +93,11 @@
     <footer></footer>
   </div>
 
+  {% if site.enable_topology_bg %}
   <script src="{{ '/assets/js/topology.js' | relative_url }}?v=6" defer></script>
+  {% endif %}
   {% if page.teaching_search %}<script src="{{ '/assets/js/teaching.js' | relative_url }}" defer></script>{% endif %}
+  {% if site.enable_motion %}
   <script>
     (function () {
       if (!document.documentElement.classList.contains("motion")) return;
@@ -111,12 +109,38 @@
       }, { threshold: 0.12 });
       items.forEach(function (el) { el.classList.add("rv"); io.observe(el); });
       document.querySelectorAll("section h2").forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+  {% endif %}
+  <script>
+    (function () {
+      var menuRoot = document.getElementById("floatingMenu");
+      var menuToggle = document.getElementById("menuToggle");
+      var menuDropdown = document.getElementById("menuDropdown");
+      var links = [].slice.call(document.querySelectorAll(".menu-dropdown .menu-item"));
 
-      var topnav = document.getElementById("myTopnav");
-      var links = [].slice.call(document.querySelectorAll(".topnav a.normal"));
+      function setMenuOpen(open) {
+        if (!menuToggle || !menuDropdown) return;
+        menuDropdown.hidden = !open;
+        menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      if (menuToggle && menuDropdown) {
+        menuToggle.addEventListener("click", function (e) {
+          e.stopPropagation();
+          setMenuOpen(menuDropdown.hidden);
+        });
+        document.addEventListener("click", function (e) {
+          if (menuRoot && !menuRoot.contains(e.target)) setMenuOpen(false);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") setMenuOpen(false);
+        });
+      }
+
       links.forEach(function (a) {
         a.addEventListener("click", function () {
-          if (topnav) topnav.className = "topnav";
+          setMenuOpen(false);
         });
       });
 

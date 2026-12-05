@@ -3,14 +3,14 @@
 
 @import "minimal-light";
 
-// Heading hierarchy: section titles get a left accent bar, sub-titles are smaller and gray
+// Heading hierarchy: section titles get a left accent bar, sub-titles keep original scale
 section h2 {
   font-size: 165%;
   font-weight: 600;
   padding-left: 12px;
   border-left: 5px solid currentColor;
   margin-top: 36px !important;
-  scroll-margin-top: 72px;
+  scroll-margin-top: 28px;
 }
 
 section h3 {
@@ -18,6 +18,19 @@ section h3 {
   font-weight: 700;
   color: #000000;
   margin: 20px 0 8px;
+}
+
+// Scale all section content under headings to 1.2x original (16px * 1.2 = 19.2px)
+section p:not(.eyebrow):not(.post-date):not(.lesson-meta):not(.tag-row):not(.news-page-actions):not(.back-link):not(.site-footnote),
+section ul:not(.bibliography),
+section ol:not(.bibliography) {
+  font-size: 19.2px;
+}
+
+section .blog-post .language-panel p,
+section .blog-post .language-panel ul,
+section .blog-post .language-panel ol {
+  font-size: inherit;
 }
 
 @media (prefers-color-scheme: dark) {

@@ -31,6 +31,8 @@ favicon_dark: assets/img/h-mark-dark.svg
 # Theme
 enable_footnote: true
 auto_dark_mode: true
+enable_motion: false
+enable_topology_bg: false
 font: "Serif"
 remote_theme: yaoyao-liu/minimal-light
 
