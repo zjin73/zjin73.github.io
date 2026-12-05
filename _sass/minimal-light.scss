@@ -188,8 +188,11 @@ a:hover {
 }
 
 .wrapper {
-  width: 1160px;
+  max-width: 960px;
+  width: 100%;
   margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
 }
 
 blockquote {
@@ -263,10 +266,10 @@ strong {
   }
 }
 
-section {
-  width: 850px;
-  float: right;
-  padding-top: 4.0em;
+.wrapper > section {
+  width: 100%;
+  float: none;
+  padding-top: 3.5em;
   padding-bottom: 50px;
 }
 
@@ -282,29 +285,7 @@ hr {
 }
 
 footer {
-  width: 232px;
-  float: left;
-  position: fixed;
-  bottom: 30px;
-  -webkit-font-smoothing: subpixel-antialiased;
-  text-align: center;
-}
-
-@media print, screen and (max-width: 1200px) {
-  .wrapper {
-    width: auto;
-    max-width: 1160px;
-    padding: 0 24px;
-  }
-
-  header {
-    position: static;
-    width: 232px;
-  }
-
-  section {
-    width: calc(100% - 280px);
-  }
+  display: none;
 }
 
 @media print, screen and (max-width: 960px) {
@@ -321,25 +302,11 @@ footer {
   div.wrapper {
     width: auto;
     margin: 0;
-    padding: 0;
+    padding: 0 8px;
   }
 
-  header,
-  section,
-  footer {
-    float: none;
-    position: static;
-    width: auto;
-  }
-
-  header {
-    padding: 24px 0 0;
-  }
-
-  section {
-    border: 1px solid #e5e5e5;
-    border-width: 1px 0;
-    padding: 20px 0;
+  .wrapper > section {
+    padding: 28px 0 32px;
     margin: 0 0 20px;
   }
 
