@@ -322,6 +322,79 @@
   margin: 24px 0;
 }
 
+.post-footer-nav {
+  display: block;
+  position: static;
+  width: 100%;
+  float: none;
+  text-align: left;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.post-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.post-pager-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  color: #000000;
+  text-decoration: none;
+}
+
+.post-pager-card.next {
+  text-align: right;
+}
+
+.post-pager-card:hover {
+  border-color: #060771;
+  color: #060771;
+}
+
+.post-pager-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #39c;
+}
+
+.post-pager-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.post-pager-date {
+  font-size: 0.85rem;
+  color: #000000;
+}
+
+.post-footer-back {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .post-pager {
+    grid-template-columns: 1fr;
+  }
+
+  .post-pager-card.next {
+    text-align: left;
+  }
+
+  .post-pager-spacer {
+    display: none;
+  }
+}
+
 .course-search {
   margin-bottom: 24px;
 }
@@ -376,8 +449,20 @@
   .blog-card,
   .blog-post .post-header,
   .language-switch,
-  .course-search input {
+  .course-search input,
+  .post-footer-nav,
+  .post-pager-card {
     border-color: rgba(229, 229, 229, 0.2);
+  }
+
+  .post-pager-card,
+  .post-pager-date {
+    color: #e2e4e8;
+  }
+
+  .post-pager-card:hover {
+    border-color: #3eb7f0;
+    color: #3eb7f0;
   }
 
   .language-switch button.active {

@@ -14,6 +14,52 @@ layout: homepage
   {% if zh %}<div class="language-switch" role="tablist" aria-label="Article language"><button class="active" type="button" data-language="en">English</button><button type="button" data-language="zh">中文</button></div>{% endif %}
   <div class="language-panel active" data-panel="en">{{ content }}</div>
   {% if zh %}<div class="language-panel" data-panel="zh" lang="zh-CN">{{ zh.content | markdownify }}</div>{% endif %}
+
+  {% assign sorted_posts = site.blog_en | sort: 'date' | reverse %}
+  {% assign newer_post = nil %}
+  {% assign older_post = nil %}
+  {% for item in sorted_posts %}
+    {% if item.url == page.url %}
+      {% assign cur_idx = forloop.index0 %}
+      {% if cur_idx > 0 %}
+        {% assign newer_idx = cur_idx | minus: 1 %}
+        {% assign newer_post = sorted_posts[newer_idx] %}
+      {% endif %}
+      {% assign older_idx = cur_idx | plus: 1 %}
+      {% if older_idx < sorted_posts.size %}
+        {% assign older_post = sorted_posts[older_idx] %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+
+  <nav class="post-footer-nav" aria-label="Post navigation">
+    {% if newer_post or older_post %}
+    <div class="post-pager">
+      {% if newer_post %}
+      {% assign zh_newer = site.blog_zh | where: 'pair_id', newer_post.pair_id | first %}
+      <a class="post-pager-card prev" href="{{ newer_post.url | relative_url }}">
+        <span class="post-pager-label">&larr; Newer Post</span>
+        <span class="post-pager-title">{{ newer_post.title }}{% if zh_newer %}（{{ zh_newer.title }}）{% endif %}</span>
+        <span class="post-pager-date">{{ newer_post.date | date: '%B %-d, %Y' }}</span>
+      </a>
+      {% else %}
+      <div class="post-pager-spacer" aria-hidden="true"></div>
+      {% endif %}
+
+      {% if older_post %}
+      {% assign zh_older = site.blog_zh | where: 'pair_id', older_post.pair_id | first %}
+      <a class="post-pager-card next" href="{{ older_post.url | relative_url }}">
+        <span class="post-pager-label">Older Post &rarr;</span>
+        <span class="post-pager-title">{{ older_post.title }}{% if zh_older %}（{{ zh_older.title }}）{% endif %}</span>
+        <span class="post-pager-date">{{ older_post.date | date: '%B %-d, %Y' }}</span>
+      </a>
+      {% else %}
+      <div class="post-pager-spacer" aria-hidden="true"></div>
+      {% endif %}
+    </div>
+    {% endif %}
+    <p class="back-link post-footer-back"><a href="{{ '/blog/' | relative_url }}">← All posts</a></p>
+  </nav>
 </article>
 <script>
 document.querySelectorAll('.language-switch button').forEach(function (button) {
