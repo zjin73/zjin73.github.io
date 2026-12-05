@@ -1,12 +1,5 @@
-<nav class="floating-menu" id="floatingMenu" aria-label="Site navigation">
-  <button type="button" class="menu-pill" id="menuToggle" aria-expanded="false" aria-controls="menuDropdown">menu</button>
-  <div class="menu-dropdown" id="menuDropdown" hidden>
-    <a class="menu-item" href="{{ '/#about-me' | relative_url }}">About Me</a>
-    <a class="menu-item" href="{{ '/#publication' | relative_url }}">Publication</a>
-    <a class="menu-item" href="{{ '/#presentations' | relative_url }}">Presentations</a>
-    <a class="menu-item" href="{{ '/#experience' | relative_url }}">Experience</a>
-    <a class="menu-item" href="{{ '/#education' | relative_url }}">Education</a>
-    <a class="menu-item" href="{{ '/#projects' | relative_url }}">Projects</a>
-    <a class="menu-item" href="{{ '/blog/' | relative_url }}" data-page="/blog/">Blog</a>
-  </div>
+<nav class="page-topnav" aria-label="Primary navigation">
+  <a class="page-topnav-link{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">Homepage</a>
+  <a class="page-topnav-link{% if page.url contains '/blog' %} active{% endif %}" href="{{ '/blog/' | relative_url }}">Blog</a>
+  <a class="page-topnav-link{% if page.url contains '/news' %} active{% endif %}" href="{{ '/news/' | relative_url }}">News</a>
 </nav>

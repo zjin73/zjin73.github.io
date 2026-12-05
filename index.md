@@ -13,7 +13,7 @@ permalink: /
     <aside class="profile-hero-card" aria-label="Profile details">
       {% if site.avatar %}
       <div class="profile-photo-wrap">
-        <img class="profile-photo" src="{{ site.avatar | relative_url }}" alt="Portrait of {{ site.title }}" width="185" height="185" decoding="async" fetchpriority="high">
+        <img class="profile-photo" src="{{ site.avatar | relative_url }}" alt="Portrait of {{ site.title }}" width="220" height="220" decoding="async" fetchpriority="high">
       </div>
       {% endif %}
       <div class="profile-meta">
