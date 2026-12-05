@@ -1,7 +1,7 @@
 ---
 course: Automatic Control Theory
 title: Video Lectures and Course Materials
-period: 2025 Fall · 2026 Fall
+period: Online
 image: /assets/img/teaching-control-theory.svg
 topics: Transfer Functions · Time-Domain Analysis · Root Locus · Frequency-Domain Analysis · Compensation · Discrete Control · Nonlinear Systems · Modern Control
 youtube_url: https://www.youtube.com/@zjin73
