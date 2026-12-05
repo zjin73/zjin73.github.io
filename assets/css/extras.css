@@ -190,6 +190,24 @@
   margin-top: 20px;
 }
 
+.page-top-nav {
+  margin: 0 0 22px;
+}
+
+.homepage-back-link {
+  display: inline-block;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: #060771;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.homepage-back-link:hover {
+  color: #0d2b54;
+}
+
 .page-intro {
   margin-bottom: 24px;
   padding-bottom: 16px;
@@ -443,6 +461,14 @@
   .news-nav-button:hover {
     background: #3eb7f0;
     color: #20212b;
+  }
+
+  .homepage-back-link {
+    color: rgb(62, 183, 240);
+  }
+
+  .homepage-back-link:hover {
+    color: #ffffff;
   }
 
   .page-intro,

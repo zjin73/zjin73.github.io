@@ -5,5 +5,5 @@
   <li><strong>[{{ item.date | date: '%b %-d, %Y' }}]</strong> {{ item.title }}</li>
   {% endfor %}
 </ul>
-<p class="news-page-actions"><a class="news-nav-button" href="{{ '/news/' | relative_url }}" target="_blank" data-open-tab="true" aria-label="View all news">All news &gt;&gt;</a></p>
+<p class="news-page-actions"><a class="news-nav-button" href="{{ '/news/' | relative_url }}" aria-label="View all news">All news &gt;&gt;</a></p>
 {% endif %}
