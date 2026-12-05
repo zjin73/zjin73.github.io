@@ -1,3 +1,7 @@
+html {
+  scrollbar-gutter: stable;
+}
+
 .pub-row {
   display: flex;
   align-items: center;
@@ -246,15 +250,6 @@ img {
   max-width: 100%;
 }
 
-header {
-  width: 232px;
-  float: left;
-  position: fixed;
-  -webkit-font-smoothing: subpixel-antialiased;
-  padding-top: 4.0em;
-  text-align: center;
-}
-
 strong {
   color: #000000;
   font-weight: 700;
@@ -300,8 +295,9 @@ footer {
   }
 
   div.wrapper {
-    width: auto;
-    margin: 0;
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
     padding: 0 8px;
   }
 
