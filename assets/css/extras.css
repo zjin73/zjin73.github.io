@@ -219,6 +219,31 @@
   margin-top: 8px;
 }
 
+.blog-subscribe-note {
+  margin: 0;
+}
+
+.brand-subscribe-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  vertical-align: baseline;
+}
+
+.brand-subscribe-link .brand-svg,
+.brand-subscribe-link i {
+  flex-shrink: 0;
+}
+
+.brand-subscribe-link.substack .brand-svg {
+  color: #FF6719;
+}
+
+.brand-subscribe-link.youtube i {
+  color: #FF0000;
+}
+
 .eyebrow {
   margin: 0 0 4px !important;
   color: #39c;

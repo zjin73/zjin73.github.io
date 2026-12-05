@@ -28,7 +28,6 @@ permalink: /
           {% if site.linkedin %}<a href="{{ site.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>{% endif %}
           {% if site.youtube %}<a href="{{ site.youtube }}" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>{% endif %}
           {% if site.bilibili %}<a href="{{ site.bilibili }}" target="_blank" rel="noopener" aria-label="Bilibili"><i class="fab fa-bilibili"></i></a>{% endif %}
-          {% if site.substack %}<a href="{{ site.substack }}" target="_blank" rel="noopener" aria-label="Substack"><i class="fa-regular fa-newspaper"></i></a>{% endif %}
         </div>
         {% if site.location %}
         <div class="sidebar-location" aria-label="Location">
