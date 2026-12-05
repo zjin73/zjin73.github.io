@@ -460,6 +460,11 @@
 
 .site-footnote {
   margin-top: 28px;
+  text-align: center;
+}
+
+.site-footnote small {
+  font-size: 22px;
 }
 
 @media (prefers-color-scheme: dark) {
