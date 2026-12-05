@@ -24,6 +24,7 @@
       {% if lesson.youtube_url %}<a href="{{ lesson.youtube_url }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">YouTube</a>{% endif %}
       {% if lesson.bilibili_url %}<a href="{{ lesson.bilibili_url }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Bilibili</a>{% endif %}
       {% if lesson.materials_url %}<a href="{{ lesson.materials_url }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Materials</a>{% endif %}
+      {% if lesson.notes_url %}<a href="{% include pdf-href.html url=lesson.notes_url %}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Notes</a>{% endif %}
     </div>
     {% if lesson.topics %}
     <div class="pub-keywords"><strong>Topics:</strong> {{ lesson.topics }}</div>
