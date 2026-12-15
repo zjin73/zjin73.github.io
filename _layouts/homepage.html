@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: 'en-US' }}">
+<html lang="{{ site.lang | default: 'en-US' }}"{% if page.url == '/' %} class="is-home"{% endif %}>
 <head>
   <title>{% if page.url == '/' %}{{ site.site_name }}{% else %}{{ page.title }} | {{ site.site_name }}{% endif %}</title>
 
@@ -21,14 +21,14 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer crossorigin="anonymous"></script>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <link rel="stylesheet" href="{{ '/assets/css/yzhao-common.css' | relative_url }}?v=5">
-  <link rel="stylesheet" href="{{ '/assets/css/yzhao-page.css' | relative_url }}?v=4">
+  <link rel="stylesheet" href="{{ '/assets/css/yzhao-common.css' | relative_url }}?v=6">
+  <link rel="stylesheet" href="{{ '/assets/css/yzhao-page.css' | relative_url }}?v=5">
   <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=8">
   <link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}?v=24">
 </head>
-<body>
+<body{% if page.url == '/' %} class="is-home"{% endif %}>
   {% include navigation.html %}
 
   <div class="container">
@@ -56,6 +56,8 @@
         <div class="link-list" aria-label="Profile links">
           {% if site.github_link %}<a class="link-github" href="{{ site.github_link }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></a>{% endif %}
           {% if site.linkedin %}<a class="link-linkedin" href="{{ site.linkedin }}" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>{% endif %}
+          {% if site.x_link %}<a class="link-x" href="{{ site.x_link }}" target="_blank" rel="noopener"><i class="fab fa-x-twitter" aria-hidden="true"></i><span>X</span></a>{% endif %}
+          {% if site.substack %}<a class="link-substack" href="{{ site.substack }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg><span>Substack</span></a>{% endif %}
           {% if site.youtube %}<a class="link-youtube" href="{{ site.youtube }}" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i><span>YouTube</span></a>{% endif %}
           {% if site.bilibili %}<a class="link-bilibili" href="{{ site.bilibili }}" target="_blank" rel="noopener"><i class="fab fa-bilibili" aria-hidden="true"></i><span>Bilibili</span></a>{% endif %}
         </div>
