@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/font.css' | relative_url }}?v=3">
   {% endif %}
   {% if site.auto_dark_mode %}
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=13">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=14">
   <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=7">
   {% else %}
   <link rel="stylesheet" href="{{ '/assets/css/style-no-dark-mode.css' | relative_url }}">
@@ -45,11 +45,11 @@
 
   <div class="wrapper">
     <header class="sidebar-profile" aria-label="Profile details">
-      <h1 class="sidebar-heading">{{ site.title }}{% if site.name_zh %}<span class="chinese-name">{{ site.name_zh }}</span>{% endif %}</h1>
-
       {% if site.avatar %}
-      <a class="image avatar"><img class="profile-photo" src="{{ site.avatar | relative_url }}" alt="Portrait of {{ site.title }}" width="225" height="225" decoding="async" fetchpriority="high"></a>
+      <a class="image avatar"><img class="profile-photo" src="{{ site.avatar | relative_url }}" alt="Portrait of {{ site.title }}" width="205" height="205" decoding="async" fetchpriority="high"></a>
       {% endif %}
+
+      <h1 class="sidebar-heading">{{ site.title }}{% if site.name_zh %}<span class="chinese-name">{{ site.name_zh }}</span>{% endif %}</h1>
 
       <div class="profile-meta info-text">
         <span class="profile-role">MSc Student</span>
