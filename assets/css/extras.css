@@ -10,20 +10,34 @@
 }
 
 .chinese-name {
-  display: block;
-  margin-top: 4px;
-  font-size: 0.62em;
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 0.6em;
   font-weight: 500;
+  color: #555555;
+  vertical-align: baseline;
 }
 
-/* Sidebar profile details */
+/* Sidebar profile details matching yzhao062 left sidebar hierarchy */
+.sidebar-heading {
+  font-family: 'Poppins', 'Roboto', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.18;
+  color: #060771;
+  margin: 0 0 10px;
+}
+
 .sidebar-profile .profile-meta {
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #222222;
 }
 
-.sidebar-profile .profile-meta position {
+.sidebar-profile .profile-role {
   display: block;
+  font-style: italic;
+  font-weight: 500;
   margin-bottom: 4px;
 }
 
@@ -31,27 +45,83 @@
   margin-bottom: 6px;
 }
 
-.sidebar-profile .profile-meta .social-icons {
-  margin: 12px 0 6px;
+.sidebar-profile .profile-affiliation a {
+  color: #060771;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.sidebar-profile .profile-affiliation a:hover {
+  text-decoration: underline;
+}
+
+.sidebar-profile email {
+  display: block;
+  margin-top: 6px;
+  font-size: 14.5px;
+  font-family: 'Roboto', sans-serif;
+}
+
+.sidebar-themes {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #333333;
+}
+
+.sidebar-themes strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #1f2328;
+}
+
+.sidebar-themes p {
+  margin: 0;
+}
+
+.link-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 14.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.link-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.link-sep {
+  color: rgba(0, 0, 0, 0.25);
+  user-select: none;
 }
 
 .copy-email-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 6px;
   padding: 0;
-  margin: 4px 0 0;
+  margin: 0;
   border: 0;
   background: transparent;
-  color: inherit;
+  color: #2B5597;
   font: inherit;
   cursor: pointer;
 }
 
 .copy-email-btn .copy-icon {
   font-size: 0.8em;
-  opacity: 0.55;
+  opacity: 0.65;
 }
 
 .copy-email-btn:hover,
@@ -60,14 +130,88 @@
 }
 
 .sidebar-location {
-  margin-top: 8px;
-  font-size: 0.85rem;
-  color: #000000;
+  margin: 4px 0;
+  font-size: 14.5px;
+  color: #444444;
 }
 
 .sidebar-location i {
   color: #060771;
-  margin-right: 4px;
+  margin-right: 5px;
+}
+
+/* About 3-column summary cards & tabular news list (yzhao062 style) */
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 6px;
+}
+
+.about-card {
+  padding: 13px 15px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #333333;
+}
+
+.about-card-title {
+  color: #060771;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.news-list-minimal,
+.news-list-full {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 14px;
+}
+
+.news-list-minimal > li,
+.news-list-full > li {
+  position: relative;
+  margin-bottom: 11px;
+  line-height: 1.6;
+}
+
+.news-list-minimal > li > strong:first-child,
+.news-list-full > li > strong:first-child {
+  font-weight: 500;
+  color: #5a606a;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 768px) {
+  .news-list-minimal > li,
+  .news-list-full > li {
+    padding-left: 7.8em;
+  }
+
+  .news-list-minimal > li > strong:first-child,
+  .news-list-full > li > strong:first-child {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .sidebar-heading {
+    font-size: 28px;
+  }
+
+  .about-cards {
+    grid-template-columns: 1fr;
+  }
 }
 
 .anchor-alias {
@@ -117,17 +261,18 @@
 
 .news-nav-button {
   display: inline-block;
-  padding: 0.18rem 0.6rem;
-  border: 1px solid #060771;
-  border-radius: 2px;
-  color: #060771;
-  font-family: "Ubuntu Mono", monospace;
-  font-size: 1.056rem;
-  font-weight: 600;
+  padding: 0.22rem 0.78rem;
+  border: 1px solid rgba(43, 85, 151, 0.45);
+  border-radius: 999px;
+  color: #2B5597;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
 }
 
 .news-nav-button:hover {
   background: #060771;
+  border-color: #060771;
   color: #ffffff;
 }
 
@@ -204,7 +349,9 @@
 .blog-card h2 {
   margin-top: 4px !important;
   padding-left: 0 !important;
+  padding-bottom: 0 !important;
   border-left: 0 !important;
+  border-bottom: 0 !important;
 }
 
 .blog-card h2::before {
@@ -286,7 +433,14 @@
 
 .blog-post h2 {
   font-size: 1.45rem;
+  font-weight: 600;
+  padding-bottom: 0 !important;
+  border-bottom: 0 !important;
   margin: 28px 0 14px !important;
+}
+
+.blog-post h2::before {
+  display: none !important;
 }
 
 .blog-post > .language-panel {
@@ -403,23 +557,76 @@
   font: inherit;
 }
 
+.site-footer {
+  display: block !important;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.site-footer-inner {
+  max-width: clamp(1140px, 90vw, 1480px);
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px 32px;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
 .site-footnote {
-  margin-top: 28px;
+  margin: 0;
   text-align: center;
+  color: #444444;
 }
 
 .site-footnote small {
-  font-size: 22px;
+  font-size: 19px;
 }
 
 @media (prefers-color-scheme: dark) {
+  .chinese-name,
+  .sidebar-location,
+  .sidebar-themes,
+  .about-card,
+  .site-footnote {
+    color: #b8bec9;
+  }
+
+  .sidebar-heading,
+  .sidebar-profile .profile-affiliation a,
+  .about-card-title {
+    color: #3eb7f0;
+  }
+
+  .sidebar-profile .profile-meta,
+  .sidebar-themes strong {
+    color: #e2e4e8;
+  }
+
+  .sidebar-themes,
+  .link-list,
+  .about-card,
+  .site-footer-inner {
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .link-sep {
+    color: rgba(255, 255, 255, 0.25);
+  }
+
+  .news-list-minimal > li > strong:first-child,
+  .news-list-full > li > strong:first-child {
+    color: #9ba3b2;
+  }
+
+  .copy-email-btn {
+    color: #7ab8ff;
+  }
+
   .copy-email-btn:hover,
   .copy-email-btn.copied,
   .sidebar-location i {
     color: #3eb7f0;
   }
-
-  .sidebar-location,
   .tag-row span:not(:last-child)::after,
   .language-switch button {
     color: #e2e4e8;

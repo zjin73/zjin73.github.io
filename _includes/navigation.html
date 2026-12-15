@@ -1,5 +1,12 @@
-<nav class="page-topnav" aria-label="Primary navigation">
-  <a class="page-topnav-link{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">Homepage</a>
-  <a class="page-topnav-link{% if page.url contains '/teaching' %} active{% endif %}" href="{{ '/teaching/' | relative_url }}">Teaching</a>
-  <a class="page-topnav-link{% if page.url contains '/blog' %} active{% endif %}" href="{{ '/blog/' | relative_url }}">Blog</a>
-</nav>
+<header class="site-header">
+  <nav class="site-navbar" aria-label="Primary navigation">
+    <div class="site-navbar-inner">
+      <a class="site-navbar-brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <div class="page-topnav">
+        <a class="page-topnav-link{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">Homepage</a>
+        <a class="page-topnav-link{% if page.url contains '/teaching' %} active{% endif %}" href="{{ '/teaching/' | relative_url }}">Teaching</a>
+        <a class="page-topnav-link{% if page.url contains '/blog' %} active{% endif %}" href="{{ '/blog/' | relative_url }}">Blog</a>
+      </div>
+    </div>
+  </nav>
+</header>

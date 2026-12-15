@@ -39,7 +39,7 @@
 }
 
 .publications {
-  margin-top: 2rem;
+  margin-top: 1.25rem;
 }
 
 .publications h1 {
@@ -62,7 +62,14 @@
 
 .publications ol.bibliography li {
   min-height: 110px;
-  margin-bottom: 0.5rem;
+  padding: 10px 0 16px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.publications ol.bibliography li:last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
 }
 
 .publications ol.bibliography li .abbr {
@@ -108,21 +115,25 @@
 }
 
 .publications ol.bibliography li .title {
-  font-size: 19.2px;
-  font-weight: bolder;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .publications ol.bibliography li .title a {
   color: inherit;
+  text-decoration: none;
 }
 
 .publications ol.bibliography li .title a:hover {
-  color: #39c;
+  color: #060771;
+  text-decoration: underline;
 }
 
 .publications ol.bibliography li .author,
 .publications ol.bibliography li .periodical {
-  font-size: 19.2px;
+  font-size: 16.5px;
+  line-height: 1.5;
 }
 
 .publications ol.bibliography li .author a {
@@ -149,24 +160,35 @@
 }
 
 .publications ol.bibliography li .links a.btn {
-  color: #000000;
-  border: 1px solid #000000;
-  padding: 0.1rem 0.5rem;
-  font-size: 14.4px;
-  border-radius: 2px;
-  margin-right: 4px;
+  color: #2B5597;
+  border: 1px solid rgba(43, 85, 151, 0.35);
+  padding: 0.14rem 0.62rem;
+  font-size: 13.5px;
+  font-weight: 500;
+  border-radius: 999px;
+  margin-right: 5px;
+  text-decoration: none;
 }
 
 @media (prefers-color-scheme: dark) {
+  .publications ol.bibliography li {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .publications ol.bibliography li .title a:hover {
+    color: #3eb7f0;
+  }
+
   .publications ol.bibliography li .links a.btn {
-    color: #FFFFFF;
-    border: 1px solid #FFFFFF;
+    color: #7ab8ff;
+    border-color: rgba(122, 184, 255, 0.4);
   }
 }
 
 .publications ol.bibliography li .links a.btn:hover {
-  color: var(--global-theme-color);
-  border-color: var(--global-theme-color);
+  color: #ffffff;
+  background-color: #060771;
+  border-color: #060771;
 }
 
 .publications ol.bibliography li .links .notes {
@@ -175,8 +197,8 @@
 }
 
 .publications ol.bibliography li .teaser {
-  border-radius: 8px;
-  box-shadow: 3px 3px 6px #888;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
   height: 123px;
   width: 270px;
   margin-top: 5px;
@@ -187,8 +209,8 @@
 
 .publications .pub-keywords {
   margin-top: 6px;
-  font-size: 1.02rem;
-  color: #000000;
+  font-size: 0.94rem;
+  color: #444444;
 }
 
 @media (prefers-color-scheme: dark) {

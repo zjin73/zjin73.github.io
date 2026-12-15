@@ -3,14 +3,31 @@
 
 @import "minimal-light";
 
-// Heading hierarchy: section titles get a left accent bar, sub-titles keep original scale
-section h2 {
-  font-size: 165%;
-  font-weight: 600;
-  padding-left: 12px;
-  border-left: 5px solid currentColor;
-  margin-top: 36px !important;
+// Yue Zhao (yzhao062) inspired typography and section rules with NUAA navy / dark cyan accent
+section h2[id] {
+  font-family: 'Roboto', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #060771;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(6, 7, 113, 0.28);
+  margin: 44px 0 18px 0 !important;
   scroll-margin-top: 28px;
+  display: flex;
+  align-items: center;
+}
+
+section h2[id]::before {
+  content: "";
+  display: inline-block;
+  width: 0.78em;
+  height: 0.78em;
+  margin-right: 0.42em;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: url("../img/circle-mark.svg") center / contain no-repeat;
+  mask: url("../img/circle-mark.svg") center / contain no-repeat;
 }
 
 .wrapper > section > h2:first-of-type {
@@ -18,17 +35,41 @@ section h2 {
 }
 
 section h3 {
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: #000000;
-  margin: 20px 0 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1f2328;
+  margin: 22px 0 10px;
 }
 
-// Scale all section content under headings to 1.2x original (16px * 1.2 = 19.2px)
+// Crisp readable copy scale inside the wider 75% main column
 section p:not(.eyebrow):not(.post-date):not(.lesson-meta):not(.tag-row):not(.news-page-actions):not(.back-link):not(.site-footnote),
 section ul:not(.bibliography),
 section ol:not(.bibliography) {
-  font-size: 19.2px;
+  font-size: 17.5px;
+  line-height: 1.62;
+  color: #1f2328;
+}
+
+// Hollow-circle bullets matching yzhao062 ul.vert
+section ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) {
+  list-style: none;
+  padding-left: 1.35em;
+}
+
+section ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+section ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li::before {
+  content: "";
+  position: absolute;
+  left: -1.12em;
+  top: 0.62em;
+  width: 0.42em;
+  height: 0.42em;
+  border: 1.5px solid rgba(6, 7, 113, 0.65);
+  border-radius: 50%;
 }
 
 section .blog-post .language-panel p,
@@ -38,7 +79,22 @@ section .blog-post .language-panel ol {
 }
 
 @media (prefers-color-scheme: dark) {
+  section h2[id] {
+    color: #3eb7f0;
+    border-bottom-color: rgba(62, 183, 240, 0.35);
+  }
+
   section h3 {
     color: #ffffff;
+  }
+
+  section p:not(.eyebrow):not(.post-date):not(.lesson-meta):not(.tag-row):not(.news-page-actions):not(.back-link):not(.site-footnote),
+  section ul:not(.bibliography),
+  section ol:not(.bibliography) {
+    color: #e2e4e8;
+  }
+
+  section ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li::before {
+    border-color: rgba(62, 183, 240, 0.72);
   }
 }

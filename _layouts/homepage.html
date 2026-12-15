@@ -18,22 +18,22 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   {% if site.font == 'Sans Serif' %}
-  <link rel="stylesheet" href="{{ '/assets/css/font_sans_serif.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/font_sans_serif.css' | relative_url }}?v=2">
   {% else %}
   <link rel="stylesheet" href="{{ '/assets/css/font.css' | relative_url }}?v=2">
   {% endif %}
   {% if site.auto_dark_mode %}
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=9">
-  <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=4">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=10">
+  <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=5">
   {% else %}
   <link rel="stylesheet" href="{{ '/assets/css/style-no-dark-mode.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/publications-no-dark-mode.css' | relative_url }}">
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/nav.css' | relative_url }}?v=6">
+  <link rel="stylesheet" href="{{ '/assets/css/nav.css' | relative_url }}?v=7">
   {% if site.enable_motion %}
   <link rel="stylesheet" href="{{ '/assets/css/motion.css' | relative_url }}?v=6">
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}?v=18">
+  <link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}?v=19">
   {% if site.enable_motion %}
   <script>if ("IntersectionObserver" in window) document.documentElement.classList.add("motion");</script>
   {% endif %}
@@ -43,49 +43,56 @@
   <canvas id="topology-background" aria-hidden="true"></canvas>
   {% endif %}
 
+  {% include navigation.html %}
+
   <div class="wrapper">
     <header class="sidebar-profile" aria-label="Profile details">
+      <h1 class="sidebar-heading">{{ site.title }}{% if site.name_zh %}<span class="chinese-name">{{ site.name_zh }}</span>{% endif %}</h1>
+
       {% if site.avatar %}
       <a class="image avatar"><img class="profile-photo" src="{{ site.avatar | relative_url }}" alt="Portrait of {{ site.title }}" width="220" height="220" decoding="async" fetchpriority="high"></a>
       {% endif %}
 
-      <h1>{{ site.title }}{% if site.name_zh %}<span class="chinese-name">{{ site.name_zh }}</span>{% endif %}</h1>
-
-      <div class="profile-meta">
-        <position style="font-size:1.05rem;">MSc Student in Control</position>
+      <div class="profile-meta info-text">
+        <span class="profile-role">MSc Student in Control</span>
         {% if site.affiliation %}
-        <div class="profile-affiliation"><a href="{{ site.affiliation_link }}" rel="noopener"><autocolor>Nanjing University of Aeronautics and Astronautics</autocolor></a></div>
+        <div class="profile-affiliation"><a href="{{ site.affiliation_link }}" target="_blank" rel="noopener">Nanjing University of Aeronautics and Astronautics</a></div>
         {% endif %}
-        {% if site.email %}
-        <email><button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></email>
-        {% endif %}
-
-        <div class="social-icons" aria-label="Profile links">
-          {% if site.cv_link %}<a href="{% include pdf-href.html url=site.cv_link %}" target="_blank" rel="noopener" aria-label="CV"><i class="ai ai-cv" style="font-size:1.3rem;"></i></a>{% endif %}
-          {% if site.github_link %}<a href="{{ site.github_link }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>{% endif %}
-          {% if site.linkedin %}<a href="{{ site.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>{% endif %}
-          {% if site.youtube %}<a href="{{ site.youtube }}" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>{% endif %}
-          {% if site.bilibili %}<a href="{{ site.bilibili }}" target="_blank" rel="noopener" aria-label="Bilibili"><i class="fab fa-bilibili"></i></a>{% endif %}
-        </div>
         {% if site.location %}
         <div class="sidebar-location" aria-label="Location">
           <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
           <span>{{ site.location }}</span>
         </div>
         {% endif %}
+        {% if site.email %}
+        <email><b>Email:</b> <button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></email>
+        {% endif %}
+      </div>
+
+      <div class="sidebar-themes">
+        <strong>Research Themes</strong>
+        <p>Systems &amp; Control, Multi-Agent Systems, System Identification, Process Control, AI Agents, and Robotics.</p>
+      </div>
+
+      <div class="link-list" aria-label="Profile links">
+        {% if site.cv_link %}<a href="{% include pdf-href.html url=site.cv_link %}" target="_blank" rel="noopener"><i class="ai ai-cv" aria-hidden="true"></i> CV</a>{% endif %}
+        {% if site.github_link %}<span class="link-sep" aria-hidden="true">|</span><a href="{{ site.github_link }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>{% endif %}
+        {% if site.linkedin %}<span class="link-sep" aria-hidden="true">|</span><a href="{{ site.linkedin }}" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>{% endif %}
+        {% if site.youtube %}<span class="link-sep" aria-hidden="true">|</span><a href="{{ site.youtube }}" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i> YouTube</a>{% endif %}
+        {% if site.bilibili %}<span class="link-sep" aria-hidden="true">|</span><a href="{{ site.bilibili }}" target="_blank" rel="noopener"><i class="fab fa-bilibili" aria-hidden="true"></i> Bilibili</a>{% endif %}
       </div>
     </header>
 
-    <section>
-      {% include navigation.html %}
+    <section class="main-content">
       {{ content }}
-
-      <br>
-      {% if page.url == '/' %}<p class="site-footnote"><small>“What I cannot create, I do not understand.” — Richard Feynman</small></p>{% endif %}
     </section>
-
-    <footer></footer>
   </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      {% if page.url == '/' %}<p class="site-footnote"><small>“What I cannot create, I do not understand.” — Richard Feynman</small></p>{% endif %}
+    </div>
+  </footer>
 
   {% if site.enable_topology_bg %}
   <script src="{{ '/assets/js/topology.js' | relative_url }}?v=6" defer></script>

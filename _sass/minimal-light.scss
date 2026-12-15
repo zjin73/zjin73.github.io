@@ -115,16 +115,28 @@ papertitle {
 }
 
 .image.avatar {
-  border-radius: 4px;
+  border-radius: 50%;
+  display: block;
+  text-align: center;
 }
 
 .image.avatar img {
-  border-radius: 4px;
-  width: 220px;
-  height: 220px;
+  border-radius: 50%;
+  width: min(220px, 100%);
+  height: auto;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   padding: 0;
-  margin-bottom: 16px;
+  margin: 10px auto 18px;
+  display: block;
+  outline: 1px solid rgba(6, 7, 113, 0.28);
+  outline-offset: 5px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .image.avatar img {
+    outline-color: rgba(62, 183, 240, 0.42);
+  }
 }
 
 h3,
@@ -177,29 +189,39 @@ h3 {
 }
 
 a {
-  color: #39c;
-  text-decoration: none;
+  color: #2B5597;
+  text-decoration: underline;
+  text-decoration-color: rgba(43, 85, 151, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
 }
 
 a:hover {
-  color: #069;
+  color: #060771;
+  text-decoration-color: #060771;
 }
 
 @media (prefers-color-scheme: dark) {
   a {
-    color: rgb(62, 183, 240);
+    color: #7ab8ff;
+    text-decoration-color: rgba(122, 184, 255, 0.35);
+  }
+
+  a:hover {
+    color: #b4d8ff;
+    text-decoration-color: #b4d8ff;
   }
 }
 
 .wrapper {
-  max-width: 1180px;
+  max-width: clamp(1140px, 90vw, 1480px);
   width: 100%;
   margin: 0 auto;
   padding: 0 24px;
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: 270px minmax(0, 1fr);
-  gap: 48px;
+  grid-template-columns: minmax(250px, 25%) minmax(0, 1fr);
+  gap: 52px;
   align-items: start;
 }
 
@@ -269,17 +291,17 @@ strong {
   width: auto;
   float: none;
   position: sticky;
-  top: 2rem;
+  top: 1.5rem;
   -webkit-font-smoothing: subpixel-antialiased;
   padding-top: 2rem;
-  text-align: center;
+  text-align: left;
 }
 
 .wrapper > section {
   width: 100%;
   min-width: 0;
   float: none;
-  padding-top: 2.0em;
+  padding-top: 2rem;
   padding-bottom: 50px;
 }
 
@@ -289,19 +311,19 @@ small {
 
 hr {
   border: 0;
-  background: #e5e5e5;
+  background: rgba(0, 0, 0, 0.12);
   height: 1px;
   margin: 0 0 20px;
 }
 
-footer {
+footer:not(.site-footer) {
   display: none;
 }
 
 @media print, screen and (max-width: 960px) {
   body {
     word-wrap: break-word;
-    padding: 15px;
+    padding: 0;
   }
 
   .pub-row {
@@ -313,7 +335,7 @@ footer {
     max-width: 960px;
     width: 100%;
     margin: 0 auto;
-    padding: 0 8px;
+    padding: 0 18px;
     grid-template-columns: 1fr;
     gap: 20px;
   }
