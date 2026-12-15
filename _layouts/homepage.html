@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: 'en-US' }}"{% if page.url == '/' %} class="is-home"{% endif %}>
+<html lang="{{ site.lang | default: 'en-US' }}">
 <head>
   <title>{% if page.url == '/' %}{{ site.site_name }}{% else %}{{ page.title }} | {{ site.site_name }}{% endif %}</title>
 
@@ -23,12 +23,12 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <link rel="stylesheet" href="{{ '/assets/css/yzhao-common.css' | relative_url }}?v=6">
-  <link rel="stylesheet" href="{{ '/assets/css/yzhao-page.css' | relative_url }}?v=5">
+  <link rel="stylesheet" href="{{ '/assets/css/yzhao-common.css' | relative_url }}?v=7">
+  <link rel="stylesheet" href="{{ '/assets/css/yzhao-page.css' | relative_url }}?v=6">
   <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=8">
   <link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}?v=24">
 </head>
-<body{% if page.url == '/' %} class="is-home"{% endif %}>
+<body>
   {% include navigation.html %}
 
   <div class="container">

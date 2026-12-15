@@ -70,49 +70,7 @@ hr {
 }
 
 .main-column .home-intro + h2[id] {
-  margin-top: 26px;
-}
-
-@media (min-width: 992px) and (min-height: 640px) {
-  body.is-home .home-intro p {
-    font-size: 0.98rem;
-    line-height: 1.56;
-    margin-bottom: 10px;
-  }
-
-  body.is-home .main-column .home-intro + h2[id] {
-    margin-top: 18px;
-  }
-
-  body.is-home .main-column h2[id] {
-    font-size: 1.38rem;
-    padding-bottom: 5px;
-    margin: 14px 0 10px 0;
-  }
-
-  body.is-home .news-list-minimal {
-    margin-bottom: 6px;
-  }
-
-  body.is-home .news-list-minimal > li {
-    font-size: 0.94rem;
-    line-height: 1.48;
-    margin-bottom: 6px;
-  }
-
-  body.is-home .news-page-actions {
-    margin: 2px 0 0;
-  }
-
-  body.is-home .home-exp-grid ul {
-    margin-bottom: 0;
-  }
-
-  body.is-home .home-exp-grid ul > li {
-    font-size: 0.92rem;
-    line-height: 1.45;
-    margin-bottom: 6px;
-  }
+  margin-top: 34px;
 }
 
 .main-column h2[id]:first-of-type {
