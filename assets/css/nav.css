@@ -1,51 +1,22 @@
-/* Full-width hairline top navbar matching yzhao062 layout architecture */
-.site-header {
-  width: 100%;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
-}
-
-.site-navbar-inner {
-  max-width: clamp(1140px, 90vw, 1480px);
-  width: 100%;
-  margin: 0 auto;
-  padding: 0 24px;
-  min-height: 58px;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.site-navbar-brand {
-  font-family: 'Poppins', 'Roboto', sans-serif;
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: #060771 !important;
-  text-decoration: none !important;
-  white-space: nowrap;
-}
-
+/* Right-aligned hairline navigation inside the main content column, proportional to body text */
 .page-topnav {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 28px;
-  margin: 0;
-  padding: 0;
-  border-bottom: 0;
+  gap: 30px;
+  padding: 2px 0 12px;
+  margin: 0 0 28px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
 }
 
 .page-topnav-link {
   position: relative;
-  color: #444444 !important;
-  font-size: 16.5px;
-  font-weight: 500;
+  color: #111111 !important;
+  font-size: 19px;
+  font-weight: 600;
   line-height: 1.3;
   text-decoration: none !important;
-  padding: 6px 0;
+  padding: 4px 0;
   transition: color 0.18s ease;
 }
 
@@ -54,8 +25,8 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  height: 1.5px;
+  bottom: -13px;
+  height: 2px;
   background: #060771;
   transform: scaleX(0);
   transform-origin: center;
@@ -73,13 +44,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  .site-header {
-    background: rgba(32, 33, 43, 0.96);
-    border-bottom-color: rgba(255, 255, 255, 0.14);
-  }
-
-  .site-navbar-brand {
-    color: #3eb7f0 !important;
+  .page-topnav {
+    border-bottom-color: rgba(255, 255, 255, 0.16);
   }
 
   .page-topnav-link {
@@ -103,21 +69,12 @@
 }
 
 @media screen and (max-width: 640px) {
-  .site-navbar-inner {
-    padding: 0 14px;
-    min-height: 52px;
-    gap: 12px;
-  }
-
-  .site-navbar-brand {
-    font-size: 1.1rem;
-  }
-
   .page-topnav {
-    gap: 16px;
+    gap: 20px;
+    margin-bottom: 22px;
   }
 
   .page-topnav-link {
-    font-size: 15.5px;
+    font-size: 17.5px;
   }
 }

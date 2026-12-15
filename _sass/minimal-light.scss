@@ -115,27 +115,28 @@ papertitle {
 }
 
 .image.avatar {
-  border-radius: 50%;
+  border-radius: 8px;
   display: block;
   text-align: center;
 }
 
 .image.avatar img {
-  border-radius: 50%;
-  width: min(220px, 100%);
-  height: auto;
+  border-radius: 8px;
+  width: 225px;
+  height: 225px;
+  max-width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   padding: 0;
-  margin: 10px auto 18px;
+  margin: 8px auto 16px;
   display: block;
-  outline: 1px solid rgba(6, 7, 113, 0.28);
-  outline-offset: 5px;
+  outline: 1px solid rgba(6, 7, 113, 0.22);
+  outline-offset: 4px;
 }
 
 @media (prefers-color-scheme: dark) {
   .image.avatar img {
-    outline-color: rgba(62, 183, 240, 0.42);
+    outline-color: rgba(62, 183, 240, 0.36);
   }
 }
 
@@ -214,14 +215,14 @@ a:hover {
 }
 
 .wrapper {
-  max-width: clamp(1140px, 90vw, 1480px);
+  max-width: 1200px;
   width: 100%;
   margin: 0 auto;
   padding: 0 24px;
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: minmax(250px, 25%) minmax(0, 1fr);
-  gap: 52px;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 50px;
   align-items: start;
 }
 
@@ -293,8 +294,8 @@ strong {
   position: sticky;
   top: 1.5rem;
   -webkit-font-smoothing: subpixel-antialiased;
-  padding-top: 2rem;
-  text-align: left;
+  padding-top: 2.1rem;
+  text-align: center;
 }
 
 .wrapper > section {

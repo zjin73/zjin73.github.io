@@ -115,7 +115,7 @@
 }
 
 .publications ol.bibliography li .title {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -132,7 +132,7 @@
 
 .publications ol.bibliography li .author,
 .publications ol.bibliography li .periodical {
-  font-size: 16.5px;
+  font-size: 18px;
   line-height: 1.5;
 }
 
@@ -209,8 +209,8 @@
 
 .publications .pub-keywords {
   margin-top: 6px;
-  font-size: 0.94rem;
-  color: #444444;
+  font-size: 1.02rem;
+  color: #333333;
 }
 
 @media (prefers-color-scheme: dark) {

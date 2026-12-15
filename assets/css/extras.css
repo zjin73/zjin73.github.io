@@ -12,32 +12,31 @@
 .chinese-name {
   display: inline-block;
   margin-left: 8px;
-  font-size: 0.6em;
+  font-size: 0.62em;
   font-weight: 500;
   color: #555555;
   vertical-align: baseline;
 }
 
-/* Sidebar profile details matching yzhao062 left sidebar hierarchy */
+/* Sidebar profile details blending original zjin73 portrait/icons with yzhao062 clarity */
 .sidebar-heading {
-  font-family: 'Poppins', 'Roboto', sans-serif;
-  font-size: 32px;
-  font-weight: 700;
+  font-size: 30px;
+  font-weight: 600;
   line-height: 1.18;
   color: #060771;
-  margin: 0 0 10px;
+  margin: 0 0 12px;
 }
 
 .sidebar-profile .profile-meta {
-  font-size: 15.5px;
+  font-size: 16.5px;
   line-height: 1.55;
-  color: #222222;
+  color: #111111;
 }
 
 .sidebar-profile .profile-role {
   display: block;
   font-style: italic;
-  font-weight: 500;
+  font-weight: 600;
   margin-bottom: 4px;
 }
 
@@ -57,58 +56,39 @@
 
 .sidebar-profile email {
   display: block;
-  margin-top: 6px;
+  margin: 4px 0 10px;
   font-size: 14.5px;
-  font-family: 'Roboto', sans-serif;
+  font-family: "Ubuntu Mono", monospace;
+}
+
+.sidebar-profile .social-icons {
+  margin: 10px 0 8px;
 }
 
 .sidebar-themes {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid rgba(0, 0, 0, 0.1);
-  font-size: 14.5px;
+  font-size: 15.5px;
   line-height: 1.5;
-  color: #333333;
+  color: #222222;
+  text-align: left;
 }
 
 .sidebar-themes strong {
   display: block;
   margin-bottom: 4px;
-  color: #1f2328;
+  color: #060771;
 }
 
 .sidebar-themes p {
   margin: 0;
 }
 
-.link-list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 8px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
-  font-size: 14.5px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.link-list a {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  white-space: nowrap;
-}
-
-.link-sep {
-  color: rgba(0, 0, 0, 0.25);
-  user-select: none;
-}
-
 .copy-email-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   padding: 0;
   margin: 0;
@@ -120,7 +100,7 @@
 }
 
 .copy-email-btn .copy-icon {
-  font-size: 0.8em;
+  font-size: 0.85em;
   opacity: 0.65;
 }
 
@@ -130,9 +110,9 @@
 }
 
 .sidebar-location {
-  margin: 4px 0;
-  font-size: 14.5px;
-  color: #444444;
+  margin-top: 6px;
+  font-size: 15px;
+  color: #333333;
 }
 
 .sidebar-location i {
@@ -140,7 +120,7 @@
   margin-right: 5px;
 }
 
-/* About 3-column summary cards & tabular news list (yzhao062 style) */
+/* About 3-column summary cards & tabular news list */
 .about-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -152,17 +132,17 @@
   padding: 13px 15px;
   border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: 6px;
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: #333333;
+  font-size: 16.5px;
+  line-height: 1.52;
+  color: #222222;
 }
 
 .about-card-title {
   color: #060771;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   margin-bottom: 5px;
   display: flex;
   align-items: center;
@@ -179,21 +159,22 @@
 .news-list-minimal > li,
 .news-list-full > li {
   position: relative;
-  margin-bottom: 11px;
+  margin-bottom: 10px;
   line-height: 1.6;
 }
 
 .news-list-minimal > li > strong:first-child,
 .news-list-full > li > strong:first-child {
-  font-weight: 500;
-  color: #5a606a;
+  font-weight: 600;
+  color: #555555;
+  font-size: 0.94em;
   font-variant-numeric: tabular-nums;
 }
 
 @media (min-width: 768px) {
   .news-list-minimal > li,
   .news-list-full > li {
-    padding-left: 7.8em;
+    padding-left: 7.4em;
   }
 
   .news-list-minimal > li > strong:first-child,
@@ -206,7 +187,7 @@
 
 @media (max-width: 960px) {
   .sidebar-heading {
-    font-size: 28px;
+    font-size: 27px;
   }
 
   .about-cards {
@@ -564,7 +545,7 @@
 }
 
 .site-footer-inner {
-  max-width: clamp(1140px, 90vw, 1480px);
+  max-width: 1200px;
   width: 100%;
   margin: 0 auto;
   padding: 20px 24px 32px;
@@ -575,7 +556,7 @@
 .site-footnote {
   margin: 0;
   text-align: center;
-  color: #444444;
+  color: #333333;
 }
 
 .site-footnote small {
@@ -593,24 +574,19 @@
 
   .sidebar-heading,
   .sidebar-profile .profile-affiliation a,
+  .sidebar-themes strong,
   .about-card-title {
     color: #3eb7f0;
   }
 
-  .sidebar-profile .profile-meta,
-  .sidebar-themes strong {
+  .sidebar-profile .profile-meta {
     color: #e2e4e8;
   }
 
   .sidebar-themes,
-  .link-list,
   .about-card,
   .site-footer-inner {
     border-color: rgba(255, 255, 255, 0.14);
-  }
-
-  .link-sep {
-    color: rgba(255, 255, 255, 0.25);
   }
 
   .news-list-minimal > li > strong:first-child,
