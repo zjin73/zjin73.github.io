@@ -72,6 +72,10 @@ nav.navbar .navbar-brand {
   color: #060771 !important;
 }
 
+nav.navbar .navbar-nav {
+  gap: 0.35rem;
+}
+
 nav.navbar .nav-link {
   color: #444444 !important;
   position: relative;

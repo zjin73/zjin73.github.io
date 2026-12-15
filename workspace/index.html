@@ -1,0 +1,16 @@
+---
+layout: homepage
+title: Workspace
+permalink: /workspace/
+description: Open-source repositories, robotics code, slides, and writing workspace by Zhiheng Jin.
+---
+<div class="page-top-nav">
+  <a class="homepage-back-link" href="{{ '/' | relative_url }}">Homepage</a>
+</div>
+
+<h2 id="workspace">Workspace</h2>
+
+{% capture open_source_content %}{% include open-source.md %}{% endcapture %}
+{{ open_source_content | markdownify }}
+
+<p class="news-page-actions"><a class="news-nav-button" href="{{ '/' | relative_url }}">&lt;&lt; Back to homepage</a></p>
