@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Ubuntu+Mono:wght@400;700&display=swap');
+
+body {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background-color: #ffffff;
+}
+
+.heading {
+  word-wrap: break-word;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.22;
+  margin-top: 12px;
+  margin-bottom: 10px;
+  color: #060771;
+}
+
+.chinese-name {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 0.62em;
+  font-weight: 500;
+  color: #555555;
+}
+
+.info-text {
+  margin-bottom: 10px;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.link-list {
+  margin-top: 10px;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.link-list a {
+  margin-right: 4px;
+}
+
+.content-spacing {
+  margin-top: 30px;
+}
+
+.headshot {
+  max-width: 100%;
+  width: 210px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+a {
+  color: #2B5597;
+}
+
+/* Navbar: white ground with a single subtle hairline below, ink links, accent brand */
+nav.navbar {
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+nav.navbar .navbar-brand {
+  font-family: 'Poppins', 'Roboto', sans-serif;
+  font-weight: 700;
+  color: #060771 !important;
+}
+
+nav.navbar .nav-link {
+  color: #444444 !important;
+  position: relative;
+}
+
+nav.navbar .nav-link:hover,
+nav.navbar .nav-link.active {
+  color: #060771 !important;
+}
+
+@media (min-width: 992px) {
+  nav.navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.3rem;
+    height: 1px;
+    background: #060771;
+    transform: scaleX(0);
+    transition: transform 0.2s ease;
+  }
+
+  nav.navbar .nav-link:hover::after,
+  nav.navbar .nav-link.active::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav.navbar .nav-link::after {
+    transition: none;
+  }
+}
+
+/* Wide screens matching yzhao062 container scaling */
+@media (min-width: 1400px) {
+  .container {
+    max-width: clamp(1320px, 92vw, 1600px);
+  }
+}
+
+#myFooter footer {
+  margin-top: 36px;
+  padding: 20px 0 32px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 767.98px) {
+  .content-spacing {
+    margin-top: 18px;
+  }
+
+  .heading {
+    font-size: 26px;
+  }
+
+  .headshot {
+    width: 175px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #20212b;
+    color: #dadbdf;
+  }
+
+  .heading,
+  nav.navbar .navbar-brand {
+    color: #3eb7f0 !important;
+  }
+
+  .chinese-name {
+    color: #a8b0be;
+  }
+
+  a {
+    color: #7ab8ff;
+  }
+
+  nav.navbar {
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+  }
+
+  nav.navbar .nav-link {
+    color: #dadbdf !important;
+  }
+
+  nav.navbar .nav-link:hover,
+  nav.navbar .nav-link.active {
+    color: #3eb7f0 !important;
+  }
+
+  nav.navbar .nav-link::after {
+    background: #3eb7f0;
+  }
+
+  nav.navbar .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+
+  nav.navbar .navbar-toggler-icon {
+    filter: invert(1);
+  }
+
+  #myFooter footer {
+    border-top-color: rgba(255, 255, 255, 0.14);
+  }
+}

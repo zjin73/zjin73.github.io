@@ -32,10 +32,23 @@
   }
 }
 
-@media print, screen and (min-width: 480px) {
-  .col-sm-9 {
-    width: 100%;
-  }
+.pub-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.publications .pub-row .col-sm-3.abbr {
+  width: auto;
+  max-width: 280px;
+  padding: 0;
+}
+
+.publications .pub-row .col-sm-9 {
+  flex: 1 1 0%;
+  width: auto;
+  min-width: 0;
+  padding: 0;
 }
 
 .publications {
@@ -114,7 +127,7 @@
 }
 
 .publications ol.bibliography li .title {
-  font-size: 19px;
+  font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -131,7 +144,7 @@
 
 .publications ol.bibliography li .author,
 .publications ol.bibliography li .periodical {
-  font-size: 18px;
+  font-size: 0.96rem;
   line-height: 1.5;
 }
 
@@ -233,6 +246,10 @@
 }
 
 @media (max-width: 640px) {
+  .pub-row {
+    display: block;
+  }
+
   .publications ol.bibliography li .abbr {
     padding-left: 0;
     padding-right: 0;

@@ -1,0 +1,112 @@
+body {
+  color: #222222;
+  position: relative;
+  font-size: 16.5px;
+  line-height: 1.62;
+}
+
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(43, 85, 151, 0.35);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+#sidebar .info-text a,
+#sidebar .link-list a {
+  text-decoration: none;
+  border-bottom: 1px solid rgba(43, 85, 151, 0.35);
+}
+
+#sidebar .info-text a:hover,
+#sidebar .link-list a:hover {
+  border-bottom-color: currentColor;
+}
+
+::selection {
+  background: rgba(6, 7, 113, 0.14);
+}
+
+hr {
+  border-color: rgba(0, 0, 0, 0.12);
+  opacity: 1;
+}
+
+/* Section headings: single bottom accent hairline, no circle marks */
+.col-md-9 h2[id] {
+  color: #060771;
+  font-size: 1.65rem;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  border-bottom: 1px solid rgba(6, 7, 113, 0.28);
+  padding-bottom: 8px;
+  margin: 42px 0 18px 0;
+  scroll-margin-top: 24px;
+}
+
+.col-md-9 h2[id]:first-of-type {
+  margin-top: 0;
+}
+
+.col-md-9 h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #1f2328;
+  margin: 22px 0 8px;
+}
+
+/* Hollow-circle vertical lists matching yzhao062 ul.vert */
+.col-md-9 ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) {
+  list-style: none;
+  padding-left: 1.3em;
+}
+
+.col-md-9 ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li {
+  position: relative;
+  margin-bottom: 0.45rem;
+}
+
+.col-md-9 ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li::before {
+  content: "";
+  position: absolute;
+  left: -1.05em;
+  top: 0.62em;
+  width: 0.42em;
+  height: 0.42em;
+  border: 1.5px solid rgba(6, 7, 113, 0.55);
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a {
+    transition: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    color: #e2e4e8;
+  }
+
+  .col-md-9 h2[id] {
+    color: #3eb7f0;
+    border-bottom-color: rgba(62, 183, 240, 0.35);
+  }
+
+  .col-md-9 h3 {
+    color: #ffffff;
+  }
+
+  .col-md-9 ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li::before {
+    border-color: rgba(62, 183, 240, 0.68);
+  }
+
+  #sidebar .info-text a,
+  #sidebar .link-list a {
+    border-bottom-color: rgba(122, 184, 255, 0.35);
+  }
+}
