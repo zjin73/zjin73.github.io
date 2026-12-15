@@ -13,6 +13,10 @@ section h2 {
   scroll-margin-top: 28px;
 }
 
+.wrapper > section > h2:first-of-type {
+  margin-top: 0 !important;
+}
+
 section h3 {
   font-size: 1.02rem;
   font-weight: 700;

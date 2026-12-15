@@ -16,83 +16,23 @@
   font-weight: 500;
 }
 
-/* Merged Hero: Large Name on top; About Me left, square portrait + 5 profile items centered vertically right */
-.profile-section {
-  margin-bottom: 14px;
-}
-
-.profile-name {
-  margin: 0 0 20px;
-  font-size: 38px;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.profile-name-zh {
-  font-size: 0.65em;
-  font-weight: 500;
-  margin-left: 10px;
-}
-
-.profile-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 32px;
-  align-items: center;
-}
-
-.profile-hero-text p:last-child {
-  margin-bottom: 0;
-}
-
-.profile-hero-card {
-  text-align: center;
-}
-
-.profile-photo-wrap {
-  margin-bottom: 14px;
-}
-
-.profile-photo {
-  width: 220px;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 4px;
-  display: inline-block;
-}
-
-.profile-meta {
+/* Sidebar profile details */
+.sidebar-profile .profile-meta {
   font-size: 16px;
   line-height: 1.5;
 }
 
-.profile-meta position {
+.sidebar-profile .profile-meta position {
   display: block;
   margin-bottom: 4px;
 }
 
-.profile-affiliation {
+.sidebar-profile .profile-affiliation {
   margin-bottom: 6px;
 }
 
-.profile-meta .social-icons {
+.sidebar-profile .profile-meta .social-icons {
   margin: 12px 0 6px;
-}
-
-@media (max-width: 860px) {
-  .profile-name {
-    font-size: 32px;
-    text-align: center;
-  }
-
-  .profile-hero {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .profile-hero-card {
-    order: -1;
-  }
 }
 
 .copy-email-btn {

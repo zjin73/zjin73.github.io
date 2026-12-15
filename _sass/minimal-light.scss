@@ -115,13 +115,13 @@ papertitle {
 }
 
 .image.avatar {
-  border-radius: 100%;
+  border-radius: 4px;
 }
 
 .image.avatar img {
-  border-radius: 100%;
-  width: 142px;
-  height: 142px;
+  border-radius: 4px;
+  width: 220px;
+  height: 220px;
   object-fit: cover;
   padding: 0;
   margin-bottom: 16px;
@@ -192,11 +192,15 @@ a:hover {
 }
 
 .wrapper {
-  max-width: 960px;
+  max-width: 1180px;
   width: 100%;
   margin: 0 auto;
   padding: 0 24px;
   box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
 }
 
 blockquote {
@@ -261,8 +265,19 @@ strong {
   }
 }
 
+.wrapper > header {
+  width: auto;
+  float: none;
+  position: sticky;
+  top: 2rem;
+  -webkit-font-smoothing: subpixel-antialiased;
+  padding-top: 2rem;
+  text-align: center;
+}
+
 .wrapper > section {
   width: 100%;
+  min-width: 0;
   float: none;
   padding-top: 2.0em;
   padding-bottom: 50px;
@@ -299,16 +314,23 @@ footer {
     width: 100%;
     margin: 0 auto;
     padding: 0 8px;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .wrapper > header {
+    position: static;
+    padding-top: 1.5rem;
   }
 
   .wrapper > section {
-    padding: 28px 0 32px;
+    padding: 8px 0 32px;
     margin: 0 0 20px;
   }
 
   .image.avatar img {
-    width: 117px;
-    height: 117px;
+    width: 185px;
+    height: 185px;
   }
 }
 
@@ -318,7 +340,7 @@ footer {
   }
 
   .image.avatar img {
-    width: 105px;
-    height: 105px;
+    width: 170px;
+    height: 170px;
   }
 }
