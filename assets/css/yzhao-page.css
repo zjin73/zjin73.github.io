@@ -37,7 +37,7 @@ hr {
 }
 
 /* Section headings: single bottom accent hairline, no circle marks */
-.col-md-9 h2[id] {
+.main-column h2[id] {
   color: #060771;
   font-size: 1.65rem;
   font-weight: 400;
@@ -48,11 +48,11 @@ hr {
   scroll-margin-top: 24px;
 }
 
-.col-md-9 h2[id]:first-of-type {
+.main-column h2[id]:first-of-type {
   margin-top: 0;
 }
 
-.col-md-9 h3 {
+.main-column h3 {
   font-size: 1.12rem;
   font-weight: 700;
   color: #1f2328;
@@ -60,17 +60,17 @@ hr {
 }
 
 /* Hollow-circle vertical lists matching yzhao062 ul.vert */
-.col-md-9 ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) {
+.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) {
   list-style: none;
   padding-left: 1.3em;
 }
 
-.col-md-9 ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li {
+.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li {
   position: relative;
   margin-bottom: 0.45rem;
 }
 
-.col-md-9 ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li::before {
+.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li::before {
   content: "";
   position: absolute;
   left: -1.05em;
@@ -92,16 +92,16 @@ hr {
     color: #e2e4e8;
   }
 
-  .col-md-9 h2[id] {
+  .main-column h2[id] {
     color: #3eb7f0;
     border-bottom-color: rgba(62, 183, 240, 0.35);
   }
 
-  .col-md-9 h3 {
+  .main-column h3 {
     color: #ffffff;
   }
 
-  .col-md-9 ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li::before {
+  .main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li::before {
     border-color: rgba(62, 183, 240, 0.68);
   }
 
