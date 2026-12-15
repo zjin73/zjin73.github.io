@@ -11,8 +11,8 @@ body {
   font-size: 28px;
   font-weight: 700;
   line-height: 1.22;
-  margin-top: 12px;
-  margin-bottom: 10px;
+  margin-top: 0;
+  margin-bottom: 14px;
   color: #060771;
 }
 
@@ -96,67 +96,55 @@ body {
   object-fit: cover;
   border-radius: 50%;
   display: block;
+  margin-bottom: 18px;
 }
 
 a {
   color: #2B5597;
 }
 
-/* Navbar: white ground with a single subtle hairline below, ink links, accent brand */
+/* Zhao-inspired top navigation: compact white bar, hairline divider, and text-only switching. */
 nav.navbar {
+  min-height: 56px;
+  padding: 0.2rem 0;
   background-color: transparent !important;
   border-bottom: 1px solid rgba(0, 0, 0, 0.12);
 }
 
 nav.navbar .navbar-brand {
   font-family: 'Poppins', 'Roboto', sans-serif;
+  font-size: 1.12rem;
   font-weight: 700;
   color: #060771 !important;
 }
 
 nav.navbar .navbar-nav {
-  gap: 0.35rem;
+  align-items: center;
+  gap: 0.08rem;
 }
 
 nav.navbar .nav-link {
   color: #444444 !important;
-  position: relative;
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.2;
+  padding: 0.78rem 0.62rem;
+  white-space: nowrap;
 }
 
 nav.navbar .nav-link:hover,
 nav.navbar .nav-link.active {
   color: #060771 !important;
+  font-weight: 500;
+}
+
+nav.navbar .nav-cv {
+  margin-left: 0.18rem;
 }
 
 @media (min-width: 992px) {
-  nav.navbar .nav-link::after {
-    content: "";
-    position: absolute;
-    left: 0.5rem;
-    right: 0.5rem;
-    bottom: 0.3rem;
-    height: 1px;
-    background: #060771;
-    transform: scaleX(0);
-    transition: transform 0.2s ease;
-  }
-
-  nav.navbar .nav-link:hover::after,
-  nav.navbar .nav-link.active::after {
-    transform: scaleX(1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  nav.navbar .nav-link::after {
-    transition: none;
-  }
-}
-
-/* Wide screens matching yzhao062 container scaling */
-@media (min-width: 1400px) {
   .container {
-    max-width: clamp(1320px, 92vw, 1600px);
+    max-width: 1140px;
   }
 }
 
@@ -244,5 +232,20 @@ nav.navbar .nav-link.active {
 
   #myFooter footer {
     border-top-color: rgba(255, 255, 255, 0.14);
+  }
+}
+
+@media (max-width: 767.98px) {
+  nav.navbar .navbar-nav {
+    align-items: stretch;
+    padding: 0.35rem 0 0.55rem;
+  }
+
+  nav.navbar .nav-link {
+    padding: 0.55rem 0;
+  }
+
+  nav.navbar .nav-cv {
+    margin-left: 0;
   }
 }
