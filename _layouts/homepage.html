@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <link rel="stylesheet" href="{{ '/assets/css/yzhao-common.css' | relative_url }}?v=4">
+  <link rel="stylesheet" href="{{ '/assets/css/yzhao-common.css' | relative_url }}?v=5">
   <link rel="stylesheet" href="{{ '/assets/css/yzhao-page.css' | relative_url }}?v=4">
   <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=8">
   <link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}?v=24">
@@ -35,11 +35,11 @@
     {% if page.url == '/' %}
     <div class="row">
       <div id="sidebar" class="col-md-3 col-12 content-spacing" aria-label="Profile details">
-        <div class="heading">{{ site.title }}{% if site.name_zh %}<span class="chinese-name">{{ site.name_zh }}</span>{% endif %}</div>
-
         {% if site.avatar %}
         <img class="img-fluid headshot" src="{{ site.avatar | relative_url }}" alt="Portrait of {{ site.title }}" width="210" height="210" decoding="async" fetchpriority="high">
         {% endif %}
+
+        <div class="heading">{{ site.title }}{% if site.name_zh %}<span class="chinese-name">{{ site.name_zh }}</span>{% endif %}</div>
 
         <div class="info-text">
           <i>MSc Student</i><br>
