@@ -36,6 +36,17 @@ hr {
   opacity: 1;
 }
 
+.home-page-heading {
+  color: #060771;
+  font-family: 'Poppins', 'Roboto', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(6, 7, 113, 0.28);
+}
+
 .home-intro p {
   font-size: 1.05rem;
   line-height: 1.72;
@@ -106,6 +117,7 @@ hr {
     color: #e2e4e8;
   }
 
+  .home-page-heading,
   .main-column h2[id] {
     color: #3eb7f0;
     border-bottom-color: rgba(62, 183, 240, 0.35);
