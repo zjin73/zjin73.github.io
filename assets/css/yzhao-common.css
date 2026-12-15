@@ -96,7 +96,7 @@ body {
   object-fit: cover;
   border-radius: 50%;
   display: block;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 a {
@@ -144,7 +144,19 @@ nav.navbar .nav-cv {
 
 @media (min-width: 992px) {
   .container {
-    max-width: 1140px;
+    max-width: 1220px;
+  }
+}
+
+@media (min-width: 768px) {
+  #sidebar {
+    position: sticky;
+    top: 24px;
+    align-self: flex-start;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    padding-bottom: 24px;
+    scrollbar-width: thin;
   }
 }
 
