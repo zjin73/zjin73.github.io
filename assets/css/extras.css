@@ -37,6 +37,12 @@
   display: block;
   font-style: italic;
   font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.sidebar-profile .profile-major {
+  display: block;
+  font-weight: 500;
   margin-bottom: 4px;
 }
 
@@ -63,26 +69,6 @@
 
 .sidebar-profile .social-icons {
   margin: 10px 0 8px;
-}
-
-.sidebar-themes {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
-  font-size: 15.5px;
-  line-height: 1.5;
-  color: #222222;
-  text-align: left;
-}
-
-.sidebar-themes strong {
-  display: block;
-  margin-bottom: 4px;
-  color: #060771;
-}
-
-.sidebar-themes p {
-  margin: 0;
 }
 
 .copy-email-btn {
@@ -566,7 +552,6 @@
 @media (prefers-color-scheme: dark) {
   .chinese-name,
   .sidebar-location,
-  .sidebar-themes,
   .about-card,
   .site-footnote {
     color: #b8bec9;
@@ -574,7 +559,6 @@
 
   .sidebar-heading,
   .sidebar-profile .profile-affiliation a,
-  .sidebar-themes strong,
   .about-card-title {
     color: #3eb7f0;
   }
@@ -583,7 +567,6 @@
     color: #e2e4e8;
   }
 
-  .sidebar-themes,
   .about-card,
   .site-footer-inner {
     border-color: rgba(255, 255, 255, 0.14);

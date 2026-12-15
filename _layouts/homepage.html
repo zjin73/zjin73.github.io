@@ -33,7 +33,7 @@
   {% if site.enable_motion %}
   <link rel="stylesheet" href="{{ '/assets/css/motion.css' | relative_url }}?v=6">
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}?v=20">
+  <link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}?v=21">
   {% if site.enable_motion %}
   <script>if ("IntersectionObserver" in window) document.documentElement.classList.add("motion");</script>
   {% endif %}
@@ -52,7 +52,8 @@
       {% endif %}
 
       <div class="profile-meta info-text">
-        <span class="profile-role">MSc Student in Control</span>
+        <span class="profile-role">MSc Student</span>
+        <span class="profile-major">Control Science and Engineering</span>
         {% if site.affiliation %}
         <div class="profile-affiliation"><a href="{{ site.affiliation_link }}" target="_blank" rel="noopener">Nanjing University of Aeronautics and Astronautics</a></div>
         {% endif %}
@@ -74,11 +75,6 @@
           <span>{{ site.location }}</span>
         </div>
         {% endif %}
-      </div>
-
-      <div class="sidebar-themes">
-        <strong>Research Themes</strong>
-        <p>Systems &amp; Control, Multi-Agent Systems, System Identification, Process Control, AI Agents, and Robotics.</p>
       </div>
     </header>
 
