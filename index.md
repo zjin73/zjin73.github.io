@@ -13,5 +13,3 @@ permalink: /
 {% include research-interests.md %}
 
 {% include news.html %}
-
-{% include blog-home.html %}
