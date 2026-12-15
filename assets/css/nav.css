@@ -3,10 +3,9 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 30px;
-  padding: 2px 0 12px;
-  margin: 0 0 28px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  gap: 28px;
+  padding: 0 0 8px;
+  margin: 0 0 26px;
 }
 
 .page-topnav-link {
@@ -25,8 +24,8 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -13px;
-  height: 2px;
+  bottom: -2px;
+  height: 1.5px;
   background: #060771;
   transform: scaleX(0);
   transform-origin: center;

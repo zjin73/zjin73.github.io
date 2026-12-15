@@ -122,22 +122,15 @@ papertitle {
 
 .image.avatar img {
   border-radius: 50%;
-  width: 220px;
-  height: 220px;
+  width: 205px;
+  height: 205px;
   max-width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   padding: 0;
   margin: 10px 0 18px;
   display: block;
-  outline: 1px solid rgba(6, 7, 113, 0.28);
-  outline-offset: 5px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .image.avatar img {
-    outline-color: rgba(62, 183, 240, 0.42);
-  }
+  outline: none;
 }
 
 h3,
@@ -215,14 +208,14 @@ a:hover {
 }
 
 .wrapper {
-  max-width: 1200px;
+  max-width: clamp(1200px, 92vw, 1580px);
   width: 100%;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 32px;
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
-  gap: 50px;
+  grid-template-columns: minmax(230px, 22%) minmax(0, 1fr);
+  gap: 52px;
   align-items: start;
 }
 

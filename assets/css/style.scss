@@ -3,15 +3,14 @@
 
 @import "minimal-light";
 
-// Blend original zjin73 left accent bar with subtle bottom hairline (no circle marks)
+// Clean single bottom hairline on section titles (no circles, no double borders)
 section h2[id] {
-  font-size: 1.62rem;
+  font-size: 1.6rem;
   font-weight: 600;
   line-height: 1.25;
   color: #060771;
-  padding-left: 12px;
-  padding-bottom: 8px;
-  border-left: 4px solid currentColor;
+  padding: 0 0 8px 0;
+  border: 0;
   border-bottom: 1px solid rgba(6, 7, 113, 0.2);
   margin: 40px 0 18px 0 !important;
   scroll-margin-top: 28px;
