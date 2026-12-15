@@ -56,6 +56,8 @@ body {
 .link-list .link-substack svg { color: #FF6719; width: 13px; height: 13px; flex-shrink: 0; }
 .link-list .link-youtube i { color: #ff0000; }
 .link-list .link-bilibili i { color: #00a1d6; }
+.link-list .link-zhihu i { color: #0066ff; }
+.link-list .link-xiaohongshu svg { width: 14px; height: 14px; flex-shrink: 0; }
 
 .sidebar-interests {
   margin-top: 14px;
