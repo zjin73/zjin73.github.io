@@ -32,14 +32,56 @@ body {
 }
 
 .link-list {
-  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 12px;
   font-size: 0.94rem;
-  line-height: 1.7;
+  line-height: 1.6;
   overflow-wrap: anywhere;
 }
 
 .link-list a {
-  margin-right: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 0;
+  white-space: nowrap;
+}
+
+.link-list .link-cv i { color: #060771; font-size: 1.05em; }
+.link-list .link-github i { color: #1f2328; }
+.link-list .link-linkedin i { color: #0a66c2; }
+.link-list .link-youtube i { color: #ff0000; }
+.link-list .link-bilibili i { color: #00a1d6; }
+
+.sidebar-interests {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-interests-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #060771;
+  margin-bottom: 6px;
+}
+
+.sidebar-interests .about-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #444444;
+}
+
+.sidebar-interests .interest-term:not(:last-child)::after {
+  content: " ·";
+  margin-left: 6px;
+  color: rgba(0, 0, 0, 0.3);
 }
 
 .content-spacing {
@@ -145,8 +187,26 @@ nav.navbar .nav-link.active {
   }
 
   .heading,
-  nav.navbar .navbar-brand {
+  nav.navbar .navbar-brand,
+  .sidebar-interests-title,
+  .link-list .link-cv i {
     color: #3eb7f0 !important;
+  }
+
+  .link-list .link-github i {
+    color: #e2e4e8;
+  }
+
+  .sidebar-interests {
+    border-top-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .sidebar-interests .about-interests {
+    color: #c2c7d1;
+  }
+
+  .sidebar-interests .interest-term:not(:last-child)::after {
+    color: rgba(255, 255, 255, 0.3);
   }
 
   .chinese-name {

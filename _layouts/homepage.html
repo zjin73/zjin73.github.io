@@ -23,8 +23,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <link rel="stylesheet" href="{{ '/assets/css/yzhao-common.css' | relative_url }}?v=2">
-  <link rel="stylesheet" href="{{ '/assets/css/yzhao-page.css' | relative_url }}?v=2">
+  <link rel="stylesheet" href="{{ '/assets/css/yzhao-common.css' | relative_url }}?v=3">
+  <link rel="stylesheet" href="{{ '/assets/css/yzhao-page.css' | relative_url }}?v=3">
   <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=8">
   <link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}?v=24">
 </head>
@@ -54,11 +54,16 @@
         </div>
 
         <div class="link-list" aria-label="Profile links">
-          {% if site.cv_link %}<a href="{% include pdf-href.html url=site.cv_link %}" target="_blank" rel="noopener">CV</a>{% endif %}
-          {% if site.github_link %} | <a href="{{ site.github_link }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
-          {% if site.linkedin %} | <a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
-          {% if site.youtube %} | <a href="{{ site.youtube }}" target="_blank" rel="noopener">YouTube</a>{% endif %}
-          {% if site.bilibili %} | <a href="{{ site.bilibili }}" target="_blank" rel="noopener">Bilibili</a>{% endif %}
+          {% if site.cv_link %}<a class="link-cv" href="{% include pdf-href.html url=site.cv_link %}" target="_blank" rel="noopener"><i class="ai ai-cv" aria-hidden="true"></i><span>CV</span></a>{% endif %}
+          {% if site.github_link %}<a class="link-github" href="{{ site.github_link }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></a>{% endif %}
+          {% if site.linkedin %}<a class="link-linkedin" href="{{ site.linkedin }}" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>{% endif %}
+          {% if site.youtube %}<a class="link-youtube" href="{{ site.youtube }}" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i><span>YouTube</span></a>{% endif %}
+          {% if site.bilibili %}<a class="link-bilibili" href="{{ site.bilibili }}" target="_blank" rel="noopener"><i class="fab fa-bilibili" aria-hidden="true"></i><span>Bilibili</span></a>{% endif %}
+        </div>
+
+        <div class="sidebar-interests" aria-label="Research interests">
+          <div class="sidebar-interests-title">Research Interests</div>
+          {% include research-interests.md %}
         </div>
       </div>
 

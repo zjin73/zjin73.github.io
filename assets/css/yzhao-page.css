@@ -36,6 +36,16 @@ hr {
   opacity: 1;
 }
 
+.home-intro p {
+  font-size: 1.05rem;
+  line-height: 1.72;
+  margin-bottom: 14px;
+}
+
+.home-intro p:last-child {
+  margin-bottom: 0;
+}
+
 /* Section headings: single bottom accent hairline, no circle marks */
 .main-column h2[id] {
   color: #060771;
@@ -46,6 +56,10 @@ hr {
   padding-bottom: 8px;
   margin: 42px 0 18px 0;
   scroll-margin-top: 24px;
+}
+
+.main-column .home-intro + h2[id] {
+  margin-top: 32px;
 }
 
 .main-column h2[id]:first-of-type {
