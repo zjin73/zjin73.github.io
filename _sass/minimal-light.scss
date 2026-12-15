@@ -115,28 +115,28 @@ papertitle {
 }
 
 .image.avatar {
-  border-radius: 8px;
+  border-radius: 50%;
   display: block;
-  text-align: center;
+  text-align: left;
 }
 
 .image.avatar img {
-  border-radius: 8px;
-  width: 225px;
-  height: 225px;
+  border-radius: 50%;
+  width: 220px;
+  height: 220px;
   max-width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   padding: 0;
-  margin: 8px auto 16px;
+  margin: 10px 0 18px;
   display: block;
-  outline: 1px solid rgba(6, 7, 113, 0.22);
-  outline-offset: 4px;
+  outline: 1px solid rgba(6, 7, 113, 0.28);
+  outline-offset: 5px;
 }
 
 @media (prefers-color-scheme: dark) {
   .image.avatar img {
-    outline-color: rgba(62, 183, 240, 0.36);
+    outline-color: rgba(62, 183, 240, 0.42);
   }
 }
 
@@ -295,7 +295,7 @@ strong {
   top: 1.5rem;
   -webkit-font-smoothing: subpixel-antialiased;
   padding-top: 2.1rem;
-  text-align: center;
+  text-align: left;
 }
 
 .wrapper > section {
