@@ -44,3 +44,19 @@ permalink: /
     Shenyang, China
   </li>
 </ul>
+
+<h2 id="teaching-experience">Teaching Experience</h2>
+
+<ul>
+  <li>
+    <strong>Teaching Assistant · Automatic Control Theory</strong> (Fall 2025, Fall 2026) <br>
+    Supported instruction covering transfer functions, time-domain analysis, root locus, frequency-domain methods, compensation, discrete control, nonlinear systems, and introductory modern control. <br>
+    <span class="presentation-actions" aria-label="Course notes">
+      <a class="presentation-link" href="{% include pdf-href.html url='/assets/teaching/automatic-control-theory/notes.pdf' %}" target="_blank" rel="noopener"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Note</a>
+    </span>
+  </li>
+  <li>
+    <strong>Peer Tutor · Academic Development Center</strong> (Spring 2020) <br>
+    Tutored Linear Algebra and Theoretical Mechanics, supporting more than 20 students.
+  </li>
+</ul>
