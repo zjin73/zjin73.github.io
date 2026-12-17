@@ -15,7 +15,7 @@ permalink: /
     <div class="about-stage-head"><span class="about-stage-num">1</span>Online Courses</div>
     <p class="about-stage-lede">Control theory video lectures, slides, and notes.</p>
     <div class="about-stage-items">
-      <div class="about-stage-item"><a href="https://www.youtube.com/@zjin73" target="_blank" rel="noopener">Automatic Control Theory</a> <span class="about-stage-tag">YouTube · Bilibili</span></div>
+      <div class="about-stage-item"><a href="https://www.youtube.com/@zjin73" target="_blank" rel="noopener">Automatic Control Theory</a> <span class="about-stage-tag">YouTube</span></div>
       <div class="about-stage-item"><a href="https://github.com/zjin73/Control-Theory-Slides" target="_blank" rel="noopener">Control Theory Slides</a> <span class="about-stage-tag">Courseware</span></div>
     </div>
     <a class="about-stage-more" href="{{ '/workspace/#online-courses' | relative_url }}">Online Courses &rarr;</a>
