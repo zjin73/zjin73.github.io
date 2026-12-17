@@ -14,49 +14,47 @@ permalink: /
 
 <h2 id="education">Education</h2>
 
-<ul>
+<ul class="cv-list edu-list">
   <li>
-    <strong>M.Eng. in Control Science and Engineering</strong> <br>
-    <em>Nanjing University of Aeronautics and Astronautics</em> (Sept 2024 – Present) <br>
-    Nanjing, China <br>
-    Supervisor: Dan Yu
+    <div class="cv-entry-head"><strong>M.Eng. in Control Science and Engineering</strong> <span class="cv-period">Sept 2024 – Present</span></div>
+    <div class="cv-entry-org">Nanjing University of Aeronautics and Astronautics</div>
+    <div class="cv-entry-meta">Nanjing, China · Supervisor: Dan Yu</div>
   </li>
   <li>
-    <strong>B.Eng. in Aircraft Design and Engineering</strong> <br>
-    <em>Shenyang Aerospace University</em> (Sept 2019 – Jun 2023) <br>
-    Shenyang, China <br>
-    Thesis: <em>Comparative Study of Population-Based Metaheuristic Algorithms</em> <br>
-    Supervisor: Associate Prof. <a href="https://yjs.sau.edu.cn/info/1030/1233.htm" target="_blank" rel="noopener noreferrer">Yiming Du</a>
+    <div class="cv-entry-head"><strong>B.Eng. in Aircraft Design and Engineering</strong> <span class="cv-period">Sept 2019 – Jun 2023</span></div>
+    <div class="cv-entry-org">Shenyang Aerospace University</div>
+    <div class="cv-entry-meta">Shenyang, China · Supervisor: Associate Prof. <a href="https://yjs.sau.edu.cn/info/1030/1233.htm" target="_blank" rel="noopener noreferrer">Yiming Du</a></div>
+    <div class="cv-entry-meta">Thesis: <em>Comparative Study of Population-Based Metaheuristic Algorithms</em></div>
   </li>
 </ul>
 
 <h2 id="internship">Internship</h2>
 
-<ul>
+<ul class="cv-list intern-list">
   <li>
-    <strong>Research Intern</strong> <br>
-    <em>Jiangsu Industrial Technology Research Institute</em> (Oct 2025 – Present) <br>
-    Taixing, China
+    <div class="cv-entry-head"><strong>Research Intern</strong> <span class="cv-period">Oct 2025 – Present</span></div>
+    <div class="cv-entry-org">Jiangsu Industrial Technology Research Institute</div>
+    <div class="cv-entry-meta">Taixing, China</div>
   </li>
   <li>
-    <strong>Engineering Intern</strong> <br>
-    <em>Liaoning General Aviation Research Institute</em> (Aug 2021) <br>
-    Shenyang, China
+    <div class="cv-entry-head"><strong>Engineering Intern</strong> <span class="cv-period">Aug 2021</span></div>
+    <div class="cv-entry-org">Liaoning General Aviation Research Institute</div>
+    <div class="cv-entry-meta">Shenyang, China</div>
   </li>
 </ul>
 
 <h2 id="teaching-experience">Teaching Experience</h2>
 
-<ul>
+<ul class="cv-list teach-exp-list">
   <li>
-    <strong>Teaching Assistant · Automatic Control Theory</strong> (Fall 2025, Fall 2026) <br>
-    Supported instruction covering transfer functions, time-domain analysis, root locus, frequency-domain methods, compensation, discrete control, nonlinear systems, and introductory modern control. <br>
-    <span class="presentation-actions" aria-label="Course notes">
+    <div class="cv-entry-head"><strong>Teaching Assistant · Automatic Control Theory</strong> <span class="cv-period">Fall 2025, Fall 2026</span></div>
+    <div class="cv-entry-desc">Supported instruction covering transfer functions, time-domain analysis, root locus, frequency-domain methods, compensation, discrete control, nonlinear systems, and introductory modern control.</div>
+    <div class="presentation-actions" aria-label="Course notes">
       <a class="presentation-link" href="{% include pdf-href.html url='/assets/teaching/automatic-control-theory/notes.pdf' %}" target="_blank" rel="noopener"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Note</a>
-    </span>
+    </div>
   </li>
   <li>
-    <strong>Peer Tutor · Academic Development Center</strong> (Spring 2020) <br>
-    Tutored Linear Algebra and Theoretical Mechanics, supporting more than 20 students.
+    <div class="cv-entry-head"><strong>Peer Tutor · Academic Development Center</strong> <span class="cv-period">Spring 2020</span></div>
+    <div class="cv-entry-desc">Tutored Linear Algebra and Theoretical Mechanics, supporting more than 20 students.</div>
   </li>
 </ul>

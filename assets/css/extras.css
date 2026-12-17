@@ -39,9 +39,10 @@
 
 .news-list-minimal > li > strong:first-child,
 .news-list-full > li > strong:first-child {
-  font-weight: 500;
-  color: #6b6b6b;
-  font-size: 0.94em;
+  font-family: "Ubuntu Mono", monospace;
+  font-weight: 700;
+  color: #060771;
+  font-size: 0.88em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -94,9 +95,19 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 1.056rem;
-  font-weight: 600;
-  border-bottom: 1px solid currentColor;
+  padding: 2px 10px;
+  border: 1px solid rgba(43, 85, 151, 0.35);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: #2B5597;
+}
+
+.presentation-link:hover {
+  background: #060771;
+  border-color: #060771;
+  color: #ffffff;
 }
 
 .news-page-actions {
@@ -144,18 +155,47 @@
   color: #0d2b54;
 }
 
+.subpage-bottom-nav {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.footer-link-sep {
+  margin: 0 10px;
+  color: rgba(0, 0, 0, 0.3);
+}
+
+.workspace-opensource h3 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #060771;
+  margin: 24px 0 8px;
+}
+
 .page-intro {
   margin-bottom: 24px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
 }
 
-.page-intro h1 {
-  margin-top: 8px;
+.page-intro h1,
+.blog-post .post-header h1 {
+  font-family: 'Poppins', 'Roboto', sans-serif;
+  font-size: 1.88rem;
+  font-weight: 700;
+  line-height: 1.24;
+  color: #060771;
+  margin: 6px 0 10px;
 }
 
 .blog-subscribe-note {
   margin: 0;
+  font-size: 0.96rem;
+  color: #444444;
 }
 
 .brand-subscribe-link {
@@ -181,22 +221,37 @@
 
 .eyebrow {
   margin: 0 0 4px !important;
-  color: #39c;
-  font-size: 0.984rem;
-  font-weight: 600;
+  color: #2B5597;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .blog-card {
-  padding: 16px 0;
-  border-bottom: 1px solid #e5e5e5;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .blog-card h2 {
+  font-family: 'Poppins', 'Roboto', sans-serif;
+  font-size: 1.26rem;
+  font-weight: 600;
+  line-height: 1.35;
   margin-top: 4px !important;
   padding-left: 0 !important;
   padding-bottom: 0 !important;
   border-left: 0 !important;
   border-bottom: 0 !important;
+}
+
+.blog-card h2 a {
+  text-decoration: none;
+  color: #060771;
+}
+
+.blog-card h2 a:hover {
+  text-decoration: underline;
 }
 
 .blog-card h2::before {
@@ -206,23 +261,26 @@
 .post-date,
 .lesson-meta {
   margin: 0 0 4px;
-  color: #39c;
-  font-size: 1.008rem;
+  color: #555555;
+  font-family: "Ubuntu Mono", monospace;
+  font-size: 0.88rem;
 }
 
 .tag-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 8px 0 0;
-  font-size: 1.02rem;
-  color: #39c;
+  gap: 8px;
+  margin: 10px 0 0;
+  font-size: 0.82rem;
 }
 
-.tag-row span:not(:last-child)::after {
-  content: " · ";
-  margin-left: 6px;
-  color: #000000;
+.tag-row span {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(6, 7, 113, 0.06);
+  color: #060771;
+  font-weight: 500;
 }
 
 .back-link {
@@ -276,21 +334,23 @@
   display: flex;
 }
 
-.blog-post h2 {
-  font-size: 1.45rem;
+.main-column .blog-post h2 {
+  font-family: 'Poppins', 'Roboto', sans-serif;
+  font-size: 1.32rem;
   font-weight: 600;
+  color: #060771;
   padding-bottom: 0 !important;
   border-bottom: 0 !important;
-  margin: 28px 0 14px !important;
+  margin: 28px 0 12px !important;
 }
 
-.blog-post h2::before {
+.main-column .blog-post h2::before {
   display: none !important;
 }
 
 .blog-post > .language-panel {
-  font-size: 20.7px;
-  line-height: 1.65;
+  font-size: 1.08rem;
+  line-height: 1.72;
 }
 
 .blog-post .language-panel p {
@@ -298,7 +358,7 @@
 }
 
 .blog-post .language-panel[data-panel="zh"] {
-  line-height: 1.8;
+  line-height: 1.84;
 }
 
 .blog-post .language-panel strong {
@@ -351,7 +411,7 @@
 .post-pager-label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #39c;
+  color: #2B5597;
 }
 
 .post-pager-title {
@@ -419,7 +479,47 @@
 
   .news-list-minimal > li > strong:first-child,
   .news-list-full > li > strong:first-child {
-    color: #9ba3b2;
+    color: #3eb7f0;
+  }
+
+  .page-intro h1,
+  .blog-post .post-header h1,
+  .main-column .blog-post h2,
+  .blog-card h2 a,
+  .workspace-opensource h3 {
+    color: #3eb7f0;
+  }
+
+  .eyebrow,
+  .post-pager-label,
+  .presentation-link {
+    color: #7ab8ff;
+    border-color: rgba(122, 184, 255, 0.4);
+  }
+
+  .presentation-link:hover {
+    background: #3eb7f0;
+    border-color: #3eb7f0;
+    color: #20212b;
+  }
+
+  .blog-subscribe-note,
+  .post-date,
+  .lesson-meta {
+    color: #a8b0be;
+  }
+
+  .tag-row span {
+    background: rgba(62, 183, 240, 0.14);
+    color: #3eb7f0;
+  }
+
+  .subpage-bottom-nav {
+    border-top-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .footer-link-sep {
+    color: rgba(255, 255, 255, 0.3);
   }
 
   .copy-email-btn {
@@ -430,7 +530,6 @@
   .copy-email-btn.copied {
     color: #3eb7f0;
   }
-  .tag-row span:not(:last-child)::after,
   .language-switch button {
     color: #e2e4e8;
   }

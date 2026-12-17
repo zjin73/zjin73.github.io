@@ -47,25 +47,32 @@ hr {
   border-bottom: 1px solid rgba(6, 7, 113, 0.28);
 }
 
+.home-intro {
+  border-left: 2px solid rgba(6, 7, 113, 0.22);
+  padding-left: 16px;
+  margin-bottom: 6px;
+}
+
 .home-intro p {
-  font-size: 1.05rem;
+  font-size: 1.03rem;
   line-height: 1.72;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .home-intro p:last-child {
   margin-bottom: 0;
 }
 
-/* Section headings: single bottom accent hairline, no circle marks */
+/* Section headings: consistent Poppins hierarchy with single accent underline */
 .main-column h2[id] {
   color: #060771;
-  font-size: 1.65rem;
-  font-weight: 400;
-  letter-spacing: -0.005em;
-  border-bottom: 1px solid rgba(6, 7, 113, 0.28);
+  font-family: 'Poppins', 'Roboto', sans-serif;
+  font-size: 1.48rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border-bottom: 1px solid rgba(6, 7, 113, 0.24);
   padding-bottom: 8px;
-  margin: 42px 0 18px 0;
+  margin: 38px 0 16px 0;
   scroll-margin-top: 24px;
 }
 
@@ -78,32 +85,97 @@ hr {
 }
 
 .main-column h3 {
-  font-size: 1.12rem;
+  font-family: 'Roboto', sans-serif;
+  font-size: 1.06rem;
   font-weight: 700;
   color: #1f2328;
   margin: 22px 0 8px;
 }
 
-/* Hollow-circle vertical lists matching yzhao062 ul.vert */
-.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) {
+/* Hollow-circle vertical lists for general academic lists & Education */
+.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.intern-list):not(.teach-exp-list) {
   list-style: none;
   padding-left: 1.3em;
 }
 
-.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li {
+.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.intern-list):not(.teach-exp-list) > li {
   position: relative;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.7rem;
 }
 
-.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li::before {
+.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.intern-list):not(.teach-exp-list) > li::before {
   content: "";
   position: absolute;
   left: -1.05em;
   top: 0.62em;
   width: 0.42em;
   height: 0.42em;
-  border: 1.5px solid rgba(6, 7, 113, 0.55);
+  border: 1.5px solid rgba(6, 7, 113, 0.58);
   border-radius: 50%;
+}
+
+/* Structured homepage CV modules with clear per-section visual identity */
+.cv-list {
+  margin-bottom: 6px;
+}
+
+.cv-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+
+.cv-entry-head strong {
+  font-size: 1.02rem;
+  color: #111111;
+}
+
+.cv-period {
+  font-family: 'Ubuntu Mono', monospace;
+  font-size: 0.86rem;
+  color: #555555;
+  white-space: nowrap;
+}
+
+.cv-entry-org {
+  font-style: italic;
+  color: #2B5597;
+  font-size: 0.96rem;
+  margin-top: 2px;
+}
+
+.cv-entry-meta,
+.cv-entry-desc {
+  font-size: 0.94rem;
+  color: #444444;
+  line-height: 1.56;
+  margin-top: 2px;
+}
+
+ul.intern-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul.intern-list > li {
+  border-left: 2px solid rgba(43, 85, 151, 0.28);
+  padding: 2px 0 2px 14px;
+  margin-bottom: 12px;
+}
+
+ul.teach-exp-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+ul.teach-exp-list > li {
+  padding: 10px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  background: rgba(6, 7, 113, 0.02);
+  margin-bottom: 10px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -127,8 +199,38 @@ hr {
     color: #ffffff;
   }
 
-  .main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li::before {
+  .home-intro {
+    border-left-color: rgba(62, 183, 240, 0.35);
+  }
+
+  .main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.intern-list):not(.teach-exp-list) > li::before {
     border-color: rgba(62, 183, 240, 0.68);
+  }
+
+  .cv-entry-head strong {
+    color: #ffffff;
+  }
+
+  .cv-period {
+    color: #9ba3b2;
+  }
+
+  .cv-entry-org {
+    color: #7ab8ff;
+  }
+
+  .cv-entry-meta,
+  .cv-entry-desc {
+    color: #c6ccd6;
+  }
+
+  ul.intern-list > li {
+    border-left-color: rgba(62, 183, 240, 0.35);
+  }
+
+  ul.teach-exp-list > li {
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(62, 183, 240, 0.04);
   }
 
   #sidebar .info-text a,
