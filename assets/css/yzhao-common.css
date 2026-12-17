@@ -178,12 +178,12 @@ nav.navbar .nav-cv {
 @media (min-width: 768px) {
   .home-layout-row > #sidebar {
     flex: 0 0 auto;
-    width: 25%;
+    width: 22.5%;
   }
 
   .home-layout-row > .home-main-col {
     flex: 0 0 auto;
-    width: 60%;
+    width: 62.5%;
   }
 }
 
