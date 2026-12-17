@@ -207,8 +207,14 @@
 }
 
 .publications ol.bibliography li .links .notes {
-  color: var(--qw-accent, #0047AB);
+  color: #d93025;
   font-size: 0.9rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  .publications ol.bibliography li .links .notes {
+    color: #ff7b72;
+  }
 }
 
 .publications ol.bibliography li .teaser {
