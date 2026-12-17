@@ -80,8 +80,16 @@ hr {
   margin-top: 34px;
 }
 
-.main-column h2[id]:first-of-type {
+.main-column > .col > h2[id]:first-of-type {
   margin-top: 0;
+}
+
+.home-exp-grid {
+  margin-top: 12px;
+}
+
+.home-exp-grid h2[id] {
+  margin-top: 16px;
 }
 
 .main-column h3 {
