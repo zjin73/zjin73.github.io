@@ -23,13 +23,13 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <link rel="stylesheet" href="{{ '/assets/css/yzhao-common.css' | relative_url }}?v=23">
-  <link rel="stylesheet" href="{{ '/assets/css/yzhao-page.css' | relative_url }}?v=18">
-  <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=13">
+  <link rel="stylesheet" href="{{ '/assets/css/layout.css' | relative_url }}?v=1">
+  <link rel="stylesheet" href="{{ '/assets/css/typography.css' | relative_url }}?v=1">
+  <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=14">
   {% if site.enable_motion %}
   <link rel="stylesheet" href="{{ '/assets/css/motion.css' | relative_url }}?v=7">
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}?v=39">
+  <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}?v=1">
   {% if site.enable_motion %}
   <script>if ("IntersectionObserver" in window) document.documentElement.classList.add("motion");</script>
   {% endif %}
@@ -43,37 +43,7 @@
   <div class="container">
     {% if page.url == '/' %}
     <div class="row justify-content-center home-layout-row">
-      <div id="sidebar" class="col-md-3 col-12 content-spacing" aria-label="Profile details">
-        {% if site.avatar %}
-        <img class="img-fluid headshot" src="{{ site.avatar | relative_url }}?v=2" alt="Portrait of {{ site.title }}" width="175" height="175" decoding="async" fetchpriority="high">
-        {% endif %}
-
-        <div class="heading">{{ site.title }}{% if site.name_zh %}<span class="chinese-name">{{ site.name_zh }}</span>{% endif %}</div>
-
-        <div class="info-text">
-          <i>MSc Student</i><br>
-          Control Science and Engineering<br>
-          {% if site.affiliation %}
-          <a href="{{ site.affiliation_link }}" target="_blank" rel="noopener">Nanjing University of Aeronautics and Astronautics</a><br>
-          {% endif %}
-          {% if site.location %}{{ site.location }}<br>{% endif %}
-          {% if site.email %}
-          <span class="email-line"><b>Email:</b> <button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></span>
-          {% endif %}
-        </div>
-
-        <div class="link-list" aria-label="Profile links">
-          {% if site.github_link %}<a class="link-github" href="{{ site.github_link }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></a>{% endif %}
-          {% if site.linkedin %}<a class="link-linkedin" href="{{ site.linkedin }}" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>{% endif %}
-          {% if site.substack %}<a class="link-substack" href="{{ site.substack }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg><span>Substack</span></a>{% endif %}
-          {% if site.youtube %}<a class="link-youtube" href="{{ site.youtube }}" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i><span>YouTube</span></a>{% endif %}
-        </div>
-
-        <div class="sidebar-interests" aria-label="Research interests">
-          <div class="sidebar-interests-title">Research Interests</div>
-          {% include research-interests.md %}
-        </div>
-      </div>
+      {% include sidebar.html %}
 
       <div class="col-md-9 col-12 content-spacing main-column home-main-col">
         <div class="col">
