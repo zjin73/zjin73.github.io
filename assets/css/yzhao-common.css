@@ -8,36 +8,36 @@ body {
 .heading {
   word-wrap: break-word;
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 28px;
+  font-size: 24px;
   font-weight: 700;
   line-height: 1.22;
   margin-top: 0;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   color: #0047AB;
 }
 
 .chinese-name {
   display: inline-block;
-  margin-left: 8px;
-  font-size: 0.62em;
+  margin-left: 7px;
+  font-size: 0.64em;
   font-weight: 500;
-  color: #555555;
+  color: #5c6570;
 }
 
 .info-text {
-  margin-bottom: 10px;
-  font-size: 0.96rem;
-  line-height: 1.6;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+  line-height: 1.48;
   overflow-wrap: anywhere;
 }
 
 .link-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 12px;
-  margin-top: 12px;
-  font-size: 0.94rem;
-  line-height: 1.6;
+  gap: 4px 10px;
+  margin-top: 8px;
+  font-size: 0.86rem;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
@@ -60,30 +60,30 @@ body {
 .link-list .link-xiaohongshu svg { width: 14px; height: 14px; flex-shrink: 0; }
 
 .sidebar-interests {
-  margin-top: 14px;
-  padding-top: 12px;
+  margin-top: 10px;
+  padding-top: 10px;
   border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .sidebar-interests-title {
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   font-weight: 700;
   color: #0047AB;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .sidebar-interests .about-interests {
   display: block;
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: #444444;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: #494e52;
   white-space: normal;
   overflow-wrap: break-word;
 }
 
 .content-spacing {
-  margin-top: 30px;
+  margin-top: 22px;
 }
 
 .headshot {
@@ -93,30 +93,19 @@ body {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 50%;
-  padding: 5px;
-  background: #ffffff;
-  border: 1px solid #d7dee6;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 a {
   color: #12699e;
 }
 
-/* Sticky academic masthead bar with crisp contrast divider */
-#navbar {
-  position: sticky;
-  top: 0;
-  z-index: 1020;
-}
-
+/* Clean non-sticky top navigation bar */
 nav.navbar {
-  min-height: 54px;
-  padding: 0.2rem 0;
-  background-color: rgba(255, 255, 255, 0.96) !important;
-  backdrop-filter: blur(8px);
+  min-height: 48px;
+  padding: 0.15rem 0;
+  background-color: transparent !important;
   border-bottom: 1px solid #d7dee6;
 }
 
@@ -282,14 +271,7 @@ nav.navbar .nav-cv {
   }
 
   nav.navbar {
-    background-color: rgba(32, 33, 43, 0.94) !important;
     border-bottom-color: rgba(255, 255, 255, 0.14);
-  }
-
-  .headshot {
-    background: #292b36;
-    border-color: rgba(255, 255, 255, 0.16);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
   }
 
   nav.navbar .nav-link {

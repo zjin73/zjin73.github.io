@@ -15,16 +15,16 @@
 body {
   color: var(--qw-text);
   position: relative;
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
-/* Main content column in PingFang SC with boyuning-inspired high-contrast hierarchy */
+/* Main content column in PingFang SC with boyuning-inspired compact 15px scale */
 .main-column,
 #myFooter {
-  font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Roboto", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  font-size: 16px;
-  line-height: 1.66;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Trebuchet MS", -apple-system, BlinkMacSystemFont, "Roboto", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+  line-height: 1.52;
   color: var(--qw-text);
 }
 
@@ -80,47 +80,47 @@ hr {
   position: relative;
   color: var(--qw-accent);
   font-family: inherit;
-  font-size: 1.55rem;
+  font-size: 1.38rem;
   font-weight: 700;
-  line-height: 1.25;
-  margin: 0 0 18px;
-  padding-bottom: 0.42em;
+  line-height: 1.24;
+  margin: 0 0 12px;
+  padding-bottom: 0.35em;
   border-bottom: 1px solid var(--qw-line);
 }
 
 .home-intro {
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .home-intro p {
-  font-size: 16.5px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.54;
   color: var(--qw-text);
   text-align: justify;
   text-justify: inter-word;
-  margin-bottom: 12px;
+  margin-bottom: 0.55em;
 }
 
 .home-intro p:last-child {
   margin-bottom: 0;
 }
 
-/* Section headings: boyuning Cobalt Blue headings with crisp clean bottom divider */
+/* Section headings: compact boyuning Cobalt Blue headings (1.35rem / ~20.5px) */
 .main-column h2[id] {
   position: relative;
   color: var(--qw-accent);
   font-family: inherit;
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: 0;
   border-bottom: 1px solid var(--qw-line);
-  padding-bottom: 0.42em;
-  margin: 34px 0 16px 0;
-  scroll-margin-top: 76px;
+  padding-bottom: 0.35em;
+  margin: 22px 0 10px 0;
+  scroll-margin-top: 20px;
 }
 
 .main-column .home-intro + h2[id] {
-  margin-top: 30px;
+  margin-top: 20px;
 }
 
 .main-column > .col > h2[id]:first-of-type {
@@ -129,49 +129,50 @@ hr {
 
 .main-column h3 {
   font-family: inherit;
-  font-size: 1.08rem;
+  font-size: 1.02rem;
   font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--qw-subaccent);
-  margin: 22px 0 10px;
+  margin: 14px 0 6px;
 }
 
 /* Hollow-circle vertical lists for general academic lists & CV sections */
 .main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) {
   list-style: none;
-  padding-left: 1.3em;
+  padding-left: 1.25em;
+  margin-bottom: 0.65rem;
 }
 
 .main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.cv-list) > li {
   position: relative;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.4rem;
 }
 
 .main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.cv-list) > li::before {
   content: "";
   position: absolute;
-  left: -1.05em;
-  top: 0.62em;
-  width: 0.42em;
-  height: 0.42em;
+  left: -1.02em;
+  top: 0.56em;
+  width: 0.4em;
+  height: 0.4em;
   border: 1.5px solid var(--qw-accent);
   border-radius: 50%;
 }
 
-/* Structured homepage CV modules styled after persdre clean hairline timeline */
+/* Structured homepage CV modules with compact academic density */
 .main-column ul.cv-list {
   list-style: none;
   padding-left: 0;
-  margin: 0 0 16px;
+  margin: 0 0 10px;
   border-top: 1px solid var(--qw-line);
 }
 
 .main-column ul.cv-list > li {
   position: relative;
-  padding: 0.65rem 0.5rem;
+  padding: 0.42rem 0.4rem;
   margin-bottom: 0;
   border-bottom: 1px solid var(--qw-line);
-  border-radius: 6px;
+  border-radius: 4px;
   transition: background-color 0.15s ease;
 }
 
@@ -184,18 +185,18 @@ hr {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 2px 12px;
+  gap: 2px 10px;
 }
 
 .cv-entry-head strong {
-  font-size: 1.02rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--qw-ink);
 }
 
 .cv-period {
   font-family: inherit;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--qw-muted);
@@ -206,24 +207,24 @@ hr {
   font-style: normal;
   font-weight: 600;
   color: var(--qw-accent);
-  font-size: 0.96rem;
-  margin-top: 2px;
+  font-size: 0.92rem;
+  margin-top: 1px;
 }
 
 .cv-entry-meta {
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: var(--qw-muted);
-  line-height: 1.56;
-  margin-top: 2px;
+  line-height: 1.46;
+  margin-top: 1px;
 }
 
 .cv-entry-desc {
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   color: var(--qw-text);
-  line-height: 1.58;
+  line-height: 1.48;
   text-align: justify;
   text-justify: inter-word;
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

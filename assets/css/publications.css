@@ -52,32 +52,33 @@
 }
 
 .publications {
-  margin-top: 1.25rem;
+  margin-top: 0.6rem;
 }
 
 .publications h1 {
   color: var(--global-theme-color);
-  font-size: 2rem;
+  font-size: 1.8rem;
   text-align: center;
-  margin-top: 1em;
-  margin-bottom: 1em;
+  margin-top: 0.8em;
+  margin-bottom: 0.8em;
 }
 
 .publications h2 {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .publications ol.bibliography {
   list-style: none;
   padding: 0;
   margin-top: 0;
+  margin-bottom: 0.5rem;
 }
 
 .publications ol.bibliography li {
-  min-height: 110px;
-  padding: 14px 0 18px;
+  min-height: 96px;
+  padding: 10px 0 12px;
   border-bottom: 1px solid #efefef;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .publications ol.bibliography li:last-child {
@@ -128,10 +129,10 @@
 }
 
 .publications ol.bibliography li .title {
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   font-weight: 700;
-  line-height: 1.4;
-  color: var(--qw-ink, #17202a);
+  line-height: 1.38;
+  color: var(--qw-ink, #0a0a0a);
 }
 
 .publications ol.bibliography li .title a {
@@ -146,8 +147,8 @@
 
 .publications ol.bibliography li .author,
 .publications ol.bibliography li .periodical {
-  font-size: 0.96rem;
-  line-height: 1.5;
+  font-size: 0.9rem;
+  line-height: 1.45;
 }
 
 .publications ol.bibliography li .author a {
@@ -207,24 +208,24 @@
 
 .publications ol.bibliography li .links .notes {
   color: #8b1e24;
-  font-size: 19.2px;
+  font-size: 0.92rem;
 }
 
 .publications ol.bibliography li .teaser {
   border-radius: 4px;
   border: 1px solid #d6dce3;
   box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.22);
-  height: 123px;
-  width: 270px;
-  margin-top: 5px;
-  margin-left: 5px;
-  margin-bottom: 5px;
+  height: 110px;
+  width: 245px;
+  margin-top: 3px;
+  margin-left: 3px;
+  margin-bottom: 3px;
   object-fit: cover;
 }
 
 .publications .pub-keywords {
-  margin-top: 6px;
-  font-size: 1.02rem;
+  margin-top: 4px;
+  font-size: 0.9rem;
   color: #2f353b;
 }
 
