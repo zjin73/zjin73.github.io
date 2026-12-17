@@ -36,22 +36,39 @@
 .news-list-minimal,
 .news-list-full {
   list-style: none;
-  padding-left: 0;
+  padding: 0.3rem 0.45rem;
   margin: 0 0 14px;
+  border: 1px solid var(--qw-line, #dfe7ef);
+  border-radius: 8px;
+  background: #ffffff;
 }
 
 .news-list-minimal > li,
 .news-list-full > li {
   position: relative;
-  margin-bottom: 10px;
-  line-height: 1.6;
+  padding: 0.48rem 0.55rem;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--qw-line-soft, #edf2f7);
+  border-radius: 6px;
+  line-height: 1.56;
+  transition: background-color 0.15s ease;
+}
+
+.news-list-minimal > li:last-child,
+.news-list-full > li:last-child {
+  border-bottom: 0;
+}
+
+.news-list-minimal > li:hover,
+.news-list-full > li:hover {
+  background: var(--qw-panel, #f7fafc);
 }
 
 .news-list-minimal > li > strong:first-child,
 .news-list-full > li > strong:first-child {
-  font-family: "Ubuntu Mono", monospace;
+  font-family: inherit;
   font-weight: 700;
-  color: #060771;
+  color: var(--qw-muted, #687789);
   font-size: 0.88em;
   font-variant-numeric: tabular-nums;
 }
@@ -59,14 +76,14 @@
 @media (min-width: 768px) {
   .news-list-minimal > li,
   .news-list-full > li {
-    padding-left: 7.4em;
+    padding-left: calc(7.4em + 0.55rem);
   }
 
   .news-list-minimal > li > strong:first-child,
   .news-list-full > li > strong:first-child {
     position: absolute;
-    left: 0;
-    top: 0;
+    left: 0.55rem;
+    top: 0.54rem;
   }
 }
 
@@ -105,18 +122,19 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 10px;
-  border: 1px solid rgba(43, 85, 151, 0.35);
+  padding: 2px 11px;
+  border: 1px solid var(--qw-accent, #164a86);
   border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.84rem;
+  font-weight: 600;
   text-decoration: none;
-  color: #2B5597;
+  color: var(--qw-accent, #164a86);
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .presentation-link:hover {
-  background: #060771;
-  border-color: #060771;
+  background: var(--qw-accent, #164a86);
+  border-color: var(--qw-accent, #164a86);
   color: #ffffff;
 }
 
@@ -127,18 +145,19 @@
 
 .news-nav-button {
   display: inline-block;
-  padding: 0.22rem 0.78rem;
-  border: 1px solid rgba(43, 85, 151, 0.45);
+  padding: 0.22rem 0.82rem;
+  border: 1px solid var(--qw-accent, #164a86);
   border-radius: 999px;
-  color: #2B5597;
-  font-size: 0.92rem;
-  font-weight: 500;
+  color: var(--qw-accent, #164a86);
+  font-size: 0.88rem;
+  font-weight: 600;
   text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .news-nav-button:hover {
-  background: #060771;
-  border-color: #060771;
+  background: var(--qw-accent, #164a86);
+  border-color: var(--qw-accent, #164a86);
   color: #ffffff;
 }
 
@@ -156,19 +175,19 @@
   font-size: 28px;
   font-weight: 500;
   line-height: 1.1;
-  color: #060771;
+  color: var(--qw-accent, #164a86);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .homepage-back-link:hover {
-  color: #0d2b54;
+  color: var(--qw-ink, #17202a);
 }
 
 .subpage-bottom-nav {
   margin-top: 36px;
   padding-top: 18px;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 1px solid var(--qw-line, #dfe7ef);
   text-align: left;
 }
 
@@ -182,30 +201,30 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #060771;
+  color: var(--qw-accent, #164a86);
   margin: 24px 0 8px;
 }
 
 .page-intro {
   margin-bottom: 24px;
   padding-bottom: 16px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  border-bottom: 2px solid var(--qw-line, #dfe7ef);
 }
 
 .page-intro h1,
 .blog-post .post-header h1 {
   font-family: inherit;
   font-size: 1.75rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.26;
-  color: #060771;
+  color: var(--qw-ink, #17202a);
   margin: 6px 0 10px;
 }
 
 .blog-subscribe-note {
   margin: 0;
   font-size: 0.96rem;
-  color: #444444;
+  color: var(--qw-muted, #687789);
 }
 
 .brand-subscribe-link {
@@ -231,7 +250,7 @@
 
 .eyebrow {
   margin: 0 0 4px !important;
-  color: #2B5597;
+  color: var(--qw-accent, #164a86);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -240,7 +259,7 @@
 
 .blog-card {
   padding: 18px 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid var(--qw-line, #dfe7ef);
 }
 
 .blog-card h2 {
@@ -257,10 +276,11 @@
 
 .blog-card h2 a {
   text-decoration: none;
-  color: #060771;
+  color: var(--qw-ink, #17202a);
 }
 
 .blog-card h2 a:hover {
+  color: var(--qw-accent, #164a86);
   text-decoration: underline;
 }
 
@@ -271,8 +291,9 @@
 .post-date,
 .lesson-meta {
   margin: 0 0 4px;
-  color: #555555;
-  font-family: "Ubuntu Mono", monospace;
+  color: var(--qw-muted, #687789);
+  font-family: inherit;
+  font-weight: 600;
   font-size: 0.88rem;
 }
 
@@ -288,9 +309,9 @@
   display: inline-block;
   padding: 2px 10px;
   border-radius: 999px;
-  background: rgba(6, 7, 113, 0.06);
-  color: #060771;
-  font-weight: 500;
+  background: var(--qw-accent-soft, #e8f1fb);
+  color: var(--qw-accent, #164a86);
+  font-weight: 600;
 }
 
 .back-link {
@@ -327,8 +348,8 @@
 }
 
 .language-switch button.active {
-  color: #060771;
-  border-bottom: 2px solid #060771;
+  color: var(--qw-accent, #164a86);
+  border-bottom: 2px solid var(--qw-accent, #164a86);
   font-weight: 700;
 }
 
@@ -347,10 +368,10 @@
 .main-column .blog-post h2 {
   font-family: inherit;
   font-size: 1.32rem;
-  font-weight: 600;
-  color: #060771;
-  padding-bottom: 0 !important;
-  border-bottom: 0 !important;
+  font-weight: 700;
+  color: var(--qw-ink, #17202a);
+  padding-bottom: 0.28em !important;
+  border-bottom: 1px solid var(--qw-line, #dfe7ef) !important;
   margin: 28px 0 12px !important;
 }
 
@@ -421,7 +442,7 @@
 .post-pager-label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #2B5597;
+  color: var(--qw-accent, #164a86);
 }
 
 .post-pager-title {
@@ -475,7 +496,7 @@
 .site-footnote {
   margin: 0;
   text-align: center;
-  color: #444444;
+  color: var(--qw-muted, #687789);
 }
 
 .site-footnote small {
@@ -483,13 +504,20 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  .site-footnote {
-    color: #b8bec9;
+  .news-list-minimal,
+  .news-list-full {
+    background: transparent;
+    border-color: var(--qw-line);
+  }
+
+  .news-list-minimal > li,
+  .news-list-full > li {
+    border-bottom-color: var(--qw-line-soft);
   }
 
   .news-list-minimal > li > strong:first-child,
   .news-list-full > li > strong:first-child {
-    color: #3eb7f0;
+    color: var(--qw-muted);
   }
 
   .page-intro h1,
