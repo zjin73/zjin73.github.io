@@ -7,6 +7,3 @@
 
 ### Courseware
 - **[Control Theory Slides](https://github.com/zjin73/Control-Theory-Slides)** <img src="https://img.shields.io/github/stars/zjin73/Control-Theory-Slides?style=social" alt="GitHub stars" loading="lazy" decoding="async" style="vertical-align: middle;"> <br> Structured lecture slides and reference materials accompanying control theory video lectures.
-
-### Writing & Notes
-- **[HenTalk & Substack](https://substack.com/@zjin73)** <br> Essays and notes about dynamical systems, control engineering, and technology.

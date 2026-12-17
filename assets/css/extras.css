@@ -91,15 +91,15 @@
   visibility: hidden;
 }
 
-/* Compact refined 2-card spotlight row under About Me */
+/* Compact refined 3-card spotlight row under About Me */
 .about-stage-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
   margin: 10px 0 2px;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 767.98px) {
   .about-stage-grid {
     grid-template-columns: 1fr;
     gap: 0.6rem;

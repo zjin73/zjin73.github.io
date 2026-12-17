@@ -22,12 +22,19 @@ permalink: /
   </div>
   <div class="about-stage-card">
     <div class="about-stage-head"><span class="about-stage-num">2</span>AI Agents &amp; Control</div>
-    <p class="about-stage-lede">AI agents for dynamical systems and robotics.</p>
+    <p class="about-stage-lede">AI agents for dynamical systems and automation.</p>
     <div class="about-stage-items">
       <div class="about-stage-item"><a href="https://github.com/zjin73/Agent-Control-and-Grid" target="_blank" rel="noopener">Control Theory Agent</a> <span class="about-stage-tag">GitHub</span></div>
-      <div class="about-stage-item"><a href="https://github.com/zjin73/Motion-Planning" target="_blank" rel="noopener">Motion Planning</a> <span class="about-stage-tag">Robotics</span></div>
     </div>
     <a class="about-stage-more" href="{{ '/workspace/#ai-agents-control' | relative_url }}">AI Agents &amp; Control &rarr;</a>
+  </div>
+  <div class="about-stage-card">
+    <div class="about-stage-head"><span class="about-stage-num">3</span>Writing &amp; Notes</div>
+    <p class="about-stage-lede">Essays and notes about dynamical systems, control engineering, and technology.</p>
+    <div class="about-stage-items">
+      <div class="about-stage-item"><a href="https://substack.com/@zjin73" target="_blank" rel="noopener">HenTalk &amp; Substack</a></div>
+    </div>
+    <a class="about-stage-more" href="https://substack.com/@zjin73" target="_blank" rel="noopener">Substack &rarr;</a>
   </div>
 </div>
 
