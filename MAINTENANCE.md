@@ -36,7 +36,7 @@ templates/                       Blog 与 Teaching 模板
 ## 当前设计规范
 
 - **导航栏**：`Homepage | Open Source | Blog | CV / Resume`（非固定顶栏，随页面滚动）。
-- **左侧信息栏（`#sidebar`）**：桌面端 `18%` 宽度、`position: sticky` 吸顶固定；包含 `1:1` 无边框圆形头像（`assets/img/avatar.JPG`）、姓名与中文名、身份与学校、一键复制邮箱（`Copied` 单行防换行）、4 个外链（`GitHub`、`LinkedIn`、`Substack`、`YouTube`）以及 `Research Interests`。
+- **左侧信息栏（`#sidebar`）**：桌面端 `18%` 宽度、`position: sticky` 吸顶固定；包含 `1:1` 无边框圆形头像（`assets/img/avatar.JPG`）、姓名与中文名、身份与学校、一键复制邮箱（`Copied` 单行防换行）、5 个外链（`GitHub`、`LinkedIn`、`X`、`Substack`、`YouTube`）以及 `Research Interests`。
 - **首页正文栏（`.home-main-col`）**：桌面端 `71.1%` 宽度，紧贴左侧信息栏向右展开；字体以 `PingFang SC` 为主（`15px`、`#0047AB` 统一蓝色主色调），模块顺序为：
   `About Me（含 3 张两行精简卡片 + 分享说明 + 合作邀请） → Publication → Presentations → Education → Experience`。
 - **动效开关（`_config.yml`）**：

@@ -73,7 +73,7 @@
 
 ### 4.1 侧栏与个人资料
 - 标题（`<title>`）、姓名、邮箱、地区及外链地址在 `_config.yml` 修改。
-- 左侧身份描述、学校链接以及当前展示的 4 个社交按钮（`GitHub`、`LinkedIn`、`Substack`、`YouTube`）在 `_includes/sidebar.html` 维护；`Research Interests` 关键词在 `_includes/research-interests.md` 维护。
+- 左侧身份描述、学校链接以及当前展示的 5 个社交按钮（`GitHub`、`LinkedIn`、`X`、`Substack`、`YouTube`）在 `_includes/sidebar.html` 维护；`Research Interests` 关键词在 `_includes/research-interests.md` 维护。
 - 更换头像时，先将照片按 `1:1` 正方形裁剪（建议 `400×400` 以上、面部居中），覆盖 `assets/img/avatar.JPG`，并更新 `_includes/sidebar.html` 中 `avatar.JPG?v=...` 版本号。
 
 ### 4.2 首页模块（`index.md` + `_includes/`）
