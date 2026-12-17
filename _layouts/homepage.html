@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <link rel="stylesheet" href="{{ '/assets/css/yzhao-common.css' | relative_url }}?v=8">
+  <link rel="stylesheet" href="{{ '/assets/css/yzhao-common.css' | relative_url }}?v=9">
   <link rel="stylesheet" href="{{ '/assets/css/yzhao-page.css' | relative_url }}?v=7">
   <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=8">
   <link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}?v=25">
@@ -53,6 +53,11 @@
           {% endif %}
         </div>
 
+        <div class="sidebar-interests" aria-label="Research interests">
+          <div class="sidebar-interests-title">Research Interests</div>
+          {% include research-interests.md %}
+        </div>
+
         <div class="link-list" aria-label="Profile links">
           {% if site.github_link %}<a class="link-github" href="{{ site.github_link }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></a>{% endif %}
           {% if site.linkedin %}<a class="link-linkedin" href="{{ site.linkedin }}" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>{% endif %}
@@ -62,11 +67,6 @@
           {% if site.bilibili %}<a class="link-bilibili" href="{{ site.bilibili }}" target="_blank" rel="noopener"><i class="fab fa-bilibili" aria-hidden="true"></i><span>Bilibili</span></a>{% endif %}
           {% if site.zhihu %}<a class="link-zhihu" href="{{ site.zhihu }}" target="_blank" rel="noopener"><i class="fa-brands fa-zhihu" aria-hidden="true"></i><span>知乎</span></a>{% endif %}
           {% if site.xiaohongshu %}<a class="link-xiaohongshu" href="{{ site.xiaohongshu }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#FF2442"/><path fill="#FFFFFF" d="M6.2 7.2h11.6v2.1H6.2zm1.5 3.6h8.6v1.9H7.7zm2.2 3.4h4.2l1.2 3.1H8.7l1.2-3.1z"/></svg><span>小红书</span></a>{% endif %}
-        </div>
-
-        <div class="sidebar-interests" aria-label="Research interests">
-          <div class="sidebar-interests-title">Research Interests</div>
-          {% include research-interests.md %}
         </div>
       </div>
 

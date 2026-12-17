@@ -35,7 +35,9 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 12px;
-  margin-top: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
   font-size: 0.94rem;
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -237,7 +239,8 @@ nav.navbar .nav-cv {
     background: rgba(255, 255, 255, 0.18);
   }
 
-  .sidebar-interests {
+  .sidebar-interests,
+  .link-list {
     border-top-color: rgba(255, 255, 255, 0.14);
   }
 
