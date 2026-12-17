@@ -167,16 +167,16 @@ hr {
 
 .main-column ul.cv-list > li {
   position: relative;
-  padding: 0.2rem 0;
-  margin-bottom: 0.25rem;
+  padding: 0.16rem 0;
+  margin-bottom: 0.22rem;
 }
 
 .cv-entry-head {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: baseline;
-  gap: 2px 10px;
+  gap: 2px 6px;
 }
 
 .cv-entry-head strong {
@@ -187,19 +187,30 @@ hr {
 
 .cv-period {
   font-family: inherit;
-  font-size: 0.84rem;
-  font-weight: 700;
+  font-size: 0.88rem;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--qw-muted);
   white-space: nowrap;
 }
 
+.cv-entry-sub {
+  font-size: 0.9rem;
+  line-height: 1.44;
+  color: var(--qw-muted);
+  margin-top: 1px;
+}
+
 .cv-entry-org {
   font-style: normal;
-  font-weight: 600;
-  color: var(--qw-accent);
-  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--qw-text);
+  font-size: 0.9rem;
   margin-top: 1px;
+}
+
+.cv-entry-loc {
+  color: var(--qw-muted);
 }
 
 .cv-entry-meta {
@@ -212,10 +223,8 @@ hr {
 .cv-entry-desc {
   font-size: 0.9rem;
   color: var(--qw-text);
-  line-height: 1.48;
-  text-align: justify;
-  text-justify: inter-word;
-  margin-top: 2px;
+  line-height: 1.46;
+  margin-top: 1px;
 }
 
 @media (prefers-reduced-motion: reduce) {

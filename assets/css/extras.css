@@ -208,21 +208,23 @@
 .presentation-actions {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 8px 14px;
-  margin-top: 4px;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin-top: 0;
 }
 
 .presentation-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 2px 11px;
-  border: 1px solid var(--qw-accent, #164a86);
+  gap: 4px;
+  padding: 1px 9px;
+  border: 1px solid var(--qw-accent, #0047AB);
   border-radius: 999px;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 600;
+  line-height: 1.35;
   text-decoration: none;
-  color: var(--qw-accent, #164a86);
+  color: var(--qw-accent, #0047AB);
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
