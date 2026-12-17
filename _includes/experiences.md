@@ -18,7 +18,7 @@
 <h3>Teaching Experience</h3>
 <ul>
   <li>
-    <strong>Teaching Assistant · Automatic Control Theory</strong> (Fall 2025, Fall 2026) <br>
+    <strong>Teaching Assistant · Automatic Control Theory</strong> (Spring 2025) <br>
     Supported instruction covering transfer functions, time-domain analysis, root locus, frequency-domain methods, compensation, discrete control, nonlinear systems, and introductory modern control. <br>
     <span class="presentation-actions" aria-label="Course notes">
       <a class="presentation-link" href="{% include pdf-href.html url='/assets/teaching/automatic-control-theory/notes.pdf' %}" target="_blank" rel="noopener"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Note</a>

@@ -41,7 +41,7 @@ permalink: /
 
 <ul class="cv-list edu-list">
   <li>
-    <div class="cv-entry-head"><strong>M.Eng. in Control Science and Engineering</strong> <span class="cv-period">(Sept 2024 – Present)</span></div>
+    <div class="cv-entry-head"><strong>MSc in Control Science and Engineering</strong> <span class="cv-period">(Sept 2024 – Present)</span></div>
     <div class="cv-entry-sub"><span class="cv-entry-org">Nanjing University of Aeronautics and Astronautics</span> · <span class="cv-entry-loc">Nanjing, China</span></div>
   </li>
   <li>
@@ -58,7 +58,7 @@ permalink: /
     <div class="cv-entry-sub"><span class="cv-entry-org">Jiangsu Industrial Technology Research Institute</span> · <span class="cv-entry-loc">Taixing, China</span></div>
   </li>
   <li>
-    <div class="cv-entry-head"><strong>Teaching Assistant · Automatic Control Theory</strong> <span class="cv-period">(Fall 2025, Fall 2026)</span></div>
+    <div class="cv-entry-head"><strong>Teaching Assistant · Automatic Control Theory</strong> <span class="cv-period">(Spring 2025)</span></div>
     <div class="cv-entry-desc">Supported instruction in classical, discrete, nonlinear, and introductory modern control · <a class="presentation-link" href="{% include pdf-href.html url='/assets/teaching/automatic-control-theory/notes.pdf' %}" target="_blank" rel="noopener"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Note</a></div>
   </li>
   <li>

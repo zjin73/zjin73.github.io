@@ -2,7 +2,7 @@
 
 <ul>
   <li>
-    <strong>M.Eng. in Control Science and Engineering</strong> <br>
+    <strong>MSc in Control Science and Engineering</strong> <br>
     <em>Nanjing University of Aeronautics and Astronautics</em> (Sept 2024 – Present) <br>
     Nanjing, China <br>
     Supervisor: Dan Yu
