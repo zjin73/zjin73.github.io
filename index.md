@@ -17,7 +17,7 @@ permalink: /
       <a class="about-stage-title" href="{{ '/workspace/#online-courses' | relative_url }}">Online Courses</a>
       <a class="about-stage-more" href="{{ '/workspace/#online-courses' | relative_url }}" aria-label="Open Online Courses">&rarr;</a>
     </div>
-    <div class="about-stage-items"><a href="https://www.youtube.com/@zjin73" target="_blank" rel="noopener">Control Theory</a> · <a href="https://github.com/zjin73/Control-Theory-Slides" target="_blank" rel="noopener">Slides</a></div>
+    <div class="about-stage-items"><a href="https://www.youtube.com/@zjin73" target="_blank" rel="noopener">Video (YouTube)</a> · <a href="https://github.com/zjin73/Control-Theory-Slides" target="_blank" rel="noopener">Slides</a></div>
   </div>
   <div class="about-stage-card">
     <div class="about-stage-head">
