@@ -26,7 +26,7 @@ body {
 
 .info-text {
   margin-bottom: 8px;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   line-height: 1.48;
   overflow-wrap: anywhere;
 }
@@ -177,18 +177,18 @@ nav.navbar .nav-cv {
 
 @media (min-width: 768px) {
   .home-layout-row {
-    justify-content: flex-start !important;
+    justify-content: center !important;
   }
 
   .home-layout-row > #sidebar {
     flex: 0 0 auto;
-    width: 22%;
+    width: 19.8%;
     padding-right: 10px;
   }
 
   .home-layout-row > .home-main-col {
     flex: 0 0 auto;
-    width: 77%;
+    width: 61.6%;
     padding-left: 12px;
   }
 
@@ -200,11 +200,11 @@ nav.navbar .nav-cv {
 
 @media (min-width: 992px) {
   .home-layout-row > #sidebar {
-    width: 20%;
+    width: 18%;
   }
 
   .home-layout-row > .home-main-col {
-    width: 79%;
+    width: 63.2%;
   }
 }
 
