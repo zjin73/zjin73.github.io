@@ -9,17 +9,29 @@
   opacity: 0.5;
 }
 
+.email-line {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
 .copy-email-btn {
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 6px;
+  flex-wrap: nowrap;
+  gap: 5px;
   padding: 0;
   margin: 0;
   border: 0;
   background: transparent;
   color: var(--qw-accent, #0047AB);
   font: inherit;
+  white-space: nowrap;
+  overflow-wrap: normal;
   cursor: pointer;
 }
 

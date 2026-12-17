@@ -29,7 +29,7 @@
   {% if site.enable_motion %}
   <link rel="stylesheet" href="{{ '/assets/css/motion.css' | relative_url }}?v=7">
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}?v=33">
+  <link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}?v=34">
   {% if site.enable_motion %}
   <script>if ("IntersectionObserver" in window) document.documentElement.classList.add("motion");</script>
   {% endif %}
@@ -58,7 +58,7 @@
           {% endif %}
           {% if site.location %}{{ site.location }}<br>{% endif %}
           {% if site.email %}
-          <b>Email:</b> <button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button>
+          <span class="email-line"><b>Email:</b> <button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></span>
           {% endif %}
         </div>
 
@@ -133,7 +133,7 @@
             var label = btn.querySelector('.email-text');
             var icon = btn.querySelector('.copy-icon');
             btn.classList.add('copied');
-            if (label) label.textContent = 'Copied · ' + email;
+            if (label) label.textContent = 'Copied';
             if (icon) icon.className = 'fa-solid fa-check copy-icon';
             clearTimeout(timer);
             timer = setTimeout(function () {
