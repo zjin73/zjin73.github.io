@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <link rel="stylesheet" href="{{ '/assets/css/yzhao-common.css' | relative_url }}?v=13">
+  <link rel="stylesheet" href="{{ '/assets/css/yzhao-common.css' | relative_url }}?v=14">
   <link rel="stylesheet" href="{{ '/assets/css/yzhao-page.css' | relative_url }}?v=12">
   <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=8">
   {% if site.enable_motion %}
@@ -42,7 +42,7 @@
 
   <div class="container">
     {% if page.url == '/' %}
-    <div class="row">
+    <div class="row justify-content-center home-layout-row">
       <div id="sidebar" class="col-md-3 col-12 content-spacing" aria-label="Profile details">
         {% if site.avatar %}
         <img class="img-fluid headshot" src="{{ site.avatar | relative_url }}" alt="Portrait of {{ site.title }}" width="210" height="210" decoding="async" fetchpriority="high">
@@ -79,7 +79,7 @@
         </div>
       </div>
 
-      <div class="col-md-9 col-12 content-spacing main-column">
+      <div class="col-md-9 col-12 content-spacing main-column home-main-col">
         <div class="col">
           {{ content }}
         </div>

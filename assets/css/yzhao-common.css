@@ -175,6 +175,18 @@ nav.navbar .nav-cv {
   margin-left: 0;
 }
 
+@media (min-width: 768px) {
+  .home-layout-row > #sidebar {
+    flex: 0 0 auto;
+    width: 25%;
+  }
+
+  .home-layout-row > .home-main-col {
+    flex: 0 0 auto;
+    width: 60%;
+  }
+}
+
 @media (min-width: 1400px) {
   .container {
     max-width: clamp(1320px, 92vw, 1600px);
