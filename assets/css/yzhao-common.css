@@ -177,7 +177,7 @@ nav.navbar .nav-cv {
 
 @media (min-width: 768px) {
   .home-layout-row {
-    justify-content: center !important;
+    justify-content: flex-start !important;
   }
 
   .home-layout-row > #sidebar {
@@ -188,7 +188,9 @@ nav.navbar .nav-cv {
 
   .home-layout-row > .home-main-col {
     flex: 0 0 auto;
-    width: 61.6%;
+    width: 69.3%;
+    margin-left: auto;
+    margin-right: auto;
     padding-left: 12px;
   }
 
@@ -204,7 +206,7 @@ nav.navbar .nav-cv {
   }
 
   .home-layout-row > .home-main-col {
-    width: 63.2%;
+    width: 71.1%;
   }
 }
 

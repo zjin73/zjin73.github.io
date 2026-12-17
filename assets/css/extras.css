@@ -213,25 +213,33 @@
   margin-top: 0;
 }
 
+.main-column a.presentation-link,
 .presentation-link {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 1px 9px;
-  border: 1px solid var(--qw-accent, #0047AB);
-  border-radius: 999px;
-  font-size: 0.8rem;
+  padding: 1px 8px;
+  background-color: #ffffff;
+  border: 1px solid #111111;
+  border-radius: 2px;
+  font-size: 0.78rem;
   font-weight: 600;
   line-height: 1.35;
   text-decoration: none;
-  color: var(--qw-accent, #0047AB);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  color: #111111;
+  transition: box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
-.presentation-link:hover {
-  background: var(--qw-accent, #164a86);
-  border-color: var(--qw-accent, #164a86);
-  color: #ffffff;
+.main-column a.presentation-link:hover,
+.main-column a.presentation-link:focus-visible,
+.presentation-link:hover,
+.presentation-link:focus-visible {
+  background-color: #ffffff;
+  border-color: #111111;
+  color: #111111;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
 }
 
 .news-page-actions {
@@ -639,16 +647,25 @@
   }
 
   .eyebrow,
-  .post-pager-label,
-  .presentation-link {
+  .post-pager-label {
     color: #7ab8ff;
     border-color: rgba(122, 184, 255, 0.4);
   }
 
-  .presentation-link:hover {
-    background: #3eb7f0;
-    border-color: #3eb7f0;
-    color: #20212b;
+  .main-column a.presentation-link,
+  .presentation-link {
+    background-color: #ffffff;
+    border-color: #111111;
+    color: #111111;
+  }
+
+  .main-column a.presentation-link:hover,
+  .main-column a.presentation-link:focus-visible,
+  .presentation-link:hover,
+  .presentation-link:focus-visible {
+    background-color: #ffffff;
+    border-color: #111111;
+    color: #111111;
   }
 
   .blog-subscribe-note,
