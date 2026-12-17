@@ -1,15 +1,14 @@
-/* Page motion: scroll reveal, heading bar draw-in, active menu underline, smooth scroll.
+/* Page motion: scroll reveal and smooth interactions for Bootstrap layout.
    Classes are only applied when JavaScript runs (html.motion), so content stays visible without JS. */
 
 html.motion {
   scroll-behavior: smooth;
 }
 
-/* 1. Fade-in on scroll */
 html.motion .rv {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transform: translateY(14px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.motion .rv.in {
@@ -17,53 +16,17 @@ html.motion .rv.in {
   transform: none;
 }
 
-/* 2. Heading bar draws in */
-html.motion section h2 {
-  position: relative;
-  border-left-color: transparent !important;
+html.motion .news-nav-button,
+html.motion .presentation-link,
+html.motion .post-pager-card,
+html.motion .publications ol.bibliography li .links a.btn {
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
-html.motion section h2::before {
-  content: "";
-  position: absolute;
-  left: -5px;
-  top: 0;
-  width: 5px;
-  height: 0;
-  background: currentColor;
-  transition: height 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-html.motion section h2.in::before {
-  height: 100%;
-}
-
-/* 4. Active menu underline */
-html.motion .topnav a.normal {
-  position: relative;
-}
-
-html.motion .topnav a.normal::after {
-  content: "";
-  position: absolute;
-  left: 20%;
-  right: 20%;
-  bottom: 6px;
-  height: 2px;
-  background: #fff;
-  transform: scaleX(0);
-  transition: transform 0.3s ease;
-}
-
-html.motion .topnav a.normal.active::after,
-html.motion .topnav a.normal:hover::after {
-  transform: scaleX(1);
-}
-
-@media (prefers-color-scheme: dark) {
-  html.motion .topnav a.normal::after {
-    background: #3eb7f0;
-  }
+html.motion .news-nav-button:hover,
+html.motion .presentation-link:hover,
+html.motion .publications ol.bibliography li .links a.btn:hover {
+  transform: translateY(-1px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -77,12 +40,16 @@ html.motion .topnav a.normal:hover::after {
     transition: none;
   }
 
-  html.motion section h2::before {
-    height: 100%;
+  html.motion .news-nav-button,
+  html.motion .presentation-link,
+  html.motion .post-pager-card,
+  html.motion .publications ol.bibliography li .links a.btn {
     transition: none;
   }
 
-  html.motion .topnav a.normal::after {
-    transition: none;
+  html.motion .news-nav-button:hover,
+  html.motion .presentation-link:hover,
+  html.motion .publications ol.bibliography li .links a.btn:hover {
+    transform: none;
   }
 }

@@ -26,9 +26,18 @@
   <link rel="stylesheet" href="{{ '/assets/css/yzhao-common.css' | relative_url }}?v=13">
   <link rel="stylesheet" href="{{ '/assets/css/yzhao-page.css' | relative_url }}?v=11">
   <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=8">
-  <link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}?v=26">
+  {% if site.enable_motion %}
+  <link rel="stylesheet" href="{{ '/assets/css/motion.css' | relative_url }}?v=7">
+  {% endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/extras.css' | relative_url }}?v=27">
+  {% if site.enable_motion %}
+  <script>if ("IntersectionObserver" in window) document.documentElement.classList.add("motion");</script>
+  {% endif %}
 </head>
 <body>
+  {% if site.enable_topology_bg %}
+  <canvas id="topology-background" aria-hidden="true"></canvas>
+  {% endif %}
   {% include navigation.html %}
 
   <div class="container">
@@ -95,7 +104,24 @@
     </div>
   </div>
 
+  {% if site.enable_topology_bg %}
+  <script src="{{ '/assets/js/topology.js' | relative_url }}?v=6" defer></script>
+  {% endif %}
   {% if page.teaching_search %}<script src="{{ '/assets/js/teaching.js' | relative_url }}" defer></script>{% endif %}
+  {% if site.enable_motion %}
+  <script>
+    (function () {
+      if (!document.documentElement.classList.contains("motion")) return;
+      var items = document.querySelectorAll(".main-column h2[id], .main-column h3, .main-column .home-intro > p, .main-column ul > li, .main-column .publications li, .main-column .blog-card, .main-column .teaching-intro");
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(function (el) { el.classList.add("rv"); io.observe(el); });
+    })();
+  </script>
+  {% endif %}
   <script>
     (function () {
       document.querySelectorAll('.copy-email-btn').forEach(function (btn) {

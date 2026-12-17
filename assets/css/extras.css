@@ -1,4 +1,14 @@
-/* Extensions for zjin73 subpages, copy-email, and news alignment inside yzhao062 Bootstrap framework */
+/* Extensions for zjin73 subpages, topology background, copy-email, and news alignment inside yzhao062 Bootstrap framework */
+#topology-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
 .copy-email-btn {
   display: inline-flex;
   align-items: center;
