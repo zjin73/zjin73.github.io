@@ -101,18 +101,18 @@ hr {
   margin: 20px 0 10px;
 }
 
-/* Hollow-circle vertical lists for general academic lists & Education/Internship */
-.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.teach-exp-list) {
+/* Hollow-circle vertical lists for general academic lists & CV sections */
+.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) {
   list-style: none;
   padding-left: 1.3em;
 }
 
-.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.teach-exp-list) > li {
+.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li {
   position: relative;
   margin-bottom: 0.7rem;
 }
 
-.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.teach-exp-list) > li::before {
+.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li::before {
   content: "";
   position: absolute;
   left: -1.05em;
@@ -163,19 +163,6 @@ hr {
   margin-top: 2px;
 }
 
-ul.teach-exp-list {
-  list-style: none;
-  padding-left: 0;
-}
-
-ul.teach-exp-list > li {
-  padding: 10px 14px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 6px;
-  background: rgba(6, 7, 113, 0.02);
-  margin-bottom: 10px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   a {
     transition: none;
@@ -199,7 +186,7 @@ ul.teach-exp-list > li {
     border-bottom-color: rgba(62, 183, 240, 0.35);
   }
 
-  .main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.teach-exp-list) > li::before {
+  .main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li::before {
     border-color: rgba(62, 183, 240, 0.68);
   }
 
@@ -218,11 +205,6 @@ ul.teach-exp-list > li {
   .cv-entry-meta,
   .cv-entry-desc {
     color: #c6ccd6;
-  }
-
-  ul.teach-exp-list > li {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(62, 183, 240, 0.04);
   }
 
   #sidebar .info-text a,
