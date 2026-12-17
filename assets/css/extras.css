@@ -18,7 +18,7 @@
   margin: 0;
   border: 0;
   background: transparent;
-  color: #2B5597;
+  color: var(--qw-link, #12699e);
   font: inherit;
   cursor: pointer;
 }
@@ -30,7 +30,7 @@
 
 .copy-email-btn:hover,
 .copy-email-btn.copied {
-  color: #060771;
+  color: var(--qw-accent, #0047AB);
 }
 
 .news-list-minimal,

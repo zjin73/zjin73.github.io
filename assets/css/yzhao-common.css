@@ -8,12 +8,12 @@ body {
 .heading {
   word-wrap: break-word;
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 700;
   line-height: 1.22;
   margin-top: 0;
-  margin-bottom: 12px;
-  color: #060771;
+  margin-bottom: 10px;
+  color: #0047AB;
 }
 
 .chinese-name {
@@ -68,7 +68,7 @@ body {
 .sidebar-interests-title {
   font-size: 0.92rem;
   font-weight: 700;
-  color: #060771;
+  color: #0047AB;
   margin-bottom: 6px;
 }
 
@@ -88,32 +88,43 @@ body {
 
 .headshot {
   max-width: 100%;
-  width: 210px;
+  width: 175px;
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 50%;
+  padding: 5px;
+  background: #ffffff;
+  border: 1px solid #d7dee6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   display: block;
   margin-bottom: 12px;
 }
 
 a {
-  color: #2B5597;
+  color: #12699e;
 }
 
-/* Zhao-inspired top navigation: compact white bar, hairline divider, and text-only switching. */
+/* Sticky academic masthead bar with crisp contrast divider */
+#navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
 nav.navbar {
-  min-height: 56px;
+  min-height: 54px;
   padding: 0.2rem 0;
-  background-color: transparent !important;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #d7dee6;
 }
 
 nav.navbar .navbar-brand {
   font-family: 'Poppins', 'Roboto', sans-serif;
   font-size: 1.15rem;
   font-weight: 700;
-  color: #060771 !important;
+  color: #0047AB !important;
   margin-right: 1.25rem;
 }
 
@@ -142,8 +153,8 @@ nav.navbar .nav-link {
 
 nav.navbar .nav-link:hover,
 nav.navbar .nav-link.active {
-  color: #060771 !important;
-  font-weight: 500;
+  color: #0047AB !important;
+  font-weight: 600;
 }
 
 @media (min-width: 992px) {
@@ -153,8 +164,8 @@ nav.navbar .nav-link.active {
     left: 0.62rem;
     right: 0.62rem;
     bottom: 0.38rem;
-    height: 1px;
-    background: #060771;
+    height: 2px;
+    background: #0047AB;
     transform: scaleX(0);
     transition: transform 0.2s ease;
   }
@@ -176,20 +187,34 @@ nav.navbar .nav-cv {
 }
 
 @media (min-width: 768px) {
+  .home-layout-row {
+    justify-content: space-between !important;
+  }
+
   .home-layout-row > #sidebar {
     flex: 0 0 auto;
-    width: 22.5%;
+    width: 22%;
   }
 
   .home-layout-row > .home-main-col {
     flex: 0 0 auto;
-    width: 62.5%;
+    width: 75%;
+  }
+}
+
+@media (min-width: 992px) {
+  .home-layout-row > #sidebar {
+    width: 20%;
+  }
+
+  .home-layout-row > .home-main-col {
+    width: 76%;
   }
 }
 
 @media (min-width: 1400px) {
   .container {
-    max-width: clamp(1320px, 92vw, 1600px);
+    max-width: 1280px;
   }
 }
 
@@ -257,7 +282,14 @@ nav.navbar .nav-cv {
   }
 
   nav.navbar {
+    background-color: rgba(32, 33, 43, 0.94) !important;
     border-bottom-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .headshot {
+    background: #292b36;
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
   }
 
   nav.navbar .nav-link {
