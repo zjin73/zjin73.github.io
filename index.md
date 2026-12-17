@@ -38,8 +38,6 @@ permalink: /
   </div>
 </div>
 
-{% include news.html %}
-
 {% include publications.md %}
 
 {% include presentations.md %}
