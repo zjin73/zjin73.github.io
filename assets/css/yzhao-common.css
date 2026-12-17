@@ -73,19 +73,13 @@ body {
 }
 
 .sidebar-interests .about-interests {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px 10px;
+  display: block;
   margin: 0;
   font-size: 0.9rem;
-  line-height: 1.5;
+  line-height: 1.55;
   color: #444444;
-}
-
-.sidebar-interests .interest-term:not(:last-child)::after {
-  content: " ·";
-  margin-left: 6px;
-  color: rgba(0, 0, 0, 0.3);
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .content-spacing {
