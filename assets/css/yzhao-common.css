@@ -178,9 +178,15 @@ nav.navbar .nav-cv {
 @media (min-width: 768px) {
   .home-layout-row {
     justify-content: flex-start !important;
+    align-items: flex-start;
   }
 
   .home-layout-row > #sidebar {
+    position: sticky;
+    top: 22px;
+    align-self: flex-start;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
     flex: 0 0 auto;
     width: 19.8%;
     padding-right: 8px;

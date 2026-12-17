@@ -37,6 +37,9 @@ permalink: /
   </div>
 </div>
 
+<p class="about-sharing-note">I am passionate about sharing knowledge and writing technical notes—feel free to click the links above or visit <a href="{{ '/workspace/' | relative_url }}">Open Source</a> for more courses, code, and materials.</p>
+<p class="about-closing-cta">I’m open to research discussions and collaboration—please feel free to get in touch!</p>
+
 {% include publications.md %}
 
 {% include presentations.md %}

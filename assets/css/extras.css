@@ -193,6 +193,20 @@
   transform: translateX(1px);
 }
 
+.about-sharing-note {
+  margin: 10px 0 6px;
+  font-size: 15px;
+  line-height: 1.54;
+  color: var(--qw-text, #2f353b);
+}
+
+.about-closing-cta {
+  margin: 0 0 4px;
+  font-size: 15px;
+  line-height: 1.54;
+  color: var(--qw-text, #2f353b);
+}
+
 .about-interests {
   display: flex;
   flex-wrap: wrap;
