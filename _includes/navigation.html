@@ -10,7 +10,6 @@
           <li class="nav-item"><a class="nav-link{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">Homepage</a></li>
           <li class="nav-item d-none d-lg-flex align-items-center" aria-hidden="true"><span class="nav-sep"></span></li>
           <li class="nav-item"><a class="nav-link{% if page.url contains '/publications' %} active{% endif %}" href="{{ '/publications/' | relative_url }}">Publication</a></li>
-          <li class="nav-item"><a class="nav-link{% if page.url contains '/experience' %} active{% endif %}" href="{{ '/experience/' | relative_url }}">Experience</a></li>
           <li class="nav-item"><a class="nav-link{% if page.url contains '/workspace' %} active{% endif %}" href="{{ '/workspace/' | relative_url }}">Workspace</a></li>
           <li class="nav-item"><a class="nav-link{% if page.url contains '/blog' %} active{% endif %}" href="{{ '/blog/' | relative_url }}">Blog</a></li>
           {% if site.cv_link %}

@@ -1,8 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+
 body {
-  color: #222222;
+  color: #111111;
   position: relative;
   font-size: 16.5px;
   line-height: 1.62;
+}
+
+/* Minimal-light original serif voice in the main content column while keeping layout structure unchanged */
+.main-column,
+#myFooter {
+  font-family: 'Crimson Pro', Georgia, "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", serif;
+  font-size: 18.5px;
+  line-height: 1.58;
+  color: #000000;
 }
 
 a {
@@ -52,8 +63,8 @@ hr {
 }
 
 .home-intro p {
-  font-size: 1.03rem;
-  line-height: 1.72;
+  font-size: 18.8px;
+  line-height: 1.62;
   margin-bottom: 12px;
 }
 
@@ -61,41 +72,33 @@ hr {
   margin-bottom: 0;
 }
 
-/* Section headings: consistent Poppins hierarchy with single accent underline */
+/* Section headings: minimal-light Crimson Pro hierarchy with subtle accent underline */
 .main-column h2[id] {
   color: #060771;
-  font-family: 'Poppins', 'Roboto', sans-serif;
-  font-size: 1.48rem;
+  font-family: inherit;
+  font-size: 1.68rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   border-bottom: 1px solid rgba(6, 7, 113, 0.24);
-  padding-bottom: 8px;
-  margin: 38px 0 16px 0;
+  padding-bottom: 6px;
+  margin: 34px 0 16px 0;
   scroll-margin-top: 24px;
 }
 
 .main-column .home-intro + h2[id] {
-  margin-top: 34px;
+  margin-top: 30px;
 }
 
 .main-column > .col > h2[id]:first-of-type {
   margin-top: 0;
 }
 
-.home-exp-grid {
-  margin-top: 12px;
-}
-
-.home-exp-grid h2[id] {
-  margin-top: 16px;
-}
-
 .main-column h3 {
-  font-family: 'Roboto', sans-serif;
-  font-size: 1.06rem;
-  font-weight: 700;
-  color: #1f2328;
-  margin: 22px 0 8px;
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #060771;
+  margin: 20px 0 10px;
 }
 
 /* Hollow-circle vertical lists for general academic lists & Education/Internship */
@@ -184,14 +187,16 @@ ul.teach-exp-list > li {
     color: #e2e4e8;
   }
 
-  .home-page-heading,
-  .main-column h2[id] {
-    color: #3eb7f0;
-    border-bottom-color: rgba(62, 183, 240, 0.35);
+  .main-column,
+  #myFooter {
+    color: #dadbdf;
   }
 
+  .home-page-heading,
+  .main-column h2[id],
   .main-column h3 {
-    color: #ffffff;
+    color: #3eb7f0;
+    border-bottom-color: rgba(62, 183, 240, 0.35);
   }
 
   .main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.teach-exp-list) > li::before {
