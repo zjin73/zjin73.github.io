@@ -90,8 +90,104 @@
 .anchor-alias {
   display: block;
   position: relative;
-  top: -28px;
+  top: -76px;
   visibility: hidden;
+}
+
+/* Spotlight 2-card grid under About Me inspired by persdre stage cards */
+.about-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin: 18px 0 8px;
+}
+
+@media (max-width: 680px) {
+  .about-stage-grid {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+}
+
+.about-stage-card {
+  position: relative;
+  border: 1px solid var(--qw-line, #d6dce3);
+  border-top: 3px solid var(--qw-accent, #0047AB);
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 0.85rem 1.05rem 0.72rem;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.about-stage-card:hover {
+  box-shadow: 0 6px 18px rgba(0, 71, 171, 0.08);
+  transform: translateY(-2px);
+}
+
+.about-stage-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.04rem;
+  color: var(--qw-ink, #0a0a0a);
+}
+
+.about-stage-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.48em;
+  height: 1.48em;
+  border-radius: 50%;
+  background: var(--qw-accent, #0047AB);
+  color: #ffffff;
+  font-size: 0.82em;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.about-stage-lede {
+  font-size: 0.9rem;
+  color: var(--qw-muted, #5c6570);
+  margin: 0.4rem 0 0.65rem;
+  line-height: 1.48;
+}
+
+.about-stage-items {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--qw-text, #2f353b);
+}
+
+.about-stage-item + .about-stage-item {
+  margin-top: 0.55rem;
+}
+
+.about-stage-item a {
+  font-weight: 600;
+  color: var(--qw-link, #12699e);
+}
+
+.about-stage-tag {
+  color: var(--qw-muted, #5c6570);
+  font-size: 0.86em;
+  margin-left: 0.2rem;
+}
+
+.about-stage-more {
+  margin-top: auto;
+  align-self: flex-end;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--qw-accent, #0047AB) !important;
+  text-decoration: none;
+}
+
+.about-stage-more:hover {
+  text-decoration: underline;
 }
 
 .about-interests {
@@ -504,6 +600,20 @@
 }
 
 @media (prefers-color-scheme: dark) {
+  .about-stage-card {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: var(--qw-line);
+    border-top-color: var(--qw-accent);
+  }
+
+  .about-stage-card:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  }
+
+  .about-stage-num {
+    color: #0e1726;
+  }
+
   .news-list-minimal,
   .news-list-full {
     background: transparent;

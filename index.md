@@ -10,6 +10,39 @@ permalink: /
 {{ about_content | markdownify }}
 </div>
 
+<div class="about-stage-grid" aria-label="Featured areas">
+  <div class="about-stage-card">
+    <div class="about-stage-head"><span class="about-stage-num">1</span>Online Courses</div>
+    <p class="about-stage-lede">Self-recorded control theory lectures, structured slides, and handwritten study notes.</p>
+    <div class="about-stage-items">
+      <div class="about-stage-item">
+        <a href="https://www.youtube.com/@zjin73" target="_blank" rel="noopener">Automatic Control Theory</a> <span class="about-stage-tag">YouTube · Bilibili</span><br>
+        Course videos, worked examples, and reference materials.
+      </div>
+      <div class="about-stage-item">
+        <a href="https://github.com/zjin73/Control-Theory-Slides" target="_blank" rel="noopener">Control Theory Slides</a> <span class="about-stage-tag">Courseware</span><br>
+        Structured lecture slides accompanying the video lectures.
+      </div>
+    </div>
+    <a class="about-stage-more" href="{{ '/workspace/#online-courses' | relative_url }}">Online Courses &rarr;</a>
+  </div>
+  <div class="about-stage-card">
+    <div class="about-stage-head"><span class="about-stage-num">2</span>AI Agents &amp; Control</div>
+    <p class="about-stage-lede">Integrating AI agents with dynamical systems, robotics, and automation workflows.</p>
+    <div class="about-stage-items">
+      <div class="about-stage-item">
+        <a href="https://github.com/zjin73/Agent-Control-and-Grid" target="_blank" rel="noopener">Control Theory Agent</a> <span class="about-stage-tag">GitHub</span><br>
+        Integrating AI agents with control theory and industrial automation.
+      </div>
+      <div class="about-stage-item">
+        <a href="https://github.com/zjin73/Motion-Planning" target="_blank" rel="noopener">Motion Planning</a> <span class="about-stage-tag">Robotics</span><br>
+        Multi-Panda generative trajectory planning core code and showcases.
+      </div>
+    </div>
+    <a class="about-stage-more" href="{{ '/workspace/#ai-agents-control' | relative_url }}">AI Agents &amp; Control &rarr;</a>
+  </div>
+</div>
+
 {% include news.html %}
 
 {% include publications.md %}

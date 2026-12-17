@@ -1,3 +1,4 @@
+<span id="ai-agents-control" class="anchor-alias" aria-hidden="true"></span>
 ### AI Agents & Control
 - **[Control Theory Agent](https://github.com/zjin73/Agent-Control-and-Grid)** <img src="https://img.shields.io/github/stars/zjin73/Agent-Control-and-Grid?style=social" alt="GitHub stars" loading="lazy" decoding="async" style="vertical-align: middle;"> <br> Experimental work integrating AI agents with control theory and industrial automation workflows.
 
