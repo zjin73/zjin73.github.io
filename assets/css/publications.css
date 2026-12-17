@@ -18,7 +18,7 @@
   --global-code-bg-color: rgba(0, 71, 171, 0.06);
   --global-text-color: #2f353b;
   --global-text-color-light: #5c6570;
-  --global-theme-color: #00369f;
+  --global-theme-color: #0047AB;
   --global-hover-color: #ffb81c;
   --global-footer-bg-color: #1c1c1c;
   --global-footer-text-color: #e8e8e8;
@@ -52,7 +52,7 @@
 }
 
 .publications {
-  margin-top: 0.6rem;
+  margin-top: 0.35rem;
 }
 
 .publications h1 {
@@ -71,13 +71,13 @@
   list-style: none;
   padding: 0;
   margin-top: 0;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.35rem;
 }
 
 .publications ol.bibliography li {
-  min-height: 96px;
-  padding: 10px 0 12px;
-  border-bottom: 1px solid #efefef;
+  min-height: auto;
+  padding: 6px 0 8px;
+  border-bottom: 0;
   margin-bottom: 2px;
 }
 
@@ -207,8 +207,8 @@
 }
 
 .publications ol.bibliography li .links .notes {
-  color: #8b1e24;
-  font-size: 0.92rem;
+  color: var(--qw-accent, #0047AB);
+  font-size: 0.9rem;
 }
 
 .publications ol.bibliography li .teaser {

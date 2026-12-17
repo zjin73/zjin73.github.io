@@ -49,7 +49,7 @@ body {
   white-space: nowrap;
 }
 
-.link-list .link-cv i { color: #060771; font-size: 1.05em; }
+.link-list .link-cv i { color: #0047AB; font-size: 1.05em; }
 .link-list .link-github i { color: #1f2328; }
 .link-list .link-linkedin i { color: #0a66c2; }
 .link-list .link-x i { color: #111111; }
@@ -98,7 +98,7 @@ body {
 }
 
 a {
-  color: #12699e;
+  color: #0047AB;
 }
 
 /* Clean non-sticky top navigation bar */
@@ -208,8 +208,8 @@ nav.navbar .nav-cv {
 }
 
 #myFooter footer {
-  margin-top: 36px;
-  padding: 20px 0 32px;
+  margin-top: 24px;
+  padding: 14px 0 22px;
   border-top: 1px solid rgba(0, 0, 0, 0.12);
 }
 

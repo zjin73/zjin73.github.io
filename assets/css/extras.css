@@ -18,7 +18,7 @@
   margin: 0;
   border: 0;
   background: transparent;
-  color: var(--qw-link, #12699e);
+  color: var(--qw-accent, #0047AB);
   font: inherit;
   cursor: pointer;
 }
@@ -36,33 +36,17 @@
 .news-list-minimal,
 .news-list-full {
   list-style: none;
-  padding: 0.2rem 0.35rem;
-  margin: 0 0 8px;
-  border: 1px solid var(--qw-line, #d6dce3);
-  border-radius: 6px;
-  background: #ffffff;
+  padding: 0;
+  margin: 0 0 4px;
 }
 
 .news-list-minimal > li,
 .news-list-full > li {
   position: relative;
-  padding: 0.32rem 0.45rem;
+  padding: 0.16rem 0;
   margin-bottom: 0;
-  border-bottom: 1px solid var(--qw-line-soft, #eaeef2);
-  border-radius: 4px;
-  font-size: 0.94rem;
-  line-height: 1.46;
-  transition: background-color 0.15s ease;
-}
-
-.news-list-minimal > li:last-child,
-.news-list-full > li:last-child {
-  border-bottom: 0;
-}
-
-.news-list-minimal > li:hover,
-.news-list-full > li:hover {
-  background: var(--qw-panel, #f7f9fb);
+  font-size: 0.93rem;
+  line-height: 1.44;
 }
 
 .news-list-minimal > li > strong:first-child,
@@ -77,14 +61,14 @@
 @media (min-width: 768px) {
   .news-list-minimal > li,
   .news-list-full > li {
-    padding-left: calc(7.1em + 0.45rem);
+    padding-left: 7.1em;
   }
 
   .news-list-minimal > li > strong:first-child,
   .news-list-full > li > strong:first-child {
     position: absolute;
-    left: 0.45rem;
-    top: 0.38rem;
+    left: 0;
+    top: 0.18rem;
   }
 }
 
@@ -99,14 +83,14 @@
 .about-stage-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin: 12px 0 4px;
+  gap: 0.7rem;
+  margin: 10px 0 2px;
 }
 
 @media (max-width: 680px) {
   .about-stage-grid {
     grid-template-columns: 1fr;
-    gap: 0.65rem;
+    gap: 0.6rem;
   }
 }
 
@@ -116,7 +100,7 @@
   border-top: 2px solid var(--qw-accent, #0047AB);
   border-radius: 6px;
   background: #ffffff;
-  padding: 0.52rem 0.78rem 0.48rem;
+  padding: 0.46rem 0.72rem 0.4rem;
   display: flex;
   flex-direction: column;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
@@ -170,7 +154,7 @@
 
 .about-stage-item a {
   font-weight: 600;
-  color: var(--qw-link, #12699e);
+  color: var(--qw-accent, #0047AB);
 }
 
 .about-stage-tag {
@@ -533,8 +517,8 @@
 }
 
 .post-pager-card:hover {
-  border-color: #060771;
-  color: #060771;
+  border-color: var(--qw-accent, #0047AB);
+  color: var(--qw-accent, #0047AB);
 }
 
 .post-pager-label {

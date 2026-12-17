@@ -6,8 +6,7 @@
   --qw-line-soft: #eaeef2;
   --qw-panel: #f7f9fb;
   --qw-accent: #0047AB;
-  --qw-subaccent: #8b1e24;
-  --qw-link: #12699e;
+  --qw-link: #0047AB;
   --qw-accent-soft: #eaf1fb;
   --qw-honor: #a36a12;
 }
@@ -19,7 +18,7 @@ body {
   line-height: 1.5;
 }
 
-/* Main content column in PingFang SC with boyuning-inspired compact 15px scale */
+/* Main content column in PingFang SC with compact 15px academic style */
 .main-column,
 #myFooter {
   font-family: "PingFang SC", "Hiragino Sans GB", "Trebuchet MS", -apple-system, BlinkMacSystemFont, "Roboto", "Noto Sans SC", "Microsoft YaHei", sans-serif;
@@ -29,10 +28,10 @@ body {
 }
 
 .main-column a {
-  color: var(--qw-link);
+  color: var(--qw-accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
-  text-decoration-color: rgba(18, 105, 158, 0.38);
+  text-decoration-color: rgba(0, 71, 171, 0.35);
 }
 
 .main-column a:hover {
@@ -47,7 +46,7 @@ body {
 a {
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
-  text-decoration-color: rgba(43, 85, 151, 0.35);
+  text-decoration-color: rgba(0, 71, 171, 0.35);
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
@@ -58,7 +57,7 @@ a:hover {
 #sidebar .info-text a,
 #sidebar .link-list a {
   text-decoration: none;
-  border-bottom: 1px solid rgba(43, 85, 151, 0.35);
+  border-bottom: 1px solid rgba(0, 71, 171, 0.32);
 }
 
 #sidebar .info-text a:hover,
@@ -105,7 +104,7 @@ hr {
   margin-bottom: 0;
 }
 
-/* Section headings: compact boyuning Cobalt Blue headings (1.35rem / ~20.5px) */
+/* Section headings: unified blue headings with a single clean bottom divider */
 .main-column h2[id] {
   position: relative;
   color: var(--qw-accent);
@@ -114,13 +113,13 @@ hr {
   font-weight: 700;
   letter-spacing: 0;
   border-bottom: 1px solid var(--qw-line);
-  padding-bottom: 0.35em;
-  margin: 22px 0 10px 0;
+  padding-bottom: 0.25em;
+  margin: 18px 0 8px 0;
   scroll-margin-top: 20px;
 }
 
 .main-column .home-intro + h2[id] {
-  margin-top: 20px;
+  margin-top: 16px;
 }
 
 .main-column > .col > h2[id]:first-of-type {
@@ -132,20 +131,20 @@ hr {
   font-size: 1.02rem;
   font-weight: 700;
   letter-spacing: 0.01em;
-  color: var(--qw-subaccent);
-  margin: 14px 0 6px;
+  color: var(--qw-accent);
+  margin: 10px 0 4px;
 }
 
 /* Hollow-circle vertical lists for general academic lists & CV sections */
 .main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) {
   list-style: none;
   padding-left: 1.25em;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.45rem;
 }
 
 .main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.cv-list) > li {
   position: relative;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.28rem;
 }
 
 .main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.cv-list) > li::before {
@@ -159,25 +158,17 @@ hr {
   border-radius: 50%;
 }
 
-/* Structured homepage CV modules with compact academic density */
+/* Compact borderless CV modules avoiding redundant stacked lines */
 .main-column ul.cv-list {
   list-style: none;
   padding-left: 0;
-  margin: 0 0 10px;
-  border-top: 1px solid var(--qw-line);
+  margin: 0 0 6px;
 }
 
 .main-column ul.cv-list > li {
   position: relative;
-  padding: 0.42rem 0.4rem;
-  margin-bottom: 0;
-  border-bottom: 1px solid var(--qw-line);
-  border-radius: 4px;
-  transition: background-color 0.15s ease;
-}
-
-.main-column ul.cv-list > li:hover {
-  background: var(--qw-panel);
+  padding: 0.2rem 0;
+  margin-bottom: 0.25rem;
 }
 
 .cv-entry-head {
@@ -243,8 +234,7 @@ hr {
     --qw-line-soft: rgba(122, 184, 255, 0.12);
     --qw-panel: rgba(255, 255, 255, 0.04);
     --qw-accent: #4aa8ff;
-    --qw-subaccent: #f08a8a;
-    --qw-link: #6cc5e0;
+    --qw-link: #4aa8ff;
     --qw-accent-soft: rgba(62, 183, 240, 0.14);
   }
 
