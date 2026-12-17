@@ -12,6 +12,10 @@ permalink: /
 
 {% include news.html %}
 
+{% include publications.md %}
+
+{% include presentations.md %}
+
 <h2 id="education">Education</h2>
 
 <ul class="cv-list edu-list">
