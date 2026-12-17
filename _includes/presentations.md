@@ -1,4 +1,4 @@
-<h2 id="presentations">Presentations</h2>
+<h2 id="presentations">Presentations &amp; Talks</h2>
 
 <ul>
   <li>
