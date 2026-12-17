@@ -135,40 +135,40 @@ hr {
   margin: 10px 0 4px;
 }
 
-/* Hollow-circle vertical lists for general academic lists & CV sections */
+/* Compact dot vertical lists for Presentations, Education, and Experience */
 .main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) {
   list-style: none;
-  padding-left: 1.25em;
+  padding-left: 1.2em;
   margin-bottom: 0.45rem;
 }
 
-.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.cv-list) > li {
+.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li {
   position: relative;
   margin-bottom: 0.28rem;
 }
 
-.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.cv-list) > li::before {
+.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li::before {
   content: "";
   position: absolute;
-  left: -1.02em;
-  top: 0.56em;
-  width: 0.4em;
-  height: 0.4em;
-  border: 1.5px solid var(--qw-accent);
+  left: -0.92em;
+  top: 0.6em;
+  width: 0.34em;
+  height: 0.34em;
+  background: var(--qw-accent);
   border-radius: 50%;
 }
 
 /* Compact borderless CV modules avoiding redundant stacked lines */
 .main-column ul.cv-list {
   list-style: none;
-  padding-left: 0;
-  margin: 0 0 6px;
+  padding-left: 1.2em;
+  margin: 0 0 0.45rem;
 }
 
 .main-column ul.cv-list > li {
   position: relative;
-  padding: 0.16rem 0;
-  margin-bottom: 0.22rem;
+  padding: 0;
+  margin-bottom: 0.28rem;
 }
 
 .cv-entry-head {
