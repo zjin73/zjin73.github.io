@@ -177,17 +177,24 @@ nav.navbar .nav-cv {
 
 @media (min-width: 768px) {
   .home-layout-row {
-    justify-content: space-between !important;
+    justify-content: flex-start !important;
   }
 
   .home-layout-row > #sidebar {
     flex: 0 0 auto;
     width: 22%;
+    padding-right: 10px;
   }
 
   .home-layout-row > .home-main-col {
     flex: 0 0 auto;
-    width: 75%;
+    width: 77%;
+    padding-left: 12px;
+  }
+
+  .home-layout-row > .home-main-col > .col {
+    padding-left: 0;
+    padding-right: 0;
   }
 }
 
@@ -197,7 +204,7 @@ nav.navbar .nav-cv {
   }
 
   .home-layout-row > .home-main-col {
-    width: 76%;
+    width: 79%;
   }
 }
 
