@@ -48,8 +48,6 @@ hr {
 }
 
 .home-intro {
-  border-left: 2px solid rgba(6, 7, 113, 0.22);
-  padding-left: 16px;
   margin-bottom: 6px;
 }
 
@@ -100,18 +98,18 @@ hr {
   margin: 22px 0 8px;
 }
 
-/* Hollow-circle vertical lists for general academic lists & Education */
-.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.intern-list):not(.teach-exp-list) {
+/* Hollow-circle vertical lists for general academic lists & Education/Internship */
+.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.teach-exp-list) {
   list-style: none;
   padding-left: 1.3em;
 }
 
-.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.intern-list):not(.teach-exp-list) > li {
+.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.teach-exp-list) > li {
   position: relative;
   margin-bottom: 0.7rem;
 }
 
-.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.intern-list):not(.teach-exp-list) > li::before {
+.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.teach-exp-list) > li::before {
   content: "";
   position: absolute;
   left: -1.05em;
@@ -162,17 +160,6 @@ hr {
   margin-top: 2px;
 }
 
-ul.intern-list {
-  list-style: none;
-  padding-left: 0;
-}
-
-ul.intern-list > li {
-  border-left: 2px solid rgba(43, 85, 151, 0.28);
-  padding: 2px 0 2px 14px;
-  margin-bottom: 12px;
-}
-
 ul.teach-exp-list {
   list-style: none;
   padding-left: 0;
@@ -207,11 +194,7 @@ ul.teach-exp-list > li {
     color: #ffffff;
   }
 
-  .home-intro {
-    border-left-color: rgba(62, 183, 240, 0.35);
-  }
-
-  .main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.intern-list):not(.teach-exp-list) > li::before {
+  .main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full):not(.teach-exp-list) > li::before {
     border-color: rgba(62, 183, 240, 0.68);
   }
 
@@ -230,10 +213,6 @@ ul.teach-exp-list > li {
   .cv-entry-meta,
   .cv-entry-desc {
     color: #c6ccd6;
-  }
-
-  ul.intern-list > li {
-    border-left-color: rgba(62, 183, 240, 0.35);
   }
 
   ul.teach-exp-list > li {
