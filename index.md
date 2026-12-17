@@ -12,29 +12,28 @@ permalink: /
 
 <div class="about-stage-grid" aria-label="Featured areas">
   <div class="about-stage-card">
-    <div class="about-stage-head"><span class="about-stage-num">1</span>Online Courses</div>
-    <p class="about-stage-lede">Control theory video lectures, slides, and notes.</p>
-    <div class="about-stage-items">
-      <div class="about-stage-item"><a href="https://www.youtube.com/@zjin73" target="_blank" rel="noopener">Automatic Control Theory</a> <span class="about-stage-tag">YouTube</span></div>
-      <div class="about-stage-item"><a href="https://github.com/zjin73/Control-Theory-Slides" target="_blank" rel="noopener">Control Theory Slides</a> <span class="about-stage-tag">Courseware</span></div>
+    <div class="about-stage-head">
+      <span class="about-stage-num">1</span>
+      <a class="about-stage-title" href="{{ '/workspace/#online-courses' | relative_url }}">Online Courses</a>
+      <a class="about-stage-more" href="{{ '/workspace/#online-courses' | relative_url }}" aria-label="Open Online Courses">&rarr;</a>
     </div>
-    <a class="about-stage-more" href="{{ '/workspace/#online-courses' | relative_url }}">Online Courses &rarr;</a>
+    <div class="about-stage-items"><a href="https://www.youtube.com/@zjin73" target="_blank" rel="noopener">Control Theory</a> · <a href="https://github.com/zjin73/Control-Theory-Slides" target="_blank" rel="noopener">Slides</a></div>
   </div>
   <div class="about-stage-card">
-    <div class="about-stage-head"><span class="about-stage-num">2</span>AI Agents &amp; Control</div>
-    <p class="about-stage-lede">AI agents for dynamical systems and automation.</p>
-    <div class="about-stage-items">
-      <div class="about-stage-item"><a href="https://github.com/zjin73/Agent-Control-and-Grid" target="_blank" rel="noopener">Control Theory Agent</a> <span class="about-stage-tag">GitHub</span></div>
+    <div class="about-stage-head">
+      <span class="about-stage-num">2</span>
+      <a class="about-stage-title" href="{{ '/workspace/#ai-agents-control' | relative_url }}">AI Agents &amp; Control</a>
+      <a class="about-stage-more" href="{{ '/workspace/#ai-agents-control' | relative_url }}" aria-label="Open AI Agents &amp; Control">&rarr;</a>
     </div>
-    <a class="about-stage-more" href="{{ '/workspace/#ai-agents-control' | relative_url }}">AI Agents &amp; Control &rarr;</a>
+    <div class="about-stage-items"><a href="https://github.com/zjin73/Agent-Control-and-Grid" target="_blank" rel="noopener">Control Theory Agent</a> <span class="about-stage-tag">GitHub</span></div>
   </div>
   <div class="about-stage-card">
-    <div class="about-stage-head"><span class="about-stage-num">3</span>Writing &amp; Notes</div>
-    <p class="about-stage-lede">Essays and notes about dynamical systems, control engineering, and technology.</p>
-    <div class="about-stage-items">
-      <div class="about-stage-item"><a href="https://substack.com/@zjin73" target="_blank" rel="noopener">HenTalk &amp; Substack</a></div>
+    <div class="about-stage-head">
+      <span class="about-stage-num">3</span>
+      <a class="about-stage-title" href="https://substack.com/@zjin73" target="_blank" rel="noopener">Writing &amp; Notes</a>
+      <a class="about-stage-more" href="https://substack.com/@zjin73" target="_blank" rel="noopener" aria-label="Open Substack">&rarr;</a>
     </div>
-    <a class="about-stage-more" href="https://substack.com/@zjin73" target="_blank" rel="noopener">Substack &rarr;</a>
+    <div class="about-stage-items"><a href="https://substack.com/@zjin73" target="_blank" rel="noopener">HenTalk &amp; Substack</a> <span class="about-stage-tag">Control &amp; Tech</span></div>
   </div>
 </div>
 

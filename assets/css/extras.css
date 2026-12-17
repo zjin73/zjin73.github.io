@@ -112,59 +112,63 @@
   border-top: 2px solid var(--qw-accent, #0047AB);
   border-radius: 6px;
   background: #ffffff;
-  padding: 0.46rem 0.72rem 0.4rem;
+  padding: 0.34rem 0.6rem;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .about-stage-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 71, 171, 0.08);
+  box-shadow: 0 3px 10px rgba(0, 71, 171, 0.08);
   transform: translateY(-1px);
 }
 
 .about-stage-head {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.38rem;
   font-weight: 700;
-  font-size: 0.94rem;
-  line-height: 1.3;
+  font-size: 0.88rem;
+  line-height: 1.25;
   color: var(--qw-ink, #0a0a0a);
+}
+
+.about-stage-title {
+  color: var(--qw-ink, #0a0a0a) !important;
+  text-decoration: none;
+}
+
+.about-stage-title:hover {
+  color: var(--qw-accent, #0047AB) !important;
+  text-decoration: underline;
 }
 
 .about-stage-num {
   display: inline-grid;
   place-items: center;
-  width: 1.35em;
-  height: 1.35em;
+  width: 1.3em;
+  height: 1.3em;
   border-radius: 50%;
   background: var(--qw-accent, #0047AB);
   color: #ffffff;
-  font-size: 0.76em;
+  font-size: 0.74em;
   font-weight: 700;
   flex-shrink: 0;
 }
 
-.about-stage-lede {
-  font-size: 0.82rem;
-  color: var(--qw-muted, #5c6570);
-  margin: 0.22rem 0 0.35rem;
-  line-height: 1.38;
-}
-
 .about-stage-items {
-  margin: 0 0 0.28rem;
-  font-size: 0.82rem;
-  line-height: 1.42;
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
   color: var(--qw-text, #2f353b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.about-stage-item + .about-stage-item {
-  margin-top: 0.18rem;
-}
-
-.about-stage-item a {
+.about-stage-items a {
   font-weight: 600;
   color: var(--qw-accent, #0047AB);
 }
@@ -172,20 +176,21 @@
 .about-stage-tag {
   color: var(--qw-muted, #5c6570);
   font-size: 0.88em;
-  margin-left: 0.18rem;
+  margin-left: 0.14rem;
 }
 
 .about-stage-more {
-  margin-top: auto;
-  align-self: flex-end;
-  font-size: 0.78rem;
-  font-weight: 600;
+  margin-left: auto;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1;
   color: var(--qw-accent, #0047AB) !important;
   text-decoration: none;
 }
 
 .about-stage-more:hover {
-  text-decoration: underline;
+  text-decoration: none;
+  transform: translateX(1px);
 }
 
 .about-interests {
