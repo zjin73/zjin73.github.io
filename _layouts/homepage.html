@@ -45,7 +45,7 @@
     <div class="row justify-content-center home-layout-row">
       <div id="sidebar" class="col-md-3 col-12 content-spacing" aria-label="Profile details">
         {% if site.avatar %}
-        <img class="img-fluid headshot" src="{{ site.avatar | relative_url }}" alt="Portrait of {{ site.title }}" width="210" height="210" decoding="async" fetchpriority="high">
+        <img class="img-fluid headshot" src="{{ site.avatar | relative_url }}?v=2" alt="Portrait of {{ site.title }}" width="175" height="175" decoding="async" fetchpriority="high">
         {% endif %}
 
         <div class="heading">{{ site.title }}{% if site.name_zh %}<span class="chinese-name">{{ site.name_zh }}</span>{% endif %}</div>
