@@ -13,11 +13,7 @@ description: News and updates from Zhiheng Jin.
 {% if site.data.news %}
 <ul class="news-list-full">
   {% for item in site.data.news %}
-  <li><strong>[{% if item.display_date %}{{ item.display_date }}{% else %}{{ item.date | date: '%b %-d, %Y' }}{% endif %}
-
-<div class="subpage-bottom-nav">
-  <a class="news-nav-button" href="{{ '/' | relative_url }}">&larr; Back to Homepage</a>
-</div>]</strong> {{ item.title }}</li>
+  <li><strong>[{% if item.display_date %}{{ item.display_date }}{% else %}{{ item.date | date: '%b %-d, %Y' }}{% endif %}]</strong> {{ item.title }}</li>
   {% endfor %}
 </ul>
 {% endif %}
