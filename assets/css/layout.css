@@ -66,17 +66,17 @@ body {
 }
 
 .sidebar-interests-title {
-  font-size: 0.86rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: #0047AB;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .sidebar-interests .about-interests {
   display: block;
   margin: 0;
-  font-size: 0.84rem;
-  line-height: 1.48;
+  font-size: 0.92rem;
+  line-height: 1.56;
   color: #494e52;
   white-space: normal;
   overflow-wrap: break-word;
