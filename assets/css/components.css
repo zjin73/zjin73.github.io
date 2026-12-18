@@ -95,8 +95,15 @@
 .about-stage-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
+  gap: 0.55rem;
+  max-width: 71.5%;
   margin: 10px 0 2px;
+}
+
+@media (max-width: 991.98px) {
+  .about-stage-grid {
+    max-width: 100%;
+  }
 }
 
 @media (max-width: 767.98px) {
@@ -112,11 +119,11 @@
   border-top: 2px solid var(--qw-accent, #0047AB);
   border-radius: 6px;
   background: #ffffff;
-  padding: 0.34rem 0.6rem;
+  padding: 0.32rem 0.46rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.2rem;
+  gap: 0.18rem;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
@@ -128,9 +135,9 @@
 .about-stage-head {
   display: flex;
   align-items: center;
-  gap: 0.38rem;
+  gap: 0.32rem;
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   line-height: 1.25;
   color: var(--qw-ink, #0a0a0a);
 }
@@ -160,7 +167,7 @@
 
 .about-stage-items {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.73rem;
   line-height: 1.35;
   color: var(--qw-text, #2f353b);
   white-space: nowrap;
