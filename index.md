@@ -19,3 +19,5 @@ permalink: /
 {% include education.html %}
 
 {% include experience.html %}
+
+{% include teaching.html %}
