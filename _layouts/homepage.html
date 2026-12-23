@@ -27,10 +27,10 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <link rel="stylesheet" href="{{ '/assets/css/layout.css' | relative_url }}?v=14">
-  <link rel="stylesheet" href="{{ '/assets/css/typography.css' | relative_url }}?v=5">
+  <link rel="stylesheet" href="{{ '/assets/css/layout.css' | relative_url }}?v=15">
+  <link rel="stylesheet" href="{{ '/assets/css/typography.css' | relative_url }}?v=6">
   <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=16">
-  <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}?v=11">
+  <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}?v=12">
 </head>
 <body>
   {% if site.enable_topology_bg %}
@@ -78,7 +78,7 @@
         {% if page.url == '/' %}
         {% include profile-links.html %}
         {% else %}
-        <p class="site-footnote"><small>{{ site.site_name }} · {{ site.affiliation }}</small></p>
+        <p class="site-footnote"><small>{{ site.site_name }}</small></p>
         {% endif %}
       </footer>
     </div>
@@ -90,15 +90,6 @@
   {% if page.teaching_search %}<script src="{{ '/assets/js/teaching.js' | relative_url }}" defer></script>{% endif %}
   <script>
     (function () {
-      var navWrap = document.getElementById('navbar');
-      function updateNavScroll() {
-        if (!navWrap) return;
-        if (window.scrollY > 24) navWrap.classList.add('m-nav-scrolled');
-        else navWrap.classList.remove('m-nav-scrolled');
-      }
-      updateNavScroll();
-      window.addEventListener('scroll', updateNavScroll, { passive: true });
-
       document.querySelectorAll('.copy-email-btn').forEach(function (btn) {
         var timer = null;
         btn.addEventListener('click', function () {

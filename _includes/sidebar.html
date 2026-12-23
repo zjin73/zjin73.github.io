@@ -1,12 +1,17 @@
 <aside id="sidebar" class="m-left-rail" aria-label="Portrait and quotes">
-  {% if site.avatar %}
+  {% if page.url contains '/bio' %}
+  <img class="headshot headshot-bio" src="{{ '/assets/img/bio-childhood.jpg' | relative_url }}?v=1" alt="Childhood portrait of {{ site.title }}" width="180" height="180" decoding="async" fetchpriority="high">
+  {% elsif site.avatar %}
   <img class="headshot" src="{{ site.avatar | relative_url }}?v=6" alt="Portrait of {{ site.title }}" width="180" height="180" decoding="async" fetchpriority="high">
   {% endif %}
 
   <div class="m-quote-stack">
+    <blockquote class="m-quote m-quote-emphasis">
+      “Control performance is determined by model quality.”
+    </blockquote>
+
     <blockquote class="m-quote">
-      “What I cannot create, I do not understand.”
-      <footer>— Richard Feynman</footer>
+      “System identification is the essential tool for industrial modeling; and the key to system identification is testing.”
     </blockquote>
 
     <blockquote class="m-quote">
@@ -14,11 +19,8 @@
     </blockquote>
 
     <blockquote class="m-quote">
-      “System identification is the essential tool for industrial modeling; and the key to system identification is testing.”
-    </blockquote>
-
-    <blockquote class="m-quote m-quote-emphasis">
-      “Control performance is determined by model quality.”
+      “What I cannot create, I do not understand.”
+      <footer>— Richard Feynman</footer>
     </blockquote>
   </div>
 </aside>

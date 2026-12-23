@@ -13,31 +13,24 @@ body {
   padding: 0 24px;
 }
 
-/* Sticky top bar: clean white bar at top, compresses vertically into a slim #212121 bar when scrolled (all nav items remain visible) */
+/* Original full-scale top navigation bar (no sticky compression or scroll hiding) */
 #navbar {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 1030;
-  background-color: #ffffff;
-}
-
-#navbar.m-nav-scrolled {
-  background-color: #212121;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+  background-color: transparent;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .m-nav-inner {
   max-width: 1440px;
   margin: 0 auto;
   padding: 0.45rem 1.5rem;
-  transition: padding 0.18s ease;
 }
 
 nav.navbar {
   min-height: 54px;
   padding: 0;
   background: transparent !important;
-  transition: min-height 0.18s ease;
 }
 
 .m-brand {
@@ -62,7 +55,6 @@ nav.navbar .nav-link {
   font-weight: 400;
   padding: 0.55rem 0.68rem;
   white-space: nowrap;
-  transition: padding 0.18s ease;
 }
 
 nav.navbar .nav-link:hover,
@@ -71,22 +63,8 @@ nav.navbar .nav-link.active {
   font-weight: 700;
 }
 
-#navbar.m-nav-scrolled .m-brand,
-#navbar.m-nav-scrolled .nav-link {
-  color: rgba(255, 255, 255, 0.8) !important;
-}
-
-#navbar.m-nav-scrolled .nav-link:hover,
-#navbar.m-nav-scrolled .nav-link.active {
-  color: #ffffff !important;
-}
-
-#navbar.m-nav-scrolled .navbar-toggler {
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-#navbar.m-nav-scrolled .navbar-toggler-icon {
-  filter: invert(1);
+.nav-has-dropdown > .nav-dropdown-caret {
+  color: #555555;
 }
 
 /* About me -> Bio & Research -> Themes/Publication/Talks dropdowns matching M's dark #212121 card */
@@ -155,26 +133,6 @@ nav.navbar .nav-link.active {
   .nav-has-dropdown:focus-within > .m-dropdown-menu {
     display: block;
   }
-
-  /* Pure vertical height compression on scroll (no font shrinking or hidden nav items) */
-  #navbar.m-nav-scrolled .m-nav-inner {
-    padding-top: 0.14rem;
-    padding-bottom: 0.14rem;
-  }
-
-  #navbar.m-nav-scrolled nav.navbar {
-    min-height: 38px;
-  }
-
-  #navbar.m-nav-scrolled .nav-link {
-    padding-top: 0.28rem;
-    padding-bottom: 0.28rem;
-  }
-
-  #navbar.m-nav-scrolled .nav-has-dropdown > .nav-dropdown-caret {
-    padding-top: 0.28rem;
-    padding-bottom: 0.28rem;
-  }
 }
 
 /* Unhurried centered royal-blue display Hero H1 */
@@ -226,16 +184,21 @@ nav.navbar .nav-link.active {
   min-width: 0;
 }
 
-/* 1:1 square upper-body portrait photo with crisp minimal corners */
+/* Circular portrait photo (homepage portrait & childhood photo on Bio) */
 .headshot {
   width: 180px;
   max-width: 100%;
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: 3px;
+  border-radius: 50%;
   display: block;
   margin-bottom: 16px;
+}
+
+.headshot-bio {
+  border: 1.5px solid var(--qw-line, #e5e7eb);
+  background-color: #ffffff;
 }
 
 .m-quote-stack {
@@ -312,20 +275,22 @@ nav.navbar .nav-link.active {
   color: var(--qw-text, #212121);
 }
 
-/* Icon social links styling (homepage footer links with restored original icons) */
+/* Enlarged icon social links styling (homepage footer & Bio "Discover Another Side") */
 .link-list {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px 20px;
-  font-size: 0.92rem;
-  line-height: 1.5;
+  gap: 12px 24px;
+  padding: 4px 0;
+  font-size: 1.04rem;
+  font-weight: 500;
+  line-height: 1.55;
 }
 
 .link-list a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   white-space: nowrap;
   text-decoration: none;
   color: var(--qw-text, #212121);
@@ -334,8 +299,8 @@ nav.navbar .nav-link.active {
 .link-list a span {
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-  text-decoration-color: rgba(2, 73, 225, 0.3);
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(2, 73, 225, 0.32);
 }
 
 .link-list a:hover span {
@@ -343,14 +308,15 @@ nav.navbar .nav-link.active {
   text-decoration-color: currentColor;
 }
 
+.link-list i { font-size: 1.08em; }
 .link-list .link-github i { color: #1f2328; }
 .link-list .link-linkedin i { color: #0a66c2; }
 .link-list .link-x i { color: #111111; }
-.link-list .link-substack svg { color: #FF6719; width: 14px; height: 14px; flex-shrink: 0; }
+.link-list .link-substack svg { color: #FF6719; width: 17px; height: 17px; flex-shrink: 0; }
 .link-list .link-youtube i { color: #ff0000; }
 .link-list .link-bilibili i { color: #00a1d6; }
 .link-list .link-zhihu i { color: #0066ff; }
-.link-list .link-xiaohongshu svg { width: 14px; height: 14px; flex-shrink: 0; }
+.link-list .link-xiaohongshu svg { width: 17px; height: 17px; flex-shrink: 0; }
 
 #myFooter footer {
   margin-top: 24px;
@@ -407,10 +373,6 @@ nav.navbar .nav-link.active {
     background-color: transparent;
     color: #0249e1;
   }
-
-  #navbar.m-nav-scrolled .m-dropdown-menu .dropdown-item {
-    color: rgba(255, 255, 255, 0.88);
-  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -421,10 +383,11 @@ nav.navbar .nav-link.active {
 
   #navbar {
     background-color: #141820;
+    border-bottom-color: rgba(255, 255, 255, 0.12);
   }
 
-  #navbar.m-nav-scrolled {
-    background-color: #0f1218;
+  .nav-has-dropdown > .nav-dropdown-caret {
+    color: #a1aab8;
   }
 
   .m-brand {

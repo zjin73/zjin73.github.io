@@ -2,119 +2,136 @@
 layout: homepage
 title: Bio
 permalink: /bio/
-description: Current state, step-response academic trajectory, education, experience, teaching, and personal life of Zhiheng Jin.
+description: Current state, waveform academic trajectory, biography, education, experience, and links of Zhiheng Jin.
 ---
 <p class="bio-control-epigraph">
   System trajectory &amp; background · <em>x(k+1) = f(x(k), u(k))</em>
 </p>
 
-<!-- Current State: Clean 3-Field Hairline Strip (Directions removed as requested) -->
-<section class="bio-current-strip" aria-label="Current State">
-  <div class="bio-current-label">Current State</div>
-  <div class="bio-current-items bio-current-items-3">
-    <div class="bio-current-item">
-      <span class="bio-current-k">Position</span>
-      <span class="bio-current-v"><strong>MSc Student</strong> · Control Science and Engineering</span>
-    </div>
-    <div class="bio-current-item">
-      <span class="bio-current-k">Institution</span>
-      <span class="bio-current-v"><a href="https://www.nuaa.edu.cn/" target="_blank" rel="noopener">Nanjing University of Aeronautics and Astronautics</a></span>
-    </div>
-    <div class="bio-current-item">
-      <span class="bio-current-k">Location</span>
-      <span class="bio-current-v">Nanjing, Jiangsu, China</span>
-    </div>
-  </div>
+<!-- Current State: 1-row-per-field Form Table -->
+<section class="bio-state-table-wrap" aria-label="Current State">
+  <h2 id="current-state">Current State</h2>
+  <table class="bio-state-table">
+    <tbody>
+      <tr>
+        <th scope="row">Position</th>
+        <td><strong>MSc Student</strong> · Control Science and Engineering</td>
+      </tr>
+      <tr>
+        <th scope="row">Institution</th>
+        <td><a href="https://www.nuaa.edu.cn/" target="_blank" rel="noopener">Nanjing University of Aeronautics and Astronautics</a></td>
+      </tr>
+      <tr>
+        <th scope="row">Location</th>
+        <td>Nanjing, Jiangsu, China</td>
+      </tr>
+    </tbody>
+  </table>
 </section>
 
-<!-- Detailed Control-Theory Trajectory Figure with Identity Y-Axis & Scaled Year X-Axis -->
-<figure class="bio-trajectory-figure" aria-label="Academic and career state trajectory with identity stages and year scale">
-  <svg viewBox="0 0 740 232" class="bio-trajectory-svg" role="img" aria-label="Detailed trajectory across identity stages from 2001 in Tai'an through SAU and LGARI in Shenyang to NUAA in Nanjing and JITRI in Taixing">
-    <!-- Horizontal identity-stage guide lines + Y-axis labels -->
-    <line x1="88" y1="48" x2="706" y2="48" stroke="var(--qw-line)" stroke-width="0.9" stroke-dasharray="3 3"/>
-    <text x="80" y="51" text-anchor="end" fill="var(--qw-accent)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">MSc &amp; TA</text>
+<!-- Enlarged Dual-Trace Control Oscilloscope Plot: State Waveform x(t) + Input Signals u(t) -->
+<figure class="bio-trajectory-figure" aria-label="Enlarged dual-trace state-response and control-signal trajectory plot">
+  <svg viewBox="0 0 840 326" class="bio-trajectory-svg" role="img" aria-label="Control-theoretic trajectory plotting state evolution with damped transient waveforms and excitation input signals from 2001 in Tai'an through 2026 in Nanjing and Taixing">
+    <!-- Subtle scope background & grid -->
+    <rect x="94" y="16" width="712" height="196" fill="var(--qw-diagram-soft)" stroke="var(--qw-line)" stroke-width="1"/>
 
-    <line x1="88" y1="92" x2="706" y2="92" stroke="var(--qw-line)" stroke-width="0.9" stroke-dasharray="3 3"/>
-    <text x="80" y="95" text-anchor="end" fill="var(--qw-honor)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">Intern</text>
+    <!-- Horizontal Identity Stage Bands & Y-axis Labels (Upper Scope) -->
+    <line x1="94" y1="48" x2="806" y2="48" stroke="var(--qw-crimson)" stroke-width="0.95" stroke-dasharray="4 3" opacity="0.7"/>
+    <rect x="94" y="39" width="712" height="18" fill="rgba(2, 73, 225, 0.045)"/>
+    <text x="84" y="51" text-anchor="end" fill="var(--qw-accent)" font-size="10" font-weight="700" font-family="'Lato', sans-serif">MSc &amp; Research</text>
 
-    <line x1="88" y1="136" x2="706" y2="136" stroke="var(--qw-line)" stroke-width="0.9" stroke-dasharray="3 3"/>
-    <text x="80" y="139" text-anchor="end" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">B.Eng.</text>
+    <line x1="94" y1="98" x2="806" y2="98" stroke="var(--qw-line)" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="84" y="101" text-anchor="end" fill="var(--qw-honor)" font-size="10" font-weight="700" font-family="'Lato', sans-serif">Industry Intern</text>
 
-    <line x1="88" y1="178" x2="706" y2="178" stroke="var(--qw-line)" stroke-width="0.9" stroke-dasharray="3 3"/>
-    <text x="80" y="181" text-anchor="end" fill="var(--qw-muted)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">Origin</text>
+    <line x1="94" y1="146" x2="806" y2="146" stroke="var(--qw-line)" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="84" y="149" text-anchor="end" fill="var(--qw-ink)" font-size="10" font-weight="700" font-family="'Lato', sans-serif">B.Eng. Student</text>
 
-    <!-- Y-axis & broken proportional X-axis (2001 // 2019-2026) -->
-    <line x1="88" y1="18" x2="88" y2="196" stroke="var(--qw-muted)" stroke-width="1.2" opacity="0.75"/>
-    <line x1="88" y1="196" x2="152" y2="196" stroke="var(--qw-muted)" stroke-width="1.2" opacity="0.75"/>
-    <line x1="150" y1="201" x2="156" y2="191" stroke="var(--qw-muted)" stroke-width="1.2" opacity="0.8"/>
-    <line x1="157" y1="201" x2="163" y2="191" stroke="var(--qw-muted)" stroke-width="1.2" opacity="0.8"/>
-    <line x1="162" y1="196" x2="706" y2="196" stroke="var(--qw-muted)" stroke-width="1.2" opacity="0.75"/>
-    <polygon points="710,196 704,193.2 704,198.8" fill="var(--qw-muted)" opacity="0.8"/>
+    <line x1="94" y1="192" x2="806" y2="192" stroke="var(--qw-line)" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="84" y="195" text-anchor="end" fill="var(--qw-muted)" font-size="10" font-weight="700" font-family="'Lato', sans-serif">Origin</text>
 
-    <!-- Year ticks on proportional scale: 2019=195 step 68px/yr -> 2026=671 -->
-    <line x1="120" y1="196" x2="120" y2="201" stroke="var(--qw-muted)" stroke-width="1.1"/>
-    <text x="120" y="213" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2001</text>
+    <text x="16" y="114" transform="rotate(-90 16 114)" text-anchor="middle" fill="var(--qw-muted)" font-size="9.5" font-style="italic" font-family="'Merriweather', Georgia, serif">state / identity x(t)</text>
 
-    <line x1="195" y1="196" x2="195" y2="201" stroke="var(--qw-muted)" stroke-width="1.1"/>
-    <text x="195" y="213" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2019</text>
+    <!-- Upper right legend -->
+    <text x="796" y="31" text-anchor="end" fill="var(--qw-crimson)" font-size="9" font-style="italic" font-family="'Merriweather', Georgia, serif">setpoint r(t) ± band</text>
 
-    <line x1="263" y1="196" x2="263" y2="200" stroke="var(--qw-line)" stroke-width="1"/>
-    <text x="263" y="213" text-anchor="middle" fill="var(--qw-muted)" font-size="8.5" font-family="ui-monospace, monospace">2020</text>
+    <!-- Lower Signal Strip: Input Excitation u(t) -->
+    <rect x="94" y="222" width="712" height="54" fill="var(--qw-diagram-bg)" stroke="var(--qw-line)" stroke-width="1"/>
+    <text x="84" y="252" text-anchor="end" fill="var(--qw-honor)" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">signal u(t)</text>
+    <line x1="94" y1="264" x2="806" y2="264" stroke="var(--qw-line)" stroke-width="0.9"/>
 
-    <line x1="331" y1="196" x2="331" y2="201" stroke="var(--qw-muted)" stroke-width="1.1"/>
-    <text x="331" y="213" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2021</text>
+    <!-- Vertical proportional year ticks (2001 // 2019=220, 82px/yr -> 2026=794? Let's use 80px/yr: 2019=218, 2020=298, 2021=378, 2022=458, 2023=538, 2024=618, 2025=698, 2026=778) -->
+    <!-- Vertical gridlines across both traces -->
+    <line x1="130" y1="16" x2="130" y2="276" stroke="var(--qw-line)" stroke-width="0.8" opacity="0.6"/>
+    <line x1="218" y1="16" x2="218" y2="276" stroke="var(--qw-line)" stroke-width="0.8" opacity="0.6"/>
+    <line x1="298" y1="16" x2="298" y2="276" stroke="var(--qw-line)" stroke-width="0.6" opacity="0.35"/>
+    <line x1="378" y1="16" x2="378" y2="276" stroke="var(--qw-line)" stroke-width="0.8" opacity="0.6"/>
+    <line x1="458" y1="16" x2="458" y2="276" stroke="var(--qw-line)" stroke-width="0.6" opacity="0.35"/>
+    <line x1="538" y1="16" x2="538" y2="276" stroke="var(--qw-line)" stroke-width="0.8" opacity="0.6"/>
+    <line x1="618" y1="16" x2="618" y2="276" stroke="var(--qw-line)" stroke-width="0.8" opacity="0.6"/>
+    <line x1="698" y1="16" x2="698" y2="276" stroke="var(--qw-line)" stroke-width="0.8" opacity="0.6"/>
+    <line x1="778" y1="16" x2="778" y2="276" stroke="var(--qw-line)" stroke-width="0.8" opacity="0.6"/>
 
-    <line x1="399" y1="196" x2="399" y2="200" stroke="var(--qw-line)" stroke-width="1"/>
-    <text x="399" y="213" text-anchor="middle" fill="var(--qw-muted)" font-size="8.5" font-family="ui-monospace, monospace">2022</text>
+    <!-- Broken X-axis bar at y=276 -->
+    <line x1="94" y1="276" x2="168" y2="276" stroke="var(--qw-muted)" stroke-width="1.2"/>
+    <line x1="166" y1="281" x2="173" y2="271" stroke="var(--qw-muted)" stroke-width="1.2"/>
+    <line x1="174" y1="281" x2="181" y2="271" stroke="var(--qw-muted)" stroke-width="1.2"/>
+    <line x1="179" y1="276" x2="806" y2="276" stroke="var(--qw-muted)" stroke-width="1.2"/>
 
-    <line x1="467" y1="196" x2="467" y2="201" stroke="var(--qw-muted)" stroke-width="1.1"/>
-    <text x="467" y="213" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2023</text>
+    <!-- Year labels -->
+    <text x="130" y="294" text-anchor="middle" fill="var(--qw-muted)" font-size="9.5" font-family="ui-monospace, monospace">2001</text>
+    <text x="218" y="294" text-anchor="middle" fill="var(--qw-muted)" font-size="9.5" font-family="ui-monospace, monospace">2019</text>
+    <text x="298" y="294" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2020</text>
+    <text x="378" y="294" text-anchor="middle" fill="var(--qw-muted)" font-size="9.5" font-family="ui-monospace, monospace">2021</text>
+    <text x="458" y="294" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2022</text>
+    <text x="538" y="294" text-anchor="middle" fill="var(--qw-muted)" font-size="9.5" font-family="ui-monospace, monospace">2023</text>
+    <text x="618" y="294" text-anchor="middle" fill="var(--qw-muted)" font-size="9.5" font-family="ui-monospace, monospace">2024</text>
+    <text x="698" y="294" text-anchor="middle" fill="var(--qw-muted)" font-size="9.5" font-family="ui-monospace, monospace">2025</text>
+    <text x="778" y="294" text-anchor="middle" fill="var(--qw-muted)" font-size="9.5" font-family="ui-monospace, monospace">2026</text>
+    <text x="458" y="315" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-style="italic" font-family="'Merriweather', Georgia, serif">Time / Year (broken gap 2001 // 2019 · uniform 1-year scale 2019–2026)</text>
 
-    <line x1="535" y1="196" x2="535" y2="201" stroke="var(--qw-muted)" stroke-width="1.1"/>
-    <text x="535" y="213" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2024</text>
+    <!-- Upper Waveform: State Response x(t) with realistic damped oscillations & overshoot -->
+    <!-- Segment 2001 -> 2019 dotted broken bridge -->
+    <path d="M 130 192 C 156 184, 186 162, 218 146" fill="none" stroke="var(--qw-accent)" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.72"/>
+    <!-- Segment 2019 -> 2026 dynamic control waveform: rise + 2021 intern step overshoot + 2023 transient settling + 2024 MSc step overshoot settling to 2025-2026 steady state -->
+    <path d="M 218 146 C 254 143, 274 128, 298 131 C 324 134, 352 106, 378 96 C 402 88, 424 114, 458 108 C 492 102, 514 96, 538 92 C 568 88, 592 38, 618 42 C 642 46, 668 58, 698 48 C 728 42, 756 48, 794 48"
+          fill="none" stroke="var(--qw-accent)" stroke-width="2.2"/>
 
-    <line x1="603" y1="196" x2="603" y2="201" stroke="var(--qw-muted)" stroke-width="1.1"/>
-    <text x="603" y="213" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2025</text>
+    <!-- Lower Waveform: Synchronized Input Excitation & Step Signals u(t) -->
+    <path d="M 110 264 H 218 V 242 H 298 V 250 H 378 V 236 H 416 V 252 H 538 V 242 H 566 V 250 H 618 V 232 H 698 V 238 H 794"
+          fill="none" stroke="var(--qw-honor)" stroke-width="1.5"/>
+    <text x="224" y="256" fill="var(--qw-honor)" font-size="8" font-family="ui-monospace, monospace">u₁ step</text>
+    <text x="383" y="253" fill="var(--qw-honor)" font-size="8" font-family="ui-monospace, monospace">u₂ pulse</text>
+    <text x="624" y="251" fill="var(--qw-honor)" font-size="8" font-family="ui-monospace, monospace">u₃(t) control</text>
 
-    <line x1="671" y1="196" x2="671" y2="201" stroke="var(--qw-muted)" stroke-width="1.1"/>
-    <text x="671" y="213" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2026</text>
+    <!-- Non-overlapping Milestone Nodes & Local Context Callouts -->
+    <!-- 2001 Tai'an -->
+    <circle cx="130" cy="192" r="4.2" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2"/>
+    <text x="130" y="166" text-anchor="middle" fill="var(--qw-ink)" font-size="10" font-weight="700" font-family="'Lato', sans-serif">Tai’an, China</text>
+    <text x="130" y="179" text-anchor="middle" fill="var(--qw-muted)" font-size="8.6" font-family="'Lato', sans-serif">Born in 2001</text>
 
-    <text x="399" y="227" text-anchor="middle" fill="var(--qw-muted)" font-size="8.5" font-style="italic" font-family="'Merriweather', Georgia, serif">Time / Year (broken axis between 2001 and 2019; 1-year uniform scale thereafter)</text>
+    <!-- 2019 Shenyang SAU -->
+    <circle cx="218" cy="146" r="4.2" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2"/>
+    <text x="234" y="167" text-anchor="middle" fill="var(--qw-ink)" font-size="10" font-weight="700" font-family="'Lato', sans-serif">Shenyang · SAU</text>
+    <text x="234" y="180" text-anchor="middle" fill="var(--qw-muted)" font-size="8.6" font-family="'Lato', sans-serif">B.Eng. Aircraft Design</text>
 
-    <!-- Continuous trajectory curve (broken-segment dotted across 2001->2019, solid thereafter) -->
-    <path d="M 120 178 C 142 172, 168 152, 195 136" fill="none" stroke="var(--qw-accent)" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.7"/>
-    <path d="M 195 136 C 248 124, 286 105, 331 94 C 378 86, 422 86, 467 84 C 500 72, 515 58, 535 50 C 562 46, 582 44, 603 43 C 628 42, 650 41, 678 40.5"
-          fill="none" stroke="var(--qw-accent)" stroke-width="2.1"/>
+    <!-- 2021 Shenyang LGARI -->
+    <circle cx="378" cy="96" r="4.2" fill="var(--qw-diagram-bg)" stroke="var(--qw-honor)" stroke-width="2"/>
+    <text x="378" y="69" text-anchor="middle" fill="var(--qw-ink)" font-size="10" font-weight="700" font-family="'Lato', sans-serif">Shenyang · LGARI</text>
+    <text x="378" y="82" text-anchor="middle" fill="var(--qw-muted)" font-size="8.6" font-family="'Lato', sans-serif">Eng. Intern · Composites</text>
 
-    <!-- Milestone 1: 2001 Tai'an -->
-    <circle cx="120" cy="178" r="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2"/>
-    <text x="120" y="156" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">Tai’an</text>
-    <text x="120" y="168" text-anchor="middle" fill="var(--qw-muted)" font-size="8.2" font-family="'Lato', sans-serif">Born in 2001</text>
+    <!-- 2023 SAU Graduation & Patent -->
+    <circle cx="538" cy="92" r="4.2" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2"/>
+    <text x="520" y="122" text-anchor="middle" fill="var(--qw-ink)" font-size="10" font-weight="700" font-family="'Lato', sans-serif">SAU Graduation</text>
+    <text x="520" y="135" text-anchor="middle" fill="var(--qw-muted)" font-size="8.5" font-family="'Lato', sans-serif">Thesis · Patent · Physics Prize</text>
 
-    <!-- Milestone 2: 2019 SAU -->
-    <circle cx="195" cy="136" r="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2"/>
-    <text x="218" y="112" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">Shenyang · SAU</text>
-    <text x="218" y="124" text-anchor="middle" fill="var(--qw-muted)" font-size="8.2" font-family="'Lato', sans-serif">B.Eng. Aircraft Design</text>
+    <!-- 2024 Nanjing NUAA -->
+    <circle cx="618" cy="42" r="4.6" fill="var(--qw-accent)" stroke="var(--qw-diagram-bg)" stroke-width="1.5"/>
+    <text x="608" y="25" text-anchor="middle" fill="var(--qw-accent)" font-size="10" font-weight="700" font-family="'Lato', sans-serif">Nanjing · NUAA (MSc)</text>
 
-    <!-- Milestone 3: 2021 LGARI -->
-    <circle cx="331" cy="94" r="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-honor)" stroke-width="2"/>
-    <text x="331" y="68" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">Shenyang · LGARI</text>
-    <text x="331" y="80" text-anchor="middle" fill="var(--qw-muted)" font-size="8.2" font-family="'Lato', sans-serif">Eng. Intern · Composites</text>
-
-    <!-- Milestone 4: 2023 Thesis & Graduation -->
-    <circle cx="467" cy="84" r="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2"/>
-    <text x="456" y="106" text-anchor="middle" fill="var(--qw-ink)" font-size="9.2" font-weight="700" font-family="'Lato', sans-serif">SAU Graduation</text>
-    <text x="456" y="118" text-anchor="middle" fill="var(--qw-muted)" font-size="8" font-family="'Lato', sans-serif">Thesis &amp; Physics Prize</text>
-
-    <!-- Milestone 5: 2024 NUAA -->
-    <circle cx="535" cy="50" r="4.5" fill="var(--qw-accent)" stroke="var(--qw-diagram-bg)" stroke-width="1.5"/>
-    <text x="526" y="24" text-anchor="middle" fill="var(--qw-accent)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">Nanjing · NUAA</text>
-    <text x="526" y="36" text-anchor="middle" fill="var(--qw-muted)" font-size="8.2" font-family="'Lato', sans-serif">MSc Control Sci. &amp; Eng.</text>
-
-    <!-- Milestone 6: 2025-2026 JITRI & TA -->
-    <circle cx="603" cy="43" r="4.5" fill="var(--qw-crimson)" stroke="var(--qw-diagram-bg)" stroke-width="1.5"/>
-    <text x="618" y="65" text-anchor="middle" fill="var(--qw-ink)" font-size="9.2" font-weight="700" font-family="'Lato', sans-serif">Taixing · JITRI &amp; NUAA TA</text>
-    <text x="618" y="77" text-anchor="middle" fill="var(--qw-muted)" font-size="8" font-family="'Lato', sans-serif">System ID, PID &amp; Control Theory</text>
+    <!-- 2025-2026 Taixing JITRI & NUAA TA -->
+    <circle cx="698" cy="48" r="4.6" fill="var(--qw-crimson)" stroke="var(--qw-diagram-bg)" stroke-width="1.5"/>
+    <text x="720" y="75" text-anchor="middle" fill="var(--qw-ink)" font-size="10" font-weight="700" font-family="'Lato', sans-serif">Taixing · JITRI &amp; NUAA TA</text>
+    <text x="720" y="88" text-anchor="middle" fill="var(--qw-muted)" font-size="8.5" font-family="'Lato', sans-serif">Ceramic PID · Control Theory TA</text>
   </svg>
 </figure>
 
@@ -127,7 +144,7 @@ description: Current state, step-response academic trajectory, education, experi
   </p>
 
   <p>
-    Wanting to go deeper into the mathematics of feedback, estimation, and autonomous decision-making, I started my Master’s degree in <strong>Control Science and Engineering</strong> at <strong>Nanjing University of Aeronautics and Astronautics (NUAA)</strong> in September 2024 under the supervision of Lecturer Dan Yu (GPA: 4.19/5.00). My graduate research combines dynamical system structure with modern generative and agentic methods—spanning lightweight diffusion and reactive flow matching for multi-arm trajectory planning, diffusion-initialized payload identification for predictive control, and UAV-swarm visual inspection. In October 2024, our digital drilling robotic arm system earned a National Third Prize in Xi’an. During my Master’s program, I have also served as a Teaching Assistant for <em>Automatic Control Theory</em> (Spring 2025) and worked as a Research Intern at the <strong>Jiangsu Industrial Technology Research Institute</strong> (Oct 2025 – Present), building experimental identification models and PID temperature controllers for thermal systems.
+    Wanting to go deeper into the mathematics of feedback, estimation, and autonomous decision-making, I started my Master’s degree in <strong>Control Science and Engineering</strong> at <strong>Nanjing University of Aeronautics and Astronautics (NUAA)</strong> in September 2024 under the supervision of Lecturer Dan Yu (GPA: 4.19/5.00). My graduate research combines dynamical system structure with modern generative and agentic methods—spanning lightweight diffusion and reactive flow matching for multi-arm trajectory planning, diffusion-initialized payload identification for predictive control, and UAV-swarm visual inspection. In October 2024, our digital drilling robotic arm system earned a National Third Prize in Xi’an. During my Master’s program, I have also served as a Teaching Assistant for <em>Automatic Control Theory</em> (Spring 2025) and worked as a Research Intern at the <strong>Jiangsu Industrial Technology Research Institute</strong> (Oct 2025 – Present), building experimental identification models and PID temperature controllers for ceramic heating plates.
   </p>
 
   <p>
@@ -139,9 +156,13 @@ description: Current state, step-response academic trajectory, education, experi
   {% include education.html %}
 
   {% include experience.html %}
-
-  {% include teaching.html %}
 </div>
+
+<section class="bio-links-section" aria-label="Discover another side">
+  <h2 id="another-side">Discover Another Side</h2>
+  <p class="bio-links-intro">Explore more essays, engineering notes, lecture videos, and daily creative perspectives—discover another side of me across these platforms:</p>
+  {% include profile-links.html %}
+</section>
 
 <div class="subpage-bottom-nav">
   <a class="news-nav-button" href="{{ '/' | relative_url }}">&larr; Back to About me</a>
