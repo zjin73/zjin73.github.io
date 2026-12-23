@@ -2,65 +2,83 @@
 layout: homepage
 title: Moments
 permalink: /moments/
-description: Photos and simulations from Zhiheng Jin’s research.
+description: Chronological timeline of moments, talks, and research simulations by Zhiheng Jin.
 ---
 <style>
-.moments-entry {margin:0 0 2.5rem}
-.moments-entry-date {font-size:.88rem;font-weight:700;color:var(--qw-crimson,#c00);margin:0 0 .35rem}
-.moments-entry-lead {margin:0 0 1.15rem;line-height:1.7}
-.moments-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 350px),1fr));gap:2rem 1.5rem}
+.moments-timeline {position:relative;margin:0 0 2.6rem;padding-left:1.55rem;border-left:2px solid var(--qw-line,#e5e7eb)}
+.moment-node {position:relative;padding-bottom:2.1rem;border-bottom:1px dashed var(--qw-line,#e5e7eb);margin-bottom:2.1rem;content-visibility:auto;contain-intrinsic-size:420px}
+.moment-node:last-child {padding-bottom:0;border-bottom:0;margin-bottom:0}
+.moment-node::before {content:"";position:absolute;left:-1.92rem;top:.38rem;width:10px;height:10px;border-radius:50%;background:var(--qw-diagram-bg,#ffffff);border:2.2px solid var(--qw-accent,#0249e1)}
+.moment-node-date {font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;font-weight:700;color:var(--qw-crimson,#cc0000);margin:0 0 .25rem}
+.moment-node h2 {margin-top:0 !important}
+.moment-node-lead {margin:0 0 1.1rem;line-height:1.7}
+.moments-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:1.8rem 1.4rem}
 .moments-grid figure {margin:0;min-width:0}
-.moments-grid img {display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--qw-diagram-soft,#fafafa);cursor:zoom-in}
-.moments-grid figcaption {margin-top:.6rem;overflow-wrap:anywhere;font-size:.93rem;color:var(--qw-muted,#5c6570)}
+.moments-grid img {display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--qw-diagram-soft,#fafafa);cursor:zoom-in;border-radius:3px}
+.moments-grid figcaption {margin-top:.55rem;overflow-wrap:anywhere;font-size:.92rem;color:var(--qw-muted,#5c6570)}
+@media (prefers-color-scheme:dark) {
+  .moments-timeline {border-left-color:rgba(255,255,255,.16)}
+  .moment-node {border-bottom-color:rgba(255,255,255,.14)}
+}
 </style>
 
-<section class="moments-entry" aria-labelledby="moment-2025-12-21">
-  <h2 id="moment-2025-12-21">Psychology Seminar Sharing</h2>
-  <p class="moments-entry-date">December 21, 2025</p>
-  <p class="moments-entry-lead">
-    Joined an informal psychology seminar and shared a control-theoretic perspective on how psychological state imbalance can be understood—discussing mechanistic versus identification modeling, system boundaries, and closed-loop feedback under external disturbances.
-  </p>
-  <div class="moments-grid">
-    <figure>
-      <a href="{{ '/assets/moments/2025-12-21_psychology_seminar_1.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/moments/2025-12-21_psychology_seminar_1.jpg' | relative_url }}" alt="Sharing mechanistic vs. identification modeling and system boundaries at the psychology seminar" width="1702" height="1276" loading="lazy" decoding="async"></a>
-      <figcaption>Mechanistic vs. identification modeling and defining the boundary of an open system.</figcaption>
-    </figure>
-    <figure>
-      <a href="{{ '/assets/moments/2025-12-21_psychology_seminar_2.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/moments/2025-12-21_psychology_seminar_2.jpg' | relative_url }}" alt="Explaining psychological feedback loops under disturbance at the psychology seminar" width="1280" height="1707" loading="lazy" decoding="async"></a>
-      <figcaption>Viewing emotional and psychological dynamics as a feedback loop responding to disturbances.</figcaption>
-    </figure>
-  </div>
-</section>
-
-{% assign photos = site.static_files | where_exp: "file", "file.path contains '/assets/moments/'" | sort: 'name' | reverse %}
-{% assign formats = '.jpg,.jpeg,.png,.webp,.gif,.avif' | split: ',' %}
-{% capture gallery %}
-{% for photo in photos %}
-  {% assign ext = photo.extname | downcase %}
-  {% if formats contains ext %}
-    {% unless photo.basename contains '2025-12-21_psychology_seminar' %}
-    {% assign label = photo.basename | replace: '_', ' ' | escape %}
-    <figure>
-      <a href="{{ photo.path | relative_url | escape }}" target="_blank" rel="noopener"><img src="{{ photo.path | relative_url | escape }}" alt="{{ label }}" loading="lazy"></a>
-      <figcaption>{{ label }}</figcaption>
-    </figure>
-    {% endunless %}
-  {% endif %}
+{% assign sorted_moments = site.data.moments | sort: 'date' | reverse %}
+{% assign documented_srcs = '' %}
+{% for entry in sorted_moments %}
+  {% for p in entry.photos %}
+    {% assign documented_srcs = documented_srcs | append: '|' | append: p.src %}
+  {% endfor %}
 {% endfor %}
-{% endcapture %}
-{% assign gallery = gallery | strip %}
-{% unless gallery == empty %}
-<div class="moments-grid">{{ gallery }}</div>
-{% endunless %}
+
+{% assign extra_photos = site.static_files | where_exp: "file", "file.path contains '/assets/moments/'" | sort: 'name' | reverse %}
+{% assign formats = '.jpg,.jpeg,.png,.webp,.gif,.avif' | split: ',' %}
+
+<div class="moments-timeline">
+  {% for entry in sorted_moments %}
+  <article class="moment-node" aria-labelledby="moment-{{ entry.date | slugify }}">
+    <p class="moment-node-date">{{ entry.display_date | default: entry.date }}</p>
+    <h2 id="moment-{{ entry.date | slugify }}">{{ entry.title }}</h2>
+    {% if entry.summary %}<p class="moment-node-lead">{{ entry.summary }}</p>{% endif %}
+    {% if entry.photos %}
+    <div class="moments-grid">
+      {% for photo in entry.photos %}
+      <figure>
+        <a href="{{ photo.src | relative_url }}" target="_blank" rel="noopener"><img src="{{ photo.src | relative_url }}" alt="{{ photo.alt | default: entry.title | escape }}"{% if photo.width %} width="{{ photo.width }}"{% endif %}{% if photo.height %} height="{{ photo.height }}"{% endif %} loading="lazy" decoding="async"></a>
+        {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </article>
+  {% endfor %}
+
+  {% for photo in extra_photos %}
+    {% assign ext = photo.extname | downcase %}
+    {% if formats contains ext %}
+      {% unless documented_srcs contains photo.path %}
+      {% assign label = photo.basename | replace: '_', ' ' | escape %}
+      <article class="moment-node">
+        <div class="moments-grid">
+          <figure>
+            <a href="{{ photo.path | relative_url | escape }}" target="_blank" rel="noopener"><img src="{{ photo.path | relative_url | escape }}" alt="{{ label }}" loading="lazy" decoding="async"></a>
+            <figcaption>{{ label }}</figcaption>
+          </figure>
+        </div>
+      </article>
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+</div>
+
 <h2 id="simulations">Research Simulations</h2>
 <div class="moments-grid">
   <figure>
-    <a href="{{ '/assets/img/theme-motion-scene.webp' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/theme-motion-scene.webp' | relative_url }}" alt="Four Panda robot arms in a shared workspace"></a>
+    <a href="{{ '/assets/img/theme-motion-scene.webp' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/theme-motion-scene.webp' | relative_url }}" alt="Four Panda robot arms in a shared workspace" width="900" height="694" loading="lazy" decoding="async"></a>
     <figcaption>Planning collision-free motion for four Panda arms in a shared workspace.</figcaption>
   </figure>
   <figure>
-    <a href="{{ '/assets/img/theme-ceramic-plate.gif' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/theme-ceramic-plate.gif' | relative_url }}" alt="Simulated temperature distribution across a ceramic heating plate"></a>
+    <a href="{{ '/assets/img/theme-ceramic-plate.webp' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/theme-ceramic-plate.webp' | relative_url }}" alt="Simulated temperature distribution across a ceramic heating plate" width="640" height="477" loading="lazy" decoding="async"></a>
     <figcaption>Tracking how heat spreads across a ceramic plate under closed-loop control.</figcaption>
   </figure>
 </div>
-<div class="subpage-bottom-nav"><a href="{{ '/' | relative_url }}">&larr; Back to About me</a></div>
+<div class="subpage-bottom-nav"><a class="news-nav-button" href="{{ '/' | relative_url }}">&larr; Back to About me</a></div>

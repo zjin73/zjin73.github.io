@@ -1,0 +1,15 @@
+- date: 2025-12-21
+  display_date: December 21, 2025
+  title: Psychology Seminar Sharing
+  summary: Joined an informal psychology seminar and shared a control-theoretic perspective on how psychological state imbalance can be understood—discussing mechanistic versus identification modeling, system boundaries, and closed-loop feedback under external disturbances.
+  photos:
+    - src: /assets/moments/2025-12-21_psychology_seminar_1.webp
+      alt: Sharing mechanistic vs. identification modeling and system boundaries at the psychology seminar
+      caption: Mechanistic vs. identification modeling and defining the boundary of an open system.
+      width: 1200
+      height: 900
+    - src: /assets/moments/2025-12-21_psychology_seminar_2.webp
+      alt: Explaining psychological feedback loops under disturbance at the psychology seminar
+      caption: Viewing emotional and psychological dynamics as a feedback loop responding to disturbances.
+      width: 900
+      height: 1200
