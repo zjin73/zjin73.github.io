@@ -1,7 +1,7 @@
 <section class="home-profile-band" aria-label="Profile overview">
   {% if site.avatar %}
   <div class="home-profile-photo">
-    <img class="headshot" src="{{ site.avatar | relative_url }}?v=7" alt="Portrait of {{ site.title }}" width="166" height="217" decoding="async" fetchpriority="high">
+    <img class="headshot" src="{{ site.avatar | relative_url }}?v=7" alt="Portrait of {{ site.title }}" width="146" height="191" decoding="async" fetchpriority="high">
   </div>
   {% endif %}
 
@@ -72,34 +72,33 @@
     </div>
     <nav class="explore-network" aria-label="Explore">
       <svg viewBox="0 0 360 184" role="group" aria-label="Explore my work" fill="none">
-        <g stroke="var(--qw-accent)" stroke-width="1.5" opacity=".56">
+        <g stroke="var(--qw-accent)" stroke-width="1.35" opacity=".47">
           <path d="M87 41H273L273 139H87Z"/>
-          <path d="M87 41L273 139M87 139L273 41"/>
+          <path d="M87 41L145 72M215 108L273 139M87 139L145 108M215 72L273 41"/>
         </g>
-        <rect x="139" y="73" width="82" height="34" rx="17" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.6"/>
         <text x="180" y="96" text-anchor="middle" fill="var(--qw-ink)" font-size="17" font-weight="700">Explore</text>
         <a href="{{ '/bio/' | relative_url }}" aria-label="Bio" transform="translate(87 41)">
           <rect x="-78" y="-40" width="156" height="57" fill="transparent"/>
-          <circle r="12" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.8"/>
-          <circle r="5" fill="var(--qw-accent)"/>
+          <circle r="10" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.8"/>
+          <circle r="4" fill="var(--qw-accent)"/>
           <text y="-21" text-anchor="middle" font-size="17" fill="var(--qw-accent)">Bio</text>
         </a>
         <a href="{{ '/research/publications/' | relative_url }}" aria-label="Publications" transform="translate(273 41)">
           <rect x="-78" y="-40" width="156" height="57" fill="transparent"/>
-          <circle r="12" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.8"/>
-          <circle r="5" fill="var(--qw-accent)"/>
+          <circle r="10" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.8"/>
+          <circle r="4" fill="var(--qw-accent)"/>
           <text y="-21" text-anchor="middle" font-size="17" fill="var(--qw-accent)">Publications</text>
         </a>
         <a href="{{ '/research/talks/' | relative_url }}" aria-label="Talks" transform="translate(87 139)">
           <rect x="-78" y="-17" width="156" height="57" fill="transparent"/>
-          <circle r="12" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.8"/>
-          <circle r="5" fill="var(--qw-accent)"/>
+          <circle r="10" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.8"/>
+          <circle r="4" fill="var(--qw-accent)"/>
           <text y="32" text-anchor="middle" font-size="17" fill="var(--qw-accent)">Talks</text>
         </a>
         <a href="{{ '/teaching/courses/' | relative_url }}" aria-label="Online Courses" transform="translate(273 139)">
           <rect x="-78" y="-17" width="156" height="57" fill="transparent"/>
-          <circle r="12" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.8"/>
-          <circle r="5" fill="var(--qw-accent)"/>
+          <circle r="10" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.8"/>
+          <circle r="4" fill="var(--qw-accent)"/>
           <text y="32" text-anchor="middle" font-size="17" fill="var(--qw-accent)">Online Courses</text>
         </a>
       </svg>
