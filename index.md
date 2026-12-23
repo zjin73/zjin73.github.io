@@ -12,4 +12,6 @@ permalink: /
 
 {% include news.html %}
 
-{% include about-links.html %}
+<div class="home-profile-links">
+  {% include profile-links.html %}
+</div>

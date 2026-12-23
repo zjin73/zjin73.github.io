@@ -239,13 +239,11 @@ nav.navbar .nav-link.active {
   overflow-wrap: anywhere;
 }
 
-/* Plain clean interests list in right rail */
+/* Compact inline-wrapped interests in right rail */
 .about-interests {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  margin: 0;
   font-size: 0.88rem;
-  line-height: 1.5;
+  line-height: 1.62;
   color: var(--qw-text, #212121);
 }
 

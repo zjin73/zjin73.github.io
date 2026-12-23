@@ -1,104 +1,42 @@
-<aside class="m-right-rail" aria-label="Feedback control block diagram, contact, and navigation">
+<aside class="m-right-rail" aria-label="Expressive feedback control emblem, interests, and navigation">
   <div class="m-diagram-box">
-    <svg viewBox="0 0 276 148" class="m-diagram-svg" role="img" aria-label="Refined closed-loop feedback control block diagram with reference r(t), error e(t), controller C(s), disturbance d(t), plant G(s), output y(t), sensor H(s), and measurement noise n(t)">
+    <svg viewBox="0 0 240 118" class="m-diagram-svg" role="img" aria-label="Expressive feedback control loop emblem showing reference input, forward control action, negative feedback return, and dynamic bell response">
       <defs>
-        <marker id="fb-arr-accent" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="5.5" markerHeight="4.5" orient="auto">
+        <marker id="emblem-arr-dark" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="5.5" markerHeight="4.5" orient="auto">
+          <path d="M 0 0.5 L 7.5 3 L 0 5.5 z" fill="var(--qw-ink)"/>
+        </marker>
+        <marker id="emblem-arr-fb" viewBox="0 0 8 6" refX="6.5" refY="3" markerWidth="5.5" markerHeight="4.5" orient="auto">
           <path d="M 0 0.5 L 7.5 3 L 0 5.5 z" fill="var(--qw-accent)"/>
-        </marker>
-        <marker id="fb-arr-crimson" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="5.2" markerHeight="4.2" orient="auto">
-          <path d="M 0 0.5 L 7.5 3 L 0 5.5 z" fill="var(--qw-crimson)"/>
-        </marker>
-        <marker id="fb-arr-muted" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="5.2" markerHeight="4.2" orient="auto">
-          <path d="M 0 0.5 L 7.5 3 L 0 5.5 z" fill="var(--qw-muted)"/>
         </marker>
       </defs>
 
-      <!-- Clean Schematic Title Bar -->
-      <line x1="8" y1="9" x2="64" y2="9" stroke="var(--qw-line)" stroke-width="0.9"/>
-      <text x="138" y="12" text-anchor="middle" fill="var(--qw-accent)" font-size="9.4" font-weight="700" letter-spacing="1" font-family="'Lato', sans-serif">FEEDBACK CONTROL</text>
-      <line x1="212" y1="9" x2="268" y2="9" stroke="var(--qw-line)" stroke-width="0.9"/>
+      <!-- Soft Rounded Card Badge -->
+      <rect x="6" y="6" width="228" height="106" rx="12" fill="var(--qw-diagram-soft)" stroke="var(--qw-line)" stroke-width="1.3"/>
 
-      <!-- Reference Input r(t) -> Comparator Sigma_1 -->
-      <line x1="6" y1="66" x2="34" y2="66" stroke="var(--qw-accent)" stroke-width="1.3" marker-end="url(#fb-arr-accent)"/>
-      <text x="17" y="58" text-anchor="middle" fill="var(--qw-ink)" font-size="8.8" font-weight="700" font-family="ui-monospace, monospace">r(t)</text>
-      <text x="31" y="77" text-anchor="middle" fill="var(--qw-accent)" font-size="8.5" font-weight="700" font-family="ui-monospace, monospace">+</text>
+      <!-- Forward Signal & Core Typography -->
+      <text x="19" y="47" text-anchor="middle" fill="var(--qw-muted)" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">r</text>
+      <line x1="27" y1="44" x2="46" y2="44" stroke="var(--qw-ink)" stroke-width="2" stroke-linecap="round"/>
 
-      <!-- Comparator Junction Sigma_1 with Precision Crosshairs -->
-      <circle cx="42" cy="66" r="8" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.45"/>
-      <line x1="36.6" y1="60.6" x2="47.4" y2="71.4" stroke="var(--qw-line)" stroke-width="0.95"/>
-      <line x1="36.6" y1="71.4" x2="47.4" y2="60.6" stroke="var(--qw-line)" stroke-width="0.95"/>
-      <text x="49" y="83" fill="var(--qw-crimson)" font-size="9.8" font-weight="700" font-family="ui-monospace, monospace">−</text>
+      <!-- Comparator Node Ring -->
+      <circle cx="53" cy="44" r="6" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2.1"/>
 
-      <!-- Error Signal e(t) -> Controller C(s) -->
-      <line x1="50" y1="66" x2="73" y2="66" stroke="var(--qw-accent)" stroke-width="1.3" marker-end="url(#fb-arr-accent)"/>
-      <text x="61.5" y="58" text-anchor="middle" fill="var(--qw-crimson)" font-size="8.6" font-weight="700" font-family="ui-monospace, monospace">e(t)</text>
+      <line x1="59" y1="44" x2="80" y2="44" stroke="var(--qw-ink)" stroke-width="2" stroke-linecap="round"/>
+      <text x="120" y="49" text-anchor="middle" fill="var(--qw-ink)" font-size="16" font-weight="700" letter-spacing="0.3" font-family="'Lato', sans-serif">Control</text>
+      <line x1="158" y1="44" x2="210" y2="44" stroke="var(--qw-ink)" stroke-width="2" stroke-linecap="round" marker-end="url(#emblem-arr-dark)"/>
+      <text x="222" y="47" text-anchor="middle" fill="var(--qw-muted)" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">y</text>
 
-      <!-- Controller Block C(s) -->
-      <rect x="73" y="45" width="52" height="42" rx="2.5" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.45"/>
-      <rect x="74" y="46" width="50" height="4.5" rx="1" fill="var(--qw-accent)" opacity="0.16"/>
-      <text x="99" y="65" text-anchor="middle" fill="var(--qw-ink)" font-size="11" font-weight="700" font-family="ui-monospace, monospace">C(s)</text>
-      <text x="99" y="79" text-anchor="middle" fill="var(--qw-muted)" font-size="7.4" font-family="'Lato', sans-serif">Controller</text>
+      <!-- Shaded Dynamic Response Peak on Feedback Loop -->
+      <path d="M 96 86 C 107 86, 112 66, 122 66 C 132 66, 137 86, 148 86 Z" fill="var(--qw-accent-soft)" opacity="0.95"/>
+      <line x1="108" y1="66" x2="136" y2="66" stroke="var(--qw-accent)" stroke-width="0.9" stroke-dasharray="2.5 2" opacity="0.7"/>
 
-      <!-- Control Signal u(t) -> Disturbance Node Sigma_2 -->
-      <line x1="125" y1="66" x2="148" y2="66" stroke="var(--qw-accent)" stroke-width="1.3" marker-end="url(#fb-arr-accent)"/>
-      <text x="136.5" y="58" text-anchor="middle" fill="var(--qw-honor)" font-size="8.6" font-weight="700" font-family="ui-monospace, monospace">u(t)</text>
+      <!-- Sweeping Negative Feedback Loop -->
+      <path d="M 182 44 Q 194 44 194 56 V 76 Q 194 86 182 86 H 148 C 137 86 132 66 122 66 C 112 66 107 86 96 86 H 63 Q 53 86 53 76 V 52"
+            fill="none" stroke="var(--qw-accent)" stroke-width="2.2" stroke-linecap="round" marker-end="url(#emblem-arr-fb)"/>
+      <circle cx="122" cy="66" r="2.3" fill="var(--qw-accent)" stroke="var(--qw-diagram-bg)" stroke-width="0.8"/>
 
-      <!-- Process Disturbance d(t) & Junction Sigma_2 -->
-      <line x1="155" y1="30" x2="155" y2="59" stroke="var(--qw-crimson)" stroke-width="1.2" stroke-dasharray="2.5 2" marker-end="url(#fb-arr-crimson)"/>
-      <text x="155" y="25" text-anchor="middle" fill="var(--qw-crimson)" font-size="8.6" font-weight="700" font-family="ui-monospace, monospace">d(t)</text>
-      <text x="163" y="54" fill="var(--qw-crimson)" font-size="8" font-weight="700" font-family="ui-monospace, monospace">+</text>
-
-      <circle cx="155" cy="66" r="7" fill="var(--qw-diagram-bg)" stroke="var(--qw-honor)" stroke-width="1.35"/>
-      <line x1="151.5" y1="66" x2="158.5" y2="66" stroke="var(--qw-muted)" stroke-width="0.95" opacity="0.65"/>
-      <line x1="155" y1="62.5" x2="155" y2="69.5" stroke="var(--qw-muted)" stroke-width="0.95" opacity="0.65"/>
-
-      <!-- Actuated Signal -> Plant G(s) -->
-      <line x1="162" y1="66" x2="181" y2="66" stroke="var(--qw-accent)" stroke-width="1.3" marker-end="url(#fb-arr-accent)"/>
-
-      <!-- Plant Block G(s) -->
-      <rect x="181" y="45" width="54" height="42" rx="2.5" fill="var(--qw-diagram-bg)" stroke="var(--qw-crimson)" stroke-width="1.45"/>
-      <rect x="182" y="46" width="52" height="4.5" rx="1" fill="var(--qw-crimson)" opacity="0.14"/>
-      <text x="208" y="65" text-anchor="middle" fill="var(--qw-ink)" font-size="11" font-weight="700" font-family="ui-monospace, monospace">G(s)</text>
-      <text x="208" y="79" text-anchor="middle" fill="var(--qw-muted)" font-size="7.4" font-family="'Lato', sans-serif">Plant</text>
-
-      <!-- System Output y(t) & Feedback Take-off Dot -->
-      <line x1="235" y1="66" x2="270" y2="66" stroke="var(--qw-accent)" stroke-width="1.3" marker-end="url(#fb-arr-accent)"/>
-      <circle cx="248" cy="66" r="2.3" fill="var(--qw-accent)"/>
-      <text x="261" y="58" text-anchor="middle" fill="var(--qw-ink)" font-size="8.8" font-weight="700" font-family="ui-monospace, monospace">y(t)</text>
-
-      <!-- Feedback Return Path -> Sensor H(s) -->
-      <polyline points="248,66 248,114 186,114" fill="none" stroke="var(--qw-accent)" stroke-width="1.25" marker-end="url(#fb-arr-accent)"/>
-
-      <!-- Sensor Block H(s) -->
-      <rect x="130" y="99" width="56" height="30" rx="2.5" fill="var(--qw-diagram-soft)" stroke="var(--qw-accent)" stroke-width="1.35"/>
-      <rect x="131" y="124.5" width="54" height="3.5" rx="1" fill="var(--qw-accent)" opacity="0.14"/>
-      <text x="158" y="113" text-anchor="middle" fill="var(--qw-ink)" font-size="9.8" font-weight="700" font-family="ui-monospace, monospace">H(s)</text>
-      <text x="158" y="123.5" text-anchor="middle" fill="var(--qw-muted)" font-size="7.2" font-family="'Lato', sans-serif">Sensor</text>
-
-      <!-- Sensor Output -> Measurement Noise Node Sigma_3 -->
-      <line x1="130" y1="114" x2="99" y2="114" stroke="var(--qw-accent)" stroke-width="1.25" marker-end="url(#fb-arr-accent)"/>
-
-      <!-- Measurement Noise n(t) & Junction Sigma_3 -->
-      <circle cx="92" cy="114" r="7" fill="var(--qw-diagram-bg)" stroke="var(--qw-muted)" stroke-width="1.25"/>
-      <line x1="88.5" y1="114" x2="95.5" y2="114" stroke="var(--qw-muted)" stroke-width="0.95" opacity="0.65"/>
-      <line x1="92" y1="110.5" x2="92" y2="117.5" stroke="var(--qw-muted)" stroke-width="0.95" opacity="0.65"/>
-
-      <line x1="92" y1="142" x2="92" y2="121" stroke="var(--qw-muted)" stroke-width="1.15" stroke-dasharray="2.5 2" marker-end="url(#fb-arr-muted)"/>
-      <text x="100" y="140" text-anchor="start" fill="var(--qw-muted)" font-size="8.4" font-weight="700" font-family="ui-monospace, monospace">n(t)</text>
-
-      <!-- Measured Feedback y_m(t) -> Comparator Sigma_1 (-) -->
-      <polyline points="85,114 42,114 42,74" fill="none" stroke="var(--qw-accent)" stroke-width="1.25" marker-end="url(#fb-arr-accent)"/>
-      <text x="64" y="108" text-anchor="middle" fill="var(--qw-muted)" font-size="8" font-family="ui-monospace, monospace">yₘ(t)</text>
+      <!-- Negative Feedback Sign (-) -->
+      <line x1="39" y1="64" x2="46" y2="64" stroke="var(--qw-honor)" stroke-width="2.2" stroke-linecap="round"/>
     </svg>
-  </div>
-
-  <div class="m-rail-section">
-    <h2>Contact</h2>
-    <p class="m-rail-text">
-      {% if site.email %}
-      <span class="email-line">Email: <button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></span>
-      {% endif %}
-    </p>
   </div>
 
   <div class="m-rail-section">

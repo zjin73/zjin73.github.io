@@ -80,19 +80,34 @@
   visibility: hidden;
 }
 
-.about-closing-cta {
+.home-profile-links {
   margin: 24px 0 0;
-  padding: 0.58rem 0.95rem;
-  background: #edf4fc;
-  border-left: 3px solid var(--qw-honor, #a36a12);
-  border-radius: 0 4px 4px 0;
-  font-size: 0.94rem;
+  padding-top: 16px;
+  border-top: 1px dashed var(--qw-line, #e5e7eb);
+}
+
+.home-profile-links .footer-link-list {
+  justify-content: flex-start;
+  gap: 10px 20px;
+  font-size: 0.98rem;
+}
+
+.footer-closing-cta {
+  margin: 0;
+  text-align: center;
+  font-size: 0.96rem;
   font-weight: 600;
-  line-height: 1.55;
+  line-height: 1.65;
   color: var(--qw-ink, #111827);
 }
 
-/* Control-Academic Bio layout: proportionate unframed portrait + concise Current State, minimal plot & records */
+.footer-cta-email {
+  display: inline-block;
+  margin-left: 8px;
+  font-weight: 500;
+}
+
+/* Control-Academic Bio layout: proportionate unframed portrait + 1-line-per-field Current State, trajectory & records */
 .bio-hero-row {
   display: flex;
   align-items: center;
@@ -117,7 +132,7 @@
 
 .bio-hero-info {
   flex: 1 1 auto;
-  max-width: 390px;
+  max-width: 440px;
   min-width: 0;
 }
 
@@ -127,20 +142,19 @@
   border-bottom: 0 !important;
 }
 
-.bio-hero-info p {
-  margin: 0 0 8px;
-  font-size: 0.96rem;
-  line-height: 1.66;
+.bio-state-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.94rem;
+  line-height: 1.55;
   color: var(--qw-text, #212121);
 }
 
-.bio-hero-info p:last-child {
-  margin-bottom: 0;
-}
-
-.bio-hero-contact {
-  font-size: 0.93rem !important;
-  color: var(--qw-muted, #5c6570) !important;
+.bio-state-lines strong {
+  color: var(--qw-muted, #5c6570);
+  font-weight: 600;
+  margin-right: 4px;
 }
 
 .bio-trajectory-figure {
@@ -792,14 +806,16 @@
     color: #ffffff;
   }
 
-  .bio-hero-info p {
+  .footer-closing-cta,
+  .bio-state-lines {
     color: #e2e4e8;
   }
 
-  .bio-hero-contact {
-    color: #a1aab8 !important;
+  .bio-state-lines strong {
+    color: #a1aab8;
   }
 
+  .home-profile-links,
   .bio-trajectory-figure,
   .bio-links-section,
   .theme-figure-card {

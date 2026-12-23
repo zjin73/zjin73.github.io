@@ -8,7 +8,7 @@
 _config.yml                      网页标题、个人资料、链接及动效开关
 index.md                         首页栏目顺序装配
 pages/
-├── bio.html                       /bio/ 个人简历页（无侧栏居中排版：左比例缩放无框童年照 · 右简明 Current State · 极简年份-身份轨迹曲线 · 传记 · Education · Experience · Discover Another Side）
+├── bio.html                       /bio/ 个人简历页（无侧栏居中排版：左无框童年照 · 右逐行 Current State · 攀升身份轨迹曲线 · 传记 · Education · Experience · Discover Another Side）
 ├── blog.html                    /blog/ 双语博客列表页（Substack 邮件订阅）
 ├── open-source.html             /workspace/ 导航栏 "Open Source" 页面（Projects 开源项目）
 ├── research.html                /research/ 学术研究总页（Publication 与 Presentations & Talks）
@@ -17,10 +17,10 @@ pages/
 _includes/
 ├── navigation.html              顶栏（About me ⌄ [Bio] | Research ⌄ [Themes, Publication, Talks] | Teaching ⌄ [Online Courses, Teaching Experience] | Open Source | Blog | CV；保持原始比例静态展示，不压缩缩放）
 ├── sidebar.html                 首页左侧边栏（圆形肖像 + 蓝字置顶/System ID/成长/Feynman 引文）
-├── right-rail.html              右侧边栏（精细化 Feedback Control 闭环原理图 `r(t)/e(t)/C(s)/u(t)/d(t)/G(s)/y(t)/H(s)/n(t)`、Contact Email、Interests、Research & Teaching 指引）
-├── profile-links.html           8 个放大版原站图标外链（GitHub · LinkedIn · X · Substack · YouTube · Bilibili · 知乎 · 小红书），用于首页页脚及 Bio 页面底部
+├── right-rail.html              右侧边栏（写意负反馈闭环徽标 SVG、压缩一行式 Interests、Research & Teaching 指引）
+├── profile-links.html           8 个原站图标外链（GitHub · LinkedIn · X · Substack · YouTube · Bilibili · 知乎 · 小红书），显示于首页中栏 News 下方与 Bio 底部
 ├── about.md                     About me 简介正文
-├── about-links.html             About 页面协作邀请提示语
+├── about-links.html             首页底部页脚合作邀请与点击复制邮箱 CTA
 ├── news.html                    News 渲染模板（读取 _data/news.yml）
 ├── publications.md              Publication 渲染模板（读取 _data/publications.yml）
 ├── presentations.md             Presentations & Talks 内容
@@ -46,9 +46,9 @@ templates/                       Blog 与 Teaching 模板
 ## 当前设计规范
 
 - **导航栏**：保持原始全比例顶部导航栏（无 `ZJ` 徽标，保留 `Zhiheng Jin’s Homepage`），完整显示 `About me ⌄ [Bio] | Research ⌄ [Themes / Publication / Talks] | Teaching ⌄ [Online Courses / Teaching Experience] | Open Source | Blog | CV`；下滑时保持原始尺寸与清晰分割线，不做缩小或隐藏。
-- **首页三栏无框布局（`/`，`max-width: 1154px`）**：居中细字重钴蓝（`#0249e1`）大标题 `Zhiheng Jin`；左栏为圆形上半身肖像（`assets/img/avatar.JPG`）及 `Merriweather` 引言（蓝字 *"Control performance is determined by model quality."* 置顶，其次为系统辨识名言、成长寄语，末条为 Richard Feynman 名言）；中栏展示 `About me`、红色 `News`（最新 3 条动态）及协作邀请；右栏为精细化 `FEEDBACK CONTROL` 经典负反馈控制原理框图（`r(t) → Σ → e(t) → C(s) → u(t) → +d(t) → G(s) → y(t)` 配合传感器 `H(s)` 与量测噪声 `n(t)`）、`Contact` 邮箱、`Interests` 与指引；首页页脚展示放大版 8 个带图标外链（`GitHub`、`LinkedIn`、`X`、`Substack`、`YouTube`、`Bilibili`、`知乎`、`小红书`）。
+- **首页三栏无框布局（`/`，`max-width: 1154px`）**：居中细字重钴蓝（`#0249e1`）大标题 `Zhiheng Jin`；左栏为圆形上半身肖像（`assets/img/avatar.JPG`）及 `Merriweather` 引言（蓝字 *"Control performance is determined by model quality."* 置顶，其次为系统辨识名言、成长寄语，末条为 Richard Feynman 名言）；中栏展示 `About me`、红色 `News`（最新 3 条动态）及紧随其后的 8 个带图标外链（`GitHub`、`LinkedIn`、`X`、`Substack`、`YouTube`、`Bilibili`、`知乎`、`小红书`）；右栏为写意负反馈闭环徽标（含参考/输出箭头、圆润负反馈回环与波峰响应）、压缩连排 `Interests` 与指引（去掉独立 `Contact` 栏）；首页页脚底部统一放置研究合作邀请及点击复制邮箱按钮。
 - **独立子页**：
-  - `Bio`（`/bio/`）：移除左侧边栏并采用居中单栏外框，顶部采用比例协调的居中左右排版（左为无圆框、无边框、缩至 `116px` 协调比例的童年照 `assets/img/bio-childhood.jpg`，右为简明自然陈述 `Current State`，仅列身份、单位、地点与邮箱联系）；配图保留极简大图轨迹（横坐标仅年份、纵坐标仅身份，去除冗余小字），随后为完整传记正文（2001 年生于泰安、沈航本科、南航硕士、戏剧与科技写作）、`Education` / `Experience`（不放 `Teaching`），以及底部 `"Discover Another Side"`（展示 8 个带图标外链）；各子页返回链接均统一为极简文本样式。
+  - `Bio`（`/bio/`）：移除左侧边栏并采用居中单栏外框，顶部采用比例协调的居中左右排版（左为无圆框、无边框、缩至 `116px` 协调比例的童年照 `assets/img/bio-childhood.jpg`，右为逐行陈述的 `Current State`：`Position`、`Institution`、`City`、`Email`）；配图采用全幅递增轨迹曲线（取消左侧纵轴，在曲线上升过程中就地标注全部身份阶段转变：出生、本科、助教/导师、航研院实习、毕业、硕士、控制理论助教与 JITRI 研究实习），随后为完整传记正文（2001 年生于泰安、沈航本科、南航硕士、戏剧与科技写作）、`Education` / `Experience`（不放 `Teaching`），以及底部 `"Discover Another Side"`（展示 8 个带图标外链）；各子页返回链接均统一为极简文本样式。
   - `Research`（`/research/` 与 `/research/themes/`）：下拉含 `Themes`（`System Identification` [2026–Present, NUAA]、`Motion Planning & MPC` [2024–2027, NUAA] 与站内自足版 `Precise Control of Ceramic Plates for Semiconductor Manufacturing` [2025–2026, JITRI]，标题下分行标明时间与机构，不外跳站外链接）、`Publication` 与 `Talks`。
   - `Teaching`（`/teaching/`）：独立一级导航栏，汇集 `Online Courses (Personal Sharing)` 与 `Teaching Experience`。
   - `Open Source`（`/workspace/`）与 `Blog`（`/blog/`）：`Open Source` 聚焦开源 `Projects`；`Blog` 底部提供 `Substack` 邮件订阅入口。

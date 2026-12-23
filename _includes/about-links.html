@@ -1,1 +1,6 @@
-<p class="about-closing-cta">I’m open to research discussions and collaboration—please feel free to get in touch!</p>
+<p class="footer-closing-cta">
+  I’m open to research discussions and collaboration—please feel free to get in touch!
+  {% if site.email %}
+  <span class="footer-cta-email"><button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></span>
+  {% endif %}
+</p>
