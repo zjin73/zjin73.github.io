@@ -1,5 +1,23 @@
+<nav class="profile-social" aria-label="Social profiles">
+  {% if site.linkedin %}
+  <a href="{{ site.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+    <svg viewBox="3 3 18 18" aria-hidden="true"><path fill="#0a66c2" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+  </a>
+  {% endif %}
+  {% if site.github_link %}
+  <a href="{{ site.github_link }}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--qw-ink)" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+  </a>
+  {% endif %}
+  {% if site.youtube %}
+  <a href="{{ site.youtube }}" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+  </a>
+  {% endif %}
+</nav>
+
 <div class="profile-circuit">
-  <a class="profile-input" href="{{ '/bio/' | relative_url }}">Bio</a>
+  <a class="profile-input" href="{{ '/bio/' | relative_url }}" title="View biography"><span>Bio</span></a>
 
   <section class="home-profile-band" aria-label="Profile overview">
     {% if site.avatar %}
@@ -18,40 +36,35 @@
     </div>
   </section>
 
-  <a class="profile-output" href="{{ '/research/publications/' | relative_url }}">Research</a>
+  <a class="profile-output" href="{{ '/research/publications/' | relative_url }}" title="View research publications"><span>Research</span></a>
 
   <div class="profile-return">
     <svg class="return-trace" viewBox="0 0 820 118" preserveAspectRatio="none" aria-hidden="true" fill="none">
       <defs>
-        <linearGradient id="signal-ink">
-          <stop stop-color="currentColor" stop-opacity=".82"/>
-          <stop offset=".36" stop-color="#329dea"/>
-          <stop offset=".58" stop-color="currentColor"/>
-          <stop offset=".8" stop-color="#228bdd"/>
-          <stop offset="1" stop-color="currentColor" stop-opacity=".82"/>
+        <linearGradient id="trace-ink">
+          <stop stop-color="currentColor"/>
+          <stop offset=".28" stop-color="#278fd4"/>
+          <stop offset=".5" stop-color="currentColor"/>
+          <stop offset=".74" stop-color="#2ca8d9"/>
+          <stop offset="1" stop-color="currentColor"/>
         </linearGradient>
-        <linearGradient id="signal-wash" x2="0" y2="1">
-          <stop stop-color="#45c7ed" stop-opacity=".38"/>
-          <stop offset=".53" stop-color="#479df0" stop-opacity=".09"/>
-          <stop offset="1" stop-color="currentColor" stop-opacity=".27"/>
+        <linearGradient id="trace-wash" x2="0" y2="1">
+          <stop stop-color="#47cbe0" stop-opacity=".32"/>
+          <stop offset=".55" stop-color="#65b4ef" stop-opacity=".08"/>
+          <stop offset="1" stop-color="currentColor" stop-opacity=".22"/>
         </linearGradient>
       </defs>
-      <!-- The measured and fitted traces converge as the signal returns to the summing point. -->
-      <path fill="url(#signal-wash)" d="M120 118C169 118 172 107 197 107S230 133 253 133S284 89 309 89S346 118 385 118
-        C342 118 332 109 313 109S277 123 254 123S222 114 198 114S160 118 120 118Z
-        M435 118C468 118 476 139 502 139S545 68 580 68S626 143 656 143S689 118 730 118
-        C693 118 682 124 656 124S612 101 580 101S530 124 501 124S467 118 435 118Z"/>
-      <path stroke="url(#signal-ink)" stroke-width="2" stroke-linecap="round" d="M0 0V58Q0 118 60 118H120
-        C169 118 172 107 197 107S230 133 253 133S284 89 309 89S346 118 385 118H435
-        C468 118 476 139 502 139S545 68 580 68S626 143 656 143S689 118 730 118H760Q820 118 820 58V0"/>
-      <path stroke="#44b6de" stroke-width="1.4" d="M120 118C167 118 171 111 198 111S232 128 253 128S288 99 311 99S344 118 385 118
-        M435 118C466 118 478 132 501 132S547 84 580 84S628 134 656 134S690 118 730 118"/>
-      <path stroke="currentColor" opacity=".64" stroke-width="1.5" stroke-dasharray="4 4" d="M120 118C160 118 174 114 198 114S231 123 254 123S294 109 313 109S342 118 385 118
-        M435 118C467 118 472 124 501 124S548 101 580 101S630 124 656 124S693 118 730 118"/>
-      <path d="M580 71V98" stroke="var(--qw-honor)" stroke-width="1.4" stroke-dasharray="3 2"/>
-      <g fill="var(--qw-diagram-bg)" stroke="currentColor" stroke-width="2">
-        <circle cx="580" cy="68" r="3.6"/>
-        <circle cx="580" cy="101" r="3"/>
+      <!-- A pair of tapered wave packets along the return path. -->
+      <path stroke="currentColor" stroke-width="1.7" d="M0 0C0 94 23 118 91 118H112M729 118C797 118 820 94 820 0"/>
+      <path fill="url(#trace-wash)" d="M112 118C156 118 167 101 197 101S246 139 278 139S324 118 364 118H456C510 118 531 59 577 59S633 146 672 146S703 118 729 118
+        C703 118 684 88 652 88S596 149 559 149S495 118 456 118H364C326 118 304 92 265 92S213 131 181 131S148 118 112 118Z"/>
+      <g stroke="url(#trace-ink)" stroke-linecap="round">
+        <path stroke-width="1.8" d="M112 118C156 118 167 101 197 101S246 139 278 139S324 118 364 118H456C510 118 531 59 577 59S633 146 672 146S703 118 729 118"/>
+        <path stroke-width="1.4" d="M112 118C148 118 149 131 181 131S226 92 265 92S326 118 364 118M456 118C495 118 522 149 559 149S620 88 652 88S703 118 729 118"/>
+        <path opacity=".65" d="M112 118C152 118 162 106 196 106S239 132 277 132S322 118 364 118M456 118C510 118 529 69 575 69S628 140 669 140S700 118 729 118"/>
+        <path opacity=".5" d="M112 118C148 118 152 127 184 127S229 99 267 99S323 118 364 118M456 118C495 118 523 142 561 142S621 94 654 94S701 118 729 118"/>
+        <path opacity=".45" d="M112 118C150 118 161 112 193 112S238 124 274 124S322 118 364 118M456 118C506 118 529 83 571 83S626 132 665 132S700 118 729 118"/>
+        <path opacity=".32" d="M112 118C148 118 154 122 187 122S232 108 270 108S322 118 364 118M456 118C499 118 524 131 564 131S623 104 658 104S700 118 729 118"/>
       </g>
     </svg>
     <svg class="profile-sum" viewBox="0 0 48 54" aria-hidden="true" fill="none">
@@ -60,14 +73,13 @@
       <path d="M24 29L19 40H29Z M6 35H15V37H6Z" fill="var(--qw-accent)"/>
     </svg>
     <a class="profile-blog" href="{{ '/blog/' | relative_url }}">
-      <svg viewBox="0 0 72 46" aria-hidden="true" fill="var(--qw-diagram-bg)" stroke="currentColor" stroke-linejoin="round">
-        <path d="M2 11Q19 9 36 21Q53 9 70 11V38Q50 34 36 43Q22 34 2 38Z" stroke-width="2.2"/>
-        <path d="M7 6Q24 6 36 18Q48 6 65 6V33Q48 33 36 42Q24 33 7 33Z" stroke-width="1.5"/>
-        <path d="M13 2Q28 4 36 16Q44 4 59 2V29Q45 31 36 41Q27 31 13 29Z" stroke-width="1.4"/>
-        <path d="M13 2Q28 4 36 16V41Q27 31 13 29Z" fill="currentColor" fill-opacity=".09" stroke="none"/>
-        <path d="M36 16V41" stroke-width="1.6"/>
+      <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M4 32L8 18L18 15L21 18L18 28Z" fill="var(--qw-diagram-bg)"/>
+        <path d="M17 14L28 3Q30 1 32 3L33 4Q35 6 33 8L22 19Z" fill="currentColor"/>
+        <path d="M4 32L12 24M15 14L22 21"/>
+        <circle cx="13" cy="23" r="1.7"/>
       </svg>
-      Blog
+      <span>Blog</span>
     </a>
   </div>
 </div>
