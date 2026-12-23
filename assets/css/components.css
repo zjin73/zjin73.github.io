@@ -956,13 +956,6 @@
 
 /* Homepage: portrait, main text, and contact column */
 body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: transparent; }
-body:has(.m-grid-3col) .m-brand::before {
-  content: "";
-  width: 36px;
-  height: 36px;
-  background: url("../img/h-mark-light.svg") center / contain no-repeat;
-  margin-right: 12px;
-}
 .m-hero-social a { width: 44px; height: 44px; }
 .m-hero-social svg { width: 29px; height: auto; }
 .m-hero-social a[aria-label="YouTube"] svg { width: 34px; }
@@ -1050,5 +1043,4 @@ body:has(.m-grid-3col) .m-brand::before {
   .m-grid-3col .m-right-rail { grid-template-columns: minmax(0, 1fr); }
   .m-center-col .home-intro + h2#news { margin-top: 30px; }
   body:has(.m-grid-3col) .m-brand { font-size: .94rem; margin-right: 0; }
-  body:has(.m-grid-3col) .m-brand::before { width: 26px; height: 26px; margin-right: 6px; }
 }
