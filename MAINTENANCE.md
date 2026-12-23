@@ -8,7 +8,7 @@
 _config.yml                      网页标题、个人资料、链接及动效开关
 index.md                         首页栏目顺序装配
 pages/
-├── bio.html                       /bio/ 个人简历页（无侧栏居中排版：左童年照 · 右不折行 Current State · 传记 · 左右双栏 [Education+Experience | 简易甘特图 Timeline] · Discover Another Side）
+├── bio.html                       /bio/ 个人简历页（无侧栏居中排版：左童年照 · 右不折行 Current State · 传记 · Education · Experience · Discover Another Side）
 ├── blog.html                    /blog/ 双语博客列表页（Substack 邮件订阅）
 ├── open-source.html             /workspace/ 导航栏 "Open Source" 页面（Projects 开源项目）
 ├── research.html                /research/ 学术研究总页（Publication 与 Presentations & Talks）
@@ -47,7 +47,7 @@ templates/                       Blog 与 Teaching 模板
 - **导航栏**：`position: sticky; top: 0` 常驻顶栏（无 `ZJ` 徽标，保留 `Zhiheng Jin’s Homepage`），完整显示 `About me ⌄ [Bio] | Research ⌄ [Themes / Publication / Talks] | Teaching ⌄ [Online Courses / Teaching Experience] | Open Source | Blog | CV`；向下滚动时切换为 `#111111` 黑色常驻不隐藏，保持菜单项清晰跳转。
 - **首页三栏无框布局（`/`，`max-width: 1154px`）**：顶部大标题 `Zhiheng Jin` 加大字体与上下留白，并在留白右下角置入纯图标 `LinkedIn` 与 `X`；左栏略微缩窄（`162px`），展示更聚焦上半身的小号圆形肖像（`150px`，`assets/img/avatar.JPG`）及 4 条 `Merriweather` 引言（蓝字置顶，末条 Feynman，取消左侧 Contact）；中栏加宽并放大正文字号（`16.5px`），展示 `About me`、红色 `News`（最新 3 条动态）及单行紧凑外链（`GitHub`、`Substack`、`YouTube`、`Bilibili`、`知乎`、`小红书`）；右栏为无卡片背景的简洁 `C(s) / G(s) / H(s)` 负反馈闭环图、压缩连排 `Interests`、指引及底部的合作邀请语与可复制邮箱 `zjin73@nuaa.edu.cn`。
 - **独立子页**：
-  - `Bio`（`/bio/`）：移除左侧边栏并采用居中单栏外框，顶部采用居中左右排版（左为无圆框无边框童年照 `assets/img/bio-childhood.jpg`，右为不折行逐行陈述的 `Current State`：`Position`、`Institution`、`City`、`Email`）；中间为 6 段传记，随后采用左右双栏展示：`Education` 与 `Experience` 置左，简易甘特图 `Timeline`（按比例体现各阶段持续时长与重合）置右，底部为 `"Discover Another Side"`。
+  - `Bio`（`/bio/`）：移除左侧边栏并采用居中单栏外框，顶部采用居中左右排版（左为无圆框无边框童年照 `assets/img/bio-childhood.jpg`，右为不折行逐行陈述的 `Current State`：`Position`、`Institution`、`City`、`Email`）；中间为 6 段传记，下方依次为简洁通栏 `Education` 与 `Experience`（不放 `Teaching`，无曲线图或甘特图），底部为 `"Discover Another Side"`。
   - `Research`（`/research/` 与 `/research/themes/`）：下拉含 `Themes`（`System Identification` [2026–Present, NUAA]、`Motion Planning & MPC` [2024–2027, NUAA] 与 `Precise Control of Ceramic Plates for Semiconductor Manufacturing` [2025–2026, JITRI]，均居中配图并用简明语言纯正描述研究问题，不展开细枝末节且不外跳站外链接）、`Publication` 与 `Talks`。
   - `Teaching`（`/teaching/`）：独立一级导航栏，汇集 `Online Courses (Personal Sharing)` 与 `Teaching Experience`。
   - `Open Source`（`/workspace/`）与 `Blog`（`/blog/`）：`Open Source` 聚焦开源 `Projects`；`Blog` 底部提供 `Substack` 邮件订阅入口。

@@ -211,48 +211,18 @@
   margin-bottom: 0;
 }
 
-.bio-split-records {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-  gap: 32px;
-  align-items: start;
-  margin: 26px 0 12px;
-}
-
-.bio-record-sections > h2:first-child,
-.bio-gantt-panel > h2:first-child {
-  margin-top: 0;
-}
-
 .bio-record-sections ul.cv-list {
   margin-bottom: 1.5rem;
 }
 
 .bio-record-sections ul.cv-list > li {
   display: grid;
-  grid-template-columns: 122px minmax(0, 1fr);
-  gap: 4px 12px;
+  grid-template-columns: 152px minmax(0, 1fr);
+  gap: 6px 20px;
   align-items: baseline;
-  padding: 0 0 0.72rem;
-  margin-bottom: 0.68rem;
+  padding: 0 0 0.78rem;
+  margin-bottom: 0.72rem;
   border-bottom: 1px solid var(--qw-line-soft, #f0f2f5);
-}
-
-.bio-gantt-panel {
-  min-width: 0;
-}
-
-.bio-gantt-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-@media (max-width: 900px) {
-  .bio-split-records {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
 }
 
 .bio-record-sections ul.cv-list > li:last-child {

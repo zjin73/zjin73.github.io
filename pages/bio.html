@@ -2,7 +2,7 @@
 layout: homepage
 title: Bio
 permalink: /bio/
-description: Current state, biography, education, experience, Gantt timeline, and links of Zhiheng Jin.
+description: Current state, biography, education, experience, and links of Zhiheng Jin.
 ---
 <!-- Balanced Centered Intro: Proportionate Unframed Photo + 1-Line-Per-Field Current State -->
 <section class="bio-hero-row" aria-label="Current State">
@@ -50,65 +50,11 @@ description: Current state, biography, education, experience, Gantt timeline, an
   </p>
 </section>
 
-<!-- Side-by-Side Records (Left: Education & Experience | Right: Simple Gantt Timeline) -->
-<section class="bio-split-records" aria-label="Education, experience, and timeline overview">
-  <div class="bio-record-sections">
-    {% include education.html %}
+<div class="bio-record-sections">
+  {% include education.html %}
 
-    {% include experience.html %}
-  </div>
-
-  <div class="bio-gantt-panel">
-    <h2 id="timeline">Timeline</h2>
-    <svg viewBox="0 0 450 250" class="bio-gantt-svg" role="img" aria-label="Simple Gantt chart showing durations and overlaps across undergraduate studies, internships, teaching assistantship, and graduate research from 2019 to 2026">
-      <!-- Year vertical gridlines (2019=124 .. 2026=404, 40px/yr) -->
-      <line x1="124" y1="8" x2="124" y2="222" stroke="var(--qw-line)" stroke-width="0.9" stroke-dasharray="2.5 2.5"/>
-      <line x1="164" y1="8" x2="164" y2="222" stroke="var(--qw-line)" stroke-width="0.8" stroke-dasharray="2.5 2.5"/>
-      <line x1="204" y1="8" x2="204" y2="222" stroke="var(--qw-line)" stroke-width="0.8" stroke-dasharray="2.5 2.5"/>
-      <line x1="244" y1="8" x2="244" y2="222" stroke="var(--qw-line)" stroke-width="0.8" stroke-dasharray="2.5 2.5"/>
-      <line x1="284" y1="8" x2="284" y2="222" stroke="var(--qw-line)" stroke-width="0.8" stroke-dasharray="2.5 2.5"/>
-      <line x1="324" y1="8" x2="324" y2="222" stroke="var(--qw-line)" stroke-width="0.9" stroke-dasharray="2.5 2.5"/>
-      <line x1="364" y1="8" x2="364" y2="222" stroke="var(--qw-line)" stroke-width="0.8" stroke-dasharray="2.5 2.5"/>
-      <line x1="404" y1="8" x2="404" y2="222" stroke="var(--qw-line)" stroke-width="0.9" stroke-dasharray="2.5 2.5"/>
-
-      <!-- Row labels & Gantt bars -->
-      <text x="114" y="25" text-anchor="end" fill="var(--qw-text)" font-size="11" font-weight="600" font-family="'Lato', sans-serif">Mech. Eng. (SAU)</text>
-      <rect x="124" y="14" width="40" height="14" rx="3" fill="#0d9488"/>
-
-      <text x="114" y="57" text-anchor="end" fill="var(--qw-text)" font-size="11" font-weight="600" font-family="'Lato', sans-serif">Aircraft B.Eng.</text>
-      <rect x="164" y="46" width="112" height="14" rx="3" fill="var(--qw-accent)"/>
-
-      <text x="114" y="89" text-anchor="end" fill="var(--qw-text)" font-size="11" font-weight="600" font-family="'Lato', sans-serif">Peer Tutor</text>
-      <rect x="152" y="78" width="14" height="14" rx="3" fill="#b45309"/>
-      <text x="172" y="89" fill="var(--qw-muted)" font-size="9.5" font-family="ui-monospace, monospace">Spr 2020</text>
-
-      <text x="114" y="121" text-anchor="end" fill="var(--qw-text)" font-size="11" font-weight="600" font-family="'Lato', sans-serif">LGARI Intern</text>
-      <rect x="198" y="110" width="9" height="14" rx="2.5" fill="#b45309"/>
-      <text x="213" y="121" fill="var(--qw-muted)" font-size="9.5" font-family="ui-monospace, monospace">Aug 2021 (1 mo)</text>
-
-      <text x="114" y="153" text-anchor="end" fill="var(--qw-text)" font-size="11" font-weight="600" font-family="'Lato', sans-serif">MSc (NUAA)</text>
-      <rect x="324" y="142" width="112" height="14" rx="3" fill="var(--qw-accent)"/>
-
-      <text x="114" y="185" text-anchor="end" fill="var(--qw-text)" font-size="11" font-weight="600" font-family="'Lato', sans-serif">Control TA</text>
-      <rect x="348" y="174" width="16" height="14" rx="3" fill="#059669"/>
-      <text x="370" y="185" fill="var(--qw-muted)" font-size="9.5" font-family="ui-monospace, monospace">Spr 2025</text>
-
-      <text x="114" y="217" text-anchor="end" fill="var(--qw-text)" font-size="11" font-weight="600" font-family="'Lato', sans-serif">JITRI Intern</text>
-      <rect x="372" y="206" width="64" height="14" rx="3" fill="var(--qw-crimson)"/>
-
-      <!-- Bottom axis -->
-      <line x1="120" y1="224" x2="442" y2="224" stroke="var(--qw-muted)" stroke-width="1.1"/>
-      <text x="124" y="242" text-anchor="middle" fill="var(--qw-muted)" font-size="10.2" font-family="ui-monospace, monospace">2019</text>
-      <text x="164" y="242" text-anchor="middle" fill="var(--qw-muted)" font-size="10.2" font-family="ui-monospace, monospace">2020</text>
-      <text x="204" y="242" text-anchor="middle" fill="var(--qw-muted)" font-size="10.2" font-family="ui-monospace, monospace">2021</text>
-      <text x="244" y="242" text-anchor="middle" fill="var(--qw-muted)" font-size="10.2" font-family="ui-monospace, monospace">2022</text>
-      <text x="284" y="242" text-anchor="middle" fill="var(--qw-muted)" font-size="10.2" font-family="ui-monospace, monospace">2023</text>
-      <text x="324" y="242" text-anchor="middle" fill="var(--qw-muted)" font-size="10.2" font-family="ui-monospace, monospace">2024</text>
-      <text x="364" y="242" text-anchor="middle" fill="var(--qw-muted)" font-size="10.2" font-family="ui-monospace, monospace">2025</text>
-      <text x="404" y="242" text-anchor="middle" fill="var(--qw-muted)" font-size="10.2" font-family="ui-monospace, monospace">2026</text>
-    </svg>
-  </div>
-</section>
+  {% include experience.html %}
+</div>
 
 <section class="bio-links-section" aria-label="Discover another side">
   <h2 id="another-side">Discover Another Side</h2>
