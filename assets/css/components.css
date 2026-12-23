@@ -976,7 +976,10 @@ body:has(.m-grid-3col) .m-brand::before {
   aspect-ratio: 168 / 219;
   border-radius: 0;
 }
-.m-quote-stack { padding-inline: 8px; gap: 28px; }
+.m-quote-stack { padding-inline: 8px; gap: 24px; }
+.m-quote-stack footer { font: italic 13px/1.55 'Lato', sans-serif; margin-top: 6px; }
+.m-quote-stack footer a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--qw-line); }
+.m-quote-stack footer a:is(:hover,:focus-visible) { color: var(--qw-accent); text-decoration-color: currentColor; }
 .m-quote-stack .m-quote { font-size: 14px; line-height: 1.75; text-wrap: pretty; }
 .m-center-col { min-width: 0; }
 .m-center-col .home-intro strong { font-weight: inherit; color: inherit; }
@@ -1016,9 +1019,9 @@ body:has(.m-grid-3col) .m-brand::before {
   body:has(.m-grid-3col) .m-nav-inner { padding-block: 7px; }
   .m-page-body:has(> .m-grid-3col),
   .m-hero-banner:has(.m-hero-social) .m-page-shell { max-width: 1202px; }
-  .m-hero-banner:has(.m-hero-social) { padding: 41px 0 80px; }
+  .m-hero-banner:has(.m-hero-social) { padding: 41px 0 56px; }
   .m-hero-banner:has(.m-hero-social) .m-hero-title { font-size: 60px; line-height: 1.1; }
-  .m-hero-social { margin: 62px 0 0; gap: 0; }
+  .m-hero-social { margin: 86px 0 0; gap: 0; }
   .m-grid-3col {
     grid-template-columns: minmax(150px, 1fr) minmax(0, 4.43fr) minmax(150px, 1fr);
     column-gap: clamp(24px, 2.75vw, 37px);
