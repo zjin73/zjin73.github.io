@@ -1001,12 +1001,12 @@
 }
 .home-profile-band {
   display: grid;
-  grid-template-columns: 166px minmax(0, auto);
-  gap: clamp(30px, 5vw, 68px);
-  width: fit-content;
+  grid-template-columns: 166px minmax(0, 1fr);
+  gap: clamp(24px, 3.6vw, 50px);
+  width: 70%;
   max-width: 100%;
   margin: 0 auto;
-  align-items: center;
+  align-items: end;
 }
 .home-profile-photo .headshot {
   display: block;
@@ -1035,144 +1035,134 @@
 
 .home-state-lines strong { margin: 0; }
 .home-state-lines > div > span { text-wrap: pretty; }
-/* The upper path carries Explore. Social links sit on the return path. */
-.profile-loop {
-  --wire: color-mix(in srgb, var(--qw-accent) 55%, var(--qw-diagram-bg));
+
+/* Bio and Research share the email baseline on wide screens. */
+.profile-circuit {
+  --axis: 54px;
+  --depth: 118px;
+  --signal: var(--qw-accent);
   position: relative;
-  margin: 0 44px;
-  padding: clamp(46px, 5vw, 60px) clamp(20px, 3vw, 40px);
-  border: 1px solid var(--wire);
-  border-radius: 0 0 32px 32px;
+  margin: 0 auto calc(var(--depth) - var(--axis) + 76px);
 }
-.profile-loop > svg {
+.home-profile-right { padding-bottom: calc(var(--axis) - .75em); font-size: clamp(1rem, 1.25vw, 1.06rem); }
+.profile-email > span { display: flex; align-items: center; }
+.profile-email > span::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  margin-left: 1em;
+  background: linear-gradient(90deg, transparent, var(--signal));
+}
+.profile-circuit :is(.profile-input,.profile-output,.profile-blog) {
   position: absolute;
-  pointer-events: none;
-  color: var(--qw-ink);
-  font: italic 17px Georgia, serif;
+  box-sizing: border-box;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  color: var(--signal);
 }
-.loop-input, .loop-output { top: -23.5px; }
-.loop-input { left: -41.5px; width: 64px; }
-.loop-output { right: -42.5px; width: 48px; }
-.loop-input text, .loop-output text { fill: currentColor; }
-.loop-explore, .loop-media {
-  position: absolute;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: max-content;
-  max-width: calc(100% - 48px);
+.profile-circuit :is(.profile-input,.profile-output,.profile-blog):is(:hover,:focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.loop-explore {
-  --space: clamp(18px, 5vw, 66px);
-  top: -.5px;
-  transform: translate(-50%, -50%);
-  gap: var(--space);
-  font-size: 1rem;
+.profile-input, .profile-output {
+  bottom: calc(var(--axis) - 1px);
+  width: 15%;
+  padding-block: 12px 8px;
+  border-bottom: 2px solid var(--signal);
 }
-.loop-explore > *, .loop-media a {
-  position: relative;
-  background: var(--qw-diagram-bg);
-  padding-inline: clamp(6px, .95vw, 14px);
-  line-height: 42px;
-  white-space: nowrap;
-}
-.loop-explore a { text-decoration: none; }
-.loop-explore a:is(:hover,:focus-visible) { text-decoration: underline; }
-.loop-explore a::before, .profile-loop::after {
+.profile-input { left: 0; text-align: center; padding-right: 7%; }
+.profile-output { right: 0; text-align: right; }
+.profile-input::after, .profile-output::after, .profile-return::before {
   content: "";
   position: absolute;
-  top: 50%;
-  left: calc(var(--space) / -2);
-  transform: translate(-50%, -50%);
-  border-block: 4px solid transparent;
-  border-left: 8px solid var(--wire);
+  bottom: -6px;
+  right: -1px;
+  border-block: 5px solid transparent;
+  border-left: 11px solid var(--signal);
 }
-.profile-loop::after {
-  top: calc(100% + .5px);
-  left: 19%;
-  transform: translate(-50%, -50%) rotate(180deg);
+.profile-return {
+  position: absolute;
+  inset-inline: 9.5%;
+  top: calc(100% - var(--axis));
+  height: var(--depth);
+  color: var(--signal);
+  pointer-events: none;
 }
-.loop-media {
-  bottom: -.5px;
-  transform: translate(-50%, 50%);
-  gap: clamp(10px, 2.2vw, 30px);
+.return-trace { display: block; width: 100%; height: 100%; overflow: visible; }
+.profile-return::before {
+  left: 10%;
+  right: auto;
+  bottom: -5px;
+  transform: rotate(180deg);
 }
-.loop-media a {
-  display: grid;
-  place-items: center;
+.profile-return::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.profile-sum {
+  position: absolute;
+  top: -17px;
+  left: -24px;
   width: 48px;
-  height: 44px;
-  padding: 0;
+  color: var(--qw-ink);
 }
-.loop-media svg { width: 24px; }
-.loop-media a[aria-label="YouTube"] svg { width: 29px; }
-.loop-media a:hover svg { opacity: .76; }
-.profile-loop a:focus-visible { outline: 2px solid var(--qw-accent); outline-offset: 2px; }
-.loop-model {
-  bottom: -.5px;
-  right: 11%;
-  width: 15%;
-  transform: translateY(26.53%);
-  background: var(--qw-diagram-bg);
+.profile-blog {
+  pointer-events: auto;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, -32px);
+  text-align: center;
+  padding: 0 6px 6px;
 }
+.profile-blog svg { display: block; width: 60px; margin: 0 auto 5px; }
 .home-diagram-quote {
-  margin: 38px auto 32px;
+  margin: 0 auto 32px;
   text-align: center;
   font-size: .86rem;
   line-height: 1.55;
   text-wrap: balance;
 }
 .m-home-col #about-me { border-top: 1px solid var(--qw-line); padding-top: 30px; }
-@media (max-width: 870px) {
-  .loop-explore { --space: 2.8vw; font-size: .95rem; }
-  .profile-loop .home-profile-band { gap: 26px; }
+@media (max-width: 960px) {
+  .profile-circuit { --axis: -44px; --depth: 94px; }
+  .home-profile-band { width: fit-content; align-items: center; }
+  .home-profile-right { padding-bottom: 0; }
+  .profile-email > span::after { display: none; }
+  .profile-input, .profile-output { width: 50%; }
+  .profile-input { padding-right: 32%; }
+  .profile-output { padding-right: 4%; }
+  .profile-return { inset-inline: 19%; }
   .home-state-lines > div { gap: .4em; }
 }
 @media (max-width: 740px) {
   .m-hero-banner:has(.m-hero-zh) { padding-bottom: clamp(76px, 11vh, 108px); }
-  .profile-loop { margin-inline: 18px; padding: 38px 16px 46px; }
-  .loop-input, .loop-output { transform: scale(.76); }
-  .loop-input { transform-origin: 41px 23px; }
-  .loop-output { transform-origin: 6px 23px; right: -42.5px; }
-  .profile-loop .home-profile-band { grid-template-columns: minmax(0,1fr); gap: 22px; }
+  .home-profile-band { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .home-profile-photo { justify-self: center; width: 166px; max-width: 100%; }
   .home-state-lines { font-size: .97rem; gap: 10px; }
-  .loop-explore { --space: 2.4vw; }
-  .loop-explore > * { padding-inline: 5px; }
+  .profile-circuit { --axis: -54px; --depth: 78px; }
+  .profile-circuit :is(.profile-input,.profile-output,.profile-blog) { font-size: 1rem; }
+  .profile-return { inset-inline: min(24%, 108px); }
+  .profile-input { text-align: left; padding-left: 4%; padding-right: 0; }
+  .profile-output { padding-right: 0; }
+  .profile-blog { transform: translate(-50%, -23px); }
+  .profile-blog svg { width: 44px; }
 }
-@media (max-width: 610px) {
-  .profile-loop { padding: 0 12px 42px; }
-  .loop-explore {
-    position: relative;
-    left: auto;
-    transform: none;
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    text-align: center;
-    gap: 0;
-    width: 310px;
-    max-width: 100%;
-    margin: 0 auto 18px;
-    padding-top: 20px;
-  }
-  .loop-explore strong {
-    position: absolute;
-    left: 50%;
-    top: 0;
-    transform: translate(-50%, -50%);
-    padding-inline: 14px;
-  }
-  .loop-explore a { line-height: 36px; padding: 0; white-space: normal; }
-  .loop-explore a::before { display: none; }
-  .loop-media { gap: 8px; }
-  .loop-media a { width: 40px; }
-  .loop-model { right: 4%; width: 20%; }
-  .profile-loop::after { left: 12%; }
-}
-@media (max-width: 480px) {
+@media (max-width: 510px) {
   .home-state-lines { text-align: center; gap: 12px; }
   .home-state-lines > div { grid-template-columns: minmax(0,1fr); gap: .05em; }
   .home-state-lines strong { font-size: .88rem; }
-  .loop-model { display: none; }
+  .profile-email > span { justify-content: center; }
+  .profile-circuit { --depth: 68px; }
+  .profile-return { inset-inline: 22%; }
+  .profile-output { padding-bottom: 12px; }
+  .profile-blog svg { width: 36px; }
+  .profile-blog { transform: translate(-50%, -19px); }
 }

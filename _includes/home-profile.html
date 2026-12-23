@@ -1,26 +1,5 @@
-<div class="profile-loop">
-  <svg class="loop-input" viewBox="0 0 64 60" fill="none" aria-hidden="true">
-    <g stroke="currentColor" stroke-width="1.45">
-      <path d="M1 23H27"/>
-      <circle cx="41" cy="23" r="11" fill="var(--qw-diagram-bg)"/>
-      <path d="M33 15L49 31M33 31L49 15"/>
-    </g>
-    <path fill="currentColor" d="M30 23l-8-4v8zM20 10h8v1.5h-8zM23.25 6.75h1.5v8h-1.5z"/>
-    <path fill="var(--qw-accent)" d="M41 35l-4 9h8zM24 41h9v1.6h-9z"/>
-    <text x="5" y="16">u</text>
-  </svg>
-  <nav class="loop-explore" aria-label="Explore">
-    <strong>Explore</strong>
-    <a href="{{ '/bio/' | relative_url }}">Bio</a>
-    <a href="{{ '/research/publications/' | relative_url }}">Publications</a>
-    <a href="{{ '/research/talks/' | relative_url }}">Talks</a>
-    <a href="{{ '/teaching/courses/' | relative_url }}">Online Courses</a>
-  </nav>
-  <svg class="loop-output" viewBox="0 0 48 46" fill="currentColor" aria-hidden="true">
-    <circle cx="6" cy="23" r="3.6"/>
-    <path d="M6 22.25H38V19L47 23L38 27V23.75H6Z"/>
-    <text x="22" y="14">y</text>
-  </svg>
+<div class="profile-circuit">
+  <a class="profile-input" href="{{ '/bio/' | relative_url }}">Bio</a>
 
   <section class="home-profile-band" aria-label="Profile overview">
     {% if site.avatar %}
@@ -34,38 +13,62 @@
         <div><strong>Position:</strong><span>MSc Student · Control Science and Engineering</span></div>
         <div><strong>Institution:</strong><span><a href="https://www.nuaa.edu.cn/" target="_blank" rel="noopener">Nanjing University of Aeronautics and Astronautics</a></span></div>
         <div><strong>City:</strong><span>Nanjing, Jiangsu, China</span></div>
-        {% if site.email %}<div><strong>Email:</strong><span><button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></span></div>{% endif %}
+        {% if site.email %}<div class="profile-email"><strong>Email:</strong><span><button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></span></div>{% endif %}
       </div>
-
     </div>
   </section>
 
-  <nav class="loop-media" aria-label="Social profiles">
-    {% if site.linkedin %}
-    <a href="{{ site.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0a66c2" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+  <a class="profile-output" href="{{ '/research/publications/' | relative_url }}">Research</a>
+
+  <div class="profile-return">
+    <svg class="return-trace" viewBox="0 0 820 118" preserveAspectRatio="none" aria-hidden="true" fill="none">
+      <defs>
+        <linearGradient id="signal-ink">
+          <stop stop-color="currentColor" stop-opacity=".82"/>
+          <stop offset=".36" stop-color="#329dea"/>
+          <stop offset=".58" stop-color="currentColor"/>
+          <stop offset=".8" stop-color="#228bdd"/>
+          <stop offset="1" stop-color="currentColor" stop-opacity=".82"/>
+        </linearGradient>
+        <linearGradient id="signal-wash" x2="0" y2="1">
+          <stop stop-color="#45c7ed" stop-opacity=".38"/>
+          <stop offset=".53" stop-color="#479df0" stop-opacity=".09"/>
+          <stop offset="1" stop-color="currentColor" stop-opacity=".27"/>
+        </linearGradient>
+      </defs>
+      <!-- The measured and fitted traces converge as the signal returns to the summing point. -->
+      <path fill="url(#signal-wash)" d="M120 118C169 118 172 107 197 107S230 133 253 133S284 89 309 89S346 118 385 118
+        C342 118 332 109 313 109S277 123 254 123S222 114 198 114S160 118 120 118Z
+        M435 118C468 118 476 139 502 139S545 68 580 68S626 143 656 143S689 118 730 118
+        C693 118 682 124 656 124S612 101 580 101S530 124 501 124S467 118 435 118Z"/>
+      <path stroke="url(#signal-ink)" stroke-width="2" stroke-linecap="round" d="M0 0V58Q0 118 60 118H120
+        C169 118 172 107 197 107S230 133 253 133S284 89 309 89S346 118 385 118H435
+        C468 118 476 139 502 139S545 68 580 68S626 143 656 143S689 118 730 118H760Q820 118 820 58V0"/>
+      <path stroke="#44b6de" stroke-width="1.4" d="M120 118C167 118 171 111 198 111S232 128 253 128S288 99 311 99S344 118 385 118
+        M435 118C466 118 478 132 501 132S547 84 580 84S628 134 656 134S690 118 730 118"/>
+      <path stroke="currentColor" opacity=".64" stroke-width="1.5" stroke-dasharray="4 4" d="M120 118C160 118 174 114 198 114S231 123 254 123S294 109 313 109S342 118 385 118
+        M435 118C467 118 472 124 501 124S548 101 580 101S630 124 656 124S693 118 730 118"/>
+      <path d="M580 71V98" stroke="var(--qw-honor)" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <g fill="var(--qw-diagram-bg)" stroke="currentColor" stroke-width="2">
+        <circle cx="580" cy="68" r="3.6"/>
+        <circle cx="580" cy="101" r="3"/>
+      </g>
+    </svg>
+    <svg class="profile-sum" viewBox="0 0 48 54" aria-hidden="true" fill="none">
+      <circle cx="24" cy="17" r="11" fill="var(--qw-diagram-bg)" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M16 9L32 25M16 25L32 9M2 5H10M6 1V9" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M24 29L19 40H29Z M6 35H15V37H6Z" fill="var(--qw-accent)"/>
+    </svg>
+    <a class="profile-blog" href="{{ '/blog/' | relative_url }}">
+      <svg viewBox="0 0 72 46" aria-hidden="true" fill="var(--qw-diagram-bg)" stroke="currentColor" stroke-linejoin="round">
+        <path d="M2 11Q19 9 36 21Q53 9 70 11V38Q50 34 36 43Q22 34 2 38Z" stroke-width="2.2"/>
+        <path d="M7 6Q24 6 36 18Q48 6 65 6V33Q48 33 36 42Q24 33 7 33Z" stroke-width="1.5"/>
+        <path d="M13 2Q28 4 36 16Q44 4 59 2V29Q45 31 36 41Q27 31 13 29Z" stroke-width="1.4"/>
+        <path d="M13 2Q28 4 36 16V41Q27 31 13 29Z" fill="currentColor" fill-opacity=".09" stroke="none"/>
+        <path d="M36 16V41" stroke-width="1.6"/>
+      </svg>
+      Blog
     </a>
-    {% endif %}
-    {% if site.github_link %}
-    <a href="{{ site.github_link }}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--qw-ink)" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-    </a>
-    {% endif %}
-    {% if site.youtube %}
-    <a href="{{ site.youtube }}" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-    </a>
-    {% endif %}
-  </nav>
-  <svg class="loop-model" viewBox="50 40 150 98" fill="none" aria-hidden="true">
-    <g stroke-linecap="round">
-      <path d="M54 112C75 112 78 77 102 77S130 124 151 124S174 112 196 112" stroke="var(--qw-muted)" stroke-width="2" stroke-dasharray="4 4"/>
-      <path d="M54 112C74 112 79 58 102 58S128 130 151 130S174 112 196 112" stroke="var(--qw-accent)" stroke-width="2.6"/>
-      <path d="M102 59V76M98 59H106M98 76H106" stroke="var(--qw-honor)" stroke-width="1.7"/>
-    </g>
-    <text x="76" y="61" fill="var(--qw-accent)">y</text>
-    <text x="110" y="73" fill="var(--qw-honor)">ε</text>
-    <text x="95" y="99" fill="var(--qw-muted)">ŷ</text>
-  </svg>
+  </div>
 </div>
 <blockquote class="m-quote m-quote-emphasis home-diagram-quote">“Control performance is determined by model quality.”</blockquote>
