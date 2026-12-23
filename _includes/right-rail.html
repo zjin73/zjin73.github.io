@@ -1,24 +1,51 @@
 <aside class="m-right-rail" aria-label="System identification, contact and resources">
   <div class="m-diagram-box">
-    <svg class="m-diagram-svg" viewBox="0 0 224 142" role="img" aria-labelledby="id-title id-desc" fill="none">
-      <title id="id-title">SysID · System identification</title>
-      <desc id="id-desc">For the same input u, the solid line shows measured output y and the dashed line the model prediction ŷ. Their vertical difference ε is the prediction error used to refine the model.</desc>
-      <g font-family="Lato, sans-serif" font-size="60" font-weight="900" letter-spacing="-2">
-        <text x="17" y="53" textLength="143" lengthAdjust="spacingAndGlyphs" fill="var(--qw-ink)">Sys<tspan fill="var(--qw-accent)">ID</tspan></text>
+    <svg class="m-diagram-svg" viewBox="0 0 224 154" role="img" aria-labelledby="id-title id-desc" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <title id="id-title">System identification by prediction error</title>
+      <desc id="id-desc">The same input drives a system and its model. Measured samples and predicted output are compared. The prediction error feeds back to update the model.</desc>
+      <defs>
+        <linearGradient id="model-tone" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#36b4dc"/>
+          <stop offset="1" stop-color="var(--qw-accent)"/>
+        </linearGradient>
+        <linearGradient id="model-wash" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#43c0e9" stop-opacity=".38"/>
+          <stop offset="1" stop-color="#2379ed" stop-opacity=".02"/>
+        </linearGradient>
+      </defs>
+
+      <!-- A common input branches to the measured and modelled systems. -->
+      <g stroke="var(--qw-ink)" stroke-width="2.5">
+        <path d="M4 65H24V42Q24 28 38 28H53M24 65V88Q24 102 38 102H53"/>
+        <path d="M135 28H160Q174 28 174 42V49"/>
       </g>
-      <g stroke-linecap="round" stroke-linejoin="round">
-        <path d="M168 34H180C201 34 213 47 213 68V82C213 101 201 112 181 112H168" stroke="var(--qw-accent)" stroke-width="4"/>
-        <path d="M168 112C148 112 146 69 123 69S98 112 74 112H35Q28 112 28 105V74" stroke="var(--qw-accent)" stroke-width="4"/>
-        <path d="M20 80L28 68 36 80Z" fill="var(--qw-accent)"/>
-        <path d="M60 112C85 112 90 112 104 104S123 89 135 89C155 89 155 112 180 112" stroke="var(--qw-muted)" stroke-width="2.8" stroke-dasharray="5 5"/>
-        <path d="M123 70V93M119 70H127M119 93H127" stroke="var(--qw-honor)" stroke-width="2.4"/>
+      <g fill="var(--qw-ink)">
+        <circle cx="24" cy="65" r="4"/>
+        <path d="M55 28L46 23.5V32.5ZM55 102L46 97.5V106.5ZM174 51L169.5 42H178.5Z"/>
       </g>
-      <g font-family="Georgia, serif" font-size="18" font-style="italic">
-        <text x="6" y="103" fill="var(--qw-ink)">u</text>
-        <text x="94" y="78" fill="var(--qw-accent)">y</text>
-        <text x="132" y="83" fill="var(--qw-honor)">ε</text>
-        <text x="151" y="130" fill="var(--qw-muted)">ŷ</text>
+
+      <!-- Discrete measurements and a continuous estimate share the same scale. -->
+      <rect x="55" y="5" width="80" height="46" rx="10" fill="var(--qw-panel)" stroke="var(--qw-ink)" stroke-width="2.5"/>
+      <path d="M66 32L74 26L82 15L90 19L98 33L106 39L114 30L124 24" stroke="var(--qw-muted)" stroke-opacity=".66" stroke-width="1.8"/>
+      <g fill="var(--qw-ink)">
+        <circle cx="66" cy="32" r="2.5"/><circle cx="74" cy="26" r="2.5"/>
+        <circle cx="82" cy="15" r="2.5"/><circle cx="90" cy="19" r="2.5"/>
+        <circle cx="98" cy="33" r="2.5"/><circle cx="106" cy="39" r="2.5"/>
+        <circle cx="114" cy="30" r="2.5"/><circle cx="124" cy="24" r="2.5"/>
       </g>
+      <rect x="55" y="79" width="80" height="46" rx="10" fill="var(--qw-diagram-soft)" stroke="var(--qw-accent)" stroke-width="2.5"/>
+      <path d="M66 106C74 106 76 90 84 90S97 113 106 113S116 98 124 98V117H66Z" fill="url(#model-wash)"/>
+      <path d="M66 106C74 106 76 90 84 90S97 113 106 113S116 98 124 98" stroke="url(#model-tone)" stroke-width="3.5"/>
+
+      <!-- Subtract the prediction and feed the residual back to the model. -->
+      <g stroke="var(--qw-accent)" stroke-width="2.6">
+        <path d="M135 102H160Q174 102 174 88V81"/>
+        <path d="M188 65H198Q217 65 217 84V128Q217 147 198 147H109Q95 147 95 133V129"/>
+      </g>
+      <path d="M174 79L169.5 88H178.5ZM95 126L90 135H100Z" fill="var(--qw-accent)"/>
+      <circle cx="174" cy="65" r="14" fill="var(--qw-diagram-bg)" stroke="var(--qw-ink)" stroke-width="2.5"/>
+      <path d="M164.5 55.5L183.5 74.5M164.5 74.5L183.5 55.5M155 44H163M159 40V48" stroke="var(--qw-ink)" stroke-width="2"/>
+      <path d="M155 86H163" stroke="var(--qw-accent)" stroke-width="2.4"/>
     </svg>
   </div>
 

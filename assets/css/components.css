@@ -1036,9 +1036,9 @@ body:has(.m-grid-3col) .m-brand::before {
   .m-right-rail .m-diagram-box + .m-rail-section { margin-top: -4px; }
 }
 @media (max-width: 991.98px) {
-  .m-hero-banner:has(.m-hero-social) { padding: 34px 0; }
+  .m-hero-banner:has(.m-hero-social) { padding: 34px 0 24px; }
   .m-hero-banner:has(.m-hero-social) .m-hero-title { font-size: clamp(1.85rem, 7vw, 3rem); }
-  .m-hero-social { display: flex; justify-content: center; }
+  .m-hero-social { display: flex; justify-content: center; margin-top: 22px; }
   .m-grid-3col { max-width: 700px; margin: auto; grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .m-left-rail { display: contents; }
   .m-grid-3col .headshot { margin: 0 auto; }
