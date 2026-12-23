@@ -2,61 +2,25 @@
 layout: homepage
 title: Teaching
 permalink: /teaching/
-description: Online open courses, lecture notes, and teaching experience by Zhiheng Jin.
-teaching_search: true
+description: Independent courses and formal teaching roles of Zhiheng Jin.
 ---
-<h2 id="online-courses">Online Courses (Personal Sharing)</h2>
-<p class="teaching-intro">Self-recorded online open courses and personal study materials. Video lectures are available on YouTube, with slides and handwritten notes accessible below.</p>
-
-<div class="course-search">
-  <label for="course-search-input">Search by course name</label>
-  <input id="course-search-input" type="search" placeholder="e.g. Automatic Control Theory" autocomplete="off">
-</div>
-
-{% assign control_lessons = site.teaching | where: 'course', 'Automatic Control Theory' %}
-{% assign course_groups = control_lessons | group_by: 'course' %}
-<div id="course-list">
-{% for group in course_groups %}
-  <section class="course-group" data-course="{{ group.name | downcase }}">
-    <h3>{{ group.name }}</h3>
-    <div class="publications teaching-publications">
-    <ol class="bibliography">
-    {% for lesson in group.items %}
-      <li class="lesson-card-item" data-search="{{ group.name | append: ' ' | append: lesson.title | append: ' ' | append: lesson.topics | downcase }}">
-        <div class="pub-row">
-          <div class="col-sm-3 abbr{% unless lesson.image %} no-teaser{% endunless %}">
-            {% if lesson.image %}
-            <img src="{{ lesson.image | relative_url }}" class="teaser img-fluid z-depth-1" alt="{{ group.name }} — {{ lesson.title }}" width="270" height="168" loading="lazy" decoding="async">
-            {% endif %}
-            {% if lesson.badge %}
-            <abbr class="badge{% unless lesson.image %} badge-static{% endunless %}">{{ lesson.badge }}</abbr>
-            {% endif %}
-          </div>
-          <div class="col-sm-9">
-            <div class="title">{% if lesson.materials_url %}<a href="{{ lesson.materials_url }}" target="_blank" rel="noopener">{{ lesson.title }}</a>{% else %}{{ lesson.title }}{% endif %}</div>
-            <div class="author">{{ lesson.period }}</div>
-            <div class="periodical"><em>{{ lesson.content | strip_html | strip }}</em></div>
-            <div class="links">
-              {% if lesson.youtube_url %}<a href="{{ lesson.youtube_url }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">YouTube</a>{% endif %}
-              {% if lesson.materials_url %}<a href="{{ lesson.materials_url }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Materials</a>{% endif %}
-              {% if lesson.notes_url %}<a href="{% include pdf-href.html url=lesson.notes_url %}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Notes</a>{% endif %}
-            </div>
-            {% if lesson.topics %}
-            <div class="pub-keywords"><strong>Topics:</strong> {{ lesson.topics }}</div>
-            {% endif %}
-          </div>
-        </div>
-      </li>
-    {% endfor %}
-    </ol>
-    </div>
-  </section>
-{% endfor %}
-  <p id="course-empty" class="empty-state" hidden>No matching course found.</p>
-</div>
-
-{% include teaching.html %}
-
-<div class="subpage-bottom-nav">
-  <a class="news-nav-button" href="{{ '/' | relative_url }}">&larr; Back to About me</a>
-</div>
+<script>
+  (function () {
+    const paths = {
+      '#online-courses': "{{ '/teaching/courses/' | relative_url }}",
+      '#teaching-experience': "{{ '/teaching/experience/' | relative_url }}"
+    };
+    function followSection() {
+      const path = paths[location.hash];
+      if (path) location.replace(path + location.search);
+    }
+    followSection();
+    window.addEventListener('hashchange', followSection);
+  })();
+</script>
+<p class="m-subpage-lead">I share my own lectures and study notes here. My university teaching and tutoring roles are listed separately.</p>
+<dl class="section-index">
+  <div><dt><a href="{{ '/teaching/courses/' | relative_url }}">Online Courses</a></dt><dd>Study automatic control with recorded lectures, slides, worked examples and notes.</dd></div>
+  <div><dt><a href="{{ '/teaching/experience/' | relative_url }}">Teaching Experience</a></dt><dd>My work as a teaching assistant in automatic control and a peer tutor in linear algebra and theoretical mechanics.</dd></div>
+</dl>
+<div class="subpage-bottom-nav"><a href="{{ '/' | relative_url }}">&larr; Back to About me</a></div>

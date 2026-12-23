@@ -5,7 +5,7 @@ permalink: /research/themes/
 description: Concise overview of System Identification, Motion Planning & MPC, and Ceramic Plate Temperature Control.
 ---
 <p class="m-subpage-lead">
-  Three connected research directions bridging modeling, trajectory optimization, and experimental control. See <a href="{{ '/research/#publication' | relative_url }}">Publications</a> and <a href="{{ '/research/#presentations' | relative_url }}">Talks</a>.
+  My work connects experimental modeling, trajectory planning and feedback control. See <a href="{{ '/research/publications/' | relative_url }}">Publications</a> and <a href="{{ '/research/talks/' | relative_url }}">Talks</a>.
 </p>
 
 <!-- Theme 1: System Identification -->
@@ -86,11 +86,11 @@ description: Concise overview of System Identification, Motion Planning & MPC, a
       <text x="626" y="51" text-anchor="middle" fill="var(--qw-accent)" font-size="11" font-weight="700" font-family="'Lato', sans-serif">Control</text>
       <text x="626" y="66" text-anchor="middle" fill="var(--qw-muted)" font-size="8.8" font-family="ui-monospace, monospace">MPC / PID</text>
     </svg>
-    <figcaption>Figure 1. Closed-loop system identification architecture connecting informative test design, candidate model refinement, and downstream predictive or PID control synthesis.</figcaption>
+    <figcaption>Figure 1. From test inputs and measured outputs to model refinement and controller design.</figcaption>
   </figure>
 
   <p>
-    System identification asks how to construct compact, trustworthy dynamical models directly from experimental input–output measurements when first-principles equations are unknown, hard to derive, or changing over time. Its core challenge lies in designing informative tests and extracting low-order, physically meaningful representations that capture essential system dynamics accurately enough for prediction and feedback control.
+    When a physical model is incomplete or changes over time, how can we infer the dynamics from measured inputs and outputs? I focus on designing informative experiments and finding low-order models that retain the dynamics needed for prediction and feedback control.
   </p>
 </section>
 
@@ -105,22 +105,22 @@ description: Concise overview of System Identification, Motion Planning & MPC, a
   <div class="theme-figure-grid">
     <figure class="theme-figure-card">
       <img src="{{ '/assets/img/theme-motion-scene.webp' | relative_url }}" alt="Four-arm Franka Panda cooperative planning scene" width="900" height="675" loading="lazy" decoding="async">
-      <figcaption>Figure 2a. Four 7-DOF Panda arms executing collision-free cooperative trajectories.</figcaption>
+      <figcaption>Figure 2a. Four seven-axis Panda arms following coordinated, collision-free paths.</figcaption>
     </figure>
     <figure class="theme-figure-card">
       <img src="{{ '/assets/img/theme-rf-benchmark.png' | relative_url }}" alt="RF-Diffusion planning time scaling across 1 to 8 robotic arms" width="518" height="315" loading="lazy" decoding="async">
-      <figcaption>Figure 2b. Planning-time scaling of RF-Diffusion vs. baseline from 1 to 8 arms.</figcaption>
+      <figcaption>Figure 2b. Planning time for RF-Diffusion and the baseline as the number of arms increases from one to eight.</figcaption>
     </figure>
   </div>
 
   <p>
-    Motion planning and Model Predictive Control (MPC) address how autonomous and multi-robot systems generate smooth, collision-free trajectories and real-time control commands under strict physical, kinematic, and workspace constraints. The central question is how to coordinate high-dimensional multi-agent motion reliably and fast enough to respond to changing environments and dynamic obstacles.
+    Several robots sharing a workspace must move smoothly without colliding. I study how motion planning and model predictive control (MPC) can coordinate their trajectories while respecting physical and kinematic limits and responding to moving obstacles.
   </p>
 </section>
 
 <!-- Theme 3: Ceramic Plate Temperature Control (Semiconductor Manufacturing) -->
 <section class="theme-block" aria-labelledby="theme-ceramic">
-  <h2 id="theme-ceramic">3. Precise Control of Ceramic Plates for Semiconductor Manufacturing</h2>
+  <h2 id="theme-ceramic">3. Temperature Control of Ceramic Heating Plates</h2>
   <div class="theme-meta">
     <div><strong>Duration:</strong> 2025 – 2026</div>
     <div><strong>Institution:</strong> Jiangsu Industrial Technology Research Institute (JITRI)</div>
@@ -128,11 +128,11 @@ description: Concise overview of System Identification, Motion Planning & MPC, a
 
   <figure class="theme-figure-card theme-figure-compact">
     <img src="{{ '/assets/img/theme-ceramic-plate.gif' | relative_url }}" alt="Thermal surface temperature distribution on a ceramic heating plate during closed-loop heating simulation" width="640" height="477" loading="lazy" decoding="async">
-    <figcaption>Figure 3. Transient surface temperature evolution (°C) of a semiconductor ceramic heating plate under thermal modeling and closed-loop control.</figcaption>
+    <figcaption>Figure 3. Simulated surface temperature (°C) of a ceramic heating plate under closed-loop control.</figcaption>
   </figure>
 
   <p>
-    This theme focuses on maintaining highly uniform, accurate surface temperatures across ceramic heating plates used in semiconductor wafer processing. The essential control problem is overcoming strong multi-zone thermal coupling, large thermal inertia, and process disturbances so the plate tracks target thermal profiles smoothly with minimal spatial gradients.
+    In semiconductor wafer processing, heating one zone of a ceramic plate also affects its neighbors. I study how to track a target temperature profile while keeping the surface uniform despite thermal inertia, coupling between zones and process disturbances.
   </p>
 </section>
 

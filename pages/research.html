@@ -2,16 +2,26 @@
 layout: homepage
 title: Research
 permalink: /research/
-description: Publications, preprints, research themes, and academic presentations by Zhiheng Jin.
+description: Research themes, publications and presentations by Zhiheng Jin.
 ---
-<p class="m-subpage-lead">
-  Manuscripts, preprints, and academic presentations in systems and control, robotics, and AI agents. Explore detailed overviews of my three core areas—<strong>System Identification</strong>, <strong>Motion Planning &amp; MPC</strong>, and <strong>Ceramic Plate Temperature Control</strong>—in <a href="{{ '/research/themes/' | relative_url }}">Research Themes &rarr;</a>
-</p>
-
-{% include publications.md %}
-
-{% include presentations.md %}
-
-<div class="subpage-bottom-nav">
-  <a class="news-nav-button" href="{{ '/' | relative_url }}">&larr; Back to About me</a>
-</div>
+<script>
+  (function () {
+    const paths = {
+      '#publication': "{{ '/research/publications/' | relative_url }}",
+      '#presentations': "{{ '/research/talks/' | relative_url }}"
+    };
+    function followSection() {
+      const path = paths[location.hash];
+      if (path) location.replace(path + location.search);
+    }
+    followSection();
+    window.addEventListener('hashchange', followSection);
+  })();
+</script>
+<p class="m-subpage-lead">How can we build models from experiments and use them to control physical systems? I study this question in robotic motion planning and industrial temperature control.</p>
+<dl class="section-index">
+  <div><dt><a href="{{ '/research/themes/' | relative_url }}">Research Themes</a></dt><dd>System identification, multi-arm motion planning and temperature control for ceramic plates.</dd></div>
+  <div><dt><a href="{{ '/research/publications/' | relative_url }}">Publications</a></dt><dd>Papers and manuscripts on robot trajectories, payload identification and predictive control.</dd></div>
+  <div><dt><a href="{{ '/research/talks/' | relative_url }}">Talks &amp; Posters</a></dt><dd>Presentation slides and posters, including my work on a robotic arm for a drilling platform.</dd></div>
+</dl>
+<div class="subpage-bottom-nav"><a href="{{ '/' | relative_url }}">&larr; Back to About me</a></div>

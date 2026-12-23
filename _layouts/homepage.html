@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/layout.css' | relative_url }}?v={% if page.url == '/' %}21{% else %}20{% endif %}">
   <link rel="stylesheet" href="{{ '/assets/css/typography.css' | relative_url }}?v=7">
   <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=16">
-  <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}?v=20">
+  <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}?v=21">
 </head>
 <body>
   {% if site.enable_topology_bg %}
@@ -64,7 +64,10 @@
       {% include right-rail.html %}
     </div>
     {% else %}
-    <div class="main-column m-single-col">
+    <div class="main-column m-single-col{% unless page.layout == 'blog-post' %} inner-page{% endunless %}">
+      {% if page.url contains '/research/' or page.url contains '/teaching/' %}
+      {% unless page.url == '/research/' or page.url == '/teaching/' %}{% include section-nav.html %}{% endunless %}
+      {% endif %}
       {{ content }}
     </div>
     {% endif %}

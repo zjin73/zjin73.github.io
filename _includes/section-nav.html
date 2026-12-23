@@ -1,0 +1,12 @@
+{% if page.url contains '/research/' %}
+  {% assign section_paths = '/research/|/research/themes/|/research/publications/|/research/talks/' | split: '|' %}
+  {% assign section_names = 'Overview|Themes|Publications|Talks & Posters' | split: '|' %}
+{% else %}
+  {% assign section_paths = '/teaching/|/teaching/courses/|/teaching/experience/' | split: '|' %}
+  {% assign section_names = 'Overview|Online Courses|Teaching Experience' | split: '|' %}
+{% endif %}
+<nav class="section-nav" aria-label="Section pages">
+  {% for path in section_paths %}
+  <a href="{{ path | relative_url }}"{% if page.url == path %} aria-current="page"{% endif %}>{{ section_names[forloop.index0] | escape }}</a>
+  {% endfor %}
+</nav>

@@ -1,39 +1,27 @@
 <aside class="m-right-rail" aria-label="Feedback control diagram, quote, interests, and collaboration">
   <div class="m-diagram-box">
-    <svg class="m-diagram-svg" viewBox="0 0 208 112" role="img" aria-labelledby="feedback-title feedback-desc" fill="none" stroke-width="1.8" stroke-linejoin="round">
-      <title id="feedback-title">Negative feedback control</title>
-      <desc id="feedback-desc">The controller C(s) acts on the error e between the reference r and feedback H(s)y. Its output u drives the plant G(s) to produce y.</desc>
-      <defs>
-        <marker id="forward-tip" markerWidth="5" markerHeight="5" refX="4.8" refY="2.5" orient="auto">
-          <path d="M0 0 5 2.5 0 5Z" fill="var(--qw-accent)"/>
-        </marker>
-        <marker id="return-tip" markerWidth="5" markerHeight="5" refX="4.8" refY="2.5" orient="auto">
-          <path d="M0 0 5 2.5 0 5Z" fill="var(--qw-crimson)"/>
-        </marker>
-      </defs>
-      <g stroke="var(--qw-accent)" marker-end="url(#forward-tip)">
-        <path d="M2 35H21"/><path d="M43 35H63"/>
-        <path d="M106 35H129"/><path d="M172 35H206"/>
+    <svg class="m-diagram-svg" viewBox="0 0 216 126" role="img" aria-labelledby="loop-name loop-info" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <title id="loop-name">The feedback loop</title>
+      <desc id="loop-info">The reference enters a summing junction. Controller C drives plant G, and the output returns along the lower arc as negative feedback.</desc>
+      <g stroke="var(--qw-accent)" stroke-width="2.6">
+        <path d="M4 63H30 M50 63C64 63 62 36 78 36 M114 36H136 M172 36C191 36 177 63 193 63H212"/>
+        <circle cx="96" cy="36" r="18" fill="var(--qw-diagram-soft)"/>
+        <circle cx="154" cy="36" r="18" fill="var(--qw-diagram-soft)"/>
+        <path d="M23 59L29 63 23 67 M127 32L133 36 127 40 M205 59L212 63 205 67"/>
       </g>
-      <g stroke="var(--qw-crimson)" marker-end="url(#return-tip)">
-        <path d="M186 35V74Q186 89 171 89H139"/>
-        <path d="M96 89H47Q32 89 32 74V46"/>
+      <g stroke="var(--qw-crimson)" stroke-width="2.4">
+        <path d="M193 63C193 121 40 132 40 74"/>
+        <path d="M97 103L89 106 95 112"/>
       </g>
-      <circle cx="186" cy="35" r="3.5" fill="var(--qw-accent)"/>
-      <circle cx="32" cy="35" r="11" stroke="var(--qw-ink)"/>
-      <path d="M25 28L39 42M25 42L39 28" stroke="var(--qw-ink)" stroke-width="1.2"/>
-      <path d="M14 22H22M18 18V26" stroke="var(--qw-accent)"/>
-      <path d="M16 53H25" stroke="var(--qw-crimson)"/>
-      <g stroke="var(--qw-accent)" fill="var(--qw-diagram-soft)">
-        <rect x="63" y="19" width="43" height="32" rx="4"/>
-        <rect x="129" y="19" width="43" height="32" rx="4"/>
+      <circle cx="193" cy="63" r="3.8" fill="var(--qw-accent)"/>
+      <g stroke="var(--qw-ink)" stroke-width="1.7">
+        <circle cx="40" cy="63" r="10"/>
+        <path d="M33 56L47 70 M33 70L47 56 M22 48h8 M26 44v8"/>
+        <path d="M24 81h8" stroke="var(--qw-crimson)"/>
       </g>
-      <rect x="96" y="73" width="43" height="32" rx="4" stroke="var(--qw-crimson)"/>
-      <g text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="18" fill="var(--qw-ink)">
-        <text x="6" y="24">r</text><text x="52" y="23">e</text>
-        <text x="117" y="23">u</text><text x="199" y="22">y</text>
-        <text x="84.5" y="41">C(s)</text><text x="150.5" y="41">G(s)</text>
-        <text x="117.5" y="95">H(s)</text>
+      <g fill="var(--qw-ink)" font-family="Georgia, serif" font-style="italic" font-size="23" text-anchor="middle">
+        <text x="95" y="44">C</text><text x="154" y="44">G</text>
+        <text x="8" y="52" font-size="17">r</text><text x="206" y="49" font-size="17">y</text>
       </g>
     </svg>
   </div>
