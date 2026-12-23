@@ -33,7 +33,7 @@
   {% if page.url contains '/research' or page.url contains '/teaching' %}
   <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=16">
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}?v=30">
+  <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}?v=31">
 </head>
 <body>
   {% if site.enable_topology_bg %}
@@ -55,7 +55,7 @@
       {{ content }}
     </div>
     {% else %}
-    <div class="main-column m-single-col{% unless page.layout == 'blog-post' %} inner-page{% endunless %}">
+    <div class="main-column m-single-col{% unless page.layout == 'blog-post' %} inner-page{% endunless %}{% if page.page_class %} {{ page.page_class }}{% endif %}">
       {% if page.url contains '/research/' or page.url contains '/teaching/' %}
       {% include section-nav.html %}
       {% endif %}
