@@ -43,10 +43,11 @@
     </svg>
   </div>
 
+  {% if site.email %}
   <div class="m-rail-section">
-    {% if site.email %}<p><button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></p>{% endif %}
-    <p><a href="{{ site.affiliation_link }}" target="_blank" rel="noopener">{{ site.affiliation }}</a><br>{{ site.location }}</p>
+    <p><button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></p>
   </div>
+  {% endif %}
 
   <section class="m-rail-section">
     <h2>Research</h2>
