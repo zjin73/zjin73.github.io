@@ -21,7 +21,13 @@
               <li><a class="dropdown-item" href="{{ '/research/#presentations' | relative_url }}">Talks</a></li>
             </ul>
           </li>
-          <li class="nav-item"><a class="nav-link{% if page.url contains '/teaching' %} active{% endif %}" href="{{ '/teaching/' | relative_url }}">Teaching</a></li>
+          <li class="nav-item dropdown nav-has-dropdown nav-teaching-dropdown">
+            <a class="nav-link{% if page.url contains '/teaching' %} active{% endif %}" href="{{ '/teaching/' | relative_url }}">Teaching</a><button type="button" class="nav-link dropdown-toggle nav-dropdown-caret{% if page.url contains '/teaching' %} active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Toggle Teaching submenu"></button>
+            <ul class="dropdown-menu m-dropdown-menu">
+              <li><a class="dropdown-item" href="{{ '/teaching/#online-courses' | relative_url }}">Online Courses</a></li>
+              <li><a class="dropdown-item" href="{{ '/teaching/#teaching-experience' | relative_url }}">Teaching Experience</a></li>
+            </ul>
+          </li>
           <li class="nav-item"><a class="nav-link{% if page.url contains '/workspace' %} active{% endif %}" href="{{ '/workspace/' | relative_url }}">Open Source</a></li>
           <li class="nav-item"><a class="nav-link{% if page.url contains '/blog' %} active{% endif %}" href="{{ '/blog/' | relative_url }}">Blog</a></li>
           {% if site.cv_link %}

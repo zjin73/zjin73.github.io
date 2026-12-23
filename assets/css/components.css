@@ -239,6 +239,13 @@
   margin-bottom: 36px;
 }
 
+.theme-meta {
+  margin: -4px 0 14px;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--qw-muted, #5c6570);
+}
+
 .theme-block p {
   font-size: 0.96rem;
   line-height: 1.72;
@@ -790,7 +797,8 @@
     border-color: rgba(255, 255, 255, 0.16);
   }
 
-  .bio-links-intro {
+  .bio-links-intro,
+  .theme-meta {
     color: #a1aab8;
   }
 
