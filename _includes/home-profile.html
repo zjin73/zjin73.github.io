@@ -16,71 +16,21 @@
   {% endif %}
 </nav>
 
-<div class="profile-circuit">
-  <a class="profile-input" href="{{ '/bio/' | relative_url }}" title="View biography"><span>Bio</span></a>
-
-  <section class="home-profile-band" aria-label="Profile overview">
-    {% if site.avatar %}
-    <div class="home-profile-photo">
-      <img class="headshot" src="{{ site.avatar | relative_url }}?v=7" alt="Portrait of {{ site.title }}" width="166" height="217" decoding="async" fetchpriority="high">
-    </div>
-    {% endif %}
-
-    <div class="home-profile-right">
-      <div class="bio-state-lines home-state-lines">
-        <div><strong>Position:</strong><span>MSc Student · Control Science and Engineering</span></div>
-        <div><strong>Institution:</strong><span><a href="https://www.nuaa.edu.cn/" target="_blank" rel="noopener">Nanjing University of Aeronautics and Astronautics</a></span></div>
-        <div><strong>City:</strong><span>Nanjing, Jiangsu, China</span></div>
-        {% if site.email %}<div class="profile-email"><strong>Email:</strong><span><button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></span></div>{% endif %}
-      </div>
-    </div>
-  </section>
-
-  <a class="profile-output" href="{{ '/research/publications/' | relative_url }}" title="View research publications"><span>Research</span></a>
-
-  <div class="profile-return">
-    <svg class="return-trace" viewBox="0 0 820 118" preserveAspectRatio="none" aria-hidden="true" fill="none">
-      <defs>
-        <linearGradient id="trace-ink">
-          <stop stop-color="currentColor"/>
-          <stop offset=".28" stop-color="#278fd4"/>
-          <stop offset=".5" stop-color="currentColor"/>
-          <stop offset=".74" stop-color="#2ca8d9"/>
-          <stop offset="1" stop-color="currentColor"/>
-        </linearGradient>
-        <linearGradient id="trace-wash" x2="0" y2="1">
-          <stop stop-color="#47cbe0" stop-opacity=".32"/>
-          <stop offset=".55" stop-color="#65b4ef" stop-opacity=".08"/>
-          <stop offset="1" stop-color="currentColor" stop-opacity=".22"/>
-        </linearGradient>
-      </defs>
-      <!-- A pair of tapered wave packets along the return path. -->
-      <path stroke="currentColor" stroke-width="1.7" d="M0 0C0 94 23 118 91 118H112M729 118C797 118 820 94 820 0"/>
-      <path fill="url(#trace-wash)" d="M112 118C156 118 167 101 197 101S246 139 278 139S324 118 364 118H456C510 118 531 59 577 59S633 146 672 146S703 118 729 118
-        C703 118 684 88 652 88S596 149 559 149S495 118 456 118H364C326 118 304 92 265 92S213 131 181 131S148 118 112 118Z"/>
-      <g stroke="url(#trace-ink)" stroke-linecap="round">
-        <path stroke-width="1.8" d="M112 118C156 118 167 101 197 101S246 139 278 139S324 118 364 118H456C510 118 531 59 577 59S633 146 672 146S703 118 729 118"/>
-        <path stroke-width="1.4" d="M112 118C148 118 149 131 181 131S226 92 265 92S326 118 364 118M456 118C495 118 522 149 559 149S620 88 652 88S703 118 729 118"/>
-        <path opacity=".65" d="M112 118C152 118 162 106 196 106S239 132 277 132S322 118 364 118M456 118C510 118 529 69 575 69S628 140 669 140S700 118 729 118"/>
-        <path opacity=".5" d="M112 118C148 118 152 127 184 127S229 99 267 99S323 118 364 118M456 118C495 118 523 142 561 142S621 94 654 94S701 118 729 118"/>
-        <path opacity=".45" d="M112 118C150 118 161 112 193 112S238 124 274 124S322 118 364 118M456 118C506 118 529 83 571 83S626 132 665 132S700 118 729 118"/>
-        <path opacity=".32" d="M112 118C148 118 154 122 187 122S232 108 270 108S322 118 364 118M456 118C499 118 524 131 564 131S623 104 658 104S700 118 729 118"/>
-      </g>
-    </svg>
-    <svg class="profile-sum" viewBox="0 0 48 54" aria-hidden="true" fill="none">
-      <circle cx="24" cy="17" r="11" fill="var(--qw-diagram-bg)" stroke="currentColor" stroke-width="1.8"/>
-      <path d="M16 9L32 25M16 25L32 9M2 5H10M6 1V9" stroke="currentColor" stroke-width="1.5"/>
-      <path d="M24 29L19 40H29Z M6 35H15V37H6Z" fill="var(--qw-accent)"/>
-    </svg>
-    <a class="profile-blog" href="{{ '/blog/' | relative_url }}">
-      <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
-        <path d="M4 32L8 18L18 15L21 18L18 28Z" fill="var(--qw-diagram-bg)"/>
-        <path d="M17 14L28 3Q30 1 32 3L33 4Q35 6 33 8L22 19Z" fill="currentColor"/>
-        <path d="M4 32L12 24M15 14L22 21"/>
-        <circle cx="13" cy="23" r="1.7"/>
-      </svg>
-      <span>Blog</span>
-    </a>
+<section class="home-profile-band" aria-label="Profile overview">
+  {% if site.avatar %}
+  <div class="home-profile-photo">
+    <img class="headshot" src="{{ site.avatar | relative_url }}?v=7" alt="Portrait of {{ site.title }}" width="166" height="217" decoding="async" fetchpriority="high">
   </div>
-</div>
-<blockquote class="m-quote m-quote-emphasis home-diagram-quote">“Control performance is determined by model quality.”</blockquote>
+  {% endif %}
+
+  <div class="home-profile-right">
+    <div class="bio-state-lines home-state-lines">
+      <div><strong>Position:</strong><span>MSc Student · Control Science and Engineering</span></div>
+      <div><strong>Institution:</strong><span><a href="https://www.nuaa.edu.cn/" target="_blank" rel="noopener">Nanjing University of Aeronautics and Astronautics</a></span></div>
+      <div><strong>City:</strong><span>Nanjing, Jiangsu, China</span></div>
+      {% if site.email %}<div><strong>Email:</strong><span><button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></span></div>{% endif %}
+    </div>
+  </div>
+</section>
+
+<blockquote class="m-quote home-profile-quote">“Control performance is determined by model quality.”</blockquote>

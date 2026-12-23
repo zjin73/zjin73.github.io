@@ -1016,15 +1016,15 @@
 .profile-social a[aria-label="YouTube"] svg { width: 33px; }
 .profile-social a:hover svg { transform: translateY(-2px); }
 .profile-social a:focus-visible,
-.profile-circuit a:focus-visible { outline: 2px solid var(--qw-accent); outline-offset: 3px; }
+.home-profile-band :is(a,button):focus-visible { outline: 2px solid var(--qw-accent); outline-offset: 3px; }
 .home-profile-band {
   display: grid;
   grid-template-columns: 166px minmax(0, 1fr);
   gap: clamp(24px, 3.6vw, 50px);
-  width: 70%;
+  width: fit-content;
   max-width: 100%;
   margin: 0 auto;
-  align-items: end;
+  align-items: center;
 }
 .home-profile-photo .headshot {
   display: block;
@@ -1054,117 +1054,11 @@
 .home-state-lines strong { margin: 0; }
 .home-state-lines > div > span { text-wrap: pretty; }
 
-/* Bio and Research share the email baseline on wide screens. */
-.profile-circuit {
-  --axis: 54px;
-  --depth: 128px;
-  --signal: var(--qw-accent);
-  position: relative;
-  margin: 0 auto calc(var(--depth) - var(--axis) + 65px);
-}
-.home-profile-right { padding-bottom: calc(var(--axis) - .75em); font-size: clamp(1rem, 1.25vw, 1.06rem); }
-.profile-email > span { display: flex; align-items: center; }
-.profile-email > span::after {
-  content: "";
-  flex: 1;
-  height: 2px;
-  margin-left: 1em;
-  background: linear-gradient(90deg, transparent, var(--signal));
-}
-.profile-circuit :is(.profile-input,.profile-output,.profile-blog) {
-  position: absolute;
-  box-sizing: border-box;
-  font-size: 1.08rem;
-  font-weight: 700;
-  line-height: 1.3;
-  text-decoration: none;
-  color: var(--signal);
-}
-.profile-circuit :is(.profile-input,.profile-output,.profile-blog) > span {
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 52%, transparent);
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
-}
-.profile-circuit :is(.profile-input,.profile-output) > span::after {
-  content: "";
-  display: inline-block;
-  width: .44em;
-  height: .44em;
-  margin: 0 .1em .08em .33em;
-  border-top: 1.7px solid;
-  border-right: 1.7px solid;
-  transform: rotate(45deg);
-}
-.profile-circuit a:is(:hover,:focus-visible) > span {
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 2px;
-}
-.profile-input, .profile-output {
-  bottom: calc(var(--axis) - 1px);
-  width: 15%;
-  padding-block: 12px 11px;
-  border-bottom: 2px solid var(--signal);
-}
-.profile-input { left: 0; text-align: center; padding-right: 7%; }
-.profile-output { right: 0; text-align: right; }
-.profile-input::after, .profile-output::after, .profile-return::before {
-  content: "";
-  position: absolute;
-  bottom: -6px;
-  right: -1px;
-  border-block: 5px solid transparent;
-  border-left: 11px solid var(--signal);
-}
-.profile-return {
-  position: absolute;
-  inset-inline: 9.5%;
-  top: calc(100% - var(--axis));
-  height: var(--depth);
-  color: var(--signal);
-  pointer-events: none;
-}
-.return-trace { display: block; width: 100%; height: 100%; overflow: visible; }
-.profile-return::before {
-  left: 11.5%;
-  right: auto;
-  bottom: -5px;
-  transform: rotate(180deg);
-}
-.profile-return::after {
-  content: "";
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  width: 8px;
-  height: 8px;
-  background: currentColor;
-  border-radius: 50%;
-}
-.profile-sum {
-  position: absolute;
-  top: -17px;
-  left: -24px;
-  width: 48px;
-  color: var(--qw-ink);
-}
-.profile-circuit .profile-blog {
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  top: 100%;
-  left: 50%;
-  transform: translate(-50%, -100%);
-  min-height: 44px;
-  padding: 0 6px;
-}
-.profile-blog svg { width: 30px; align-self: flex-end; margin-bottom: -2px; }
-.home-diagram-quote {
+.home-profile-quote {
   color: var(--qw-muted);
   font-style: italic;
   font-weight: 400;
-  margin: 0 auto 32px;
+  margin: 32px auto;
   text-align: center;
   font-size: .86rem;
   line-height: 1.55;
@@ -1172,37 +1066,17 @@
 }
 .m-home-col #about-me { border-top: 1px solid var(--qw-line); padding-top: 30px; }
 @media (max-width: 960px) {
-  .profile-circuit { --axis: -44px; --depth: 94px; }
-  .home-profile-band { width: fit-content; align-items: center; }
-  .home-profile-right { padding-bottom: 0; }
-  .profile-email > span::after { display: none; }
-  .profile-input, .profile-output { width: 50%; }
-  .profile-input { padding-right: 32%; }
-  .profile-output { padding-right: 4%; }
-  .profile-return { inset-inline: 19%; }
   .home-state-lines > div { gap: .4em; }
 }
 @media (max-width: 740px) {
   .m-hero-banner:has(.m-hero-zh) { padding-bottom: 8px; }
+  .profile-social { margin-bottom: clamp(38px, 6vh, 60px); }
   .home-profile-band { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .home-profile-photo { justify-self: center; width: 166px; max-width: 100%; }
   .home-state-lines { font-size: .97rem; gap: 10px; }
-  .profile-circuit { --axis: -54px; --depth: 78px; }
-  .profile-circuit :is(.profile-input,.profile-output,.profile-blog) { font-size: 1rem; }
-  .profile-return { inset-inline: min(24%, 108px); }
-  .profile-input { text-align: left; padding-left: 4%; padding-right: 0; }
-  .profile-output { padding-right: 0; }
-  .profile-social { margin-bottom: clamp(38px, 6vh, 60px); }
-  .profile-blog svg { width: 23px; }
 }
 @media (max-width: 510px) {
   .home-state-lines { text-align: center; gap: 12px; }
   .home-state-lines > div { grid-template-columns: minmax(0,1fr); gap: .05em; }
   .home-state-lines strong { font-size: .88rem; }
-  .profile-email > span { justify-content: center; }
-  .profile-circuit { --depth: 68px; }
-  .profile-return { inset-inline: 23%; }
-  .profile-output { padding-bottom: 14px; }
-  .profile-blog svg { display: none; }
-  .profile-circuit .profile-blog { min-height: 36px; }
 }
