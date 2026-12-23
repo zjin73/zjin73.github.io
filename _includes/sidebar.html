@@ -1,11 +1,12 @@
-<aside id="sidebar" class="m-left-rail" aria-label="Portrait and quote">
+<aside id="sidebar" class="m-left-rail" aria-label="Portrait and site guide">
   {% if site.avatar %}
   <img class="headshot" src="{{ site.avatar | relative_url }}?v=7" alt="Portrait of {{ site.title }}" width="150" height="150" decoding="async" fetchpriority="high">
   {% endif %}
 
-  <div class="m-quote-stack">
-    <blockquote class="m-quote m-quote-emphasis">
-      “Control performance is determined by model quality.”
-    </blockquote>
+  <div class="m-rail-section" style="text-align: left; max-width: 36rem; margin-inline: auto">
+    <h2>Research &amp; Teaching</h2>
+    <p class="m-rail-text">Explore my <a href="{{ '/research/themes/' | relative_url }}">research themes</a>, read my <a href="{{ '/research/#publication' | relative_url }}">publications</a>, or browse <a href="{{ '/research/#presentations' | relative_url }}">talks and posters</a>.</p>
+    <p class="m-rail-text" style="margin-top: 1em">Find my <a href="{{ '/teaching/#online-courses' | relative_url }}">online courses</a> and lecture notes, or view my <a href="{{ '/teaching/#teaching-experience' | relative_url }}">teaching experience</a>.</p>
+    <p class="m-rail-text" style="margin-top: 1em">See my <a href="{{ '/bio/' | relative_url }}">Bio</a> for my background, <a href="{{ '/workspace/' | relative_url }}">Open Source</a> for projects, and <a href="{{ '/blog/' | relative_url }}">Blog</a> for essays and notes.</p>
   </div>
 </aside>

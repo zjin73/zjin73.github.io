@@ -1,51 +1,50 @@
-<aside class="m-right-rail" aria-label="Feedback control diagram, interests, navigation, and collaboration">
+<aside class="m-right-rail" aria-label="Feedback control diagram, quote, interests, and collaboration">
   <div class="m-diagram-box">
-    <svg class="m-diagram-svg" viewBox="0 0 200 140" role="img" aria-labelledby="loop-title loop-desc" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
-      <title id="loop-title">Closed-loop control and step response</title>
-      <desc id="loop-desc">The reference r minus the measured output drives controller C(s) and plant G(s). The output y returns through sensor H(s). The blue response settles at the dashed reference.</desc>
+    <svg class="m-diagram-svg" viewBox="0 0 208 112" role="img" aria-labelledby="feedback-title feedback-desc" fill="none" stroke-width="1.8" stroke-linejoin="round">
+      <title id="feedback-title">Negative feedback control</title>
+      <desc id="feedback-desc">The controller C(s) acts on the error e between the reference r and feedback H(s)y. Its output u drives the plant G(s) to produce y.</desc>
       <defs>
-        <marker id="loop-arrow" viewBox="0 0 6 6" refX="5.5" refY="3" markerWidth="5" markerHeight="5" orient="auto">
-          <path d="M0 0 6 3 0 6Z" fill="var(--qw-ink)" stroke="none"/>
+        <marker id="forward-tip" markerWidth="5" markerHeight="5" refX="4.8" refY="2.5" orient="auto">
+          <path d="M0 0 5 2.5 0 5Z" fill="var(--qw-accent)"/>
+        </marker>
+        <marker id="return-tip" markerWidth="5" markerHeight="5" refX="4.8" refY="2.5" orient="auto">
+          <path d="M0 0 5 2.5 0 5Z" fill="var(--qw-crimson)"/>
         </marker>
       </defs>
-      <g stroke="var(--qw-ink)" marker-end="url(#loop-arrow)">
-        <path d="M2 27H23"/>
-        <path d="M43 27H57"/>
-        <path d="M99 27H117"/>
-        <path d="M159 27H198"/>
-        <path d="M175 27V70H125"/>
-        <path d="M83 70H33V37"/>
+      <g stroke="var(--qw-accent)" marker-end="url(#forward-tip)">
+        <path d="M2 35H21"/><path d="M43 35H63"/>
+        <path d="M106 35H129"/><path d="M172 35H206"/>
       </g>
-      <circle cx="33" cy="27" r="10" stroke="var(--qw-ink)"/>
-      <circle cx="175" cy="27" r="3" fill="var(--qw-ink)" stroke="none"/>
+      <g stroke="var(--qw-crimson)" marker-end="url(#return-tip)">
+        <path d="M186 35V74Q186 89 171 89H139"/>
+        <path d="M96 89H47Q32 89 32 74V46"/>
+      </g>
+      <circle cx="186" cy="35" r="3.5" fill="var(--qw-accent)"/>
+      <circle cx="32" cy="35" r="11" stroke="var(--qw-ink)"/>
+      <path d="M25 28L39 42M25 42L39 28" stroke="var(--qw-ink)" stroke-width="1.2"/>
+      <path d="M14 22H22M18 18V26" stroke="var(--qw-accent)"/>
+      <path d="M16 53H25" stroke="var(--qw-crimson)"/>
       <g stroke="var(--qw-accent)" fill="var(--qw-diagram-soft)">
-        <rect x="57" y="12" width="42" height="30" rx="3"/>
-        <rect x="117" y="12" width="42" height="30" rx="3"/>
-        <rect x="83" y="57" width="42" height="26" rx="3"/>
+        <rect x="63" y="19" width="43" height="32" rx="4"/>
+        <rect x="129" y="19" width="43" height="32" rx="4"/>
       </g>
-      <g fill="var(--qw-ink)" stroke="none" font-family="Georgia, serif" font-size="17" font-style="italic" text-anchor="middle">
-        <text x="8" y="18">r</text><text x="190" y="17">y</text>
-        <text x="78" y="32">C(s)</text><text x="138" y="32">G(s)</text><text x="104" y="75">H(s)</text>
-        <text x="33" y="32" font-style="normal">Σ</text>
-        <text x="19" y="19" font-style="normal">+</text>
-        <text x="21" y="49" font-style="normal" fill="var(--qw-crimson)">−</text>
+      <rect x="96" y="73" width="43" height="32" rx="4" stroke="var(--qw-crimson)"/>
+      <g text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="18" fill="var(--qw-ink)">
+        <text x="6" y="24">r</text><text x="52" y="23">e</text>
+        <text x="117" y="23">u</text><text x="199" y="22">y</text>
+        <text x="84.5" y="41">C(s)</text><text x="150.5" y="41">G(s)</text>
+        <text x="117.5" y="95">H(s)</text>
       </g>
-      <path d="M9 91V134H193" stroke="currentColor" opacity=".42"/>
-      <path d="M10 109H193" stroke="var(--qw-crimson)" stroke-dasharray="5 4"/>
-      <path d="M10 133C28 133 32 95 52 95S76 115 95 115S118 106 134 106S152 109 166 109H193" stroke="var(--qw-accent)" stroke-width="2.5"/>
     </svg>
   </div>
+
+  <blockquote class="m-quote m-quote-emphasis">
+      “Control performance is determined by model quality.”
+    </blockquote>
 
   <div class="m-rail-section">
     <h2>Interests</h2>
     {% include research-interests.md %}
-  </div>
-
-  <div class="m-rail-section">
-    <h2>Research &amp; Teaching</h2>
-    <p class="m-rail-text">Explore my <a href="{{ '/research/themes/' | relative_url }}">research themes</a>, read my <a href="{{ '/research/#publication' | relative_url }}">publications</a>, or browse <a href="{{ '/research/#presentations' | relative_url }}">talks and posters</a>.</p>
-    <p class="m-rail-text" style="margin-top: 1em">Find my <a href="{{ '/teaching/#online-courses' | relative_url }}">online courses</a> and lecture notes, or view my <a href="{{ '/teaching/#teaching-experience' | relative_url }}">teaching experience</a>.</p>
-    <p class="m-rail-text" style="margin-top: 1em">See my <a href="{{ '/bio/' | relative_url }}">Bio</a> for my background, <a href="{{ '/workspace/' | relative_url }}">Open Source</a> for projects, and <a href="{{ '/blog/' | relative_url }}">Blog</a> for essays and notes.</p>
   </div>
 
   <div class="m-rail-section m-rail-cta">
