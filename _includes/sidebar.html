@@ -3,9 +3,12 @@
   <img class="headshot" src="{{ site.avatar | relative_url }}?v=7" alt="Portrait of {{ site.title }}" width="150" height="150" decoding="async" fetchpriority="high">
   {% endif %}
 
-  <nav class="m-rail-section site-guide" aria-label="Explore">
+  <nav class="m-rail-section site-guide" aria-label="Guide to my work">
     <h2>Explore</h2>
-    <p>Read my <a href="{{ '/bio/' | relative_url }}">bio</a> or explore my <a href="{{ '/research/' | relative_url }}">research</a>.</p>
-    <p>Browse <a href="{{ '/teaching/courses/' | relative_url }}">courses</a>, <a href="{{ '/workspace/' | relative_url }}">projects</a> and <a href="{{ '/blog/' | relative_url }}">writing</a>.</p>
+    <p>My <a href="{{ '/bio/' | relative_url }}">biography</a> covers my education and internships. You can also download my <a href="{% include pdf-href.html url=site.cv_link %}" target="_blank" rel="noopener">CV</a>.</p>
+    <p>My <a href="{{ '/research/themes/' | relative_url }}">research themes</a> explain how I approach system identification, robot motion planning and temperature control.</p>
+    <p>Browse my <a href="{{ '/research/publications/' | relative_url }}">publications</a> for papers and manuscripts, or see <a href="{{ '/research/talks/' | relative_url }}">talks and posters</a> for slides and presentation materials.</p>
+    <p>My <a href="{{ '/teaching/courses/' | relative_url }}">online courses</a> include control theory lectures, slides and notes. My <a href="{{ '/teaching/experience/' | relative_url }}">teaching experience</a> covers university teaching and peer tutoring.</p>
+    <p>Find code for robotics and automation in <a href="{{ '/workspace/' | relative_url }}">Open Source</a>. I share engineering notes and essays in English and Chinese on my <a href="{{ '/blog/' | relative_url }}">blog</a>.</p>
   </nav>
 </aside>
