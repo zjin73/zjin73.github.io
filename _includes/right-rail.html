@@ -2,69 +2,73 @@
   <div class="m-diagram-box">
     <svg class="m-diagram-svg" viewBox="0 0 224 164" role="img" aria-labelledby="id-title id-desc" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <title id="id-title">System identification block diagram</title>
-      <desc id="id-desc">A common input branches into an upper physical system block with discrete measurements and a lower model block with a smooth curve. Their outputs meet at a summing comparator with a gold center, and the residual feeds back to refine the model.</desc>
-      <defs>
-        <linearGradient id="id-wave" x1="0" y1="0" x2="1" y2="0">
-          <stop stop-color="var(--qw-accent)"/>
-          <stop offset=".5" stop-color="#179fda"/>
-          <stop offset="1" stop-color="var(--qw-accent)"/>
-        </linearGradient>
-        <linearGradient id="id-wash" x1="0" y1="0" x2="0" y2="1">
-          <stop stop-color="#179fda" stop-opacity=".22"/>
-          <stop offset="1" stop-color="var(--qw-accent)" stop-opacity=".04"/>
-        </linearGradient>
-        <linearGradient id="id-return" x1="0" y1="0" x2="1" y2="0">
-          <stop stop-color="var(--qw-accent)"/>
-          <stop offset="1" stop-color="#349acb"/>
-        </linearGradient>
-      </defs>
+      <desc id="id-desc">A classical two-color system identification diagram: the solid ink feedforward branch passes through the upper physical system to the comparator, while the blue adjustable model and dashed feedback loop route input and prediction error through an estimator that adapts the model.</desc>
 
-      <!-- Common excitation input branching in parallel to physical system and model -->
+      <!-- Actual physical system path (solid ink): u -> System -> (+) comparator -->
       <g stroke="var(--qw-ink)" stroke-width="2.2">
-        <path d="M4 66H24"/>
-        <path d="M24 66V36Q24 26 34 26H50"/>
-        <path d="M24 66V96Q24 106 34 106H50"/>
-        <path d="M134 26H166Q176 26 176 36V49"/>
+        <path d="M4 54H26"/>
+        <path d="M26 54V32Q26 24 34 24H54"/>
+        <path d="M144 24H174Q182 24 182 32V40"/>
       </g>
       <g fill="var(--qw-ink)">
-        <circle cx="24" cy="66" r="3.6"/>
-        <path d="M54 26L46 21.8V30.2Z"/>
-        <path d="M54 106L46 101.8V110.2Z"/>
-        <path d="M176 52L171.8 44H180.2Z"/>
+        <circle cx="26" cy="54" r="3.4"/>
+        <path d="M58 24L50 19.8V28.2Z"/>
+        <path d="M182 43L177.8 35H186.2Z"/>
       </g>
 
-      <!-- Upper block: physical plant (sampled observations) -->
-      <rect x="56" y="6" width="78" height="40" rx="7" fill="var(--qw-panel)" stroke="var(--qw-ink)" stroke-width="2.2"/>
-      <path d="M66 29C75 29 79 16 88 16S101 36 111 36S119 25 124 25" stroke="var(--qw-muted)" stroke-opacity=".5" stroke-width="1.5"/>
+      <!-- Upper block: Physical system (solid ink) -->
+      <rect x="60" y="7" width="84" height="34" rx="5" fill="var(--qw-diagram-bg)" stroke="var(--qw-ink)" stroke-width="2.2"/>
+      <path d="M70 28C79 28 84 16 94 16S110 33 120 33S129 24 134 24" stroke="var(--qw-ink)" stroke-opacity=".28" stroke-width="1.5"/>
       <g fill="var(--qw-ink)">
-        <circle cx="67" cy="29" r="2.2"/>
-        <circle cx="77" cy="23" r="2.3"/>
-        <circle cx="88" cy="16" r="2.4"/>
-        <circle cx="98" cy="27" r="2.2"/>
-        <circle cx="110" cy="36" r="2.4"/>
-        <circle cx="123" cy="25" r="2.2"/>
+        <circle cx="71" cy="28" r="2.1"/>
+        <circle cx="82" cy="22" r="2.1"/>
+        <circle cx="94" cy="16" r="2.2"/>
+        <circle cx="107" cy="27" r="2.1"/>
+        <circle cx="120" cy="33" r="2.2"/>
+        <circle cx="133" cy="24" r="2.1"/>
       </g>
 
-      <!-- Lower block: identified model (smooth response) -->
-      <rect x="56" y="86" width="78" height="40" rx="7" fill="var(--qw-diagram-soft)" stroke="var(--qw-accent)" stroke-width="2.2"/>
-      <path d="M66 109C75 109 79 96 88 96S101 116 111 116S119 105 124 105V120H66Z" fill="url(#id-wash)"/>
-      <path d="M66 109C75 109 79 96 88 96S101 116 111 116S119 105 124 105" stroke="url(#id-wave)" stroke-width="2.8"/>
-
-      <!-- Model prediction path and error feedback loop updating the model -->
-      <g stroke="url(#id-return)" stroke-width="2.4">
-        <path d="M134 106H166Q176 106 176 96V83"/>
-        <path d="M188 66H202Q216 66 216 80V134Q216 148 202 148H107Q95 148 95 136V131"/>
+      <!-- Model path (solid blue): u -> Adjustable Model -> (-) comparator -->
+      <g stroke="var(--qw-accent)" stroke-width="2.2">
+        <path d="M26 54V76Q26 84 34 84H54"/>
+        <path d="M144 84H174Q182 84 182 76V68"/>
       </g>
       <g fill="var(--qw-accent)">
-        <path d="M176 80L171.8 88H180.2Z"/>
-        <path d="M95 127L90.5 135H99.5Z"/>
+        <path d="M58 84L50 79.8V88.2Z"/>
+        <path d="M182 65L177.8 73H186.2Z"/>
       </g>
 
-      <!-- Comparator junction (+ plant, - model) with gold comparison core -->
-      <path d="M159 44H165M162 41V47" stroke="var(--qw-ink)" stroke-width="1.6"/>
-      <path d="M159 88H165" stroke="var(--qw-accent)" stroke-width="1.8"/>
-      <circle cx="176" cy="66" r="11.5" fill="var(--qw-diagram-bg)" stroke="var(--qw-ink)" stroke-width="2.2"/>
-      <circle cx="176" cy="66" r="4.4" fill="#e19a27"/>
+      <!-- Middle block: Adjustable model (solid blue) -->
+      <rect x="60" y="67" width="84" height="34" rx="5" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2.2"/>
+      <path d="M70 88C79 88 84 76 94 76S110 94 120 94S129 84 134 84" stroke="var(--qw-accent)" stroke-width="2.3"/>
+
+      <!-- Identification adaptation loop (dashed blue): (u, e) -> Estimator -> diagonal tuning through Model -->
+      <g stroke="var(--qw-accent)" stroke-width="2" stroke-dasharray="4.5 3.2">
+        <path d="M193 54H206Q216 54 216 64V127Q216 137 206 137H141"/>
+        <path d="M26 76V127Q26 137 36 137H65"/>
+      </g>
+      <g fill="var(--qw-accent)">
+        <circle cx="26" cy="76" r="2.8"/>
+        <path d="M137 137L145 133V141Z"/>
+        <path d="M69 137L61 133V141Z"/>
+      </g>
+
+      <!-- Bottom block: Parameter estimator / identification update (dashed blue) -->
+      <rect x="71" y="123" width="64" height="28" rx="5" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2" stroke-dasharray="4 2.5"/>
+      <g stroke="var(--qw-accent)" stroke-width="2">
+        <path d="M91 143V135M103 143V131M115 143V137"/>
+      </g>
+
+      <!-- Classical diagonal adaptation arrow updating the model block -->
+      <path d="M82 123L125 60" stroke="var(--qw-diagram-bg)" stroke-width="4.5"/>
+      <path d="M82 123L125 60" stroke="var(--qw-accent)" stroke-width="2"/>
+      <path d="M128 55L120 60L127 65Z" fill="var(--qw-accent)"/>
+
+      <!-- Summing comparator (+ actual output, - model prediction) -->
+      <path d="M167 39H173M170 36V42" stroke="var(--qw-ink)" stroke-width="1.6"/>
+      <path d="M167 69H173" stroke="var(--qw-accent)" stroke-width="1.8"/>
+      <circle cx="182" cy="54" r="10.5" fill="var(--qw-diagram-bg)" stroke="var(--qw-ink)" stroke-width="2.2"/>
+      <circle cx="182" cy="54" r="3.8" fill="#e19a27"/>
     </svg>
   </div>
 
