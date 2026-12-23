@@ -1,54 +1,48 @@
 <aside class="m-right-rail" aria-label="System identification, contact and resources">
   <div class="m-diagram-box">
-    <svg class="m-diagram-svg" viewBox="0 0 224 184" role="img" aria-labelledby="id-title id-desc" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <title id="id-title">System identification by prediction error</title>
-      <desc id="id-desc">Input u drives both the system and its model. The measured output y minus the prediction ŷ gives error e. The update uses u and e to adjust the model parameters θ.</desc>
+    <svg class="m-diagram-svg" viewBox="0 0 224 164" role="img" aria-labelledby="id-title id-desc" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <title id="id-title">System identification</title>
+      <desc id="id-desc">A common input splits into two paths. The upper dots represent observations, the blue curve the model prediction. The gold point marks their comparison. The returning arc represents the error used to refine the model.</desc>
       <defs>
-        <linearGradient id="id-model" x2="1" y2="1">
-          <stop stop-color="#1979db"/>
-          <stop offset="1" stop-color="#0249cf"/>
+        <linearGradient id="id-wave" x1="0" y1="0" x2="1" y2="0">
+          <stop stop-color="var(--qw-accent)"/>
+          <stop offset=".46" stop-color="#179fda"/>
+          <stop offset=".85" stop-color="var(--qw-accent)"/>
+        </linearGradient>
+        <linearGradient id="id-return" x1="0" y1="0" x2="1" y2="0">
+          <stop stop-color="var(--qw-accent)"/>
+          <stop offset="1" stop-color="#349acb"/>
         </linearGradient>
       </defs>
-
-      <!-- The same input drives the plant, predictor, and estimation algorithm. -->
-      <g stroke="var(--qw-ink)" stroke-width="2.1">
-        <path d="M3 30H43M21 30V148Q21 158 31 158H43M21 94H43"/>
-        <path d="M131 30H161"/>
+      <!-- Observed response, sampled along the upper branch. -->
+      <g stroke="var(--qw-ink)" stroke-width="3.6">
+        <path d="M6 67H24C24 49 38 35 56 35M144 35C162 35 176 49 176 67"/>
+        <path d="M56 35C69 35 68 13 82 13S102 56 119 56S132 35 144 35" stroke-width="1.8" opacity=".24"/>
       </g>
       <g fill="var(--qw-ink)">
-        <circle cx="21" cy="30" r="3.6"/>
-        <circle cx="21" cy="94" r="3.6"/>
-        <path d="M46 30L37 25.8V34.2Z M46 94L37 89.8V98.2Z M46 158L37 153.8V162.2Z M163 30L154 25.8V34.2Z"/>
+        <circle cx="56" cy="35" r="3.6"/>
+        <circle cx="65" cy="27" r="3.8"/>
+        <circle cx="73" cy="19" r="4"/>
+        <circle cx="82" cy="12" r="4.3"/>
+        <circle cx="92" cy="18" r="3.9"/>
+        <circle cx="97" cy="30" r="3.5"/>
+        <circle cx="105" cy="40" r="3.5"/>
+        <circle cx="109" cy="51" r="3.8"/>
+        <circle cx="119" cy="57" r="4.3"/>
+        <circle cx="130" cy="51" r="4"/>
+        <circle cx="136" cy="40" r="3.8"/>
+        <circle cx="144" cy="35" r="3.6"/>
       </g>
-
-      <!-- Blue paths carry the prediction, error and updated parameters. -->
-      <g stroke="var(--qw-accent)" stroke-width="2.5">
-        <path d="M131 94H162Q176 94 176 80V46"/>
-        <path d="M189 30H197Q216 30 216 49V139Q216 158 197 158H135"/>
-        <path d="M89 140V116"/>
-      </g>
-      <path fill="var(--qw-accent)" d="M176 43L171.5 53H180.5Z M132 158L142 153.5V162.5Z M89 113L84.5 123H93.5Z"/>
-
-      <!-- Output comparator: measured response minus the model response. -->
-      <circle cx="176" cy="30" r="12.5" fill="var(--qw-diagram-bg)" stroke="var(--qw-ink)" stroke-width="2"/>
-      <path d="M167.5 21.5L184.5 38.5M167.5 38.5L184.5 21.5M154 45H162M158 41V49" stroke="var(--qw-ink)" stroke-width="1.8"/>
-      <path d="M186 49H194" stroke="var(--qw-accent)" stroke-width="2"/>
-
-      <rect x="47" y="12" width="84" height="36" rx="5" fill="var(--qw-panel)" stroke="var(--qw-ink)" stroke-width="2"/>
-      <rect x="47" y="76" width="84" height="36" rx="5" fill="url(#id-model)"/>
-      <rect x="47" y="140" width="84" height="36" rx="5" fill="var(--qw-diagram-soft)" stroke="var(--qw-accent)" stroke-width="2"/>
-      <g font-family="Lato, sans-serif" font-size="18" font-weight="700" text-anchor="middle">
-        <text x="89" y="36" fill="var(--qw-ink)">System</text>
-        <text x="89" y="100" fill="#fff">Model</text>
-        <text x="89" y="164" fill="var(--qw-accent)">Update</text>
-      </g>
-      <g font-family="Georgia, serif" font-size="20" font-style="italic" text-anchor="middle">
-        <text x="10" y="21" fill="var(--qw-ink)">u</text>
-        <text x="145" y="20" fill="var(--qw-ink)">y</text>
-        <text x="150" y="84" fill="var(--qw-accent)">ŷ</text>
-        <text x="203" y="21" fill="var(--qw-accent)">e</text>
-        <text x="105" y="133" fill="var(--qw-accent)">θ</text>
-      </g>
+      <!-- Smooth estimate and a tapered echo of the previous fit. -->
+      <path d="M24 67C24 85 38 99 56 99C70 99 68 78 82 78S102 120 119 120S132 99 144 99C162 99 176 85 176 67" stroke="url(#id-wave)" stroke-width="5"/>
+      <path d="M56 99C70 99 68 78 82 78S102 120 119 120S132 99 144 99C129 99 131 109 118 109S96 88 83 88S70 99 56 99Z" fill="url(#id-wave)" opacity=".24"/>
+      <path d="M56 99C70 99 70 88 83 88S105 109 118 109S129 99 144 99" stroke="url(#id-wave)" stroke-width="1.6"/>
+      <circle cx="24" cy="67" r="5.2" fill="var(--qw-ink)"/>
+      <!-- Residual and feedback into the adjustable model. -->
+      <path d="M176 67C229 67 229 150 170 150H124C95 150 82 137 82 110" stroke="url(#id-return)" stroke-width="3.6"/>
+      <path d="M82 98L89 114L82 111L75 114Z" fill="var(--qw-accent)"/>
+      <circle cx="176" cy="67" r="10.5" fill="var(--qw-diagram-bg)" stroke="var(--qw-ink)" stroke-width="3.2"/>
+      <circle cx="176" cy="67" r="5" fill="#e19a27"/>
     </svg>
   </div>
 
