@@ -2,19 +2,19 @@
 layout: homepage
 title: Moments
 permalink: /moments/
-description: Chronological timeline of moments, talks, and research simulations by Zhiheng Jin.
+description: Chronological timeline of moments shared by Zhiheng Jin.
 ---
 <style>
-.moments-timeline {position:relative;margin:0 0 2.6rem;padding-left:1.55rem;border-left:2px solid var(--qw-line,#e5e7eb)}
-.moment-node {position:relative;padding-bottom:2.1rem;border-bottom:1px dashed var(--qw-line,#e5e7eb);margin-bottom:2.1rem;content-visibility:auto;contain-intrinsic-size:420px}
+.moments-timeline {position:relative;margin:0 0 1.5rem;padding-left:1.55rem;border-left:2px solid var(--qw-line,#e5e7eb)}
+.moment-node {position:relative;padding-bottom:2rem;border-bottom:1px dashed var(--qw-line,#e5e7eb);margin-bottom:2rem}
 .moment-node:last-child {padding-bottom:0;border-bottom:0;margin-bottom:0}
-.moment-node::before {content:"";position:absolute;left:-1.92rem;top:.38rem;width:10px;height:10px;border-radius:50%;background:var(--qw-diagram-bg,#ffffff);border:2.2px solid var(--qw-accent,#0249e1)}
+.moment-node::before {content:"";position:absolute;left:calc(-1.55rem - 6px);top:.35rem;width:10px;height:10px;border-radius:50%;background:var(--qw-diagram-bg,#ffffff);border:2.2px solid var(--qw-accent,#0249e1)}
 .moment-node-date {font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;font-weight:700;color:var(--qw-crimson,#cc0000);margin:0 0 .25rem}
-.moment-node h2 {margin-top:0 !important}
-.moment-node-lead {margin:0 0 1.1rem;line-height:1.7}
+.moment-node h2 {margin:0 0 .65rem !important}
+.moment-node-lead {margin:0 0 1.15rem;line-height:1.7}
 .moments-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:1.8rem 1.4rem}
 .moments-grid figure {margin:0;min-width:0}
-.moments-grid img {display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--qw-diagram-soft,#fafafa);cursor:zoom-in;border-radius:3px}
+.moments-grid img {display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 28%;border-radius:4px;cursor:zoom-in}
 .moments-grid figcaption {margin-top:.55rem;overflow-wrap:anywhere;font-size:.92rem;color:var(--qw-muted,#5c6570)}
 @media (prefers-color-scheme:dark) {
   .moments-timeline {border-left-color:rgba(255,255,255,.16)}
@@ -70,15 +70,4 @@ description: Chronological timeline of moments, talks, and research simulations 
   {% endfor %}
 </div>
 
-<h2 id="simulations">Research Simulations</h2>
-<div class="moments-grid">
-  <figure>
-    <a href="{{ '/assets/img/theme-motion-scene.webp' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/theme-motion-scene.webp' | relative_url }}" alt="Four Panda robot arms in a shared workspace" width="900" height="694" loading="lazy" decoding="async"></a>
-    <figcaption>Planning collision-free motion for four Panda arms in a shared workspace.</figcaption>
-  </figure>
-  <figure>
-    <a href="{{ '/assets/img/theme-ceramic-plate.webp' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/theme-ceramic-plate.webp' | relative_url }}" alt="Simulated temperature distribution across a ceramic heating plate" width="640" height="477" loading="lazy" decoding="async"></a>
-    <figcaption>Tracking how heat spreads across a ceramic plate under closed-loop control.</figcaption>
-  </figure>
-</div>
 <div class="subpage-bottom-nav"><a class="news-nav-button" href="{{ '/' | relative_url }}">&larr; Back to About me</a></div>

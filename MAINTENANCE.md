@@ -50,7 +50,7 @@ pages/
 ├── teaching-experience.html     /teaching/experience/
 ├── blog.html                    /blog/（含 Substack 订阅引导）
 ├── open-source.html             /workspace/
-└── moments.html                 /moments/（倒序时间线展示 + 研究仿真示例）
+└── moments.html                 /moments/（倒序时间线展示个人瞬间）
 _layouts/
 ├── homepage.html                公共外框（含异步外链字体、按需加载 CSS 与吸顶导航脚本）
 └── blog-post.html               双语博客正文模板（English / 中文切换 + 上下篇）
