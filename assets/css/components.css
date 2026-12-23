@@ -1001,9 +1001,9 @@
 }
 .home-profile-band {
   display: grid;
-  grid-template-columns: clamp(128px, 11vw, 150px) minmax(0, 1fr);
+  grid-template-columns: 166px minmax(0, 1fr);
   gap: clamp(30px, 5vw, 68px);
-  max-width: 762px;
+  max-width: 798px;
   margin: 0 auto;
   align-items: center;
 }
@@ -1053,7 +1053,7 @@
   grid-template-columns: repeat(2,minmax(0,1fr));
   align-items: center;
   gap: 36px;
-  max-width: 762px;
+  max-width: 798px;
   margin: clamp(30px,3.4vw,46px) auto 30px;
 }
 .explore-network svg { display: block; width: 100%; max-width: 320px; margin: auto; }
@@ -1066,8 +1066,8 @@
   .home-networks { grid-template-columns: minmax(0,1fr); gap: 32px; }
 }
 @media (max-width: 639.98px) {
-  .home-profile-band { grid-template-columns: minmax(0,1fr); gap: 22px; padding-bottom: 24px; }
-  .home-profile-photo { justify-self: center; width: 126px; }
+  .home-profile-band { grid-template-columns: minmax(0,1fr); gap: 22px; }
+  .home-profile-photo { justify-self: center; width: 166px; }
   .home-profile-band { padding-bottom: 0; }
   .home-state-lines { font-size: .95rem; gap: 10px; }
   .home-state-lines > div { gap: .4em; }
