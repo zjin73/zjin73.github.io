@@ -7,15 +7,15 @@
 
   <div class="home-profile-right">
     <div class="bio-state-lines home-state-lines">
-      <div><strong>Position:</strong> MSc Student · Control Science and Engineering</div>
-      <div><strong>Institution:</strong> <a href="https://www.nuaa.edu.cn/" target="_blank" rel="noopener">Nanjing University of Aeronautics and Astronautics</a></div>
-      <div><strong>City:</strong> Nanjing, Jiangsu, China</div>
-      {% if site.email %}<div><strong>Email:</strong> <button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></div>{% endif %}
+      <div><strong>Position:</strong><span>MSc Student · Control Science and Engineering</span></div>
+      <div><strong>Institution:</strong><span><a href="https://www.nuaa.edu.cn/" target="_blank" rel="noopener">Nanjing University of Aeronautics and Astronautics</a></span></div>
+      <div><strong>City:</strong><span>Nanjing, Jiangsu, China</span></div>
+      {% if site.email %}<div><strong>Email:</strong><span><button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></span></div>{% endif %}
     </div>
 
     <div class="home-diagram-wrap">
       <div class="m-diagram-box">
-        <svg class="m-diagram-svg" viewBox="0 0 240 148" role="img" aria-labelledby="id-title id-desc" fill="none">
+        <svg class="m-diagram-svg" viewBox="0 0 240 148" role="group" aria-labelledby="id-title id-desc" fill="none">
           <title id="id-title">Feedback loop with LinkedIn, GitHub, and YouTube links</title>
           <desc id="id-desc">Closed-loop diagram with LinkedIn, GitHub, and YouTube links, input u, measured output y, predicted output ŷ, and prediction error ε.</desc>
           <g>
@@ -42,17 +42,25 @@
             {% endif %}
           </g>
           <g stroke-linecap="round" stroke-linejoin="round">
-            <path d="M174 30 H194 C216 30 228 43 228 65 V82 C228 103 216 115 194 115 H182" stroke="var(--qw-accent)" stroke-width="3.8"/>
-            <path d="M182 115 C162 115 154 70 126 70 C98 70 90 115 70 115 H48 Q38 115 38 105 V64" stroke="var(--qw-accent)" stroke-width="3.8"/>
-            <path d="M31 66 L38 54 L45 66 Z" fill="var(--qw-accent)"/>
-            <path d="M76 115 C96 115 104 95 126 95 C148 95 156 115 176 115" stroke="var(--qw-muted)" stroke-width="2.6" stroke-dasharray="5 4"/>
-            <path d="M126 72 V93 M122 72 H130 M122 93 H130" stroke="var(--qw-honor)" stroke-width="2.2"/>
+            <path d="M174 30H203Q226 30 226 53V90Q226 112 204 112H196M38 102V64" stroke="var(--qw-accent)" stroke-width="2.6"/>
+            <circle cx="38" cy="112" r="10" fill="var(--qw-diagram-bg)" stroke="var(--qw-ink)" stroke-width="1.6"/>
+            <path d="M31 105L45 119M31 119L45 105M6 112H27M48 112H54" stroke="var(--qw-ink)" stroke-width="1.5"/>
+            <path d="M21 108L28 112 21 116Z" fill="var(--qw-ink)"/>
+            <path d="M33 65L38 55 43 65Z" fill="var(--qw-accent)"/>
+            <path d="M14 99H22M18 95V103" stroke="var(--qw-ink)" stroke-width="1.5"/>
+            <path d="M50 99H58" stroke="var(--qw-honor)" stroke-width="2"/>
+            <path d="M54 112H196" stroke="var(--qw-muted)" opacity=".28" stroke-dasharray="2 4"/>
+            <path d="M54 112C75 112 78 77 102 77S130 124 151 124S174 112 196 112" stroke="var(--qw-muted)" stroke-width="2" stroke-dasharray="4 4"/>
+            <path d="M54 112C74 112 79 58 102 58S128 130 151 130S174 112 196 112" stroke="var(--qw-accent)" stroke-width="2.8"/>
+            <path d="M102 59V76M98 59H106M98 76H106" stroke="var(--qw-honor)" stroke-width="1.7"/>
+            <circle cx="102" cy="58" r="3" fill="var(--qw-accent)"/>
+            <circle cx="102" cy="77" r="2.6" fill="var(--qw-muted)"/>
           </g>
           <g font-family="Georgia, serif" font-size="16" font-style="italic">
-            <text x="16" y="96" fill="var(--qw-ink)">u</text>
-            <text x="88" y="80" fill="var(--qw-accent)">y</text>
-            <text x="134" y="87" fill="var(--qw-honor)">ε</text>
-            <text x="122" y="136" fill="var(--qw-muted)">ŷ</text>
+            <text x="7" y="132" fill="var(--qw-ink)">u</text>
+            <text x="77" y="61" fill="var(--qw-accent)">y</text>
+            <text x="109" y="73" fill="var(--qw-honor)">ε</text>
+            <text x="94" y="98" fill="var(--qw-muted)">ŷ</text>
           </g>
         </svg>
       </div>
