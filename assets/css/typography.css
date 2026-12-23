@@ -18,13 +18,13 @@
   --qw-line: #e5e7eb;
   --qw-line-soft: #f0f2f5;
   --qw-panel: #f7f9fb;
-  --qw-accent: #5A4FCF;
+  --qw-accent: #3F00FF;
   --qw-crimson: #cc0000;
-  --qw-link: #5A4FCF;
-  --qw-accent-soft: #eeecfa;
+  --qw-link: #3F00FF;
+  --qw-accent-soft: #f0ebff;
   --qw-honor: #a36a12;
   --qw-diagram-bg: #ffffff;
-  --qw-diagram-soft: rgba(90, 79, 207, 0.05);
+  --qw-diagram-soft: rgba(63, 0, 255, 0.05);
 }
 
 body {
@@ -48,7 +48,7 @@ body {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(90, 79, 207, 0.36);
+  text-decoration-color: rgba(63, 0, 255, 0.36);
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
@@ -64,7 +64,7 @@ body {
 
 ::selection {
   color: #ffffff;
-  background: #5A4FCF;
+  background: #3F00FF;
 }
 
 hr {
