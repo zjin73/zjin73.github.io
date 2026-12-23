@@ -46,7 +46,6 @@
   <header class="m-hero-banner">
     <div class="m-page-shell">
       <h1 class="m-hero-title">{% if page.url == '/' %}{{ site.title }}<span class="m-hero-zh">（靳志衡）</span>{% else %}{{ page.hero_title | default: page.title }}{% endif %}</h1>
-      {% if page.url == '/' %}{% include home-profile.html %}{% endif %}
     </div>
   </header>
   {% endunless %}

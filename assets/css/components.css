@@ -993,11 +993,28 @@
 
 /* Homepage: portrait, main text, and contact column */
 body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: transparent; }
-.m-hero-social a { width: 40px; height: 40px; }
-.m-hero-social svg { width: 23px; height: auto; }
-.m-hero-social a[aria-label="X"] svg { width: 21px; }
-.m-hero-social a[aria-label="Substack"] svg { width: 20px; }
-.m-hero-social a[aria-label="YouTube"] svg { width: 29px; }
+.m-right-rail-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 168px;
+}
+.m-right-rail .m-hero-social {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding: 0 2px;
+  gap: 0;
+}
+.m-hero-social a { width: auto; min-width: 24px; padding: 0 2px; height: 30px; }
+.m-hero-social svg { width: 22px; height: auto; }
+.m-hero-social a[aria-label="X"] svg { width: 20px; }
+.m-hero-social a[aria-label="Substack"] svg { width: 19px; }
+.m-hero-social a[aria-label="YouTube"] svg { width: 28px; }
 .m-hero-social a:focus-visible,
 .m-grid-3col :is(a,button):focus-visible { outline: 2px solid var(--qw-accent); outline-offset: 3px; }
 .m-grid-3col { gap: 36px; }
@@ -1007,6 +1024,7 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
   height: auto;
   aspect-ratio: 168 / 219;
   border-radius: 0;
+  margin-bottom: 0;
 }
 .m-quote-stack {
   padding-inline: 8px;
@@ -1068,11 +1086,9 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
 .m-right-rail .copy-email-btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 @media (min-width: 992px) {
   .m-page-body:has(> .m-grid-3col),
-  .m-hero-banner:has(.m-hero-social) .m-page-shell { max-width: 1202px; }
-  .m-hero-banner:has(.m-hero-social) { padding: 41px 0 16px; }
-  .m-hero-banner:has(.m-hero-social) .m-hero-title { font-size: 60px; line-height: 1.1; }
-  .m-hero-social { margin: 123px 0 0; padding-right: 5px; gap: 3px; }
-  .m-hero-social a { width: auto; min-width: 26px; padding: 0 3px; height: 30px; }
+  body:has(.m-grid-3col) .m-hero-banner .m-page-shell { max-width: 1202px; }
+  body:has(.m-grid-3col) .m-hero-banner { padding: 41px 0 clamp(96px, 13.5vh, 140px); }
+  body:has(.m-grid-3col) .m-hero-banner .m-hero-title { font-size: 60px; line-height: 1.1; }
   .m-grid-3col {
     grid-template-columns: minmax(150px, 1fr) minmax(0, 4.43fr) minmax(150px, 1fr);
     column-gap: clamp(24px, 2.75vw, 37px);
@@ -1082,20 +1098,19 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
     font-size: 18.67px;
     text-align: justify;
   }
-  .m-right-rail .m-diagram-box { max-width: 168px; }
+  .m-left-rail .m-diagram-box { max-width: 168px; margin-bottom: 14px; }
   .m-grid-3col .m-right-rail .m-rail-section { padding-inline: 8px; }
-  .m-right-rail .m-diagram-box + .m-rail-section { margin-top: -4px; }
 }
 @media (max-width: 991.98px) {
-  .m-hero-banner:has(.m-hero-social) { padding: 34px 0 24px; }
-  .m-hero-banner:has(.m-hero-social) .m-hero-title { font-size: clamp(1.85rem, 7vw, 3rem); }
-  .m-hero-social { display: flex; justify-content: center; gap: 6px; margin-top: 22px; }
+  body:has(.m-grid-3col) .m-hero-banner { padding: 34px 0 24px; }
+  body:has(.m-grid-3col) .m-hero-banner .m-hero-title { font-size: clamp(1.85rem, 7vw, 3rem); }
   .m-grid-3col { max-width: 700px; margin: auto; grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .m-left-rail { display: contents; }
   .m-grid-3col .headshot { margin: 0 auto; }
+  .m-right-rail-profile { margin: 0 auto; align-self: center; }
   .m-quote-stack { order: 1; gap: 22px; padding: 8px 0; width: min(100%, 32rem); margin: auto; }
   .m-grid-3col .m-right-rail { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .m-right-rail .m-diagram-box { align-self: center; max-width: 196px; }
+  .m-grid-3col .m-diagram-box { margin: 0 auto; max-width: 196px; }
 }
 @media (max-width: 540px) {
   .m-grid-3col .m-right-rail { grid-template-columns: minmax(0, 1fr); }
