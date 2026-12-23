@@ -1,5 +1,5 @@
 <div class="link-list footer-link-list{% if include.group %} channel-links{% endif %}" aria-label="Profile links">
-  {% if include.group == nil or include.group == 'contact' %}
+  {% if include.group == nil %}
     {% if site.github_link %}<a class="link-github" href="{{ site.github_link }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></a>{% endif %}
   {% endif %}
   {% if include.group == nil %}
@@ -11,7 +11,7 @@
   {% if include.group == nil or include.group == 'contact' %}
     {% if site.substack %}<a class="link-substack" href="{{ site.substack }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg><span>Substack</span></a>{% endif %}
   {% endif %}
-  {% if include.group == nil or include.group == 'contact' %}
+  {% if include.group == nil %}
     {% if site.youtube %}<a class="link-youtube" href="{{ site.youtube }}" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i><span>YouTube</span></a>{% endif %}
   {% endif %}
   {% if include.group == nil or include.group == 'contact' %}

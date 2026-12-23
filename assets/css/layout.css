@@ -191,7 +191,8 @@ nav.navbar .nav-link.active {
   bottom: 4px;
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 6px;
+  flex-wrap: nowrap;
 }
 
 .m-hero-social a {
@@ -204,6 +205,9 @@ nav.navbar .nav-link.active {
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
+.m-hero-social a i { transform: scale(.66); }
+.m-hero-social .hero-icon-github { color: var(--qw-ink); }
+.m-hero-social .hero-icon-youtube { color: #f00; }
 .m-hero-social a:hover {
   transform: translateY(-1px);
   opacity: 0.85;
