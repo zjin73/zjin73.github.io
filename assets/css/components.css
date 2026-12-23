@@ -998,7 +998,7 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
   flex-direction: column;
   gap: 12px;
   width: 100%;
-  max-width: 168px;
+  max-width: 206px;
 }
 .m-right-rail .m-hero-social {
   position: static;
@@ -1011,16 +1011,16 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
   gap: 0;
 }
 .m-hero-social a { width: auto; min-width: 24px; padding: 0 2px; height: 30px; }
-.m-hero-social svg { width: 22px; height: auto; }
-.m-hero-social a[aria-label="X"] svg { width: 20px; }
-.m-hero-social a[aria-label="Substack"] svg { width: 19px; }
-.m-hero-social a[aria-label="YouTube"] svg { width: 28px; }
+.m-hero-social svg { width: 23px; height: auto; }
+.m-hero-social a[aria-label="X"] svg { width: 21px; }
+.m-hero-social a[aria-label="Substack"] svg { width: 20px; }
+.m-hero-social a[aria-label="YouTube"] svg { width: 29px; }
 .m-hero-social a:focus-visible,
 .m-grid-3col :is(a,button):focus-visible { outline: 2px solid var(--qw-accent); outline-offset: 3px; }
 .m-grid-3col { gap: 36px; }
 .m-grid-3col .headshot {
   width: 100%;
-  max-width: 168px;
+  max-width: 206px;
   height: auto;
   aspect-ratio: 168 / 219;
   border-radius: 0;
@@ -1086,11 +1086,11 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
 .m-right-rail .copy-email-btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 @media (min-width: 992px) {
   .m-page-body:has(> .m-grid-3col),
-  body:has(.m-grid-3col) .m-hero-banner .m-page-shell { max-width: 1202px; }
+  body:has(.m-grid-3col) .m-hero-banner .m-page-shell { max-width: 1240px; }
   body:has(.m-grid-3col) .m-hero-banner { padding: 41px 0 clamp(116px, 14.5vh, 140px); }
   body:has(.m-grid-3col) .m-hero-banner .m-hero-title { font-size: 60px; line-height: 1.1; }
   .m-grid-3col {
-    grid-template-columns: minmax(150px, 1fr) minmax(0, 4.43fr) minmax(150px, 1fr);
+    grid-template-columns: minmax(150px, 1fr) minmax(0, 4.43fr) minmax(182px, 1.23fr);
     column-gap: clamp(24px, 2.75vw, 37px);
   }
   .m-grid-3col .m-left-rail { padding-top: clamp(84px, 8.1vw, 98px); }
