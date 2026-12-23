@@ -1095,6 +1095,7 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
   }
   .m-grid-3col .m-left-rail { padding-top: clamp(84px, 8.1vw, 98px); }
   .m-grid-3col .m-center-col { padding-top: clamp(78px, 7.6vw, 92px); }
+  .m-grid-3col .m-right-rail { padding-top: clamp(36px, 3.5vw, 42px); }
   .m-center-col .home-intro p, .m-center-col .m-news-feed > li {
     font-size: 18.67px;
     text-align: justify;
