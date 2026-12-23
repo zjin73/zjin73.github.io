@@ -2,32 +2,27 @@
 layout: homepage
 title: Bio
 permalink: /bio/
-description: Current state, waveform academic trajectory, biography, education, experience, and links of Zhiheng Jin.
+description: Profile introduction, waveform academic trajectory, biography, education, experience, and links of Zhiheng Jin.
 ---
+<!-- Centered Profile Overview: Unframed Left Portrait + Natural Prose Statement -->
+<section class="bio-hero-row" aria-label="Profile overview">
+  <div class="bio-hero-photo">
+    <img src="{{ '/assets/img/bio-childhood.jpg' | relative_url }}?v=2" alt="Childhood photo of {{ site.title }}" width="148" height="184" decoding="async" fetchpriority="high">
+  </div>
+
+  <div class="bio-hero-info">
+    <p>
+      I am currently an <strong>MSc Student</strong> in <strong>Control Science and Engineering</strong> at <a href="https://www.nuaa.edu.cn/" target="_blank" rel="noopener">Nanjing University of Aeronautics and Astronautics (NUAA)</a>, based in Nanjing, Jiangsu, China.
+    </p>
+    <p>
+      Under the supervision of Lecturer Dan Yu, my research explores system identification, generative motion planning, and model predictive control, alongside an ongoing industrial research internship on thermal modeling and PID control at the <strong>Jiangsu Industrial Technology Research Institute</strong>.
+    </p>
+  </div>
+</section>
+
 <p class="bio-control-epigraph">
   System trajectory &amp; background · <em>x(k+1) = f(x(k), u(k))</em>
 </p>
-
-<!-- Current State: 1-row-per-field Form Table -->
-<section class="bio-state-table-wrap" aria-label="Current State">
-  <h2 id="current-state">Current State</h2>
-  <table class="bio-state-table">
-    <tbody>
-      <tr>
-        <th scope="row">Position</th>
-        <td><strong>MSc Student</strong> · Control Science and Engineering</td>
-      </tr>
-      <tr>
-        <th scope="row">Institution</th>
-        <td><a href="https://www.nuaa.edu.cn/" target="_blank" rel="noopener">Nanjing University of Aeronautics and Astronautics</a></td>
-      </tr>
-      <tr>
-        <th scope="row">Location</th>
-        <td>Nanjing, Jiangsu, China</td>
-      </tr>
-    </tbody>
-  </table>
-</section>
 
 <!-- Enlarged Dual-Trace Control Oscilloscope Plot: State Waveform x(t) + Input Signals u(t) -->
 <figure class="bio-trajectory-figure" aria-label="Enlarged dual-trace state-response and control-signal trajectory plot">

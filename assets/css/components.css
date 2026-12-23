@@ -92,62 +92,52 @@
   color: var(--qw-ink, #111827);
 }
 
-/* Control-Academic Bio layout: subtle epigraph, hairline Current State strip, step-response curve & tabular records */
+/* Control-Academic Bio layout: centered unframed portrait + plain narrative overview, waveform curve & records */
+.bio-hero-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin: 0 auto 28px;
+}
+
+.bio-hero-photo {
+  flex: 0 0 auto;
+}
+
+.bio-hero-photo img {
+  display: block;
+  width: 148px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.bio-hero-info {
+  flex: 1;
+  max-width: 480px;
+  min-width: 0;
+}
+
+.bio-hero-info p {
+  margin: 0 0 10px;
+  font-size: 0.97rem;
+  line-height: 1.72;
+  color: var(--qw-text, #212121);
+}
+
+.bio-hero-info p:last-child {
+  margin-bottom: 0;
+}
+
 .bio-control-epigraph {
-  margin: -14px 0 22px;
+  margin: 0 0 18px;
   text-align: center;
   font-family: 'Merriweather', Georgia, serif;
   font-size: 0.86rem;
   color: var(--qw-muted, #5c6570);
-}
-
-.bio-state-table-wrap {
-  margin: 0 0 26px;
-  overflow-x: auto;
-}
-
-.bio-state-table {
-  width: 100%;
-  border-collapse: collapse;
-  border: 1px solid var(--qw-line, #dfe4ea);
-  background: var(--qw-diagram-bg, #ffffff);
-  font-size: 0.93rem;
-  line-height: 1.55;
-}
-
-.bio-state-table caption {
-  caption-side: top;
-  text-align: left;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--qw-crimson, #cc0000);
-  padding: 0 0 8px;
-}
-
-.bio-state-table th,
-.bio-state-table td {
-  padding: 9px 14px;
-  border-top: 1px solid var(--qw-line, #dfe4ea);
-  vertical-align: top;
-  text-align: left;
-}
-
-.bio-state-table th {
-  width: 138px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--qw-muted, #5c6570);
-  background: #f9fafb;
-  border-right: 1px solid var(--qw-line, #dfe4ea);
-  white-space: nowrap;
-}
-
-.bio-state-table td {
-  color: var(--qw-text, #212121);
 }
 
 .bio-trajectory-figure {
@@ -211,13 +201,14 @@
 }
 
 @media (max-width: 767.98px) {
-  .bio-state-table th {
-    width: 104px;
-    padding: 8px 10px;
+  .bio-hero-row {
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
   }
 
-  .bio-state-table td {
-    padding: 8px 10px;
+  .bio-hero-info {
+    max-width: 100%;
   }
 
   .bio-record-sections ul.cv-list > li {
@@ -789,23 +780,7 @@
     color: #ffffff;
   }
 
-  .bio-state-table {
-    border-color: rgba(255, 255, 255, 0.16);
-    background: #1a202c;
-  }
-
-  .bio-state-table th,
-  .bio-state-table td {
-    border-top-color: rgba(255, 255, 255, 0.14);
-  }
-
-  .bio-state-table th {
-    background: #151a23;
-    border-right-color: rgba(255, 255, 255, 0.14);
-    color: #9aa3b2;
-  }
-
-  .bio-state-table td {
+  .bio-hero-info p {
     color: #e2e4e8;
   }
 

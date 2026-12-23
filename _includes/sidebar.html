@@ -1,7 +1,5 @@
 <aside id="sidebar" class="m-left-rail" aria-label="Portrait and quotes">
-  {% if page.url contains '/bio' %}
-  <img class="headshot headshot-bio" src="{{ '/assets/img/bio-childhood.jpg' | relative_url }}?v=1" alt="Childhood portrait of {{ site.title }}" width="180" height="180" decoding="async" fetchpriority="high">
-  {% elsif site.avatar %}
+  {% if site.avatar %}
   <img class="headshot" src="{{ site.avatar | relative_url }}?v=6" alt="Portrait of {{ site.title }}" width="180" height="180" decoding="async" fetchpriority="high">
   {% endif %}
 
