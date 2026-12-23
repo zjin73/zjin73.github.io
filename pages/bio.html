@@ -6,6 +6,20 @@ hide_hero: true
 page_class: bio-page
 description: Biography, education, experience, and links of Zhiheng Jin.
 ---
+<section class="bio-hero-row" aria-label="Current position and contact information">
+  {% if site.avatar %}
+  <div class="bio-hero-photo">
+    <img src="{{ site.avatar | relative_url }}?v=7" alt="Portrait of {{ site.title }}" width="166" height="217" decoding="async" fetchpriority="high">
+  </div>
+  {% endif %}
+  <div class="bio-hero-info bio-state-lines">
+    <div><strong>Position:</strong><span>{{ site.position | replace_first: ' in ', ' · ' }}</span></div>
+    <div><strong>Institution:</strong><span><a href="{{ site.affiliation_link }}" target="_blank" rel="noopener">{{ site.affiliation | remove: ' (NUAA)' }}</a></span></div>
+    <div><strong>City:</strong><span>{{ site.location }}</span></div>
+    {% if site.email %}<div><strong>Email:</strong><span><button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></span></div>{% endif %}
+  </div>
+</section>
+
 <!-- Biography -->
 <section class="bio-prose bio-prose-top" aria-label="Biography">
   <h2 id="biography">Biography</h2>

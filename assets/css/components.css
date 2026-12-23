@@ -167,57 +167,44 @@
   font-size: 0.85rem;
 }
 
-/* Control-Academic Bio layout: proportionate unframed portrait + 1-line-per-field non-wrapping Current State */
+/* Current position above the biography */
 .bio-hero-row {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 28px;
-  margin: 4px auto 30px;
+  gap: clamp(28px, 4vw, 50px);
+  margin: 12px auto 42px;
 }
-
-.bio-hero-photo {
-  flex: 0 0 auto;
-}
-
+.bio-hero-photo { flex: none; max-width: 100%; }
 .bio-hero-photo img {
   display: block;
-  width: 116px;
+  width: 166px;
   max-width: 100%;
   height: auto;
-  border-radius: 0;
-  border: 0;
-  box-shadow: none;
+  aspect-ratio: 166 / 217;
+  object-fit: cover;
 }
-
-.bio-hero-info {
-  flex: 0 1 auto;
-  min-width: 0;
-}
-
-.bio-hero-info h2 {
-  margin: 0 0 8px !important;
-  padding-bottom: 0 !important;
-  border-bottom: 0 !important;
-}
-
+.bio-hero-info { min-width: 0; }
 .bio-state-lines {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: var(--qw-text, #212121);
+  gap: 12px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--qw-text);
 }
-
 .bio-state-lines > div {
-  white-space: nowrap;
+  display: grid;
+  grid-template-columns: 6.2em minmax(0,1fr);
+  align-items: baseline;
 }
-
 .bio-state-lines strong {
-  color: var(--qw-muted, #5c6570);
-  font-weight: 600;
-  margin-right: 4px;
+  color: var(--qw-muted);
+  font-weight: 700;
+}
+.bio-state-lines a { overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  .bio-state-lines > div { grid-template-columns: minmax(0,1fr); text-align: center; }
 }
 
 .bio-trajectory-figure {
@@ -299,13 +286,9 @@
   }
 
   .bio-hero-info {
-    flex: none;
-    width: 100%;
+    width: fit-content;
     max-width: 100%;
-  }
-
-  .bio-state-lines > div {
-    white-space: normal;
+    font-size: 1rem;
   }
 
   .bio-record-sections ul.cv-list > li {
