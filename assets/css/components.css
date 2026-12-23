@@ -88,23 +88,23 @@
 
 .home-profile-links .footer-link-list {
   justify-content: flex-start;
-  gap: 8px 13px;
-  font-size: 0.83rem;
+  flex-wrap: wrap;
+  gap: 10px clamp(14px, 1.65vw, 24px);
+  font-size: clamp(0.94rem, 1.28vw, 1.1rem);
 }
 
-@media (min-width: 992px) {
-  .home-profile-links .footer-link-list {
-    flex-wrap: nowrap;
-  }
+.home-profile-links .footer-link-list a {
+  gap: 0.38em;
+  min-height: 2em;
 }
 
 .home-profile-links .link-list i {
-  font-size: 1em;
+  font-size: 1.12em;
 }
 
 .home-profile-links .link-list svg {
-  width: 14px;
-  height: 14px;
+  width: 1.12em;
+  height: 1.12em;
 }
 
 .home-profile-links .link-linkedin,
