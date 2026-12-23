@@ -52,7 +52,7 @@
 }
 
 .m-news-feed > li {
-  padding: 0.58rem 0;
+  padding: 0.78rem 0;
   border-bottom: 1px dashed var(--qw-line, #e5e7eb);
   font-size: 1.02rem;
   line-height: 1.66;
