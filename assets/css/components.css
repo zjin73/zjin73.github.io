@@ -28,7 +28,7 @@
   margin: 0;
   border: 0;
   background: transparent;
-  color: var(--qw-accent, #260368);
+  color: var(--qw-accent, #7B68EE);
   font: inherit;
   white-space: nowrap;
   overflow-wrap: normal;
@@ -42,7 +42,7 @@
 
 .copy-email-btn:hover,
 .copy-email-btn.copied {
-  color: var(--qw-accent, #260368);
+  color: var(--qw-accent, #7B68EE);
 }
 
 .m-news-feed {
@@ -455,7 +455,7 @@
 }
 
 .news-nav-button:hover {
-  color: var(--qw-accent, #260368) !important;
+  color: var(--qw-accent, #7B68EE) !important;
   text-decoration: underline !important;
   text-underline-offset: 3px;
 }
@@ -479,7 +479,7 @@
 }
 
 .homepage-back-link:hover {
-  color: var(--qw-accent, #260368);
+  color: var(--qw-accent, #7B68EE);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -635,7 +635,7 @@
 }
 
 .back-link a:hover {
-  color: var(--qw-accent, #260368);
+  color: var(--qw-accent, #7B68EE);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

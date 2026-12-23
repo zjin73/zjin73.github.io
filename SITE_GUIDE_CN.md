@@ -87,7 +87,7 @@ tags: [控制, 系统辨识]
 | 区域 | 基准与行为 |
 | --- | --- |
 | 样式加载 | Bootstrap 之后按 layout.css → typography.css → publications.css（仅研究和教学）→ components.css 加载。四个链接均使用构建时间 css_version，后续不再手改各页版本号。禁止在单页添加 style 块去覆盖全站。 |
-| 字体和颜色 | `assets/css/typography.css` 的 `--qw-*` 是通用变量。Lato 正文和标题，Merriweather 引言，中文使用系统字体。正文 #212121、强调 #111827、主强调与链接 Paua #260368、次级文字 #5c6570，红色保留给 News 和论文状态。深色模式使用同名变量。 |
+| 字体和颜色 | `assets/css/typography.css` 的 `--qw-*` 是通用变量。Lato 正文和标题，Merriweather 引言，中文使用系统字体。正文 #212121、强调 #111827、主强调与链接 #7B68EE、次级文字 #5c6570，红色保留给 News 和论文状态。深色模式使用同名变量。 |
 | 首页 | 992px 起使用 1202px 外框、左右各 24px 内边距。等宽侧栏与正文比例 1∶4.43∶1，间距最大 37px。姓名 60px，社交行上方 86px、下方 56px。三个图标依次 LinkedIn、GitHub、YouTube，点击区域各 44px。不要把 H 图标放回站名旁。 |
 | 首页栏内排版 | 头像上限 168×219，保持矩形。引言 14px、1.7 倍行高，署名 14px 斜体靠右，横线和姓名不分开。正文 18.67px、1.667 倍行高。右栏图 viewBox 为 256×202，突出四方块、信号曲线、`Control`/`System`/`Approximation`/`Identification` 醒目关键词与红/蓝/墨黑配色。保持 Contact、Research、Teaching、Blog、Open Source 顺序。 |
 | 内页 | 普通版心 960px，Biography 外框 1020px，博客文章阅读宽度 780px。正文 16–17.6px、行高 1.72，文章英文 1.78、中文 1.84。块间距 24–36px，条目间距 16–24px。标题沿用层级，研究和教学的二级导航采用下划线。 |
