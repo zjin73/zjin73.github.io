@@ -1,84 +1,84 @@
 <aside class="m-right-rail" aria-label="System identification, contact and resources">
   <div class="m-diagram-box">
-    <svg class="m-diagram-svg" viewBox="0 0 262 208" role="img" aria-labelledby="id-title id-desc" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <svg class="m-diagram-svg" viewBox="0 0 228 198" role="img" aria-labelledby="id-title id-desc" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <title id="id-title">Identification, control, system, approximation and optimization block diagram</title>
-      <desc id="id-desc">A rounded control and identification badge with prominent labels and signal waveforms: Identification appears above between step and response curves; forward Control and System blocks feed an output comparator with disturbance; a parallel blue Approximation block sits below; and a crimson feedback loop passes through Optimization back to the input comparator.</desc>
+      <desc id="id-desc">A rounded control and identification badge with bold, high-contrast block labels and signal curves: Identification sits at the top between excitation and response waveforms; forward Control and System blocks feed a disturbance comparator; a blue Approximation block runs in parallel below; and a crimson feedback loop passes through Optimization back to the input comparator.</desc>
 
-      <!-- Rounded badge frame -->
-      <rect class="sysid-badge-bg sysid-badge-frame" x="3" y="3" width="256" height="202" rx="20" stroke-width="3.6"/>
+      <!-- Compact outer badge frame -->
+      <rect class="sysid-badge-bg sysid-badge-frame" x="2" y="2" width="224" height="194" rx="18" stroke-width="3.4"/>
 
-      <!-- Top band: excitation step trace, large Identification header, and response curve -->
-      <path d="M18 32H26V21H36V27H46V17H56" class="sysid-ink-stroke" stroke-width="1.8"/>
-      <text x="131" y="30" text-anchor="middle" font-family="Lato, sans-serif" font-size="18" font-weight="700">
+      <!-- Top band: step excitation, bold Identification header, and response curve -->
+      <path d="M12 31H19V21H27V26H35V17H42" class="sysid-ink-stroke" stroke-width="1.8"/>
+      <text x="114" y="29.5" text-anchor="middle" font-family="Lato, sans-serif" font-size="19.5" font-weight="700" letter-spacing="-0.2">
         <tspan class="sysid-red-fill">Id</tspan><tspan class="sysid-ink-fill">entification</tspan>
       </text>
-      <path d="M202 24H244" class="sysid-circuit" stroke-width="1.4" stroke-dasharray="3 3"/>
-      <path d="M202 32C208 32 211 16 218 16S227 26 234 23S240 23 244 23" class="sysid-blue-stroke" stroke-width="2"/>
+      <path d="M186 24H216" class="sysid-circuit" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <path d="M186 31C191 31 193 17 199 17S206 26 211 23.5S214 23.5 216 23.5" class="sysid-blue-stroke" stroke-width="1.9"/>
 
       <!-- Forward path: input -> (+) -> [Control] -> split -> [System] -> (+) -> output -->
-      <g class="sysid-ink-stroke" stroke-width="2.3">
-        <path d="M9 67H14"/>
-        <path d="M26 67H31"/>
-        <path d="M101 67H117"/>
-        <path d="M194 67H206"/>
-        <path d="M214 45V58"/>
-        <path d="M220 67H248"/>
+      <g class="sysid-ink-stroke" stroke-width="2.2">
+        <path d="M7 65H10"/>
+        <path d="M22 65H24"/>
+        <path d="M86 65H100"/>
+        <path d="M170 65H180"/>
+        <path d="M187 43V57"/>
+        <path d="M192 65H216"/>
       </g>
       <g class="sysid-ink-fill">
-        <path d="M11 64L16 67L11 70Z"/>
-        <path d="M28 64L33 67L28 70Z"/>
-        <circle cx="109" cy="67" r="3"/>
-        <path d="M114 64L120 67L114 70Z"/>
-        <path d="M203 64L209 67L203 70Z"/>
-        <path d="M211 56L214 61L217 56Z"/>
-        <circle cx="238" cy="67" r="2.8"/>
-        <path d="M245 63.5L252 67L245 70.5Z"/>
+        <path d="M8 62.5L13 65L8 67.5Z"/>
+        <path d="M21 62.5L25.5 65L21 67.5Z"/>
+        <circle cx="91" cy="65" r="2.8"/>
+        <path d="M97 62.5L102 65L97 67.5Z"/>
+        <path d="M177 62.5L182 65L177 67.5Z"/>
+        <path d="M184.5 55L187 60L189.5 55Z"/>
+        <circle cx="209" cy="65" r="2.7"/>
+        <path d="M214 61.5L220 65L214 68.5Z"/>
       </g>
 
       <!-- Block 1: Control -->
-      <rect x="33" y="48" width="68" height="38" rx="6" class="sysid-box-bg sysid-ink-stroke" stroke-width="2.2"/>
-      <text x="67" y="73" text-anchor="middle" font-family="Lato, sans-serif" font-size="17" font-weight="700" class="sysid-ink-fill">Control</text>
+      <rect x="24" y="46" width="62" height="38" rx="6" class="sysid-box-bg sysid-ink-stroke" stroke-width="2.2"/>
+      <text x="55" y="71.5" text-anchor="middle" font-family="Lato, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.3" class="sysid-ink-fill">Control</text>
 
-      <!-- Block 2: System (with discrete plant dots) -->
-      <rect x="120" y="48" width="74" height="38" rx="6" class="sysid-box-bg sysid-ink-stroke" stroke-width="2.2"/>
-      <text x="157" y="66" text-anchor="middle" font-family="Lato, sans-serif" font-size="17" font-weight="700" class="sysid-ink-fill">System</text>
-      <path d="M134 78C141 78 145 72 151 72S163 79 170 79S177 75 183 75" class="sysid-circuit" stroke-width="1.3"/>
+      <!-- Block 2: System (with sampled plant dots) -->
+      <rect x="102" y="46" width="68" height="38" rx="6" class="sysid-box-bg sysid-ink-stroke" stroke-width="2.2"/>
+      <text x="136" y="64" text-anchor="middle" font-family="Lato, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.2" class="sysid-ink-fill">System</text>
+      <path d="M114 77C120 77 124 71 130 71S142 78 148 78S154 74 159 74" class="sysid-circuit" stroke-width="1.3"/>
       <g class="sysid-ink-fill">
-        <circle cx="135" cy="78" r="1.6"/>
-        <circle cx="146" cy="73.5" r="1.6"/>
-        <circle cx="158" cy="74.5" r="1.6"/>
-        <circle cx="170" cy="79" r="1.6"/>
-        <circle cx="182" cy="75" r="1.6"/>
+        <circle cx="115" cy="77" r="1.6"/>
+        <circle cx="125" cy="72.5" r="1.6"/>
+        <circle cx="136" cy="73.5" r="1.6"/>
+        <circle cx="148" cy="78" r="1.6"/>
+        <circle cx="158" cy="74" r="1.6"/>
       </g>
 
-      <!-- Block 3: Parallel Approximation branch (with continuous curve) -->
-      <path d="M109 67V115Q109 123 116 123H117" class="sysid-blue-stroke" stroke-width="2.2"/>
-      <path d="M114 120L120 123L114 126Z" class="sysid-blue-fill"/>
-      <rect x="119" y="104" width="108" height="38" rx="6" class="sysid-box-bg sysid-blue-stroke" stroke-width="2.2"/>
-      <text x="173" y="122" text-anchor="middle" font-family="Lato, sans-serif" font-size="15.5" font-weight="700" class="sysid-blue-fill">Approximation</text>
-      <path d="M134 134C144 134 150 127 160 127S176 136 186 136S199 131 213 131" class="sysid-blue-stroke" stroke-width="1.9"/>
+      <!-- Block 3: Parallel Approximation branch (with continuous waveform) -->
+      <path d="M91 65V110Q91 117 95 117H97" class="sysid-blue-stroke" stroke-width="2.2"/>
+      <path d="M93.5 114.5L98 117L93.5 119.5Z" class="sysid-blue-fill"/>
+      <rect x="97" y="98" width="104" height="38" rx="6" class="sysid-box-bg sysid-blue-stroke" stroke-width="2.2"/>
+      <text x="149" y="116" text-anchor="middle" font-family="Lato, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.35" class="sysid-blue-fill">Approximation</text>
+      <path d="M111 129C121 129 127 122 137 122S153 131 163 131S175 126 187 126" class="sysid-blue-stroke" stroke-width="1.9"/>
 
       <!-- Output comparison into right mismatch comparator -->
-      <path d="M227 123H231" class="sysid-blue-stroke" stroke-width="2.2"/>
-      <path d="M229 120.5L234 123L229 125.5Z" class="sysid-blue-fill"/>
-      <path d="M238 67V114" class="sysid-ink-stroke" stroke-width="2.1"/>
-      <path d="M235 112L238 117L241 112Z" class="sysid-ink-fill"/>
+      <path d="M201 117H204" class="sysid-blue-stroke" stroke-width="2.2"/>
+      <path d="M201.5 114.5L205.5 117L201.5 119.5Z" class="sysid-blue-fill"/>
+      <path d="M209 65V109" class="sysid-ink-stroke" stroke-width="2.1"/>
+      <path d="M206.5 107L209 112L211.5 107Z" class="sysid-ink-fill"/>
 
-      <!-- Block 4: Optimization on crimson mismatch feedback loop + adaptation link -->
-      <path d="M238 129V163Q238 173 228 173H192" class="sysid-red-stroke" stroke-width="2.8"/>
-      <path d="M194 169.5L188 173L194 176.5Z" class="sysid-red-fill"/>
-      <rect x="72" y="156" width="116" height="34" rx="6" class="sysid-box-bg sysid-red-stroke" stroke-width="2.2"/>
-      <text x="130" y="178.5" text-anchor="middle" font-family="Lato, sans-serif" font-size="16" font-weight="700" class="sysid-red-fill">Optimization</text>
-      <path d="M72 173H30Q20 173 20 163V76" class="sysid-red-stroke" stroke-width="2.8"/>
-      <path d="M15.5 79L20 71L24.5 79Z" class="sysid-red-fill"/>
+      <!-- Block 4: Optimization on crimson feedback loop -->
+      <path d="M209 122V158Q209 167 199 167H176" class="sysid-red-stroke" stroke-width="2.8"/>
+      <path d="M178 163.5L172 167L178 170.5Z" class="sysid-red-fill"/>
+      <rect x="56" y="150" width="116" height="34" rx="6" class="sysid-box-bg sysid-red-stroke" stroke-width="2.2"/>
+      <text x="114" y="173" text-anchor="middle" font-family="Lato, sans-serif" font-size="17.5" font-weight="700" letter-spacing="-0.2" class="sysid-red-fill">Optimization</text>
+      <path d="M56 167H26Q17 167 17 158V74" class="sysid-red-stroke" stroke-width="2.8"/>
+      <path d="M12.5 77L17 69.5L21.5 77Z" class="sysid-red-fill"/>
 
       <!-- Summing comparators -->
-      <circle cx="20" cy="67" r="5.5" class="sysid-box-bg sysid-ink-stroke" stroke-width="2"/>
-      <path d="M17.8 67H22.2M20 64.8V69.2" class="sysid-ink-stroke" stroke-width="1.4"/>
-      <circle cx="214" cy="67" r="5.5" class="sysid-box-bg sysid-ink-stroke" stroke-width="2"/>
-      <path d="M211.8 67H216.2M214 64.8V69.2" class="sysid-ink-stroke" stroke-width="1.4"/>
-      <circle cx="238" cy="123" r="5.5" class="sysid-box-bg sysid-ink-stroke" stroke-width="2"/>
-      <path d="M235.8 123H240.2" class="sysid-ink-stroke" stroke-width="1.4"/>
+      <circle cx="17" cy="65" r="4.8" class="sysid-box-bg sysid-ink-stroke" stroke-width="2"/>
+      <path d="M15 65H19M17 63V67" class="sysid-ink-stroke" stroke-width="1.3"/>
+      <circle cx="187" cy="65" r="4.8" class="sysid-box-bg sysid-ink-stroke" stroke-width="2"/>
+      <path d="M185 65H189M187 63V67" class="sysid-ink-stroke" stroke-width="1.3"/>
+      <circle cx="209" cy="117" r="4.8" class="sysid-box-bg sysid-ink-stroke" stroke-width="2"/>
+      <path d="M207 117H211" class="sysid-ink-stroke" stroke-width="1.3"/>
     </svg>
   </div>
 

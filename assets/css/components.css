@@ -28,7 +28,7 @@
   margin: 0;
   border: 0;
   background: transparent;
-  color: var(--qw-accent, #7B68EE);
+  color: var(--qw-accent, #5A4FCF);
   font: inherit;
   white-space: nowrap;
   overflow-wrap: normal;
@@ -42,7 +42,7 @@
 
 .copy-email-btn:hover,
 .copy-email-btn.copied {
-  color: var(--qw-accent, #7B68EE);
+  color: var(--qw-accent, #5A4FCF);
 }
 
 .m-news-feed {
@@ -455,7 +455,7 @@
 }
 
 .news-nav-button:hover {
-  color: var(--qw-accent, #7B68EE) !important;
+  color: var(--qw-accent, #5A4FCF) !important;
   text-decoration: underline !important;
   text-underline-offset: 3px;
 }
@@ -479,7 +479,7 @@
 }
 
 .homepage-back-link:hover {
-  color: var(--qw-accent, #7B68EE);
+  color: var(--qw-accent, #5A4FCF);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -635,7 +635,7 @@
 }
 
 .back-link a:hover {
-  color: var(--qw-accent, #7B68EE);
+  color: var(--qw-accent, #5A4FCF);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1067,9 +1067,10 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
 @media (min-width: 992px) {
   .m-page-body:has(> .m-grid-3col),
   .m-hero-banner:has(.m-hero-social) .m-page-shell { max-width: 1202px; }
-  .m-hero-banner:has(.m-hero-social) { padding: 41px 0 56px; }
+  .m-hero-banner:has(.m-hero-social) { padding: 41px 0 3px; }
   .m-hero-banner:has(.m-hero-social) .m-hero-title { font-size: 60px; line-height: 1.1; }
-  .m-hero-social { margin: 86px 0 0; gap: 0; }
+  .m-hero-social { margin: 136px 0 0; padding-right: 18px; gap: 0; }
+  .m-hero-social a { height: 30px; }
   .m-grid-3col {
     grid-template-columns: minmax(150px, 1fr) minmax(0, 4.43fr) minmax(150px, 1fr);
     column-gap: clamp(24px, 2.75vw, 37px);
