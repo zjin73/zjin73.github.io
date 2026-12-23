@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <link rel="stylesheet" href="{{ '/assets/css/layout.css' | relative_url }}?v={% if page.url == '/' %}23{% else %}20{% endif %}">
+  <link rel="stylesheet" href="{{ '/assets/css/layout.css' | relative_url }}?v={% if page.url == '/' %}24{% else %}20{% endif %}">
   <link rel="stylesheet" href="{{ '/assets/css/typography.css' | relative_url }}?v=7">
   <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=16">
   <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}?v=24">
@@ -41,7 +41,7 @@
   {% unless page.layout == 'blog-post' %}
   <header class="m-hero-banner">
     <div class="m-page-shell">
-      <h1 class="m-hero-title">{% if page.url == '/' %}{{ site.title }}{% else %}{{ page.hero_title | default: page.title }}{% endif %}</h1>
+      <h1 class="m-hero-title">{% if page.url == '/' %}{{ site.title }}<span class="m-hero-zh">（靳志衡）</span>{% else %}{{ page.hero_title | default: page.title }}{% endif %}</h1>
       {% if page.url == '/' %}
       <div class="m-hero-social" aria-label="Quick social icons">
         {% if site.linkedin %}<a class="hero-icon-linkedin" href="{{ site.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>{% endif %}

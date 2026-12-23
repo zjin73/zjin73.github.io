@@ -5,22 +5,46 @@ permalink: /moments/
 description: Photos and simulations from Zhiheng Jin’s research.
 ---
 <style>
+.moments-entry {margin:0 0 2.5rem}
+.moments-entry-date {font-size:.88rem;font-weight:700;color:var(--qw-crimson,#c00);margin:0 0 .35rem}
+.moments-entry-lead {margin:0 0 1.15rem;line-height:1.7}
 .moments-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 350px),1fr));gap:2rem 1.5rem}
 .moments-grid figure {margin:0;min-width:0}
-.moments-grid img {display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fafafa;cursor:zoom-in}
-.moments-grid figcaption {margin-top:.6rem;overflow-wrap:anywhere}
+.moments-grid img {display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--qw-diagram-soft,#fafafa);cursor:zoom-in}
+.moments-grid figcaption {margin-top:.6rem;overflow-wrap:anywhere;font-size:.93rem;color:var(--qw-muted,#5c6570)}
 </style>
+
+<section class="moments-entry" aria-labelledby="moment-2025-12-21">
+  <h2 id="moment-2025-12-21">Psychology Seminar Sharing</h2>
+  <p class="moments-entry-date">December 21, 2025</p>
+  <p class="moments-entry-lead">
+    Joined an informal psychology seminar and shared a control-theoretic perspective on how psychological state imbalance can be understood—discussing mechanistic versus identification modeling, system boundaries, and closed-loop feedback under external disturbances.
+  </p>
+  <div class="moments-grid">
+    <figure>
+      <a href="{{ '/assets/moments/2025-12-21_psychology_seminar_1.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/moments/2025-12-21_psychology_seminar_1.jpg' | relative_url }}" alt="Sharing mechanistic vs. identification modeling and system boundaries at the psychology seminar" width="1702" height="1276" loading="lazy" decoding="async"></a>
+      <figcaption>Mechanistic vs. identification modeling and defining the boundary of an open system.</figcaption>
+    </figure>
+    <figure>
+      <a href="{{ '/assets/moments/2025-12-21_psychology_seminar_2.jpg' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/moments/2025-12-21_psychology_seminar_2.jpg' | relative_url }}" alt="Explaining psychological feedback loops under disturbance at the psychology seminar" width="1280" height="1707" loading="lazy" decoding="async"></a>
+      <figcaption>Viewing emotional and psychological dynamics as a feedback loop responding to disturbances.</figcaption>
+    </figure>
+  </div>
+</section>
+
 {% assign photos = site.static_files | where_exp: "file", "file.path contains '/assets/moments/'" | sort: 'name' | reverse %}
 {% assign formats = '.jpg,.jpeg,.png,.webp,.gif,.avif' | split: ',' %}
 {% capture gallery %}
 {% for photo in photos %}
   {% assign ext = photo.extname | downcase %}
   {% if formats contains ext %}
+    {% unless photo.basename contains '2025-12-21_psychology_seminar' %}
     {% assign label = photo.basename | replace: '_', ' ' | escape %}
     <figure>
       <a href="{{ photo.path | relative_url | escape }}" target="_blank" rel="noopener"><img src="{{ photo.path | relative_url | escape }}" alt="{{ label }}" loading="lazy"></a>
       <figcaption>{{ label }}</figcaption>
     </figure>
+    {% endunless %}
   {% endif %}
 {% endfor %}
 {% endcapture %}

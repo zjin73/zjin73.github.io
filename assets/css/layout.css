@@ -177,12 +177,20 @@ nav.navbar .nav-link.active {
 
 .m-hero-title {
   margin: 0;
-  font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   font-size: clamp(2.55rem, 4.6vw, 3.3rem);
   font-weight: 300;
   line-height: 1.18;
   letter-spacing: -0.015em;
   color: var(--qw-accent, #0249e1);
+}
+
+.m-hero-zh {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 0.78em;
+  font-weight: 300;
+  letter-spacing: 0;
 }
 
 .m-hero-social {
