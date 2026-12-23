@@ -986,7 +986,6 @@
 }
 
 .m-home-col .home-intro p,
-.m-home-col .home-explore p,
 .m-home-col .m-news-feed > li {
   font-size: clamp(16.5px, 1.35vw, 18.2px);
   line-height: 1.66;
@@ -1072,23 +1071,6 @@
   line-height: 1.45;
   white-space: nowrap;
   text-align: center;
-}
-
-.home-explore {
-  margin: 30px 0 0;
-}
-
-.home-explore h2[id] {
-  margin-top: 0;
-}
-
-.home-explore p {
-  margin: 0 0 0.45em;
-  color: var(--qw-text, #212121);
-}
-
-.home-explore p:last-child {
-  margin-bottom: 0;
 }
 
 @media (max-width: 991.98px) {
