@@ -16,7 +16,7 @@
 | 姓名、职位、学校、城市、邮箱、头像及平台 | `_config.yml` | `title` 控制英文名，中文名在 `_layouts/homepage.html`。站名用 `site_name`。Biography 会把职位中的第一个 ` in ` 换成间隔点，删去学校末尾的 ` (NUAA)`。新格式要复查这两处过滤器。 |
 | 首页 About me | `_includes/about.md` | 由 `index.md` 捕获后 markdownify。职位、学校等自然语言内容不会随着配置自动改写，换单位时同步核对。 |
 | 首页 News | `_data/news.yml` | 文件从新到旧排列，`_includes/news.html` 只取前三条，不自动排序。必填 date、title，可选 display_date。在 title 内放链接使用现有 HTML 写法。 |
-| 左栏、右栏、三个图标 | `_includes/sidebar.html`、`_includes/right-rail.html`、`_includes/home-profile.html` | 署名保持 `—&nbsp;` 后接姓名链接。右栏图只改 SVG，维持三色无渐变经典系统辨识框图（墨色实际系统主路、蓝色模型与虚线辨识更新回环、斜穿模型适配箭头与金色比较节点），保留 title 和 desc。右栏邮箱上方保留 Contact 标题，点击复制依赖 `.copy-email-btn`、`data-email`、`.email-text`、`.copy-icon`。 |
+| 左栏、右栏、三个图标 | `_includes/sidebar.html`、`_includes/right-rail.html`、`_includes/home-profile.html` | 署名保持 `—&nbsp;` 后接姓名链接。右栏图只改 SVG，维持纯几何经典三块三色系统辨识框图（墨色输入与实际系统、蓝色模型与预测支路、金色残差回环与参数更新方块），保留 title 和 desc。右栏邮箱上方保留 Contact 标题，点击复制依赖 `.copy-email-btn`、`data-email`、`.email-text`、`.copy-icon`。 |
 | Biography | `pages/bio.html`、`_includes/education.html`、`_includes/experience.html` | `hide_hero: true` 和 `page_class: bio-page` 必须保留。照片及四行信息、传记、教育、实习、社交汇总依次排列。教育和实习共用日期列，保持日期、标题、机构与地点分行。 |
 | Publications | `_data/publications.yml` 下的 `main` | 见第 3 节。模板为 `_includes/publications.md`。状态只用站主提供的原文。 |
 | Talks & Posters | `_includes/presentations.md` | 按年份手工倒序，复制同年 li。新年份用现有 `talks-YYYY` 标题和列表，会议、日期和城市按当前换行。 |
