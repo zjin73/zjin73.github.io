@@ -1087,7 +1087,7 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
 @media (min-width: 992px) {
   .m-page-body:has(> .m-grid-3col),
   body:has(.m-grid-3col) .m-hero-banner .m-page-shell { max-width: 1202px; }
-  body:has(.m-grid-3col) .m-hero-banner { padding: 41px 0 clamp(64px, 8.5vh, 88px); }
+  body:has(.m-grid-3col) .m-hero-banner { padding: 41px 0 clamp(116px, 14.5vh, 140px); }
   body:has(.m-grid-3col) .m-hero-banner .m-hero-title { font-size: 60px; line-height: 1.1; }
   .m-grid-3col {
     grid-template-columns: minmax(150px, 1fr) minmax(0, 4.43fr) minmax(150px, 1fr);
