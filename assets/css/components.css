@@ -960,12 +960,11 @@
 
 /* Expanded single-column homepage layout */
 .m-home-col {
-  max-width: 980px;
+  max-width: 960px;
   margin-inline: auto;
 }
 
 .m-home-col .home-intro p,
-.m-home-col .home-explore p,
 .m-home-col .m-news-feed > li {
   font-size: clamp(16.5px, 1.35vw, 18.2px);
   line-height: 1.66;
@@ -977,13 +976,17 @@
 }
 
 .home-profile-band {
-  display: grid;
-  grid-template-columns: 166px minmax(0, 1fr);
-  gap: 28px;
+  display: flex;
   align-items: center;
-  margin: 0 0 32px;
-  padding: 0 0 28px;
+  justify-content: center;
+  gap: 34px;
+  margin: 0 0 36px;
+  padding: 0 0 32px;
   border-bottom: 1px solid var(--qw-line, #e5e7eb);
+}
+
+.home-profile-photo {
+  flex: 0 0 auto;
 }
 
 .home-profile-photo .headshot {
@@ -998,9 +1001,10 @@
 
 .home-profile-right {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
   min-width: 0;
 }
 
@@ -1011,56 +1015,38 @@
   min-width: 0;
 }
 
-.home-diagram-wrap {
-  display: flex;
-  flex-direction: column;
+.m-home-col .home-profile-social {
+  display: inline-flex;
   align-items: center;
-  flex: 0 0 auto;
+  gap: 16px;
+  padding-top: 2px;
 }
 
-.home-diagram-wrap .m-diagram-box {
-  width: 224px;
-  max-width: 100%;
-  margin: 0 0 10px;
+.m-home-col .home-profile-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.48rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
-.diagram-icon-link {
-  cursor: pointer;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-.diagram-icon-link:hover,
-.diagram-icon-link:focus-visible {
-  opacity: 0.82;
+.m-home-col .home-profile-social a:hover {
   transform: translateY(-1.5px);
-  outline: none;
+  opacity: 0.84;
 }
 
-.home-diagram-quote {
-  margin: 0;
-  font-size: 0.79rem;
-  line-height: 1.45;
-  white-space: nowrap;
-  text-align: center;
+.m-home-col .home-profile-social a.hero-icon-linkedin {
+  color: #0a66c2;
 }
 
-.home-explore {
-  margin: 30px 0 0;
+.m-home-col .home-profile-social a.hero-icon-github {
+  color: var(--qw-ink, #111827);
 }
 
-.home-explore h2[id] {
-  margin-top: 0;
-}
-
-.home-explore p {
-  margin: 0 0 0.45em;
-  color: var(--qw-text, #212121);
-}
-
-.home-explore p:last-child {
-  margin-bottom: 0;
+.m-home-col .home-profile-social a.hero-icon-youtube {
+  color: #ff0000;
 }
 
 /* Childhood portrait integrated smoothly with Biography top after Current State moved to homepage */
@@ -1087,32 +1073,14 @@
   border-radius: 0;
 }
 
-@media (max-width: 991.98px) {
-  .home-profile-right {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-  }
-
-  .home-diagram-wrap {
-    align-items: flex-start;
-  }
-
-  .home-diagram-quote {
-    text-align: left;
-  }
-}
-
-@media (max-width: 639.98px) {
+@media (max-width: 679.98px) {
   .home-profile-band {
-    grid-template-columns: 1fr;
+    flex-direction: column;
     gap: 20px;
-    justify-items: center;
     text-align: center;
   }
 
-  .home-profile-right,
-  .home-diagram-wrap {
+  .home-profile-right {
     align-items: center;
     width: 100%;
   }
@@ -1121,9 +1089,8 @@
     white-space: normal;
   }
 
-  .home-diagram-quote {
-    white-space: normal;
-    text-align: center;
+  .m-home-col .home-profile-social {
+    justify-content: center;
   }
 
   .m-home-col .home-intro p {
