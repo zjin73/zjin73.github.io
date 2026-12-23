@@ -88,6 +88,7 @@
 .site-guide p { margin: 0 0 .8em; line-height: 1.6; }
 .site-guide a { color: var(--qw-accent); text-underline-offset: 3px; }
 .inner-page { max-width: 960px; margin-inline: auto; }
+.inner-page.bio-page { max-width: 780px; }
 .inner-page .m-subpage-lead, .inner-page .theme-block p, .inner-page .bio-prose p {
   font-size: clamp(1rem, 1.28vw, 1.1rem);
   line-height: 1.72;
@@ -960,7 +961,7 @@
 
 /* Expanded single-column homepage layout */
 .m-home-col {
-  max-width: 960px;
+  max-width: 780px;
   margin-inline: auto;
 }
 
