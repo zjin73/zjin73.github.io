@@ -67,7 +67,7 @@
     </div>
     {% else %}
     <div class="main-column m-single-col{% unless page.layout == 'blog-post' %} inner-page{% endunless %}">
-      {% if page.url contains '/research/' or page.url contains '/teaching/' or page.url == '/workspace/' %}
+      {% if page.url contains '/research/' or page.url contains '/teaching/' %}
       {% include section-nav.html %}
       {% endif %}
       {{ content }}
