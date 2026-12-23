@@ -17,60 +17,83 @@ description: Concise overview of System Identification, Motion Planning & MPC, a
   </div>
 
   <figure class="theme-figure-card theme-figure-compact">
-    <svg viewBox="0 0 640 148" class="theme-sysid-svg" role="img" aria-label="Minimal prediction-error system identification diagram">
-      <line x1="20" y1="48" x2="72" y2="48" stroke="var(--qw-accent)" stroke-width="1.5"/>
-      <polygon points="72,48 66,44.8 66,51.2" fill="var(--qw-accent)"/>
-      <text x="42" y="39" text-anchor="middle" fill="var(--qw-muted)" font-size="10" font-family="ui-monospace, monospace">u(t)</text>
+    <svg viewBox="0 0 680 218" class="theme-sysid-svg" role="img" aria-label="System identification closed-loop architecture linking informative test excitation, physical system G0, parameterized model G-hat, prediction-error estimation, and downstream control synthesis">
+      <defs>
+        <marker id="sid-arr-blue" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="5.5" markerHeight="4.5" orient="auto">
+          <path d="M 0 0.5 L 7.5 3 L 0 5.5 z" fill="var(--qw-accent)"/>
+        </marker>
+        <marker id="sid-arr-amber" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="5.5" markerHeight="4.5" orient="auto">
+          <path d="M 0 0.5 L 7.5 3 L 0 5.5 z" fill="var(--qw-honor)"/>
+        </marker>
+        <marker id="sid-arr-crimson" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="5.5" markerHeight="4.5" orient="auto">
+          <path d="M 0 0.5 L 7.5 3 L 0 5.5 z" fill="var(--qw-crimson)"/>
+        </marker>
+      </defs>
 
-      <!-- Real System -->
-      <rect x="72" y="26" width="144" height="44" rx="3" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.5"/>
-      <text x="144" y="46" text-anchor="middle" fill="var(--qw-ink)" font-size="11" font-weight="700" font-family="'Lato', sans-serif">Physical System G₀</text>
-      <text x="144" y="61" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">Experimental Test</text>
+      <!-- Informative Excitation Input u(t) -->
+      <path d="M 24 38 H 34 V 26 H 44 V 38 H 56" fill="none" stroke="var(--qw-accent)" stroke-width="1.35"/>
+      <text x="40" y="19" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">PRBS / Step</text>
+      <line x1="18" y1="54" x2="108" y2="54" stroke="var(--qw-accent)" stroke-width="1.6" marker-end="url(#sid-arr-blue)"/>
+      <text x="64" y="47" text-anchor="middle" fill="var(--qw-accent)" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">u(t)</text>
 
-      <line x1="216" y1="48" x2="310" y2="48" stroke="var(--qw-accent)" stroke-width="1.5"/>
-      <polygon points="310,48 304,44.8 304,51.2" fill="var(--qw-accent)"/>
-      <text x="262" y="39" text-anchor="middle" fill="var(--qw-muted)" font-size="10" font-family="ui-monospace, monospace">y(t)</text>
+      <!-- Physical System G0 -->
+      <rect x="108" y="30" width="154" height="48" rx="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.6"/>
+      <rect x="109" y="31" width="152" height="5" rx="1.5" fill="var(--qw-accent)" opacity="0.14"/>
+      <text x="185" y="52" text-anchor="middle" fill="var(--qw-ink)" font-size="11.5" font-weight="700" font-family="'Lato', sans-serif">Physical System G₀(s)</text>
+      <text x="185" y="68" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">Experimental Plant Data</text>
 
-      <!-- Parallel Candidate Model -->
-      <circle cx="52" cy="48" r="2.5" fill="var(--qw-accent)"/>
-      <path d="M 52 48 V 112 H 72" fill="none" stroke="var(--qw-accent)" stroke-width="1.4"/>
-      <polygon points="72,112 66,108.8 66,115.2" fill="var(--qw-accent)"/>
+      <!-- Measurement Noise + Output y(t) -->
+      <line x1="262" y1="54" x2="346" y2="54" stroke="var(--qw-accent)" stroke-width="1.6" marker-end="url(#sid-arr-blue)"/>
+      <text x="304" y="46" text-anchor="middle" fill="var(--qw-ink)" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">y(t)</text>
+      <line x1="304" y1="22" x2="304" y2="49" stroke="var(--qw-muted)" stroke-width="1.2" stroke-dasharray="2.5 2" marker-end="url(#sid-arr-amber)"/>
+      <text x="304" y="16" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">noise v(t)</text>
 
-      <rect x="72" y="90" width="144" height="44" rx="3" fill="var(--qw-diagram-soft)" stroke="var(--qw-honor)" stroke-width="1.5"/>
-      <text x="144" y="110" text-anchor="middle" fill="var(--qw-ink)" font-size="11" font-weight="700" font-family="'Lato', sans-serif">Model Ĝ(s, θ̂)</text>
-      <text x="144" y="125" text-anchor="middle" fill="var(--qw-honor)" font-size="9" font-family="ui-monospace, monospace">Prior + Param. Est.</text>
+      <!-- Parallel Branch to Candidate Model -->
+      <circle cx="80" cy="54" r="3" fill="var(--qw-accent)"/>
+      <polyline points="80,54 80,142 108,142" fill="none" stroke="var(--qw-accent)" stroke-width="1.5" marker-end="url(#sid-arr-blue)"/>
 
-      <path d="M 216 112 H 319 V 57" fill="none" stroke="var(--qw-honor)" stroke-width="1.4"/>
-      <polygon points="319,57 315.8,63 322.2,63" fill="var(--qw-honor)"/>
-      <text x="262" y="104" text-anchor="middle" fill="var(--qw-muted)" font-size="10" font-family="ui-monospace, monospace">ŷ(t)</text>
+      <!-- Parameterized Model G-hat -->
+      <rect x="108" y="118" width="154" height="48" rx="4" fill="var(--qw-diagram-soft)" stroke="var(--qw-honor)" stroke-width="1.6"/>
+      <rect x="109" y="119" width="152" height="5" rx="1.5" fill="var(--qw-honor)" opacity="0.16"/>
+      <text x="185" y="140" text-anchor="middle" fill="var(--qw-ink)" font-size="11.5" font-weight="700" font-family="'Lato', sans-serif">Model Ĝ(s, θ̂)</text>
+      <text x="185" y="156" text-anchor="middle" fill="var(--qw-honor)" font-size="9" font-family="ui-monospace, monospace">Generative Prior + Structure</text>
 
-      <!-- Comparison Summer -->
-      <circle cx="319" cy="48" r="9" fill="var(--qw-diagram-bg)" stroke="var(--qw-crimson)" stroke-width="1.5"/>
-      <text x="319" y="51.5" text-anchor="middle" fill="var(--qw-ink)" font-size="10.5" font-family="ui-monospace, monospace">+</text>
-      <text x="328" y="69" fill="var(--qw-crimson)" font-size="10" font-weight="700" font-family="ui-monospace, monospace">−</text>
+      <!-- Model Output y-hat(t) -> Summer -->
+      <polyline points="262,142 356,142 356,64" fill="none" stroke="var(--qw-honor)" stroke-width="1.5" marker-end="url(#sid-arr-amber)"/>
+      <text x="308" y="134" text-anchor="middle" fill="var(--qw-honor)" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">ŷ(t)</text>
 
-      <!-- Residual Update -> Downstream Controller -->
-      <line x1="328" y1="48" x2="394" y2="48" stroke="var(--qw-crimson)" stroke-width="1.45"/>
-      <polygon points="394,48 388,44.8 388,51.2" fill="var(--qw-crimson)"/>
-      <text x="361" y="39" text-anchor="middle" fill="var(--qw-crimson)" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">e = y − ŷ</text>
+      <!-- Prediction Error Comparator Summer -->
+      <circle cx="356" cy="54" r="10" fill="var(--qw-diagram-bg)" stroke="var(--qw-crimson)" stroke-width="1.6"/>
+      <text x="356" y="58" text-anchor="middle" fill="var(--qw-ink)" font-size="12" font-family="ui-monospace, monospace">+</text>
+      <text x="368" y="77" fill="var(--qw-crimson)" font-size="11" font-weight="700" font-family="ui-monospace, monospace">−</text>
 
-      <rect x="394" y="26" width="110" height="44" rx="3" fill="var(--qw-diagram-bg)" stroke="var(--qw-crimson)" stroke-width="1.4"/>
-      <text x="449" y="46" text-anchor="middle" fill="var(--qw-ink)" font-size="10.5" font-weight="700" font-family="'Lato', sans-serif">Update θ̂</text>
-      <text x="449" y="60" text-anchor="middle" fill="var(--qw-muted)" font-size="8.8" font-family="ui-monospace, monospace">min ‖y − ŷ‖²</text>
+      <!-- Residual e(t) -> Parameter Estimator -->
+      <line x1="366" y1="54" x2="434" y2="54" stroke="var(--qw-crimson)" stroke-width="1.6" marker-end="url(#sid-arr-crimson)"/>
+      <text x="400" y="45" text-anchor="middle" fill="var(--qw-crimson)" font-size="10" font-weight="700" font-family="ui-monospace, monospace">e = y − ŷ</text>
 
-      <line x1="504" y1="48" x2="540" y2="48" stroke="var(--qw-accent)" stroke-width="1.5"/>
-      <polygon points="540,48 534,44.8 534,51.2" fill="var(--qw-accent)"/>
-      <rect x="540" y="26" width="84" height="44" rx="3" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.4"/>
-      <text x="582" y="52" text-anchor="middle" fill="var(--qw-accent)" font-size="10.5" font-weight="700" font-family="'Lato', sans-serif">Control</text>
+      <!-- Estimator Block -->
+      <rect x="434" y="30" width="122" height="48" rx="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-crimson)" stroke-width="1.55"/>
+      <text x="495" y="51" text-anchor="middle" fill="var(--qw-ink)" font-size="11" font-weight="700" font-family="'Lato', sans-serif">Update θ̂</text>
+      <text x="495" y="67" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">min ‖y − ŷ‖² + Reg.</text>
 
-      <path d="M 449 70 V 112 H 222" fill="none" stroke="var(--qw-crimson)" stroke-width="1.2" stroke-dasharray="3.5 2.5"/>
-      <polygon points="222,112 228,109 228,115" fill="var(--qw-crimson)"/>
+      <!-- Iterative Update Loop back to Model -->
+      <polyline points="495,78 495,188 185,188 185,166" fill="none" stroke="var(--qw-crimson)" stroke-width="1.35" stroke-dasharray="4 3" marker-end="url(#sid-arr-crimson)"/>
+      <text x="342" y="182" text-anchor="middle" fill="var(--qw-crimson)" font-size="9" font-style="italic" font-family="'Merriweather', Georgia, serif">parameter refinement &amp; residual validation</text>
+
+      <!-- Validated Model -> Downstream Control Synthesis -->
+      <line x1="556" y1="54" x2="588" y2="54" stroke="var(--qw-accent)" stroke-width="1.6" marker-end="url(#sid-arr-blue)"/>
+      <rect x="588" y="30" width="76" height="48" rx="4" fill="var(--qw-diagram-soft)" stroke="var(--qw-accent)" stroke-width="1.55"/>
+      <text x="626" y="51" text-anchor="middle" fill="var(--qw-accent)" font-size="11" font-weight="700" font-family="'Lato', sans-serif">Control</text>
+      <text x="626" y="66" text-anchor="middle" fill="var(--qw-muted)" font-size="8.8" font-family="ui-monospace, monospace">MPC / PID</text>
     </svg>
-    <figcaption>Figure 1. Classical prediction-error system identification structure pairing experimental excitation with model parameter refinement.</figcaption>
+    <figcaption>Figure 1. Closed-loop system identification architecture connecting informative test design, candidate model refinement, and downstream predictive or PID control synthesis.</figcaption>
   </figure>
 
   <p>
-    Because control performance is bounded by model quality—and system identification begins with informative testing—this theme builds low-order, control-ready dynamical models from real input–output measurements, including conditional diffusion initialization for rapid online payload estimation in predictive control (<em>CTT</em>, Under Review).
+    <strong>Background &amp; Significance:</strong> Reliable feedback control is fundamentally bounded by model quality, and practical system identification always begins with informative experimental testing. In robotic manipulators and industrial plants where operating regimes shift or payloads change abruptly, first-principles modeling alone is brittle or computationally slow, making data-driven, low-order dynamical identification essential for safe and responsive automation.
+  </p>
+  <p>
+    <strong>Work Done:</strong> My work focuses on bridging physical dynamical structure with modern generative priors to obtain control-ready models from noisy input–output measurements. In <em>Diffusion-Initialized Payload Identification for Predictive Control</em> (<em>Control Theory and Technology</em>, 2026, Under Review), we study rapid online payload estimation initialized via conditional diffusion, shortening convergence latency so predictive controllers adapt smoothly under abrupt inertial or mass changes.
   </p>
 </section>
 
@@ -94,7 +117,10 @@ description: Concise overview of System Identification, Motion Planning & MPC, a
   </div>
 
   <p>
-    For multi-arm manipulation in shared workspaces (<a href="https://github.com/zjin73/Motion-Planning" target="_blank" rel="noopener">GitHub · Motion-Planning</a>), <strong>RF-Diffuse</strong> combines conditional diffusion / reactive flow-matching priors with clamped quintic B-splines and distributed Gauss–Seidel SQP—coupled with receding-horizon MPC and online reactive velocity QP (<code>osqp</code>) for collision clearance and dynamic obstacle avoidance.
+    <strong>Background &amp; Significance:</strong> Coordinating multiple articulated robotic arms in shared workspaces requires simultaneously handling high-dimensional configuration coupling, strict kinematic limits, and dynamic collision clearance. Traditional centralized planners often experience steep computational growth as the team size increases, limiting responsive real-time operation.
+  </p>
+  <p>
+    <strong>Work Done:</strong> In <em>Scalable Multi-Arm Trajectory Planning via Lightweight Diffusion and Reactive Flow Matching</em> (<em>PIMechE Part I</em>, 2026, Under Review; <a href="https://github.com/zjin73/Motion-Planning" target="_blank" rel="noopener">GitHub · Motion-Planning</a>), we designed <strong>RF-Diffuse</strong>, integrating conditional diffusion and reactive flow-matching priors with clamped quintic B-splines and distributed Gauss–Seidel SQP. Paired with receding-horizon Model Predictive Control (MPC) and an online reactive velocity QP (<code>osqp</code>), the architecture scales smoothly across 1 to 8 arms for real-time collision avoidance. Earlier in this direction, our digital drilling robotic arm platform earned a National Third Prize in October 2024.
   </p>
 </section>
 
@@ -112,7 +138,10 @@ description: Concise overview of System Identification, Motion Planning & MPC, a
   </figure>
 
   <p>
-    In semiconductor manufacturing, high-uniformity wafer heating demands accurate thermal dynamics models and fast disturbance rejection. Conducted during my research internship at the Jiangsu Industrial Technology Research Institute (JITRI), this work advances high-fidelity system modeling via experimental system identification, performs finite-element thermal analysis and microchannel structure optimization, and applies model reduction alongside PID and control policy design for precise multi-zone temperature tracking.
+    <strong>Background &amp; Significance:</strong> Semiconductor wafer fabrication imposes stringent requirements on thermal uniformity across heated ceramic chucks and rapid recovery from thermal disturbances during processing cycles. Strong multi-zone thermal coupling, high heat capacity, and cooling-channel asymmetries make manual tuning inadequate for next-generation yield stability.
+  </p>
+  <p>
+    <strong>Work Done:</strong> Conducted during my industrial research internship at the Jiangsu Industrial Technology Research Institute (JITRI), this project integrates thermal physics with control engineering: (i) designing experimental excitation tests and identifying low-order dynamical thermal models; (ii) performing finite-element transient thermal simulations (COMSOL) alongside microchannel cooling optimization to suppress spatial gradients; and (iii) applying model order reduction and closed-loop PID / control policy synthesis for accurate multi-zone temperature tracking.
   </p>
 </section>
 

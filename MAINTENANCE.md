@@ -16,11 +16,10 @@ pages/
 └── teaching.html                /teaching/ 独立教学页（Online Courses 在线课程与 Teaching Experience）
 _includes/
 ├── navigation.html              顶栏（About me ⌄ [Bio] | Research ⌄ [Themes, Publication, Talks] | Teaching ⌄ [Online Courses, Teaching Experience] | Open Source | Blog | CV；保持原始比例静态展示，不压缩缩放）
-├── sidebar.html                 首页左侧边栏（圆形肖像 + 蓝字置顶/System ID/成长/Feynman 引文）
-├── right-rail.html              右侧边栏（写意负反馈闭环徽标 SVG、压缩一行式 Interests、Research & Teaching 指引）
-├── profile-links.html           8 个原站图标外链（GitHub · LinkedIn · X · Substack · YouTube · Bilibili · 知乎 · 小红书），显示于首页中栏 News 下方与 Bio 底部
+├── sidebar.html                 首页左侧边栏（圆形肖像、4 条引言及底部 Contact：LinkedIn 与可复制邮箱）
+├── right-rail.html              右侧边栏（透明无背景框 Feedback Control `C(s)/G(s)/H(s)` 闭环图、压缩连排 Interests、Research & Teaching 指引及合作邀请 + 复制邮箱）
+├── profile-links.html           全平台原站图标外链（首页中栏单行精简展示 7 项，Bio 底部完整展示 8 项）
 ├── about.md                     About me 简介正文
-├── about-links.html             首页底部页脚合作邀请与点击复制邮箱 CTA
 ├── news.html                    News 渲染模板（读取 _data/news.yml）
 ├── publications.md              Publication 渲染模板（读取 _data/publications.yml）
 ├── presentations.md             Presentations & Talks 内容
@@ -46,10 +45,10 @@ templates/                       Blog 与 Teaching 模板
 ## 当前设计规范
 
 - **导航栏**：保持原始全比例顶部导航栏（无 `ZJ` 徽标，保留 `Zhiheng Jin’s Homepage`），完整显示 `About me ⌄ [Bio] | Research ⌄ [Themes / Publication / Talks] | Teaching ⌄ [Online Courses / Teaching Experience] | Open Source | Blog | CV`；下滑时保持原始尺寸与清晰分割线，不做缩小或隐藏。
-- **首页三栏无框布局（`/`，`max-width: 1154px`）**：居中细字重钴蓝（`#0249e1`）大标题 `Zhiheng Jin`；左栏为圆形上半身肖像（`assets/img/avatar.JPG`）及 `Merriweather` 引言（蓝字 *"Control performance is determined by model quality."* 置顶，其次为系统辨识名言、成长寄语，末条为 Richard Feynman 名言）；中栏展示 `About me`、红色 `News`（最新 3 条动态）及紧随其后的 8 个带图标外链（`GitHub`、`LinkedIn`、`X`、`Substack`、`YouTube`、`Bilibili`、`知乎`、`小红书`）；右栏为写意负反馈闭环徽标（含参考/输出箭头、圆润负反馈回环与波峰响应）、压缩连排 `Interests` 与指引（去掉独立 `Contact` 栏）；首页页脚底部统一放置研究合作邀请及点击复制邮箱按钮。
+- **首页三栏无框布局（`/`，`max-width: 1154px`）**：居中细字重钴蓝（`#0249e1`）大标题 `Zhiheng Jin`；左栏为圆形上半身肖像（`assets/img/avatar.JPG`）、`Merriweather` 引言（蓝字 *"Control performance is determined by model quality."* 置顶，末条为 Richard Feynman 名言）及底部 `Contact`（`LinkedIn` + 可复制邮箱 `zjin73@nuaa.edu.cn`）；中栏展示 `About me`、红色 `News`（最新 3 条动态）及单行紧凑外链（`GitHub`、`X`、`Substack`、`YouTube`、`Bilibili`、`知乎`、`小红书`）；右栏为无卡片背景的简洁 `C(s) / G(s) / H(s)` 负反馈闭环图、压缩连排 `Interests`、指引及底部的合作邀请语与可复制邮箱。
 - **独立子页**：
-  - `Bio`（`/bio/`）：移除左侧边栏并采用居中单栏外框，顶部采用比例协调的居中左右排版（左为无圆框、无边框、缩至 `116px` 协调比例的童年照 `assets/img/bio-childhood.jpg`，右为逐行陈述的 `Current State`：`Position`、`Institution`、`City`、`Email`）；配图采用全幅递增轨迹曲线，用漫画式对话框详细标注每个身份阶段节点并在横轴分区条带中直观区分长短持续时长（如 3 年本科、1 个月航研院实习、1 学期助教、2 年以上硕士及 JITRI 实习）；传记采用一句一段式结构（泰安成长、沈航机械转飞机设计转向控制、南航 motion planning 与 MPC 及实习启发、系统辨识与工业自动化方向、戏剧/写作/烹饪及频道记录），随后为 `Education` / `Experience`（不放 `Teaching`）与底部 `"Discover Another Side"`。
-  - `Research`（`/research/` 与 `/research/themes/`）：下拉含 `Themes`（`System Identification` [2026–Present, NUAA]、`Motion Planning & MPC` [2024–2027, NUAA] 与站内自足版 `Precise Control of Ceramic Plates for Semiconductor Manufacturing` [2025–2026, JITRI]，标题下分行标明时间与机构，不外跳站外链接）、`Publication` 与 `Talks`。
+  - `Bio`（`/bio/`）：移除左侧边栏并采用居中单栏外框，顶部采用比例协调的居中左右排版（左为无圆框、无边框、缩至 `116px` 协调比例的童年照 `assets/img/bio-childhood.jpg`，右为不折行逐行陈述的 `Current State`：`Position`、`Institution`、`City`、`Email`）；配图采用无外框、多色长度编码的轨迹图（线长直接体现持续时间，并行彩色线段体现多身份时间重合，漫画气泡详注全部阶段转变）；传记聚焦身份与研究主线（泰安成长、沈航机械转飞机设计转向控制、南航 motion planning 与 MPC 及 JITRI 实习、系统辨识与工业自动化方向、戏剧/写作/烹饪与 YouTube / Substack 频道订阅），随后为 `Education` / `Experience`（不放 `Teaching`）与底部 `"Discover Another Side"`。
+  - `Research`（`/research/` 与 `/research/themes/`）：下拉含 `Themes`（`System Identification` [2026–Present, NUAA]、`Motion Planning & MPC` [2024–2027, NUAA] 与站内自足版 `Precise Control of Ceramic Plates for Semiconductor Manufacturing` [2025–2026, JITRI]，均居中配图并分述背景意义与所做工作，不外跳站外链接）、`Publication` 与 `Talks`。
   - `Teaching`（`/teaching/`）：独立一级导航栏，汇集 `Online Courses (Personal Sharing)` 与 `Teaching Experience`。
   - `Open Source`（`/workspace/`）与 `Blog`（`/blog/`）：`Open Source` 聚焦开源 `Projects`；`Blog` 底部提供 `Substack` 邮件订阅入口。
 - **动效开关（`_config.yml`）**：

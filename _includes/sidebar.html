@@ -21,4 +21,16 @@
       <footer>— Richard Feynman</footer>
     </blockquote>
   </div>
+
+  <div class="sidebar-contact">
+    <h2>Contact</h2>
+    <div class="sidebar-contact-items">
+      {% if site.linkedin %}
+      <a class="sidebar-linkedin" href="{{ site.linkedin }}" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>
+      {% endif %}
+      {% if site.email %}
+      <button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button>
+      {% endif %}
+    </div>
+  </div>
 </aside>
