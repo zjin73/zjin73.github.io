@@ -47,7 +47,7 @@
   left: 8px;
   max-width: calc(100% - 16px);
   padding: 4px 9px;
-  background: #0249e1;
+  background: var(--qw-accent, #260368);
   color: white;
   font-size: .8rem;
   line-height: 1.2;
