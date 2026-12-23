@@ -27,11 +27,17 @@
               <li><a class="dropdown-item{% if page.url == '/teaching/experience/' %} active{% endif %}" href="{{ '/teaching/experience/' | relative_url }}">Teaching Experience</a></li>
             </ul>
           </li>
-          <li class="nav-item"><a class="nav-link{% if page.url contains '/workspace' %} active{% endif %}" href="{{ '/workspace/' | relative_url }}">Open Source</a></li>
           <li class="nav-item"><a class="nav-link{% if page.url contains '/blog' %} active{% endif %}" href="{{ '/blog/' | relative_url }}">Blog</a></li>
-          {% if site.cv_link %}
-          <li class="nav-item"><a class="nav-link" href="{% include pdf-href.html url=site.cv_link %}" target="_blank" rel="noopener">CV</a></li>
-          {% endif %}
+          <li class="nav-item"><a class="nav-link{% if page.url contains '/workspace' %} active{% endif %}" href="{{ '/workspace/' | relative_url }}">Open Source</a></li>
+          <li class="nav-item dropdown">
+            <button type="button" class="nav-link dropdown-toggle{% if page.url == '/moments/' %} active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false">More</button>
+            <ul class="dropdown-menu dropdown-menu-end m-dropdown-menu">
+              <li><a class="dropdown-item{% if page.url == '/moments/' %} active{% endif %}" href="{{ '/moments/' | relative_url }}">Moments</a></li>
+              {% if site.cv_link %}
+              <li><a class="dropdown-item" href="{% include pdf-href.html url=site.cv_link %}" target="_blank" rel="noopener">CV</a></li>
+              {% endif %}
+            </ul>
+          </li>
         </ul>
       </div>
     </div>

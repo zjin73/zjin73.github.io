@@ -1,0 +1,42 @@
+---
+layout: homepage
+title: Moments
+permalink: /moments/
+description: Photos and simulations from Zhiheng Jin’s research.
+---
+<style>
+.moments-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 350px),1fr));gap:2rem 1.5rem}
+.moments-grid figure {margin:0;min-width:0}
+.moments-grid img {display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fafafa;cursor:zoom-in}
+.moments-grid figcaption {margin-top:.6rem;overflow-wrap:anywhere}
+</style>
+{% assign photos = site.static_files | where_exp: "file", "file.path contains '/assets/moments/'" | sort: 'name' | reverse %}
+{% assign formats = '.jpg,.jpeg,.png,.webp,.gif,.avif' | split: ',' %}
+{% capture gallery %}
+{% for photo in photos %}
+  {% assign ext = photo.extname | downcase %}
+  {% if formats contains ext %}
+    {% assign label = photo.basename | replace: '_', ' ' | escape %}
+    <figure>
+      <a href="{{ photo.path | relative_url | escape }}" target="_blank" rel="noopener"><img src="{{ photo.path | relative_url | escape }}" alt="{{ label }}" loading="lazy"></a>
+      <figcaption>{{ label }}</figcaption>
+    </figure>
+  {% endif %}
+{% endfor %}
+{% endcapture %}
+{% assign gallery = gallery | strip %}
+{% unless gallery == empty %}
+<div class="moments-grid">{{ gallery }}</div>
+{% endunless %}
+<h2 id="simulations">Research Simulations</h2>
+<div class="moments-grid">
+  <figure>
+    <a href="{{ '/assets/img/theme-motion-scene.webp' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/theme-motion-scene.webp' | relative_url }}" alt="Four Panda robot arms in a shared workspace"></a>
+    <figcaption>Planning collision-free motion for four Panda arms in a shared workspace.</figcaption>
+  </figure>
+  <figure>
+    <a href="{{ '/assets/img/theme-ceramic-plate.gif' | relative_url }}" target="_blank" rel="noopener"><img src="{{ '/assets/img/theme-ceramic-plate.gif' | relative_url }}" alt="Simulated temperature distribution across a ceramic heating plate"></a>
+    <figcaption>Tracking how heat spreads across a ceramic plate under closed-loop control.</figcaption>
+  </figure>
+</div>
+<div class="subpage-bottom-nav"><a href="{{ '/' | relative_url }}">&larr; Back to About me</a></div>
