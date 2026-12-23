@@ -17,7 +17,7 @@ pages/
 _includes/
 ├── navigation.html              顶栏（About me ⌄ [Bio] | Research ⌄ [Themes, Publication, Talks] | Teaching | Open Source | Blog | CV；保持原始比例静态展示，不压缩缩放）
 ├── sidebar.html                 左侧边栏（圆形肖像/Bio 页面显示圆形童年照 + 蓝字置顶/System ID/成长/Feynman 引文）
-├── right-rail.html              右侧边栏（Feedback Control 信号反馈闭环图 `r(t)/e(t)/u(t)/y(t)`、Contact Email、Interests、Research & Teaching 指引）
+├── right-rail.html              右侧边栏（精细化 Feedback Control 闭环原理图 `r(t)/e(t)/C(s)/u(t)/d(t)/G(s)/y(t)/H(s)/n(t)`、Contact Email、Interests、Research & Teaching 指引）
 ├── profile-links.html           8 个放大版原站图标外链（GitHub · LinkedIn · X · Substack · YouTube · Bilibili · 知乎 · 小红书），用于首页页脚及 Bio 页面底部
 ├── about.md                     About me 简介正文
 ├── about-links.html             About 页面协作邀请提示语
@@ -46,7 +46,7 @@ templates/                       Blog 与 Teaching 模板
 ## 当前设计规范
 
 - **导航栏**：保持原始全比例顶部导航栏（无 `ZJ` 徽标，保留 `Zhiheng Jin’s Homepage`），完整显示 `About me ⌄ [Bio] | Research ⌄ [Themes / Publication / Talks] | Teaching | Open Source | Blog | CV`；下滑时保持原始尺寸与清晰分割线，不做缩小或隐藏。
-- **首页三栏无框布局（`/`，`max-width: 1154px`）**：居中细字重钴蓝（`#0249e1`）大标题 `Zhiheng Jin`；左栏为圆形上半身肖像（`assets/img/avatar.JPG`）及 `Merriweather` 引言（蓝字 *"Control performance is determined by model quality."* 置顶，其次为系统辨识名言、成长寄语，末条为 Richard Feynman 名言）；中栏展示 `About me`、红色 `News`（最新 3 条动态）及协作邀请；右栏为 `FEEDBACK CONTROL` 经典负反馈控制信号框图（含 `r(t), e(t), u(t), y(t)` 时域双通道信号窗）、`Contact` 邮箱、`Interests` 与指引；首页页脚展示放大版 8 个带图标外链（`GitHub`、`LinkedIn`、`X`、`Substack`、`YouTube`、`Bilibili`、`知乎`、`小红书`）。
+- **首页三栏无框布局（`/`，`max-width: 1154px`）**：居中细字重钴蓝（`#0249e1`）大标题 `Zhiheng Jin`；左栏为圆形上半身肖像（`assets/img/avatar.JPG`）及 `Merriweather` 引言（蓝字 *"Control performance is determined by model quality."* 置顶，其次为系统辨识名言、成长寄语，末条为 Richard Feynman 名言）；中栏展示 `About me`、红色 `News`（最新 3 条动态）及协作邀请；右栏为精细化 `FEEDBACK CONTROL` 经典负反馈控制原理框图（`r(t) → Σ → e(t) → C(s) → u(t) → +d(t) → G(s) → y(t)` 配合传感器 `H(s)` 与量测噪声 `n(t)`）、`Contact` 邮箱、`Interests` 与指引；首页页脚展示放大版 8 个带图标外链（`GitHub`、`LinkedIn`、`X`、`Substack`、`YouTube`、`Bilibili`、`知乎`、`小红书`）。
 - **独立子页**：
   - `Bio`（`/bio/`）：左栏展示圆形童年照（`assets/img/bio-childhood.jpg`）；正文含填表式 `Current State`（逐行表格展示 Position / Institution / Location）、放大精细双信号波形轨迹图（含年份横轴、阶段纵轴与阶跃/控制输入动态波形）、完整传记正文（2001 年生于泰安、沈航本科、南航硕士、戏剧与科技写作）、`Education` / `Experience`（不放 `Teaching`），以及底部独立板块 `"Discover Another Side"`（展示 8 个带图标外链）；各子页返回链接均统一为极简文本样式。
   - `Research`（`/research/` 与 `/research/themes/`）：下拉含 `Themes`（极简 `System Identification Methods` 预测误差框图、`Motion Planning & MPC` 及源于 Google Sites 展示页的半导体制造 `Ceramic Plates` 温度精密控制动图专题）、`Publication` 与 `Talks`。

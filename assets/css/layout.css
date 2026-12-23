@@ -155,10 +155,10 @@ nav.navbar .nav-link.active {
   padding-bottom: 36px;
 }
 
-/* M-style 3-column homepage broadsheet (180px : ~690px : 205px) */
+/* M-style 3-column homepage broadsheet (180px : ~670px : 225px) */
 .m-grid-3col {
   display: grid;
-  grid-template-columns: 180px minmax(0, 1fr) 205px;
+  grid-template-columns: 180px minmax(0, 1fr) 225px;
   gap: 36px;
   align-items: start;
 }
@@ -240,7 +240,7 @@ nav.navbar .nav-link.active {
 
 .m-diagram-box {
   width: 100%;
-  max-width: 205px;
+  max-width: 225px;
 }
 
 .m-diagram-svg {
