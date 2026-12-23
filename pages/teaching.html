@@ -1,26 +1,21 @@
 ---
-layout: homepage
-title: Teaching
+layout: null
 permalink: /teaching/
-description: Independent courses and formal teaching roles of Zhiheng Jin.
+sitemap: false
 ---
-<script>
-  (function () {
-    const paths = {
-      '#online-courses': "{{ '/teaching/courses/' | relative_url }}",
-      '#teaching-experience': "{{ '/teaching/experience/' | relative_url }}"
-    };
-    function followSection() {
-      const path = paths[location.hash];
-      if (path) location.replace(path + location.search);
-    }
-    followSection();
-    window.addEventListener('hashchange', followSection);
-  })();
-</script>
-<p class="m-subpage-lead">I share my own lectures and study notes here. My university teaching and tutoring roles are listed separately.</p>
-<dl class="section-index">
-  <div><dt><a href="{{ '/teaching/courses/' | relative_url }}">Online Courses</a></dt><dd>Study automatic control with recorded lectures, slides, worked examples and notes.</dd></div>
-  <div><dt><a href="{{ '/teaching/experience/' | relative_url }}">Teaching Experience</a></dt><dd>My work as a teaching assistant in automatic control and a peer tutor in linear algebra and theoretical mechanics.</dd></div>
-</dl>
-<div class="subpage-bottom-nav"><a href="{{ '/' | relative_url }}">&larr; Back to About me</a></div>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Online Courses</title>
+  <link rel="canonical" href="{{ '/teaching/courses/' | absolute_url }}">
+  <script>
+    const destination = location.hash === '#teaching-experience'
+      ? "{{ '/teaching/experience/' | relative_url }}"
+      : "{{ '/teaching/courses/' | relative_url }}";
+    location.replace(destination + location.search);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ '/teaching/courses/' | relative_url }}"></noscript>
+</head>
+<body><a href="{{ '/teaching/courses/' | relative_url }}">Online Courses</a></body>
+</html>
