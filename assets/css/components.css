@@ -951,3 +951,8 @@
     display: none;
   }
 }
+
+.inner-page .channel-links {
+  justify-content: flex-start;
+  margin: 0 0 1.4rem;
+}
