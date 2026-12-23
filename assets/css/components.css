@@ -92,120 +92,126 @@
   color: var(--qw-ink, #111827);
 }
 
-/* Control-styled Bio components (STATE x(t), Trajectory, Mode blocks) */
-.bio-control-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 9px;
-  margin: 26px 0 12px;
-}
-
-.bio-state-panel .bio-control-head {
-  margin-top: 0;
-  margin-bottom: 10px;
-}
-
-.bio-control-head h2[id] {
-  margin: 0 !important;
-}
-
-.bio-state-chip {
-  display: inline-block;
-  padding: 2px 7px;
-  border: 1px solid rgba(2, 73, 225, 0.32);
-  border-radius: 3px;
-  background: rgba(2, 73, 225, 0.06);
-  color: var(--qw-accent, #0249e1);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  line-height: 1.35;
-}
-
-.bio-state-panel {
-  padding: 14px 16px;
-  background: var(--qw-diagram-soft, rgba(2, 73, 225, 0.04));
-  border-left: 3px solid var(--qw-accent, #0249e1);
-  border-radius: 0 4px 4px 0;
-  margin-bottom: 6px;
-}
-
-.bio-state-grid {
-  display: grid;
-  gap: 6px;
-}
-
-.bio-state-row {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: 10px;
-  align-items: baseline;
-  font-size: 0.94rem;
-  line-height: 1.55;
-}
-
-.bio-state-key {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.79rem;
-  font-weight: 600;
+/* Control-Academic Bio layout: subtle epigraph, hairline Current State strip, step-response curve & tabular records */
+.bio-control-epigraph {
+  margin: -14px 0 22px;
+  text-align: center;
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 0.86rem;
   color: var(--qw-muted, #5c6570);
-  text-transform: lowercase;
 }
 
-.bio-state-val {
+.bio-current-strip {
+  padding: 14px 0;
+  border-top: 1px solid var(--qw-line, #e5e7eb);
+  border-bottom: 1px solid var(--qw-line, #e5e7eb);
+  margin-bottom: 24px;
+}
+
+.bio-current-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--qw-crimson, #cc0000);
+  margin-bottom: 8px;
+}
+
+.bio-current-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 28px;
+}
+
+.bio-current-item {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.bio-current-k {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--qw-muted, #5c6570);
+}
+
+.bio-current-v {
   color: var(--qw-text, #212121);
 }
 
-.bio-narrative p {
-  margin: 0 0 12px;
-  font-size: 0.96rem;
-  line-height: 1.72;
+.bio-trajectory-figure {
+  margin: 0 0 26px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--qw-line, #e5e7eb);
+}
+
+.bio-trajectory-svg {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  display: block;
+}
+
+.bio-prose {
+  margin-bottom: 28px;
+}
+
+.bio-prose p {
+  margin: 0 0 13px;
+  font-size: 0.97rem;
+  line-height: 1.75;
   color: var(--qw-text, #212121);
 }
 
-.bio-narrative p:last-child {
+.bio-prose p:last-child {
   margin-bottom: 0;
 }
 
-.bio-narrative code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.86em;
-  color: var(--qw-ink, #111827);
-  background: rgba(2, 73, 225, 0.06);
-  padding: 1px 5px;
-  border-radius: 3px;
+.bio-record-sections ul.cv-list {
+  margin-bottom: 1.5rem;
 }
 
-.bio-trajectory-section ul.cv-list {
-  margin-left: 6px;
-  padding-left: 20px;
-  border-left: 2px solid rgba(2, 73, 225, 0.24);
+.bio-record-sections ul.cv-list > li {
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr);
+  gap: 6px 20px;
+  align-items: baseline;
+  padding: 0 0 0.78rem;
+  margin-bottom: 0.72rem;
+  border-bottom: 1px solid var(--qw-line-soft, #f0f2f5);
 }
 
-.bio-trajectory-section ul.cv-list > li {
+.bio-record-sections ul.cv-list > li:last-child {
   border-bottom: 0;
   padding-bottom: 0;
-  margin-bottom: 0.95rem;
+  margin-bottom: 0;
 }
 
-.bio-trajectory-section ul.cv-list > li::before {
-  content: "";
-  position: absolute;
-  left: -26px;
-  top: 7px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--qw-diagram-bg, #ffffff);
-  border: 2px solid var(--qw-accent, #0249e1);
+.cv-entry-period {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--qw-muted, #5c6570);
+  white-space: nowrap;
 }
 
-@media (max-width: 575.98px) {
-  .bio-state-row {
+.cv-entry-body {
+  min-width: 0;
+}
+
+@media (max-width: 767.98px) {
+  .bio-current-items,
+  .bio-record-sections ul.cv-list > li {
     grid-template-columns: 1fr;
-    gap: 1px;
+    gap: 4px;
+  }
+
+  .bio-current-item {
+    grid-template-columns: 74px minmax(0, 1fr);
   }
 }
 
@@ -621,19 +627,6 @@
     background: rgba(96, 165, 250, 0.1);
     border-left-color: #d69e2e;
     color: var(--qw-ink, #f3f4f6);
-  }
-
-  .bio-state-chip {
-    background: rgba(96, 165, 250, 0.14);
-    border-color: rgba(96, 165, 250, 0.36);
-  }
-
-  .bio-narrative code {
-    background: rgba(96, 165, 250, 0.14);
-  }
-
-  .bio-trajectory-section ul.cv-list {
-    border-left-color: rgba(96, 165, 250, 0.34);
   }
 
   .page-intro h1,

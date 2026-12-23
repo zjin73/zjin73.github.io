@@ -13,17 +13,12 @@
               <li><a class="dropdown-item{% if page.url contains '/bio' %} active{% endif %}" href="{{ '/bio/' | relative_url }}">Bio</a></li>
             </ul>
           </li>
-          <li class="nav-item nav-reveal-group">
-            <div class="nav-reveal-drawer">
-              <a class="nav-link{% if page.url contains '/research' %} active{% endif %}" href="{{ '/research/' | relative_url }}">Research</a>
-              <a class="nav-link{% if page.url contains '/workspace' %} active{% endif %}" href="{{ '/workspace/' | relative_url }}">Open Source</a>
-              <a class="nav-link{% if page.url contains '/blog' %} active{% endif %}" href="{{ '/blog/' | relative_url }}">Blog</a>
-              {% if site.cv_link %}
-              <a class="nav-link" href="{% include pdf-href.html url=site.cv_link %}" target="_blank" rel="noopener">CV</a>
-              {% endif %}
-            </div>
-            <span class="nav-reveal-hint d-none d-lg-inline-flex" aria-hidden="true">···</span>
-          </li>
+          <li class="nav-item nav-scroll-hide"><a class="nav-link{% if page.url contains '/research' %} active{% endif %}" href="{{ '/research/' | relative_url }}">Research</a></li>
+          <li class="nav-item nav-scroll-hide"><a class="nav-link{% if page.url contains '/workspace' %} active{% endif %}" href="{{ '/workspace/' | relative_url }}">Open Source</a></li>
+          <li class="nav-item nav-scroll-hide"><a class="nav-link{% if page.url contains '/blog' %} active{% endif %}" href="{{ '/blog/' | relative_url }}">Blog</a></li>
+          {% if site.cv_link %}
+          <li class="nav-item nav-scroll-hide"><a class="nav-link" href="{% include pdf-href.html url=site.cv_link %}" target="_blank" rel="noopener">CV</a></li>
+          {% endif %}
         </ul>
       </div>
     </div>

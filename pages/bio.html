@@ -2,61 +2,109 @@
 layout: homepage
 title: Bio
 permalink: /bio/
-description: Current state, trajectory, education, experience, teaching, and personal interests of Zhiheng Jin.
+description: Current state, step-response academic trajectory, education, experience, teaching, and personal life of Zhiheng Jin.
 ---
-<section class="bio-state-panel" aria-label="Current State">
-  <div class="bio-control-head">
-    <span class="bio-state-chip">STATE x(t)</span>
-    <h2 id="current-state">Current State</h2>
-  </div>
-  <div class="bio-state-grid">
-    <div class="bio-state-row">
-      <span class="bio-state-key">role</span>
-      <span class="bio-state-val"><strong>MSc Student</strong> · Control Science and Engineering</span>
+<p class="bio-control-epigraph">
+  System trajectory &amp; background · <em>x(k+1) = f(x(k), u(k))</em>
+</p>
+
+<!-- Current State: Clean Control Datasheet Hairline Strip -->
+<section class="bio-current-strip" aria-label="Current State">
+  <div class="bio-current-label">Current State</div>
+  <div class="bio-current-items">
+    <div class="bio-current-item">
+      <span class="bio-current-k">Position</span>
+      <span class="bio-current-v"><strong>MSc Student</strong> · Control Science and Engineering</span>
     </div>
-    <div class="bio-state-row">
-      <span class="bio-state-key">affiliation</span>
-      <span class="bio-state-val"><a href="https://www.nuaa.edu.cn/" target="_blank" rel="noopener">Nanjing University of Aeronautics and Astronautics</a></span>
+    <div class="bio-current-item">
+      <span class="bio-current-k">Institution</span>
+      <span class="bio-current-v"><a href="https://www.nuaa.edu.cn/" target="_blank" rel="noopener">Nanjing University of Aeronautics and Astronautics</a></span>
     </div>
-    <div class="bio-state-row">
-      <span class="bio-state-key">location</span>
-      <span class="bio-state-val">Nanjing, Jiangsu, China</span>
+    <div class="bio-current-item">
+      <span class="bio-current-k">Location</span>
+      <span class="bio-current-v">Nanjing, Jiangsu, China</span>
     </div>
-    <div class="bio-state-row">
-      <span class="bio-state-key">focus</span>
-      <span class="bio-state-val">System Identification · Multi-Agent Control · Dynamical Systems · AI Agents</span>
+    <div class="bio-current-item">
+      <span class="bio-current-k">Directions</span>
+      <span class="bio-current-v">System Identification · Multi-Agent Control · Dynamical Systems · AI Agents</span>
     </div>
   </div>
 </section>
 
-<section class="bio-narrative" aria-label="Biography">
-  <div class="bio-control-head">
-    <span class="bio-state-chip">φ(t)</span>
-    <h2 id="trajectory">Biography</h2>
-  </div>
+<!-- Bespoke Control-Theory Step-Response Trajectory Figure -->
+<figure class="bio-trajectory-figure" aria-label="Academic trajectory as a closed-loop step response curve">
+  <svg viewBox="0 0 680 156" class="bio-trajectory-svg" role="img" aria-label="Step-response trajectory from Tai'an (2001), SAU (2019), LGARI (2021), SAU Thesis (2023), NUAA MSc (2024), to JITRI & TA (2025-2026)">
+    <!-- Subtle reference setpoint r(t) -->
+    <line x1="42" y1="31" x2="656" y2="31" stroke="var(--qw-crimson)" stroke-width="1" stroke-dasharray="4 3" opacity="0.75"/>
+    <text x="48" y="23" fill="var(--qw-crimson)" font-size="9.5" font-style="italic" font-family="'Merriweather', Georgia, serif">r(t) · control, autonomy &amp; reliability</text>
+
+    <!-- Axes -->
+    <line x1="42" y1="16" x2="42" y2="126" stroke="var(--qw-line)" stroke-width="1.2"/>
+    <line x1="42" y1="126" x2="658" y2="126" stroke="var(--qw-line)" stroke-width="1.2"/>
+    <polygon points="660,126 654,123.2 654,128.8" fill="var(--qw-muted)" opacity="0.7"/>
+    <text x="16" y="76" transform="rotate(-90 16 76)" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-style="italic" font-family="'Merriweather', Georgia, serif">state x(t)</text>
+
+    <!-- Vertical milestone tick drops -->
+    <line x1="76" y1="117" x2="76" y2="126" stroke="var(--qw-line)" stroke-width="1"/>
+    <line x1="196" y1="92" x2="196" y2="126" stroke="var(--qw-line)" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="312" y1="70" x2="312" y2="126" stroke="var(--qw-line)" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="424" y1="50" x2="424" y2="126" stroke="var(--qw-line)" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="530" y1="36" x2="530" y2="126" stroke="var(--qw-line)" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="628" y1="32.5" x2="628" y2="126" stroke="var(--qw-line)" stroke-width="1" stroke-dasharray="2 2"/>
+
+    <!-- Monotone step-response trajectory curve -->
+    <path d="M 76 117 C 134 114, 162 99, 196 92 C 242 82, 276 76, 312 70 C 358 62, 390 55, 424 50 C 466 43, 496 38, 530 36 C 570 34, 598 33, 650 32.5"
+          fill="none" stroke="var(--qw-accent)" stroke-width="2.1"/>
+
+    <!-- Milestone Nodes & Strictly Chronological Annotations -->
+    <circle cx="76" cy="117" r="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2"/>
+    <text x="76" y="106" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">Tai’an</text>
+    <text x="76" y="141" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2001</text>
+
+    <circle cx="196" cy="92" r="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2"/>
+    <text x="196" y="81" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">SAU · B.Eng.</text>
+    <text x="196" y="141" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2019</text>
+
+    <circle cx="312" cy="70" r="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-honor)" stroke-width="2"/>
+    <text x="312" y="59" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">LGARI Intern</text>
+    <text x="312" y="141" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2021</text>
+
+    <circle cx="424" cy="50" r="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2"/>
+    <text x="424" y="68" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">SAU Thesis</text>
+    <text x="424" y="141" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2023</text>
+
+    <circle cx="530" cy="36" r="4.5" fill="var(--qw-accent)" stroke="var(--qw-diagram-bg)" stroke-width="1.5"/>
+    <text x="530" y="54" text-anchor="middle" fill="var(--qw-accent)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">NUAA · MSc</text>
+    <text x="530" y="141" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2024</text>
+
+    <circle cx="628" cy="32.5" r="4.5" fill="var(--qw-crimson)" stroke="var(--qw-diagram-bg)" stroke-width="1.5"/>
+    <text x="628" y="50" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">JITRI &amp; TA</text>
+    <text x="628" y="141" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2025–26</text>
+  </svg>
+</figure>
+
+<!-- Calm M-Style Flowing Biography -->
+<section class="bio-prose" aria-label="Biography">
+  <h2 id="biography">Biography</h2>
 
   <p>
-    Born and raised in China, I grew up curious about how mathematical structure governs physical motion and engineered systems. In September 2019, I entered <strong>Shenyang Aerospace University</strong> to major in <strong>Aircraft Design and Engineering</strong> (B.Eng., Jun 2023), building core training across flight mechanics, mechanics of materials, optimization, and aircraft control engineering. During my undergraduate years, I worked on an honors thesis studying population-based metaheuristic algorithms, led a microfluidic viscosity measurement project that won First Prize in the Liaoning Province Physics Competition, interned at <strong>Liaoning General Aviation Research Institute</strong> (Aug 2021) on structural modeling and carbon-fiber composite workflows, co-authored three introductory articles, and contributed to utility patent <code>CN217460494U</code>.
+    Born in <strong>Tai’an</strong> in 2001, I grew up intrigued by how mathematical laws turn complex physical motion into predictable behavior. In September 2019, I began my undergraduate studies in <strong>Aircraft Design and Engineering</strong> at <strong>Shenyang Aerospace University</strong> (B.Eng., Jun 2023), where coursework across flight mechanics, mechanics of materials, numerical methods, and aircraft control engineering sparked my lasting interest in dynamics and feedback. Outside regular classes, I completed a thesis on population-based metaheuristic optimization under Associate Prof. Yiming Du, led a microfluidic viscosity measurement project awarded First Prize in the Liaoning Province Physics Competition, interned at the <strong>Liaoning General Aviation Research Institute</strong> (Aug 2021) working on SolidWorks/UG NX modeling and composite wing manufacturing workflows, co-authored three introductory papers, and contributed to utility patent CN217460494U.
   </p>
 
   <p>
-    Seeking deeper theoretical grounding in feedback and autonomous decision-making, I started my Master’s studies in <strong>Control Science and Engineering</strong> at <strong>Nanjing University of Aeronautics and Astronautics (NUAA)</strong> in September 2024 under Lecturer Dan Yu (GPA: 4.19/5.00). My graduate research bridges dynamical system structure with modern learning and agentic methods—developing lightweight diffusion and reactive flow-matching motion planners for multi-arm manipulators, diffusion-initialized payload identification for predictive control, and UAV-swarm visual inspection tools. In October 2024, our intelligent robotic arm work for a digital drilling platform earned a National Third Prize in Xi’an. Alongside graduate research, I served as Teaching Assistant for <em>Automatic Control Theory</em> (Spring 2025) and joined <strong>Jiangsu Industrial Technology Research Institute</strong> (Oct 2025 – Present) as a Research Intern building experimental thermal-plate identification models and PID temperature-control loops.
+    Wanting to go deeper into the mathematics of feedback, estimation, and autonomous decision-making, I started my Master’s degree in <strong>Control Science and Engineering</strong> at <strong>Nanjing University of Aeronautics and Astronautics (NUAA)</strong> in September 2024 under the supervision of Lecturer Dan Yu (GPA: 4.19/5.00). My graduate research combines dynamical system structure with modern generative and agentic methods—spanning lightweight diffusion and reactive flow matching for multi-arm trajectory planning, diffusion-initialized payload identification for predictive control, and UAV-swarm visual inspection. In October 2024, our digital drilling robotic arm system earned a National Third Prize in Xi’an. During my Master’s program, I have also served as a Teaching Assistant for <em>Automatic Control Theory</em> (Spring 2025) and worked as a Research Intern at the <strong>Jiangsu Industrial Technology Research Institute</strong> (Oct 2025 – Present), building experimental identification models and PID temperature controllers for thermal systems.
   </p>
 
   <p>
-    Away from equations and simulations, I spend much of my spare time immersed in <strong>theatre and dramatic arts</strong>—drawn to how live stagecraft orchestrates timing, pacing, tension, and human response into a tightly coupled closed-loop dialogue between performers and audience. I am equally passionate about <strong>technical writing</strong> and open knowledge sharing, writing bilingual essays on research craft, control theory, and AI agents on <a href="https://substack.com/@zjin73" target="_blank" rel="noopener">HenTalk &amp; Substack</a> and this <a href="{{ '/blog/' | relative_url }}">Blog</a>, as well as recording self-paced <em>Automatic Control Theory</em> video lectures and structured courseware.
+    Outside research and engineering, I enjoy <strong>theatre and dramatic arts</strong>—drawn to how live stage performance shapes timing, pacing, narrative tension, and human interaction into a responsive closed-loop dialogue between actors and audience. I am equally committed to <strong>technical writing</strong> and open educational sharing, writing bilingual essays on research clarity, control theory, and AI agents on <a href="https://substack.com/@zjin73" target="_blank" rel="noopener">HenTalk &amp; Substack</a> and this <a href="{{ '/blog/' | relative_url }}">Blog</a>, alongside recording self-paced <em>Automatic Control Theory</em> video lectures and course notes.
   </p>
 </section>
 
-<div class="bio-trajectory-section">
+<div class="bio-record-sections">
   {% include education.html %}
-</div>
 
-<div class="bio-trajectory-section">
   {% include experience.html %}
-</div>
 
-<div class="bio-trajectory-section">
   {% include teaching.html %}
 </div>
 

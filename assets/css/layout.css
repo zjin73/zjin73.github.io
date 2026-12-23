@@ -13,7 +13,7 @@ body {
   padding: 0 24px;
 }
 
-/* Sticky top bar: crisp white at top, instant high-contrast dark #212121 charcoal on scroll */
+/* Sticky top bar: full white bar at top; squashes into a slim #212121 bar on scroll and expands on hover */
 #navbar {
   position: sticky;
   top: 0;
@@ -30,12 +30,14 @@ body {
   max-width: 1440px;
   margin: 0 auto;
   padding: 0.45rem 1.5rem;
+  transition: padding 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 nav.navbar {
   min-height: 54px;
   padding: 0;
   background: transparent !important;
+  transition: min-height 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .m-brand {
@@ -47,6 +49,7 @@ nav.navbar {
   text-decoration: none;
   margin-right: 1rem;
   white-space: nowrap;
+  transition: font-size 0.2s ease;
 }
 
 .m-nav-list {
@@ -60,6 +63,7 @@ nav.navbar .nav-link {
   font-weight: 400;
   padding: 0.55rem 0.72rem;
   white-space: nowrap;
+  transition: padding 0.2s ease, font-size 0.2s ease;
 }
 
 nav.navbar .nav-link:hover,
@@ -154,62 +158,46 @@ nav.navbar .nav-link.active {
   }
 }
 
-/* Desktop dynamic auto-hide nav drawer: compact by default, reveals full bar on hover/focus */
-.nav-reveal-group {
-  display: flex;
-  align-items: center;
-}
-
-.nav-reveal-drawer {
-  display: flex;
-  align-items: center;
-}
-
-.nav-reveal-hint {
-  align-items: center;
-  justify-content: center;
-  color: #6b7280;
-  font-size: 0.9rem;
-  letter-spacing: 0.14em;
-  padding: 0 0.45rem;
-  user-select: none;
-  transition: opacity 0.2s ease, width 0.2s ease, padding 0.2s ease;
-}
-
-#navbar.m-nav-scrolled .nav-reveal-hint {
-  color: rgba(255, 255, 255, 0.72);
-}
-
+/* Desktop scroll-squash effect: full bar at top, slims vertically & tucks extra links on scroll, expands on hover */
 @media (min-width: 992px) and (hover: hover) {
-  .nav-reveal-drawer {
-    max-width: 0;
-    opacity: 0;
+  #navbar.m-nav-scrolled:not(:hover):not(:focus-within) .m-nav-inner {
+    padding-top: 0.08rem;
+    padding-bottom: 0.08rem;
+  }
+
+  #navbar.m-nav-scrolled:not(:hover):not(:focus-within) nav.navbar {
+    min-height: 30px;
+  }
+
+  #navbar.m-nav-scrolled:not(:hover):not(:focus-within) .m-brand {
+    font-size: 0.88rem;
+  }
+
+  #navbar.m-nav-scrolled:not(:hover):not(:focus-within) .nav-link {
+    font-size: 0.86rem;
+    padding: 0.18rem 0.62rem;
+  }
+
+  #navbar.m-nav-scrolled:not(:hover):not(:focus-within) .nav-about-dropdown > a.nav-link {
+    padding-right: 0.14rem;
+  }
+
+  #navbar.m-nav-scrolled:not(:hover):not(:focus-within) .nav-about-dropdown > .nav-dropdown-caret {
+    padding: 0.18rem 0.42rem 0.18rem 0.12rem;
+  }
+
+  .nav-scroll-hide {
+    max-width: 140px;
+    opacity: 1;
     overflow: hidden;
     white-space: nowrap;
-    pointer-events: none;
-    transform: translateX(6px);
-    transition: max-width 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: max-width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
   }
 
-  .nav-reveal-hint {
-    width: 30px;
-    opacity: 0.72;
-  }
-
-  #navbar:hover .nav-reveal-drawer,
-  #navbar:focus-within .nav-reveal-drawer {
-    max-width: 480px;
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateX(0);
-  }
-
-  #navbar:hover .nav-reveal-hint,
-  #navbar:focus-within .nav-reveal-hint {
-    width: 0;
+  #navbar.m-nav-scrolled:not(:hover):not(:focus-within) .nav-scroll-hide {
+    max-width: 0;
     opacity: 0;
-    padding: 0;
-    overflow: hidden;
+    pointer-events: none;
   }
 }
 
@@ -418,11 +406,9 @@ nav.navbar .nav-link.active {
     gap: 8px 16px;
   }
 
-  .nav-reveal-group,
-  .nav-reveal-drawer {
+  .nav-scroll-hide {
     width: 100%;
-    flex-direction: column;
-    align-items: center;
+    text-align: center;
   }
 
   .m-diagram-box {
