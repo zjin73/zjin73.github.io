@@ -1,43 +1,38 @@
 <aside class="m-right-rail" aria-label="Feedback control diagram, interests, navigation, and collaboration">
   <div class="m-diagram-box">
-    <svg viewBox="0 0 240 108" class="m-diagram-svg" role="img" aria-label="Clean closed-loop feedback control diagram without background card showing reference r(t), summing comparator, controller C(s), plant G(s), output y(t), and curved negative feedback loop H(s)">
+    <svg class="m-diagram-svg" viewBox="0 0 200 140" role="img" aria-labelledby="loop-title loop-desc" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+      <title id="loop-title">Closed-loop control and step response</title>
+      <desc id="loop-desc">The reference r minus the measured output drives controller C(s) and plant G(s). The output y returns through sensor H(s). The blue response settles at the dashed reference.</desc>
       <defs>
-        <marker id="fb-lite-dark" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="5" markerHeight="4.2" orient="auto">
-          <path d="M 0 0.5 L 7.5 3 L 0 5.5 z" fill="var(--qw-ink)"/>
-        </marker>
-        <marker id="fb-lite-blue" viewBox="0 0 8 6" refX="6.5" refY="3" markerWidth="5" markerHeight="4.2" orient="auto">
-          <path d="M 0 0.5 L 7.5 3 L 0 5.5 z" fill="var(--qw-accent)"/>
+        <marker id="loop-arrow" viewBox="0 0 6 6" refX="5.5" refY="3" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M0 0 6 3 0 6Z" fill="var(--qw-ink)" stroke="none"/>
         </marker>
       </defs>
-
-      <!-- Reference -> Comparator -->
-      <text x="12" y="40" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-weight="700" font-family="ui-monospace, monospace">r(t)</text>
-      <line x1="22" y1="37" x2="36" y2="37" stroke="var(--qw-ink)" stroke-width="1.6" marker-end="url(#fb-lite-dark)"/>
-
-      <circle cx="43" cy="37" r="6.5" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.7"/>
-      <text x="43" y="40.3" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-family="ui-monospace, monospace">+</text>
-      <text x="33" y="55" fill="var(--qw-crimson)" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">−</text>
-
-      <!-- Error -> Controller C(s) -> Plant G(s) -> y(t) -->
-      <line x1="49.5" y1="37" x2="68" y2="37" stroke="var(--qw-ink)" stroke-width="1.6" marker-end="url(#fb-lite-dark)"/>
-
-      <rect x="68" y="22" width="46" height="30" rx="4" fill="transparent" stroke="var(--qw-accent)" stroke-width="1.6"/>
-      <text x="91" y="40.5" text-anchor="middle" fill="var(--qw-ink)" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">C(s)</text>
-
-      <line x1="114" y1="37" x2="134" y2="37" stroke="var(--qw-ink)" stroke-width="1.6" marker-end="url(#fb-lite-dark)"/>
-
-      <rect x="134" y="22" width="48" height="30" rx="4" fill="transparent" stroke="var(--qw-crimson)" stroke-width="1.6"/>
-      <text x="158" y="40.5" text-anchor="middle" fill="var(--qw-ink)" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">G(s)</text>
-
-      <line x1="182" y1="37" x2="218" y2="37" stroke="var(--qw-ink)" stroke-width="1.6" marker-end="url(#fb-lite-dark)"/>
-      <circle cx="195" cy="37" r="2.3" fill="var(--qw-accent)"/>
-      <text x="228" y="40" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-weight="700" font-family="ui-monospace, monospace">y(t)</text>
-
-      <!-- Sweeping Negative Feedback Arc with Sensor H(s) -->
-      <path d="M 195 37 V 73 Q 195 85 183 85 H 146" fill="none" stroke="var(--qw-accent)" stroke-width="1.7" marker-end="url(#fb-lite-blue)"/>
-      <rect x="98" y="72" width="46" height="26" rx="4" fill="transparent" stroke="var(--qw-accent)" stroke-width="1.4"/>
-      <text x="121" y="88.5" text-anchor="middle" fill="var(--qw-ink)" font-size="9.8" font-weight="700" font-family="ui-monospace, monospace">H(s)</text>
-      <path d="M 98 85 H 55 Q 43 85 43 73 V 45" fill="none" stroke="var(--qw-accent)" stroke-width="1.7" marker-end="url(#fb-lite-blue)"/>
+      <g stroke="var(--qw-ink)" marker-end="url(#loop-arrow)">
+        <path d="M2 27H23"/>
+        <path d="M43 27H57"/>
+        <path d="M99 27H117"/>
+        <path d="M159 27H198"/>
+        <path d="M175 27V70H125"/>
+        <path d="M83 70H33V37"/>
+      </g>
+      <circle cx="33" cy="27" r="10" stroke="var(--qw-ink)"/>
+      <circle cx="175" cy="27" r="3" fill="var(--qw-ink)" stroke="none"/>
+      <g stroke="var(--qw-accent)" fill="var(--qw-diagram-soft)">
+        <rect x="57" y="12" width="42" height="30" rx="3"/>
+        <rect x="117" y="12" width="42" height="30" rx="3"/>
+        <rect x="83" y="57" width="42" height="26" rx="3"/>
+      </g>
+      <g fill="var(--qw-ink)" stroke="none" font-family="Georgia, serif" font-size="17" font-style="italic" text-anchor="middle">
+        <text x="8" y="18">r</text><text x="190" y="17">y</text>
+        <text x="78" y="32">C(s)</text><text x="138" y="32">G(s)</text><text x="104" y="75">H(s)</text>
+        <text x="33" y="32" font-style="normal">Σ</text>
+        <text x="19" y="19" font-style="normal">+</text>
+        <text x="21" y="49" font-style="normal" fill="var(--qw-crimson)">−</text>
+      </g>
+      <path d="M9 91V134H193" stroke="currentColor" opacity=".42"/>
+      <path d="M10 109H193" stroke="var(--qw-crimson)" stroke-dasharray="5 4"/>
+      <path d="M10 133C28 133 32 95 52 95S76 115 95 115S118 106 134 106S152 109 166 109H193" stroke="var(--qw-accent)" stroke-width="2.5"/>
     </svg>
   </div>
 
@@ -48,9 +43,9 @@
 
   <div class="m-rail-section">
     <h2>Research &amp; Teaching</h2>
-    <p class="m-rail-text">
-      Explore <a href="{{ '/research/themes/' | relative_url }}">Themes</a>, <a href="{{ '/research/' | relative_url }}">Publications &amp; Talks</a>, <a href="{{ '/bio/' | relative_url }}">Bio</a>, and <a href="{{ '/teaching/' | relative_url }}">Teaching</a>.
-    </p>
+    <p class="m-rail-text">Explore my <a href="{{ '/research/themes/' | relative_url }}">research themes</a>, read my <a href="{{ '/research/#publication' | relative_url }}">publications</a>, or browse <a href="{{ '/research/#presentations' | relative_url }}">talks and posters</a>.</p>
+    <p class="m-rail-text" style="margin-top: 1em">Find my <a href="{{ '/teaching/#online-courses' | relative_url }}">online courses</a> and lecture notes, or view my <a href="{{ '/teaching/#teaching-experience' | relative_url }}">teaching experience</a>.</p>
+    <p class="m-rail-text" style="margin-top: 1em">See my <a href="{{ '/bio/' | relative_url }}">Bio</a> for my background, <a href="{{ '/workspace/' | relative_url }}">Open Source</a> for projects, and <a href="{{ '/blog/' | relative_url }}">Blog</a> for essays and notes.</p>
   </div>
 
   <div class="m-rail-section m-rail-cta">
