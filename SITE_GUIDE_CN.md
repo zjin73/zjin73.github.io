@@ -16,7 +16,7 @@
 | 姓名、职位、学校、城市、邮箱、头像及平台 | `_config.yml` | `title` 控制英文名，中文名在 `_layouts/homepage.html`。站名用 `site_name`。Biography 会把职位中的第一个 ` in ` 换成间隔点，删去学校末尾的 ` (NUAA)`。新格式要复查这两处过滤器。 |
 | 首页 About me | `_includes/about.md` | 由 `index.md` 捕获后 markdownify。职位、学校等自然语言内容不会随着配置自动改写，换单位时同步核对。 |
 | 首页 News | `_data/news.yml` | 文件从新到旧排列，`_includes/news.html` 只取前三条，不自动排序。必填 date、title，可选 display_date。在 title 内放链接使用现有 HTML 写法。 |
-| 左栏、右栏、三个图标 | `_includes/sidebar.html`、`_includes/right-rail.html`、`_includes/home-profile.html` | 署名保持 `—&nbsp;` 后接姓名链接。右栏图只改 SVG，采用浅蓝圆角徽章框抽象表达内模控制与系统辨识回路（顶部 `Identification & Optimization`、前向墨线 `Control → System`、并行蓝色 `Approximation` 支路与底部红色误差反馈弧），保留 title 和 desc。右栏邮箱上方保留 Contact 标题，点击复制依赖 `.copy-email-btn`、`data-email`、`.email-text`、`.copy-icon`。 |
+| 左栏、右栏、三个图标 | `_includes/sidebar.html`、`_includes/right-rail.html`、`_includes/home-profile.html` | 署名保持 `—&nbsp;` 后接姓名链接。右栏图只改 SVG，采用浅蓝圆角徽章框组合信号曲线与真实四方块内模控制/辨识结构（顶部 `Optimization` 与输入/响应波形、`Control`、`System`、`Approximation` 与底部 `Identification` 方块及红色误差反馈回路），保留 title 和 desc。右栏邮箱上方保留 Contact 标题，点击复制依赖 `.copy-email-btn`、`data-email`、`.email-text`、`.copy-icon`。 |
 | Biography | `pages/bio.html`、`_includes/education.html`、`_includes/experience.html` | `hide_hero: true` 和 `page_class: bio-page` 必须保留。照片及四行信息、传记、教育、实习、社交汇总依次排列。教育和实习共用日期列，保持日期、标题、机构与地点分行。 |
 | Publications | `_data/publications.yml` 下的 `main` | 见第 3 节。模板为 `_includes/publications.md`。状态只用站主提供的原文。 |
 | Talks & Posters | `_includes/presentations.md` | 按年份手工倒序，复制同年 li。新年份用现有 `talks-YYYY` 标题和列表，会议、日期和城市按当前换行。 |
@@ -89,7 +89,7 @@ tags: [控制, 系统辨识]
 | 样式加载 | Bootstrap 之后按 layout.css → typography.css → publications.css（仅研究和教学）→ components.css 加载。四个链接均使用构建时间 css_version，后续不再手改各页版本号。禁止在单页添加 style 块去覆盖全站。 |
 | 字体和颜色 | `assets/css/typography.css` 的 `--qw-*` 是通用变量。Lato 正文和标题，Merriweather 引言，中文使用系统字体。正文 #212121、强调 #111827、主强调与链接 Paua #260368、次级文字 #5c6570，红色保留给 News 和论文状态。深色模式使用同名变量。 |
 | 首页 | 992px 起使用 1202px 外框、左右各 24px 内边距。等宽侧栏与正文比例 1∶4.43∶1，间距最大 37px。姓名 60px，社交行上方 86px、下方 56px。三个图标依次 LinkedIn、GitHub、YouTube，点击区域各 44px。不要把 H 图标放回站名旁。 |
-| 首页栏内排版 | 头像上限 168×219，保持矩形。引言 14px、1.7 倍行高，署名 14px 斜体靠右，横线和姓名不分开。正文 18.67px、1.667 倍行高。右栏图 viewBox 为 250×176，保留 5 个核心英文关键词与红/蓝/墨黑徽章配色。保持 Contact、Research、Teaching、Blog、Open Source 顺序。 |
+| 首页栏内排版 | 头像上限 168×219，保持矩形。引言 14px、1.7 倍行高，署名 14px 斜体靠右，横线和姓名不分开。正文 18.67px、1.667 倍行高。右栏图 viewBox 为 284×228，保留四方块与信号曲线、5 个核心英文关键词及红/蓝/墨黑徽章配色。保持 Contact、Research、Teaching、Blog、Open Source 顺序。 |
 | 内页 | 普通版心 960px，Biography 外框 1020px，博客文章阅读宽度 780px。正文 16–17.6px、行高 1.72，文章英文 1.78、中文 1.84。块间距 24–36px，条目间距 16–24px。标题沿用层级，研究和教学的二级导航采用下划线。 |
 | 图文与资源 | 论著和课程维持左图右文，图列 26%、最大 250px，论文预览 270∶123，课程 270∶168。按钮共享细边框、两像素圆角和键盘焦点。保留研究展示年份及讲义链接。Moments 仍是时间轴。 |
 | 小屏 | 小于 992px 折叠导航，首页照片、正文、右栏、引言依次显示。小于 768px 个人资料与履历改为上下排列，640px 及以下论文、课程和文章翻页按钮堆叠。540px 及以下首页右栏单列，520px 及以下个人资料字段居中。 |
