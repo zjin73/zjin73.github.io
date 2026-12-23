@@ -91,151 +91,14 @@
   visibility: hidden;
 }
 
-/* Pinned block below About Me intro */
-.about-pinned-section {
-  margin-top: 16px;
-}
-
-.about-pinned-head {
-  display: flex;
-  align-items: center;
-  gap: 0.38rem;
-  font-size: 0.95rem;
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--qw-ink, #0a0a0a);
-  margin: 0 0 8px;
-}
-
-.about-pinned-head::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--qw-line, #d6dce3);
-  margin-left: 0.25rem;
-}
-
-.about-pinned-icon {
-  flex-shrink: 0;
-  display: block;
-}
-
-/* Compact refined 3-column spotlight row under Pinned */
-.about-stage-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-  width: 100%;
-  margin: 0;
-}
-
-@media (max-width: 767.98px) {
-  .about-stage-grid {
-    grid-template-columns: 1fr;
-    gap: 0.6rem;
-  }
-}
-
-.about-stage-card {
-  position: relative;
-  border: 1px solid var(--qw-line, #d6dce3);
-  border-top: 2px solid var(--qw-accent, #0047AB);
-  border-radius: 6px;
-  background: #ffffff;
-  padding: 0.52rem 0.72rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 0.26rem;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.about-stage-card:hover {
-  box-shadow: 0 3px 10px rgba(0, 71, 171, 0.08);
-  transform: translateY(-1px);
-}
-
-.about-stage-head {
-  display: flex;
-  align-items: center;
-  gap: 0.38rem;
-  font-weight: 700;
-  font-size: 0.88rem;
-  line-height: 1.25;
-  color: var(--qw-ink, #0a0a0a);
-}
-
-.about-stage-title {
-  color: var(--qw-ink, #0a0a0a) !important;
-  text-decoration: none;
-}
-
-.about-stage-title:hover {
-  color: var(--qw-accent, #0047AB) !important;
-  text-decoration: underline;
-}
-
-.about-stage-num {
-  display: inline-grid;
-  place-items: center;
-  width: 1.3em;
-  height: 1.3em;
-  border-radius: 50%;
-  background: var(--qw-accent, #0047AB);
-  color: #ffffff;
-  font-size: 0.74em;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-.about-stage-items {
-  margin: 0;
-  font-size: 0.81rem;
-  line-height: 1.34;
-  color: var(--qw-text, #2f353b);
-}
-
-.about-stage-items a {
-  font-weight: 600;
-  color: var(--qw-accent, #0047AB);
-}
-
-.about-stage-desc {
-  margin: 0;
-  font-size: 0.79rem;
-  line-height: 1.4;
-  color: var(--qw-muted, #5c6570);
-}
-
-.about-stage-tag {
-  color: var(--qw-muted, #5c6570);
-  font-size: 0.88em;
-  margin-left: 0.14rem;
-}
-
-.about-stage-more {
-  margin-left: auto;
-  font-size: 0.84rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--qw-accent, #0047AB) !important;
-  text-decoration: none;
-}
-
-.about-stage-more:hover {
-  text-decoration: none;
-  transform: translateX(1px);
-}
-
-.about-sharing-note {
-  margin: 2px 0 12px;
-  font-size: 15px;
-  line-height: 1.58;
-  color: var(--qw-text, #2f353b);
+.about-bottom-links {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--qw-line, #d6dce3);
 }
 
 .about-closing-cta {
-  margin: 16px 0 4px;
+  margin: 0 0 12px;
   padding: 0.62rem 0.95rem;
   background: #edf3fa;
   border-left: 3.5px solid var(--qw-honor, #a36a12);
@@ -244,6 +107,22 @@
   font-weight: 600;
   line-height: 1.52;
   color: var(--qw-ink, #0a0a0a);
+}
+
+.about-link-list {
+  margin-top: 0;
+  gap: 8px 16px;
+  font-size: 0.92rem;
+}
+
+.main-column .about-link-list a {
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 71, 171, 0.32);
+  padding-bottom: 1px;
+}
+
+.main-column .about-link-list a:hover {
+  border-bottom-color: currentColor;
 }
 
 .about-interests {
@@ -667,24 +546,18 @@
 }
 
 @media (prefers-color-scheme: dark) {
+  .about-bottom-links {
+    border-top-color: var(--qw-line);
+  }
+
+  .main-column .about-link-list a {
+    border-bottom-color: rgba(122, 184, 255, 0.35);
+  }
+
   .about-closing-cta {
     background: rgba(74, 168, 255, 0.1);
     border-left-color: #d69e2e;
     color: var(--qw-ink, #f8fafc);
-  }
-
-  .about-stage-card {
-    background: rgba(255, 255, 255, 0.03);
-    border-color: var(--qw-line);
-    border-top-color: var(--qw-accent);
-  }
-
-  .about-stage-card:hover {
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-  }
-
-  .about-stage-num {
-    color: #0e1726;
   }
 
   .news-list-minimal,

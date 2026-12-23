@@ -1,0 +1,8 @@
+{% if site.data.news %}
+<h2 id="news">News</h2>
+<ul class="news-list-minimal">
+  {% for item in site.data.news limit: 3 %}
+  <li><strong>[{% if item.display_date %}{{ item.display_date }}{% else %}{{ item.date | date: '%b %-d, %Y' }}{% endif %}]</strong> {{ item.title }}</li>
+  {% endfor %}
+</ul>
+{% endif %}

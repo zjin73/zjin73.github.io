@@ -10,14 +10,6 @@ permalink: /
 {{ about_content | markdownify }}
 </div>
 
-{% include about-highlights.html %}
+{% include news.html %}
 
-{% include publications.md %}
-
-{% include presentations.md %}
-
-{% include education.html %}
-
-{% include experience.html %}
-
-{% include teaching.html %}
+{% include about-links.html %}

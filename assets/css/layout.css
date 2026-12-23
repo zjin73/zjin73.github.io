@@ -16,14 +16,6 @@ body {
   color: #0047AB;
 }
 
-.chinese-name {
-  display: inline-block;
-  margin-left: 7px;
-  font-size: 0.65em;
-  font-weight: 500;
-  color: #5c6570;
-}
-
 .info-text {
   margin-bottom: 10px;
   font-size: 0.86rem;
@@ -92,7 +84,7 @@ body {
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius: 50%;
+  border-radius: 6px;
   display: block;
   margin-bottom: 13px;
 }
@@ -173,6 +165,74 @@ nav.navbar .nav-link.active {
 
 nav.navbar .nav-cv {
   margin-left: 0;
+}
+
+/* About Me dropdown (Bio submenu inspired by Michelle Chong homepage) */
+.nav-about-dropdown {
+  position: relative;
+}
+
+.nav-split-group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-split-group > a.nav-link {
+  padding-right: 0.25rem;
+}
+
+.nav-split-group > .nav-dropdown-caret {
+  border: 0;
+  background: transparent;
+  padding: 0.74rem 0.55rem 0.74rem 0.2rem;
+  cursor: pointer;
+}
+
+.nav-split-group > .nav-dropdown-caret::after {
+  display: inline-block !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  transform: none !important;
+  margin-left: 0.12em;
+  vertical-align: 0.14em;
+  border-top: 0.34em solid;
+  border-right: 0.3em solid transparent;
+  border-bottom: 0;
+  border-left: 0.3em solid transparent;
+  content: "";
+}
+
+.nav-dropdown-menu {
+  margin-top: 0;
+  min-width: 140px;
+  padding: 0.32rem 0;
+  border: 1px solid #d7dee6;
+  border-radius: 6px;
+  background-color: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.nav-dropdown-menu .dropdown-item {
+  font-size: 0.9rem;
+  padding: 0.42rem 0.95rem;
+  color: #2f353b;
+}
+
+.nav-dropdown-menu .dropdown-item:hover,
+.nav-dropdown-menu .dropdown-item:focus,
+.nav-dropdown-menu .dropdown-item.active {
+  background-color: #eaf1fb;
+  color: #0047AB;
+  font-weight: 600;
+}
+
+@media (min-width: 992px) {
+  .nav-about-dropdown:hover > .nav-dropdown-menu,
+  .nav-about-dropdown:focus-within > .nav-dropdown-menu {
+    display: block;
+  }
 }
 
 @media (min-width: 768px) {
@@ -287,10 +347,6 @@ nav.navbar .nav-cv {
     color: rgba(255, 255, 255, 0.3);
   }
 
-  .chinese-name {
-    color: #a8b0be;
-  }
-
   a {
     color: #7ab8ff;
   }
@@ -320,8 +376,43 @@ nav.navbar .nav-cv {
     filter: invert(1);
   }
 
+  .nav-dropdown-menu {
+    background-color: #262834;
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+  }
+
+  .nav-dropdown-menu .dropdown-item {
+    color: #dadbdf;
+  }
+
+  .nav-dropdown-menu .dropdown-item:hover,
+  .nav-dropdown-menu .dropdown-item:focus,
+  .nav-dropdown-menu .dropdown-item.active {
+    background-color: rgba(62, 183, 240, 0.16);
+    color: #3eb7f0;
+  }
+
   #myFooter footer {
     border-top-color: rgba(255, 255, 255, 0.14);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .nav-split-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-split-group > .nav-dropdown-caret {
+    padding: 0.55rem 0.45rem;
+  }
+
+  .nav-dropdown-menu {
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    padding: 0 0 0.35rem 0.9rem;
   }
 }
 

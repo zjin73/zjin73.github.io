@@ -7,8 +7,17 @@
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav custom-spacing">
-          <li class="nav-item"><a class="nav-link{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">Homepage</a></li>
+          <li class="nav-item dropdown nav-about-dropdown">
+            <div class="nav-split-group">
+              <a class="nav-link{% if page.url == '/' or page.url contains '/bio' %} active{% endif %}" href="{{ '/' | relative_url }}">About Me</a>
+              <button type="button" class="nav-link dropdown-toggle nav-dropdown-caret{% if page.url contains '/bio' %} active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Toggle About Me submenu"></button>
+            </div>
+            <ul class="dropdown-menu nav-dropdown-menu">
+              <li><a class="dropdown-item{% if page.url contains '/bio' %} active{% endif %}" href="{{ '/bio/' | relative_url }}">Bio</a></li>
+            </ul>
+          </li>
           <li class="nav-item d-none d-lg-flex align-items-center" aria-hidden="true"><span class="nav-sep"></span></li>
+          <li class="nav-item"><a class="nav-link{% if page.url contains '/research' %} active{% endif %}" href="{{ '/research/' | relative_url }}">Research</a></li>
           <li class="nav-item"><a class="nav-link{% if page.url contains '/workspace' %} active{% endif %}" href="{{ '/workspace/' | relative_url }}">Open Source</a></li>
           <li class="nav-item"><a class="nav-link{% if page.url contains '/blog' %} active{% endif %}" href="{{ '/blog/' | relative_url }}">Blog</a></li>
           {% if site.cv_link %}
