@@ -88,7 +88,7 @@
 .site-guide p { margin: 0 0 .8em; line-height: 1.6; }
 .site-guide a { color: var(--qw-accent); text-underline-offset: 3px; }
 .inner-page { max-width: 960px; margin-inline: auto; }
-.inner-page.bio-page { max-width: 1080px; }
+.inner-page.bio-page { max-width: 1020px; padding-inline: 8px; }
 .inner-page .m-subpage-lead, .inner-page .theme-block p, .inner-page .bio-prose p {
   font-size: clamp(1rem, 1.28vw, 1.1rem);
   line-height: 1.72;
@@ -235,6 +235,13 @@
 
 .bio-prose {
   margin-bottom: 28px;
+}
+
+.bio-prose p {
+  hyphens: none;
+  -webkit-hyphens: none;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .bio-prose > h2[id]:first-child {
@@ -965,8 +972,17 @@
 
 /* Expanded single-column homepage layout */
 .m-home-col {
-  max-width: 1080px;
+  max-width: 1020px;
+  padding-inline: 8px;
   margin-inline: auto;
+}
+
+.m-home-col p,
+.m-home-col li {
+  hyphens: none;
+  -webkit-hyphens: none;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .m-home-col .home-intro p,
@@ -977,8 +993,8 @@
 }
 
 .m-home-col .home-intro p {
-  text-align: justify;
-  hyphens: auto;
+  text-align: left;
+  hyphens: none;
 }
 
 .home-profile-band {

@@ -455,8 +455,8 @@ nav.navbar .nav-link.active {
   }
 
   .m-center-col .home-intro p {
-    text-align: justify;
-    hyphens: auto;
+    text-align: left;
+    hyphens: none;
   }
 
   .m-center-col .home-intro + h2#news {
