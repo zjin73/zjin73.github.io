@@ -92,13 +92,13 @@
   color: var(--qw-ink, #111827);
 }
 
-/* Control-Academic Bio layout: centered unframed portrait + plain narrative overview, waveform curve & records */
+/* Control-Academic Bio layout: proportionate unframed portrait + concise Current State, minimal plot & records */
 .bio-hero-row {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 32px;
-  margin: 0 auto 28px;
+  gap: 28px;
+  margin: 4px auto 30px;
 }
 
 .bio-hero-photo {
@@ -107,7 +107,7 @@
 
 .bio-hero-photo img {
   display: block;
-  width: 148px;
+  width: 116px;
   max-width: 100%;
   height: auto;
   border-radius: 0;
@@ -116,15 +116,21 @@
 }
 
 .bio-hero-info {
-  flex: 1;
-  max-width: 480px;
+  flex: 1 1 auto;
+  max-width: 390px;
   min-width: 0;
 }
 
+.bio-hero-info h2 {
+  margin: 0 0 8px !important;
+  padding-bottom: 0 !important;
+  border-bottom: 0 !important;
+}
+
 .bio-hero-info p {
-  margin: 0 0 10px;
-  font-size: 0.97rem;
-  line-height: 1.72;
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  line-height: 1.66;
   color: var(--qw-text, #212121);
 }
 
@@ -132,12 +138,9 @@
   margin-bottom: 0;
 }
 
-.bio-control-epigraph {
-  margin: 0 0 18px;
-  text-align: center;
-  font-family: 'Merriweather', Georgia, serif;
-  font-size: 0.86rem;
-  color: var(--qw-muted, #5c6570);
+.bio-hero-contact {
+  font-size: 0.93rem !important;
+  color: var(--qw-muted, #5c6570) !important;
 }
 
 .bio-trajectory-figure {
@@ -208,6 +211,8 @@
   }
 
   .bio-hero-info {
+    flex: none;
+    width: 100%;
     max-width: 100%;
   }
 
@@ -789,6 +794,10 @@
 
   .bio-hero-info p {
     color: #e2e4e8;
+  }
+
+  .bio-hero-contact {
+    color: #a1aab8 !important;
   }
 
   .bio-trajectory-figure,
