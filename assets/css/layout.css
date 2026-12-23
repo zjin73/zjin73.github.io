@@ -186,7 +186,7 @@ nav.navbar .nav-link.active {
 }
 
 .m-hero-banner:has(.m-hero-zh) {
-  padding: clamp(68px, 10.5vh, 108px) 0 clamp(54px, 8vh, 82px);
+  padding: 36px 0 clamp(92px, 13.5vh, 140px);
 }
 
 .m-hero-banner:has(.m-hero-zh) .m-hero-title {

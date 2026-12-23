@@ -1046,13 +1046,14 @@
 }
 
 .home-diagram-wrap .m-diagram-box {
-  width: 264px;
+  width: 240px;
   max-width: 100%;
   margin: 0 0 10px;
 }
 
 .diagram-icon-link {
   cursor: pointer;
+  text-decoration: none;
   transform-box: fill-box;
   transform-origin: center;
   transition: opacity 0.15s ease, transform 0.15s ease;

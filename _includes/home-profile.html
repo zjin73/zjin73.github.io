@@ -15,45 +15,44 @@
 
     <div class="home-diagram-wrap">
       <div class="m-diagram-box">
-        <svg class="m-diagram-svg" viewBox="0 0 264 148" role="img" aria-labelledby="id-title id-desc" fill="none">
+        <svg class="m-diagram-svg" viewBox="0 0 240 148" role="img" aria-labelledby="id-title id-desc" fill="none">
           <title id="id-title">Feedback loop with LinkedIn, GitHub, and YouTube links</title>
-          <desc id="id-desc">Closed-loop diagram containing clickable LinkedIn, GitHub, and YouTube icons inside the forward block, with input u, measured output y, predicted output ŷ, and prediction error ε.</desc>
-          <rect x="36" y="10" width="166" height="48" rx="9" fill="var(--qw-panel)" stroke="var(--qw-line)" stroke-width="2"/>
+          <desc id="id-desc">Closed-loop diagram with LinkedIn, GitHub, and YouTube links, input u, measured output y, predicted output ŷ, and prediction error ε.</desc>
           <g>
             {% if site.linkedin %}
             <a class="diagram-icon-link diagram-icon-linkedin" href="{{ site.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">
               <title>LinkedIn</title>
-              <rect x="46" y="14" width="40" height="40" rx="6" fill="transparent"/>
-              <path transform="translate(52, 20) scale(1.167)" fill="#0a66c2" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              <rect x="20" y="12" width="36" height="36" rx="4" fill="transparent"/>
+              <path transform="translate(24, 16) scale(1.167)" fill="#0a66c2" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
             </a>
             {% endif %}
             {% if site.github_link %}
             <a class="diagram-icon-link diagram-icon-github" href="{{ site.github_link }}" target="_blank" rel="noopener" aria-label="GitHub">
               <title>GitHub</title>
-              <rect x="99" y="14" width="40" height="40" rx="6" fill="transparent"/>
-              <path transform="translate(105, 20) scale(1.167)" fill="var(--qw-ink)" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+              <rect x="72" y="12" width="36" height="36" rx="4" fill="transparent"/>
+              <path transform="translate(76, 16) scale(1.167)" fill="var(--qw-ink)" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
             </a>
             {% endif %}
             {% if site.youtube %}
             <a class="diagram-icon-link diagram-icon-youtube" href="{{ site.youtube }}" target="_blank" rel="noopener" aria-label="YouTube">
               <title>YouTube</title>
-              <rect x="152" y="14" width="42" height="40" rx="6" fill="transparent"/>
-              <path transform="translate(156, 18) scale(1.333)" fill="#ff0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              <rect x="124" y="12" width="40" height="36" rx="4" fill="transparent"/>
+              <path transform="translate(128, 14) scale(1.333)" fill="#ff0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
             </a>
             {% endif %}
           </g>
           <g stroke-linecap="round" stroke-linejoin="round">
-            <path d="M202 34 H228 C243 34 252 44 252 60 V92 C252 108 243 118 228 118 H206" stroke="var(--qw-accent)" stroke-width="3.6"/>
-            <path d="M206 118 C184 118 178 76 150 76 S118 118 92 118 H26 Q16 118 16 108 V44 Q16 34 26 34 H31" stroke="var(--qw-accent)" stroke-width="3.6"/>
-            <path d="M25 28 L35 34 L25 40 Z" fill="var(--qw-accent)"/>
-            <path d="M78 118 C102 118 112 115 128 108 S148 95 162 95 C182 95 186 118 210 118" stroke="var(--qw-muted)" stroke-width="2.5" stroke-dasharray="5 5"/>
-            <path d="M150 77 V96 M146 77 H154 M146 96 H154" stroke="var(--qw-honor)" stroke-width="2.2"/>
+            <path d="M174 30 H194 C216 30 228 43 228 65 V82 C228 103 216 115 194 115 H182" stroke="var(--qw-accent)" stroke-width="3.8"/>
+            <path d="M182 115 C162 115 154 70 126 70 C98 70 90 115 70 115 H48 Q38 115 38 105 V64" stroke="var(--qw-accent)" stroke-width="3.8"/>
+            <path d="M31 66 L38 54 L45 66 Z" fill="var(--qw-accent)"/>
+            <path d="M76 115 C96 115 104 95 126 95 C148 95 156 115 176 115" stroke="var(--qw-muted)" stroke-width="2.6" stroke-dasharray="5 4"/>
+            <path d="M126 72 V93 M122 72 H130 M122 93 H130" stroke="var(--qw-honor)" stroke-width="2.2"/>
           </g>
-          <g font-family="Georgia, serif" font-size="17" font-style="italic">
-            <text x="1" y="84" fill="var(--qw-ink)">u</text>
-            <text x="116" y="84" fill="var(--qw-accent)">y</text>
-            <text x="159" y="89" fill="var(--qw-honor)">ε</text>
-            <text x="172" y="137" fill="var(--qw-muted)">ŷ</text>
+          <g font-family="Georgia, serif" font-size="16" font-style="italic">
+            <text x="16" y="96" fill="var(--qw-ink)">u</text>
+            <text x="88" y="80" fill="var(--qw-accent)">y</text>
+            <text x="134" y="87" fill="var(--qw-honor)">ε</text>
+            <text x="122" y="136" fill="var(--qw-muted)">ŷ</text>
           </g>
         </svg>
       </div>
