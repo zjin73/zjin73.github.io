@@ -993,9 +993,11 @@
 
 /* Homepage: portrait, main text, and contact column */
 body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: transparent; }
-.m-hero-social a { width: 44px; height: 44px; }
-.m-hero-social svg { width: 29px; height: auto; }
-.m-hero-social a[aria-label="YouTube"] svg { width: 34px; }
+.m-hero-social a { width: 40px; height: 40px; }
+.m-hero-social svg { width: 23px; height: auto; }
+.m-hero-social a[aria-label="X"] svg { width: 21px; }
+.m-hero-social a[aria-label="Substack"] svg { width: 20px; }
+.m-hero-social a[aria-label="YouTube"] svg { width: 29px; }
 .m-hero-social a:focus-visible,
 .m-grid-3col :is(a,button):focus-visible { outline: 2px solid var(--qw-accent); outline-offset: 3px; }
 .m-grid-3col { gap: 36px; }
@@ -1067,10 +1069,10 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
 @media (min-width: 992px) {
   .m-page-body:has(> .m-grid-3col),
   .m-hero-banner:has(.m-hero-social) .m-page-shell { max-width: 1202px; }
-  .m-hero-banner:has(.m-hero-social) { padding: 41px 0 21px; }
+  .m-hero-banner:has(.m-hero-social) { padding: 41px 0 16px; }
   .m-hero-banner:has(.m-hero-social) .m-hero-title { font-size: 60px; line-height: 1.1; }
-  .m-hero-social { margin: 118px 0 0; padding-right: 18px; gap: 0; }
-  .m-hero-social a { height: 30px; }
+  .m-hero-social { margin: 123px 0 0; padding-right: 5px; gap: 3px; }
+  .m-hero-social a { width: auto; min-width: 26px; padding: 0 3px; height: 30px; }
   .m-grid-3col {
     grid-template-columns: minmax(150px, 1fr) minmax(0, 4.43fr) minmax(150px, 1fr);
     column-gap: clamp(24px, 2.75vw, 37px);
@@ -1087,7 +1089,7 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
 @media (max-width: 991.98px) {
   .m-hero-banner:has(.m-hero-social) { padding: 34px 0 24px; }
   .m-hero-banner:has(.m-hero-social) .m-hero-title { font-size: clamp(1.85rem, 7vw, 3rem); }
-  .m-hero-social { display: flex; justify-content: center; margin-top: 22px; }
+  .m-hero-social { display: flex; justify-content: center; gap: 6px; margin-top: 22px; }
   .m-grid-3col { max-width: 700px; margin: auto; grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .m-left-rail { display: contents; }
   .m-grid-3col .headshot { margin: 0 auto; }
