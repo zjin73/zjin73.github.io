@@ -33,6 +33,8 @@ description: Chronological timeline of moments shared by Zhiheng Jin.
 {% assign extra_photos = site.static_files | where_exp: "file", "file.path contains '/assets/moments/'" | sort: 'name' | reverse %}
 {% assign formats = '.jpg,.jpeg,.png,.webp,.gif,.avif' | split: ',' %}
 
+<p class="m-subpage-lead">This page records personal moments, seminars, and snapshots in reverse chronological order. For full biography or technical essays, please visit <a href="{{ '/bio/' | relative_url }}">Bio</a> or <a href="{{ '/blog/' | relative_url }}">Blog</a>.</p>
+
 <div class="moments-timeline">
   {% for entry in sorted_moments %}
   <article class="moment-node" aria-labelledby="moment-{{ entry.date | slugify }}">
