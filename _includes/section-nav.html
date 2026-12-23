@@ -2,8 +2,8 @@
   {% assign section_paths = '/research/publications/|/research/talks/' | split: '|' %}
   {% assign section_names = 'Publications|Talks & Posters' | split: '|' %}
 {% else %}
-  {% assign section_paths = '/teaching/courses/|/teaching/experience/' | split: '|' %}
-  {% assign section_names = 'Online Courses|Teaching Experience' | split: '|' %}
+  {% assign section_paths = '/teaching/courses/|/teaching/experience/|/workspace/' | split: '|' %}
+  {% assign section_names = 'Online Courses|Teaching Experience|Open Source' | split: '|' %}
 {% endif %}
 <nav class="section-nav" aria-label="Section pages">
   {% for path in section_paths %}
