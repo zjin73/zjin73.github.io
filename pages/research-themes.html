@@ -90,10 +90,7 @@ description: Concise overview of System Identification, Motion Planning & MPC, a
   </figure>
 
   <p>
-    <strong>Background &amp; Significance:</strong> Reliable feedback control is fundamentally bounded by model quality, and practical system identification always begins with informative experimental testing. In robotic manipulators and industrial plants where operating regimes shift or payloads change abruptly, first-principles modeling alone is brittle or computationally slow, making data-driven, low-order dynamical identification essential for safe and responsive automation.
-  </p>
-  <p>
-    <strong>Work Done:</strong> My work focuses on bridging physical dynamical structure with modern generative priors to obtain control-ready models from noisy input–output measurements. In <em>Diffusion-Initialized Payload Identification for Predictive Control</em> (<em>Control Theory and Technology</em>, 2026, Under Review), we study rapid online payload estimation initialized via conditional diffusion, shortening convergence latency so predictive controllers adapt smoothly under abrupt inertial or mass changes.
+    System identification asks how to construct compact, trustworthy dynamical models directly from experimental input–output measurements when first-principles equations are unknown, hard to derive, or changing over time. Its core challenge lies in designing informative tests and extracting low-order, physically meaningful representations that capture essential system dynamics accurately enough for prediction and feedback control.
   </p>
 </section>
 
@@ -117,10 +114,7 @@ description: Concise overview of System Identification, Motion Planning & MPC, a
   </div>
 
   <p>
-    <strong>Background &amp; Significance:</strong> Coordinating multiple articulated robotic arms in shared workspaces requires simultaneously handling high-dimensional configuration coupling, strict kinematic limits, and dynamic collision clearance. Traditional centralized planners often experience steep computational growth as the team size increases, limiting responsive real-time operation.
-  </p>
-  <p>
-    <strong>Work Done:</strong> In <em>Scalable Multi-Arm Trajectory Planning via Lightweight Diffusion and Reactive Flow Matching</em> (<em>PIMechE Part I</em>, 2026, Under Review; <a href="https://github.com/zjin73/Motion-Planning" target="_blank" rel="noopener">GitHub · Motion-Planning</a>), we designed <strong>RF-Diffuse</strong>, integrating conditional diffusion and reactive flow-matching priors with clamped quintic B-splines and distributed Gauss–Seidel SQP. Paired with receding-horizon Model Predictive Control (MPC) and an online reactive velocity QP (<code>osqp</code>), the architecture scales smoothly across 1 to 8 arms for real-time collision avoidance. Earlier in this direction, our digital drilling robotic arm platform earned a National Third Prize in October 2024.
+    Motion planning and Model Predictive Control (MPC) address how autonomous and multi-robot systems generate smooth, collision-free trajectories and real-time control commands under strict physical, kinematic, and workspace constraints. The central question is how to coordinate high-dimensional multi-agent motion reliably and fast enough to respond to changing environments and dynamic obstacles.
   </p>
 </section>
 
@@ -138,10 +132,7 @@ description: Concise overview of System Identification, Motion Planning & MPC, a
   </figure>
 
   <p>
-    <strong>Background &amp; Significance:</strong> Semiconductor wafer fabrication imposes stringent requirements on thermal uniformity across heated ceramic chucks and rapid recovery from thermal disturbances during processing cycles. Strong multi-zone thermal coupling, high heat capacity, and cooling-channel asymmetries make manual tuning inadequate for next-generation yield stability.
-  </p>
-  <p>
-    <strong>Work Done:</strong> Conducted during my industrial research internship at the Jiangsu Industrial Technology Research Institute (JITRI), this project integrates thermal physics with control engineering: (i) designing experimental excitation tests and identifying low-order dynamical thermal models; (ii) performing finite-element transient thermal simulations (COMSOL) alongside microchannel cooling optimization to suppress spatial gradients; and (iii) applying model order reduction and closed-loop PID / control policy synthesis for accurate multi-zone temperature tracking.
+    This theme focuses on maintaining highly uniform, accurate surface temperatures across ceramic heating plates used in semiconductor wafer processing. The essential control problem is overcoming strong multi-zone thermal coupling, large thermal inertia, and process disturbances so the plate tracks target thermal profiles smoothly with minimal spatial gradients.
   </p>
 </section>
 

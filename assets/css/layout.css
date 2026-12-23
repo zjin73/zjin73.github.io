@@ -13,12 +13,20 @@ body {
   padding: 0 24px;
 }
 
-/* Original full-scale top navigation bar (no sticky compression or scroll hiding) */
+/* Sticky top navigation bar: turns black and stays pinned on scroll with all links visible */
 #navbar {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 1030;
-  background-color: transparent;
+  background-color: #ffffff;
   border-bottom: 1px solid #e5e7eb;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#navbar.m-nav-scrolled {
+  background-color: #111111;
+  border-bottom-color: #111111;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
 }
 
 .m-nav-inner {
@@ -65,6 +73,28 @@ nav.navbar .nav-link.active {
 
 .nav-has-dropdown > .nav-dropdown-caret {
   color: #555555;
+}
+
+#navbar.m-nav-scrolled .m-brand,
+#navbar.m-nav-scrolled nav.navbar .nav-link {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+#navbar.m-nav-scrolled nav.navbar .nav-link:hover,
+#navbar.m-nav-scrolled nav.navbar .nav-link.active {
+  color: #ffffff !important;
+}
+
+#navbar.m-nav-scrolled .nav-has-dropdown > .nav-dropdown-caret {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+#navbar.m-nav-scrolled .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+#navbar.m-nav-scrolled .navbar-toggler-icon {
+  filter: invert(1);
 }
 
 /* About me -> Bio & Research -> Themes/Publication/Talks dropdowns matching M's dark #212121 card */
@@ -135,37 +165,68 @@ nav.navbar .nav-link.active {
   }
 }
 
-/* Unhurried centered royal-blue display Hero H1 */
+/* Generous centered royal-blue display Hero H1 with bottom-right quick social icons */
 .m-hero-banner {
-  padding: 28px 0 34px;
+  padding: 46px 0 42px;
   text-align: center;
+}
+
+.m-hero-banner .m-page-shell {
+  position: relative;
 }
 
 .m-hero-title {
   margin: 0;
   font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(2.15rem, 4vw, 2.75rem);
+  font-size: clamp(2.55rem, 4.6vw, 3.3rem);
   font-weight: 300;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
   color: var(--qw-accent, #0249e1);
 }
+
+.m-hero-social {
+  position: absolute;
+  right: 24px;
+  bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.m-hero-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.24rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.m-hero-social a:hover {
+  transform: translateY(-1px);
+  opacity: 0.85;
+}
+
+.m-hero-social .hero-icon-linkedin { color: #0a66c2; }
+.m-hero-social .hero-icon-x { color: #111111; }
 
 .m-page-body {
   padding-bottom: 36px;
 }
 
-/* M-style 3-column homepage broadsheet (180px : ~670px : 225px) */
+/* M-style 3-column homepage broadsheet (162px : ~716px : 220px) */
 .m-grid-3col {
   display: grid;
-  grid-template-columns: 180px minmax(0, 1fr) 225px;
-  gap: 36px;
+  grid-template-columns: 162px minmax(0, 1fr) 220px;
+  gap: 38px;
   align-items: start;
 }
 
-/* Circular portrait photo on homepage */
+/* Tighter upper-body circular portrait photo on homepage */
 .headshot {
-  width: 180px;
+  width: 150px;
   max-width: 100%;
   height: auto;
   aspect-ratio: 1 / 1;
@@ -344,6 +405,15 @@ nav.navbar .nav-link.active {
     background-color: transparent;
     color: #0249e1;
   }
+
+  #navbar.m-nav-scrolled .m-dropdown-menu .dropdown-item {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .m-hero-social {
+    position: static;
+    margin-top: 12px;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -355,6 +425,15 @@ nav.navbar .nav-link.active {
   #navbar {
     background-color: #141820;
     border-bottom-color: rgba(255, 255, 255, 0.12);
+  }
+
+  #navbar.m-nav-scrolled {
+    background-color: #0b0d12;
+    border-bottom-color: #0b0d12;
+  }
+
+  .m-hero-social .hero-icon-x {
+    color: #e2e4e8;
   }
 
   .nav-has-dropdown > .nav-dropdown-caret {

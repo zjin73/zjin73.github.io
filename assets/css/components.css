@@ -52,10 +52,10 @@
 }
 
 .m-news-feed > li {
-  padding: 0.55rem 0;
+  padding: 0.58rem 0;
   border-bottom: 1px dashed var(--qw-line, #e5e7eb);
-  font-size: 0.96rem;
-  line-height: 1.6;
+  font-size: 1.02rem;
+  line-height: 1.66;
   color: var(--qw-text, #212121);
 }
 
@@ -107,57 +107,9 @@
   height: 14px;
 }
 
-.home-profile-links .link-linkedin {
+.home-profile-links .link-linkedin,
+.home-profile-links .link-x {
   display: none;
-}
-
-.sidebar-contact {
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--qw-line, #e5e7eb);
-  width: 100%;
-}
-
-.sidebar-contact h2 {
-  margin: 0 0 8px;
-  font-family: 'Lato', sans-serif;
-  font-size: 1.08rem;
-  font-weight: 400;
-  color: var(--qw-accent, #0249e1);
-}
-
-.sidebar-contact-items {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  font-size: 0.84rem;
-  line-height: 1.45;
-}
-
-@media (max-width: 991.98px) {
-  .sidebar-contact-items {
-    align-items: center;
-  }
-}
-
-.sidebar-linkedin {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--qw-text, #212121);
-  text-decoration: none;
-}
-
-.sidebar-linkedin i {
-  color: #0a66c2;
-  font-size: 1.05em;
-}
-
-.sidebar-linkedin:hover span {
-  color: var(--qw-accent, #0249e1);
-  text-decoration: underline;
-  text-underline-offset: 2px;
 }
 
 .m-rail-cta {
@@ -259,18 +211,48 @@
   margin-bottom: 0;
 }
 
+.bio-split-records {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 32px;
+  align-items: start;
+  margin: 26px 0 12px;
+}
+
+.bio-record-sections > h2:first-child,
+.bio-gantt-panel > h2:first-child {
+  margin-top: 0;
+}
+
 .bio-record-sections ul.cv-list {
   margin-bottom: 1.5rem;
 }
 
 .bio-record-sections ul.cv-list > li {
   display: grid;
-  grid-template-columns: 152px minmax(0, 1fr);
-  gap: 6px 20px;
+  grid-template-columns: 122px minmax(0, 1fr);
+  gap: 4px 12px;
   align-items: baseline;
-  padding: 0 0 0.78rem;
-  margin-bottom: 0.72rem;
+  padding: 0 0 0.72rem;
+  margin-bottom: 0.68rem;
   border-bottom: 1px solid var(--qw-line-soft, #f0f2f5);
+}
+
+.bio-gantt-panel {
+  min-width: 0;
+}
+
+.bio-gantt-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .bio-split-records {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
 }
 
 .bio-record-sections ul.cv-list > li:last-child {
@@ -887,16 +869,10 @@
     color: #ffffff;
   }
 
-  .sidebar-contact,
   .m-rail-cta {
     border-top-color: rgba(255, 255, 255, 0.14);
   }
 
-  .sidebar-contact h2 {
-    color: #60a5fa;
-  }
-
-  .sidebar-linkedin,
   .bio-state-lines {
     color: #e2e4e8;
   }

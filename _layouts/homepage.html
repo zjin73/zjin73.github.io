@@ -27,10 +27,10 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <link rel="stylesheet" href="{{ '/assets/css/layout.css' | relative_url }}?v=19">
-  <link rel="stylesheet" href="{{ '/assets/css/typography.css' | relative_url }}?v=6">
+  <link rel="stylesheet" href="{{ '/assets/css/layout.css' | relative_url }}?v=20">
+  <link rel="stylesheet" href="{{ '/assets/css/typography.css' | relative_url }}?v=7">
   <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=16">
-  <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}?v=17">
+  <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}?v=18">
 </head>
 <body>
   {% if site.enable_topology_bg %}
@@ -42,6 +42,12 @@
   <header class="m-hero-banner">
     <div class="m-page-shell">
       <h1 class="m-hero-title">{% if page.url == '/' %}{{ site.title }}{% else %}{{ page.hero_title | default: page.title }}{% endif %}</h1>
+      {% if page.url == '/' %}
+      <div class="m-hero-social" aria-label="Quick social icons">
+        {% if site.linkedin %}<a class="hero-icon-linkedin" href="{{ site.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>{% endif %}
+        {% if site.x_link %}<a class="hero-icon-x" href="{{ site.x_link }}" target="_blank" rel="noopener" aria-label="X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>{% endif %}
+      </div>
+      {% endif %}
     </div>
   </header>
   {% endunless %}
@@ -101,6 +107,15 @@
           }
         });
       });
+    })();
+    (function () {
+      var nav = document.getElementById('navbar');
+      if (!nav) return;
+      function syncNavState() {
+        nav.classList.toggle('m-nav-scrolled', window.scrollY > 18);
+      }
+      window.addEventListener('scroll', syncNavState, { passive: true });
+      syncNavState();
     })();
   </script>
 </body>

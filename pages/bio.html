@@ -2,7 +2,7 @@
 layout: homepage
 title: Bio
 permalink: /bio/
-description: Current state, ascending identity trajectory plot, biography, education, experience, and links of Zhiheng Jin.
+description: Current state, biography, education, experience, Gantt timeline, and links of Zhiheng Jin.
 ---
 <!-- Balanced Centered Intro: Proportionate Unframed Photo + 1-Line-Per-Field Current State -->
 <section class="bio-hero-row" aria-label="Current State">
@@ -20,145 +20,6 @@ description: Current state, ascending identity trajectory plot, biography, educa
     </div>
   </div>
 </section>
-
-<!-- Frameless Overlapping Multi-Color Trajectory Plot (line length & color show role duration & concurrent identities) -->
-<figure class="bio-trajectory-figure" aria-label="Overlapping multi-color identity trajectory showing duration by line length across 2001 to 2026">
-  <svg viewBox="0 0 840 385" class="bio-trajectory-svg" role="img" aria-label="Frameless academic and professional timeline using colored line lengths to distinguish stage durations and concurrent overlapping roles from 2001 to 2026">
-    <!-- Subtle vertical year hairlines & clean open X-axis (no stiff outer box) -->
-    <line x1="64" y1="22" x2="64" y2="342" stroke="var(--qw-line)" stroke-width="0.8" opacity="0.4"/>
-    <line x1="148" y1="22" x2="148" y2="342" stroke="var(--qw-line)" stroke-width="0.8" opacity="0.45"/>
-    <line x1="236" y1="22" x2="236" y2="342" stroke="var(--qw-line)" stroke-width="0.7" opacity="0.32"/>
-    <line x1="324" y1="22" x2="324" y2="342" stroke="var(--qw-line)" stroke-width="0.8" opacity="0.45"/>
-    <line x1="412" y1="22" x2="412" y2="342" stroke="var(--qw-line)" stroke-width="0.7" opacity="0.3"/>
-    <line x1="500" y1="22" x2="500" y2="342" stroke="var(--qw-line)" stroke-width="0.8" opacity="0.45"/>
-    <line x1="588" y1="22" x2="588" y2="342" stroke="var(--qw-line)" stroke-width="0.8" opacity="0.45"/>
-    <line x1="676" y1="22" x2="676" y2="342" stroke="var(--qw-line)" stroke-width="0.8" opacity="0.45"/>
-    <line x1="764" y1="22" x2="764" y2="342" stroke="var(--qw-line)" stroke-width="0.8" opacity="0.45"/>
-
-    <!-- Broken X-axis Bar at y=342 -->
-    <line x1="20" y1="342" x2="104" y2="342" stroke="var(--qw-muted)" stroke-width="1.3"/>
-    <line x1="101" y1="348" x2="109" y2="336" stroke="var(--qw-muted)" stroke-width="1.3"/>
-    <line x1="110" y1="348" x2="118" y2="336" stroke="var(--qw-muted)" stroke-width="1.3"/>
-    <line x1="115" y1="342" x2="820" y2="342" stroke="var(--qw-muted)" stroke-width="1.3"/>
-
-    <!-- Year Labels -->
-    <text x="64" y="366" text-anchor="middle" fill="var(--qw-muted)" font-size="12" font-family="ui-monospace, monospace">2001</text>
-    <text x="148" y="366" text-anchor="middle" fill="var(--qw-muted)" font-size="12" font-family="ui-monospace, monospace">2019</text>
-    <text x="236" y="366" text-anchor="middle" fill="var(--qw-muted)" font-size="11.5" font-family="ui-monospace, monospace">2020</text>
-    <text x="324" y="366" text-anchor="middle" fill="var(--qw-muted)" font-size="12" font-family="ui-monospace, monospace">2021</text>
-    <text x="412" y="366" text-anchor="middle" fill="var(--qw-muted)" font-size="11.5" font-family="ui-monospace, monospace">2022</text>
-    <text x="500" y="366" text-anchor="middle" fill="var(--qw-muted)" font-size="12" font-family="ui-monospace, monospace">2023</text>
-    <text x="588" y="366" text-anchor="middle" fill="var(--qw-muted)" font-size="12" font-family="ui-monospace, monospace">2024</text>
-    <text x="676" y="366" text-anchor="middle" fill="var(--qw-muted)" font-size="12" font-family="ui-monospace, monospace">2025</text>
-    <text x="764" y="366" text-anchor="middle" fill="var(--qw-muted)" font-size="12" font-family="ui-monospace, monospace">2026</text>
-
-    <!-- Multi-Color Stage Lines (horizontal length = duration; parallel lines = concurrent overlapping roles) -->
-    <!-- 1. Origin (2001-2019) - Slate dashed -->
-    <path d="M 64 316 C 98 304, 122 288, 148 276" fill="none" stroke="#64748b" stroke-width="2.4" stroke-dasharray="5.5 4" opacity="0.8"/>
-
-    <!-- 2. Mechanical Engineering (Sept 2019-Sept 2020, 1 yr) - Teal -->
-    <path d="M 148 276 C 180 264, 208 248, 236 236" fill="none" stroke="#0d9488" stroke-width="3.2" stroke-linecap="round"/>
-
-    <!-- 2b. Peer Tutor (Spring 2020, 1 sem overlapping Mech) - Amber -->
-    <path d="M 204 218 Q 220 211 236 216" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
-
-    <!-- 3. Aircraft Design B.Eng. (Sept 2020-Jun 2023, ~3 yrs) - Royal Blue -->
-    <path d="M 236 236 C 282 222, 342 200, 404 184 C 440 174, 462 168, 480 162" fill="none" stroke="var(--qw-accent)" stroke-width="3.4" stroke-linecap="round"/>
-
-    <!-- 3b. Engineering Intern · LGARI (Aug 2021, ~1 mo overlapping Aircraft Design) - Amber short pulse -->
-    <path d="M 308 225 H 326" fill="none" stroke="#b45309" stroke-width="3.6" stroke-linecap="round"/>
-
-    <!-- Transition gap (2023-2024) -->
-    <path d="M 480 162 C 524 148, 558 134, 588 124" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4.5 3.5" opacity="0.72"/>
-
-    <!-- 4. MSc Student · NUAA (Sept 2024-2026+, 2+ yrs) - Royal Blue -->
-    <path d="M 588 124 C 638 110, 710 90, 806 84" fill="none" stroke="var(--qw-accent)" stroke-width="3.6" stroke-linecap="round"/>
-
-    <!-- 4b. Teaching Assistant · NUAA (Spring 2025, 1 sem overlapping MSc) - Emerald -->
-    <path d="M 622 84 Q 639 76 656 80" fill="none" stroke="#059669" stroke-width="3.2" stroke-linecap="round"/>
-
-    <!-- 4c. Research Intern · JITRI (Oct 2025-Present, 1y+ concurrent with MSc) - Crimson -->
-    <path d="M 684 128 C 724 122, 764 118, 806 116" fill="none" stroke="var(--qw-crimson)" stroke-width="3.4" stroke-linecap="round"/>
-
-    <!-- Stage Transition Nodes -->
-    <circle cx="64" cy="316" r="4.8" fill="var(--qw-diagram-bg)" stroke="#64748b" stroke-width="2.2"/>
-    <circle cx="148" cy="276" r="4.8" fill="var(--qw-diagram-bg)" stroke="#0d9488" stroke-width="2.2"/>
-    <circle cx="236" cy="236" r="4.5" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2"/>
-    <circle cx="317" cy="225" r="4.5" fill="var(--qw-diagram-bg)" stroke="#b45309" stroke-width="2.2"/>
-    <circle cx="480" cy="162" r="4.8" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2.2"/>
-    <circle cx="588" cy="124" r="5.2" fill="var(--qw-accent)" stroke="var(--qw-diagram-bg)" stroke-width="1.5"/>
-    <circle cx="639" cy="80" r="4.5" fill="var(--qw-diagram-bg)" stroke="#059669" stroke-width="2.2"/>
-    <circle cx="684" cy="128" r="5.2" fill="var(--qw-crimson)" stroke="var(--qw-diagram-bg)" stroke-width="1.5"/>
-
-    <!-- Airy Color-Matched Callout Dialogs (zero heavy box shadows) -->
-    <!-- 1. Origin (Tai'an) -->
-    <g>
-      <path d="M 32 198 H 160 Q 168 198 168 206 V 254 Q 168 262 160 262 H 74 L 64 307 L 60 262 H 32 Q 24 262 24 254 V 206 Q 24 198 32 198 Z"
-            fill="var(--qw-diagram-bg)" stroke="#64748b" stroke-width="1.25"/>
-      <text x="34" y="217" fill="var(--qw-ink)" font-size="11" font-weight="700" font-family="'Lato', sans-serif">Born &amp; Raised in Tai’an</text>
-      <text x="34" y="233" fill="#64748b" font-size="9.4" font-weight="700" font-family="ui-monospace, monospace">2001 – 2019 · Origin</text>
-      <text x="34" y="249" fill="var(--qw-muted)" font-size="9.2" font-family="'Lato', sans-serif">Early curiosity in physical motion</text>
-    </g>
-
-    <!-- 2. Mechanical Engineering + Peer Tutor (SAU 2019-2020) -->
-    <g>
-      <path d="M 180 104 H 348 Q 356 104 356 112 V 168 Q 356 176 348 176 H 196 L 166 258 L 184 176 H 180 Q 172 176 172 168 V 112 Q 172 104 180 104 Z"
-            fill="var(--qw-diagram-bg)" stroke="#0d9488" stroke-width="1.25"/>
-      <text x="182" y="122" fill="#0d9488" font-size="11" font-weight="700" font-family="'Lato', sans-serif">Mechanical Eng. · SAU</text>
-      <text x="182" y="138" fill="var(--qw-ink)" font-size="9.3" font-weight="700" font-family="ui-monospace, monospace">Sept 2019 – 2020 · 1 yr</text>
-      <text x="182" y="154" fill="var(--qw-muted)" font-size="9.1" font-family="'Lato', sans-serif">Peer Tutor (Spr 2020 · 1 sem)</text>
-      <text x="182" y="168" fill="var(--qw-muted)" font-size="9" font-family="'Lato', sans-serif">Undergraduate engineering start</text>
-    </g>
-
-    <!-- 3. Engineering Intern · LGARI (Aug 2021) -->
-    <g>
-      <path d="M 228 264 H 308 L 317 232 L 324 264 H 398 Q 406 264 406 272 V 320 Q 406 328 398 328 H 228 Q 220 328 220 320 V 272 Q 220 264 228 264 Z"
-            fill="var(--qw-diagram-bg)" stroke="#b45309" stroke-width="1.25"/>
-      <text x="230" y="283" fill="#b45309" font-size="11" font-weight="700" font-family="'Lato', sans-serif">Engineering Intern · LGARI</text>
-      <text x="230" y="299" fill="var(--qw-ink)" font-size="9.3" font-weight="700" font-family="ui-monospace, monospace">Aug 2021 · Short (~1 mo)</text>
-      <text x="230" y="315" fill="var(--qw-muted)" font-size="9.1" font-family="'Lato', sans-serif">CAD &amp; composite manufacturing</text>
-    </g>
-
-    <!-- 4. Aircraft Design B.Eng. · SAU (2020-2023) -->
-    <g>
-      <path d="M 372 24 H 542 Q 550 24 550 32 V 92 Q 550 100 542 100 H 480 L 420 175 L 466 100 H 372 Q 364 100 364 92 V 32 Q 364 24 372 24 Z"
-            fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.35"/>
-      <text x="374" y="42" fill="var(--qw-accent)" font-size="11" font-weight="700" font-family="'Lato', sans-serif">Aircraft Design B.Eng. · SAU</text>
-      <text x="374" y="58" fill="var(--qw-ink)" font-size="9.3" font-weight="700" font-family="ui-monospace, monospace">Sept 2020 – Jun 2023 (~3 yrs)</text>
-      <text x="374" y="74" fill="var(--qw-muted)" font-size="9.1" font-family="'Lato', sans-serif">Transferred major in Shenyang</text>
-      <text x="374" y="89" fill="var(--qw-muted)" font-size="9.1" font-family="'Lato', sans-serif">Turned focus to control systems</text>
-    </g>
-
-    <!-- 5. MSc Student · NUAA (2024-Present) -->
-    <g>
-      <path d="M 464 212 H 580 L 588 133 L 594 212 H 644 Q 652 212 652 220 V 282 Q 652 290 644 290 H 464 Q 456 290 456 282 V 220 Q 456 212 464 212 Z"
-            fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.45"/>
-      <text x="466" y="231" fill="var(--qw-accent)" font-size="11" font-weight="700" font-family="'Lato', sans-serif">MSc Student · NUAA</text>
-      <text x="466" y="247" fill="var(--qw-ink)" font-size="9.3" font-weight="700" font-family="ui-monospace, monospace">Sept 2024 – Present · Nanjing</text>
-      <text x="466" y="263" fill="var(--qw-muted)" font-size="9.1" font-family="'Lato', sans-serif">Motion Planning &amp; MPC focus</text>
-      <text x="466" y="278" fill="var(--qw-muted)" font-size="9.1" font-family="'Lato', sans-serif">System identification &amp; control</text>
-    </g>
-
-    <!-- 6. Teaching Assistant · NUAA (Spring 2025) -->
-    <g>
-      <path d="M 572 10 H 750 Q 758 10 758 18 V 56 Q 758 64 750 64 H 647 L 639 74 L 633 64 H 572 Q 564 64 564 56 V 18 Q 564 10 572 10 Z"
-            fill="var(--qw-diagram-bg)" stroke="#059669" stroke-width="1.25"/>
-      <text x="574" y="27" fill="#059669" font-size="10.8" font-weight="700" font-family="'Lato', sans-serif">Teaching Assistant · NUAA</text>
-      <text x="574" y="42" fill="var(--qw-ink)" font-size="9.2" font-weight="700" font-family="ui-monospace, monospace">Spring 2025 (Short · 1 sem)</text>
-      <text x="574" y="56" fill="var(--qw-muted)" font-size="9" font-family="'Lato', sans-serif">Undergraduate control instruction</text>
-    </g>
-
-    <!-- 7. Research Intern · JITRI (Oct 2025-Present, parallel with MSc) -->
-    <g>
-      <path d="M 668 166 H 680 L 684 135 L 692 166 H 816 Q 824 166 824 174 V 236 Q 824 244 816 244 H 668 Q 660 244 660 236 V 174 Q 660 166 668 166 Z"
-            fill="var(--qw-diagram-bg)" stroke="var(--qw-crimson)" stroke-width="1.4"/>
-      <text x="670" y="185" fill="var(--qw-crimson)" font-size="11" font-weight="700" font-family="'Lato', sans-serif">Research Intern · JITRI</text>
-      <text x="670" y="201" fill="var(--qw-ink)" font-size="9.3" font-weight="700" font-family="ui-monospace, monospace">Oct 2025 – Now · Taixing</text>
-      <text x="670" y="217" fill="var(--qw-muted)" font-size="9.1" font-family="'Lato', sans-serif">Ceramic plate sys-ID &amp; PID</text>
-      <text x="670" y="232" fill="var(--qw-muted)" font-size="9.1" font-family="'Lato', sans-serif">Concurrent with MSc studies</text>
-    </g>
-  </svg>
-</figure>
 
 <!-- Biography: 1 sentence per paragraph focused on identity, direction, hobbies & subscriptions -->
 <section class="bio-prose" aria-label="Biography">
@@ -189,11 +50,65 @@ description: Current state, ascending identity trajectory plot, biography, educa
   </p>
 </section>
 
-<div class="bio-record-sections">
-  {% include education.html %}
+<!-- Side-by-Side Records (Left: Education & Experience | Right: Simple Gantt Timeline) -->
+<section class="bio-split-records" aria-label="Education, experience, and timeline overview">
+  <div class="bio-record-sections">
+    {% include education.html %}
 
-  {% include experience.html %}
-</div>
+    {% include experience.html %}
+  </div>
+
+  <div class="bio-gantt-panel">
+    <h2 id="timeline">Timeline</h2>
+    <svg viewBox="0 0 450 250" class="bio-gantt-svg" role="img" aria-label="Simple Gantt chart showing durations and overlaps across undergraduate studies, internships, teaching assistantship, and graduate research from 2019 to 2026">
+      <!-- Year vertical gridlines (2019=124 .. 2026=404, 40px/yr) -->
+      <line x1="124" y1="8" x2="124" y2="222" stroke="var(--qw-line)" stroke-width="0.9" stroke-dasharray="2.5 2.5"/>
+      <line x1="164" y1="8" x2="164" y2="222" stroke="var(--qw-line)" stroke-width="0.8" stroke-dasharray="2.5 2.5"/>
+      <line x1="204" y1="8" x2="204" y2="222" stroke="var(--qw-line)" stroke-width="0.8" stroke-dasharray="2.5 2.5"/>
+      <line x1="244" y1="8" x2="244" y2="222" stroke="var(--qw-line)" stroke-width="0.8" stroke-dasharray="2.5 2.5"/>
+      <line x1="284" y1="8" x2="284" y2="222" stroke="var(--qw-line)" stroke-width="0.8" stroke-dasharray="2.5 2.5"/>
+      <line x1="324" y1="8" x2="324" y2="222" stroke="var(--qw-line)" stroke-width="0.9" stroke-dasharray="2.5 2.5"/>
+      <line x1="364" y1="8" x2="364" y2="222" stroke="var(--qw-line)" stroke-width="0.8" stroke-dasharray="2.5 2.5"/>
+      <line x1="404" y1="8" x2="404" y2="222" stroke="var(--qw-line)" stroke-width="0.9" stroke-dasharray="2.5 2.5"/>
+
+      <!-- Row labels & Gantt bars -->
+      <text x="114" y="25" text-anchor="end" fill="var(--qw-text)" font-size="11" font-weight="600" font-family="'Lato', sans-serif">Mech. Eng. (SAU)</text>
+      <rect x="124" y="14" width="40" height="14" rx="3" fill="#0d9488"/>
+
+      <text x="114" y="57" text-anchor="end" fill="var(--qw-text)" font-size="11" font-weight="600" font-family="'Lato', sans-serif">Aircraft B.Eng.</text>
+      <rect x="164" y="46" width="112" height="14" rx="3" fill="var(--qw-accent)"/>
+
+      <text x="114" y="89" text-anchor="end" fill="var(--qw-text)" font-size="11" font-weight="600" font-family="'Lato', sans-serif">Peer Tutor</text>
+      <rect x="152" y="78" width="14" height="14" rx="3" fill="#b45309"/>
+      <text x="172" y="89" fill="var(--qw-muted)" font-size="9.5" font-family="ui-monospace, monospace">Spr 2020</text>
+
+      <text x="114" y="121" text-anchor="end" fill="var(--qw-text)" font-size="11" font-weight="600" font-family="'Lato', sans-serif">LGARI Intern</text>
+      <rect x="198" y="110" width="9" height="14" rx="2.5" fill="#b45309"/>
+      <text x="213" y="121" fill="var(--qw-muted)" font-size="9.5" font-family="ui-monospace, monospace">Aug 2021 (1 mo)</text>
+
+      <text x="114" y="153" text-anchor="end" fill="var(--qw-text)" font-size="11" font-weight="600" font-family="'Lato', sans-serif">MSc (NUAA)</text>
+      <rect x="324" y="142" width="112" height="14" rx="3" fill="var(--qw-accent)"/>
+
+      <text x="114" y="185" text-anchor="end" fill="var(--qw-text)" font-size="11" font-weight="600" font-family="'Lato', sans-serif">Control TA</text>
+      <rect x="348" y="174" width="16" height="14" rx="3" fill="#059669"/>
+      <text x="370" y="185" fill="var(--qw-muted)" font-size="9.5" font-family="ui-monospace, monospace">Spr 2025</text>
+
+      <text x="114" y="217" text-anchor="end" fill="var(--qw-text)" font-size="11" font-weight="600" font-family="'Lato', sans-serif">JITRI Intern</text>
+      <rect x="372" y="206" width="64" height="14" rx="3" fill="var(--qw-crimson)"/>
+
+      <!-- Bottom axis -->
+      <line x1="120" y1="224" x2="442" y2="224" stroke="var(--qw-muted)" stroke-width="1.1"/>
+      <text x="124" y="242" text-anchor="middle" fill="var(--qw-muted)" font-size="10.2" font-family="ui-monospace, monospace">2019</text>
+      <text x="164" y="242" text-anchor="middle" fill="var(--qw-muted)" font-size="10.2" font-family="ui-monospace, monospace">2020</text>
+      <text x="204" y="242" text-anchor="middle" fill="var(--qw-muted)" font-size="10.2" font-family="ui-monospace, monospace">2021</text>
+      <text x="244" y="242" text-anchor="middle" fill="var(--qw-muted)" font-size="10.2" font-family="ui-monospace, monospace">2022</text>
+      <text x="284" y="242" text-anchor="middle" fill="var(--qw-muted)" font-size="10.2" font-family="ui-monospace, monospace">2023</text>
+      <text x="324" y="242" text-anchor="middle" fill="var(--qw-muted)" font-size="10.2" font-family="ui-monospace, monospace">2024</text>
+      <text x="364" y="242" text-anchor="middle" fill="var(--qw-muted)" font-size="10.2" font-family="ui-monospace, monospace">2025</text>
+      <text x="404" y="242" text-anchor="middle" fill="var(--qw-muted)" font-size="10.2" font-family="ui-monospace, monospace">2026</text>
+    </svg>
+  </div>
+</section>
 
 <section class="bio-links-section" aria-label="Discover another side">
   <h2 id="another-side">Discover Another Side</h2>

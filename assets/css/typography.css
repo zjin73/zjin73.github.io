@@ -80,8 +80,8 @@ hr {
 }
 
 .home-intro p {
-  font-size: 15.5px;
-  line-height: 1.7;
+  font-size: 16.5px;
+  line-height: 1.74;
   color: var(--qw-text);
   margin-bottom: 0.72em;
 }
@@ -94,7 +94,7 @@ hr {
 .main-column h2[id] {
   color: var(--qw-accent);
   font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
-  font-size: 1.45rem;
+  font-size: 1.56rem;
   font-weight: 400;
   letter-spacing: -0.01em;
   border-bottom: 0;
