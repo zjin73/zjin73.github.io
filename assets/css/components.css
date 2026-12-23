@@ -996,16 +996,17 @@
   hyphens: none;
 }
 
+.m-hero-banner:has(.m-hero-zh) {
+  padding-bottom: clamp(150px, 20vh, 210px);
+}
 .home-profile-band {
   display: grid;
   grid-template-columns: 166px minmax(0, 1fr);
-  gap: clamp(24px, 3vw, 40px);
+  gap: clamp(30px, 5vw, 68px);
+  max-width: 798px;
+  margin: 0 auto;
   align-items: center;
-  margin-bottom: 32px;
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--qw-line);
 }
-
 .home-profile-photo .headshot {
   display: block;
   width: 166px;
@@ -1015,15 +1016,7 @@
   border-radius: 0;
   margin: 0;
 }
-
-.home-profile-right {
-  min-width: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(220px, 22vw, 250px);
-  align-items: center;
-  gap: clamp(20px, 2vw, 32px);
-}
-
+.home-profile-right { min-width: 0; }
 .home-state-lines {
   min-width: 0;
   gap: 12px;
@@ -1054,16 +1047,28 @@
   text-wrap: balance;
 }
 
-@media (max-width: 939.98px) {
-  .home-profile-right { display: contents; }
-  .home-diagram-wrap { grid-column: 1 / -1; display: flex; gap: 20px; align-items: center; justify-content: center; }
-  .home-diagram-wrap .m-diagram-box { max-width: 210px; margin: 0; }
-  .home-diagram-quote { margin: 0; max-width: 19em; }
-}
 
+.home-networks {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: center;
+  gap: 36px;
+  max-width: 798px;
+  margin: clamp(36px,5vw,60px) auto 36px;
+}
+.explore-network svg { display: block; width: 100%; max-width: 360px; margin: auto; }
+.explore-network a { cursor: pointer; text-decoration: none; }
+.explore-network a:is(:hover,:focus-visible) text { text-decoration: underline; }
+.explore-network a:is(:hover,:focus-visible) circle:last-of-type { fill: var(--qw-honor); r: 8px; }
+.m-home-col #about-me { border-top: 1px solid var(--qw-line); padding-top: 30px; }
+@media (max-width: 700px) {
+  .m-hero-banner:has(.m-hero-zh) { padding-bottom: clamp(70px, 11vh, 108px); }
+  .home-networks { grid-template-columns: minmax(0,1fr); gap: 32px; }
+}
 @media (max-width: 639.98px) {
   .home-profile-band { grid-template-columns: minmax(0,1fr); gap: 22px; padding-bottom: 24px; }
   .home-profile-photo { justify-self: center; }
+  .home-profile-band { padding-bottom: 0; }
   .home-state-lines { font-size: .95rem; gap: 10px; }
   .home-state-lines > div { gap: .4em; }
   .home-diagram-wrap { display: block; }
