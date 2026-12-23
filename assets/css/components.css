@@ -986,12 +986,13 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
 }
 .m-quote-stack footer a {
   color: inherit;
-  text-decoration: underline solid currentColor 1px;
+  text-decoration: underline;
+  text-decoration-color: var(--qw-line);
   text-underline-offset: 3px;
 }
 .m-quote-stack footer a:is(:hover,:focus-visible) {
   color: var(--qw-accent);
-  text-decoration-thickness: 2px;
+  text-decoration-color: currentColor;
 }
 .m-center-col { min-width: 0; }
 .m-center-col .home-intro strong { font-weight: inherit; color: inherit; }
