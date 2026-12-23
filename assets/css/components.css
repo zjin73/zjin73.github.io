@@ -1075,9 +1075,9 @@
 }
 
 .bio-childhood-float {
-  float: right;
-  width: 132px;
-  margin: 6px 0 14px 28px;
+  float: left;
+  width: 144px;
+  margin: 4px 26px 14px 0;
 }
 
 .bio-childhood-float img {
