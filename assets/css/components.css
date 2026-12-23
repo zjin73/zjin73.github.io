@@ -1153,17 +1153,17 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
 
 /* Right-rail abstracted IMC + System Identification badge palette */
 .sysid-badge-bg { fill: #dfeefc; }
-.sysid-badge-frame { stroke: #0a2538; }
+.sysid-badge-frame { stroke: #041320; }
 .sysid-box-bg,
 .sysid-comp-bg { fill: #ffffff; }
-.sysid-ink-fill { fill: #0b1623; }
-.sysid-ink-stroke { stroke: #0b1623; }
-.sysid-blue-fill { fill: #0a6bc2; }
-.sysid-blue-stroke { stroke: #0a6bc2; }
-.sysid-red-fill { fill: #c80000; }
-.sysid-red-stroke { stroke: #c80000; }
-.sysid-circuit { stroke: #c4d5e8; }
-.sysid-circuit-dot { fill: #c4d5e8; }
+.sysid-ink-fill { fill: #000000; }
+.sysid-ink-stroke { stroke: #000000; }
+.sysid-blue-fill { fill: #0550a3; }
+.sysid-blue-stroke { stroke: #0550a3; }
+.sysid-red-fill { fill: #b80000; }
+.sysid-red-stroke { stroke: #b80000; }
+.sysid-circuit { stroke: #9fb8d4; }
+.sysid-circuit-dot { fill: #9fb8d4; }
 
 @media (prefers-color-scheme: dark) {
   .sysid-badge-bg { fill: #182332; }
