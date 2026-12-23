@@ -1,9 +1,13 @@
 <h2 id="publication" class="publications-heading">Publication</h2>
 
+{% comment %}Set year on each paper. Older entries use the final year in the venue line.{% endcomment %}
+{% assign paper_groups = site.data.publications.main | group_by_exp: "paper", "paper.year | default: paper.conference | remove: '.' | split: ' ' | last" | sort: 'name' | reverse %}
+{% for paper_group in paper_groups %}
+<h2 id="publications-{{ paper_group.name | slugify }}">{{ paper_group.name | escape }}</h2>
 <div class="publications">
 <ol class="bibliography">
 
-{% for link in site.data.publications.main %}
+{% for link in paper_group.items %}
 
 <li>
 <div class="pub-row">
@@ -80,5 +84,4 @@
 
 </ol>
 </div>
-
-
+{% endfor %}

@@ -1,5 +1,6 @@
 main:
   - title: Scalable Multi-Arm Trajectory Planning via Lightweight Diffusion and Reactive Flow Matching
+    year: 2026
     authors: <strong>Zhiheng Jin</strong>, Dan Yu
     conference_short: PIMechE Part I
     conference: "PIMechE Part I: Journal of Systems and Control Engineering, 2026."
@@ -7,6 +8,7 @@ main:
     image: /assets/img/pub-multiarm.webp
 
   - title: Diffusion-Initialized Payload Identification for Predictive Control
+    year: 2026
     authors: <strong>Zhiheng Jin</strong>
     conference_short: CTT
     conference: "Control Theory and Technology, 2026."
