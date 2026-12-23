@@ -8,9 +8,9 @@ body {
 .heading {
   word-wrap: break-word;
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 700;
-  line-height: 1.22;
+  line-height: 1.24;
   margin-top: 0;
   margin-bottom: 8px;
   color: #0047AB;
@@ -19,25 +19,25 @@ body {
 .chinese-name {
   display: inline-block;
   margin-left: 7px;
-  font-size: 0.64em;
+  font-size: 0.65em;
   font-weight: 500;
   color: #5c6570;
 }
 
 .info-text {
-  margin-bottom: 8px;
-  font-size: 0.84rem;
-  line-height: 1.48;
+  margin-bottom: 10px;
+  font-size: 0.86rem;
+  line-height: 1.52;
   overflow-wrap: anywhere;
 }
 
 .link-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 10px;
-  margin-top: 8px;
+  gap: 5px 11px;
+  margin-top: 10px;
   font-size: 0.86rem;
-  line-height: 1.5;
+  line-height: 1.52;
   overflow-wrap: anywhere;
 }
 
@@ -60,13 +60,13 @@ body {
 .link-list .link-xiaohongshu svg { width: 14px; height: 14px; flex-shrink: 0; }
 
 .sidebar-interests {
-  margin-top: 10px;
-  padding-top: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
   border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .sidebar-interests-title {
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   font-weight: 700;
   color: #0047AB;
   margin-bottom: 6px;
@@ -75,15 +75,15 @@ body {
 .sidebar-interests .about-interests {
   display: block;
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.56;
+  font-size: 0.89rem;
+  line-height: 1.58;
   color: #494e52;
   white-space: normal;
   overflow-wrap: break-word;
 }
 
 .content-spacing {
-  margin-top: 22px;
+  margin-top: 26px;
 }
 
 .headshot {
@@ -94,7 +94,7 @@ body {
   object-fit: cover;
   border-radius: 50%;
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 13px;
 }
 
 a {
@@ -132,10 +132,10 @@ nav.navbar .nav-sep {
 
 nav.navbar .nav-link {
   color: #444444 !important;
-  font-size: 0.98rem;
+  font-size: 0.93rem;
   font-weight: 400;
   line-height: 1.2;
-  padding: 0.78rem 0.62rem;
+  padding: 0.74rem 0.68rem;
   white-space: nowrap;
   position: relative;
 }
@@ -183,21 +183,21 @@ nav.navbar .nav-cv {
 
   .home-layout-row > #sidebar {
     position: sticky;
-    top: 22px;
+    top: 24px;
     align-self: flex-start;
-    max-height: calc(100vh - 32px);
+    max-height: calc(100vh - 36px);
     overflow-y: auto;
     flex: 0 0 auto;
-    width: 19.8%;
-    padding-right: 8px;
+    width: 25%;
+    padding-right: 14px;
   }
 
   .home-layout-row > .home-main-col {
     flex: 0 0 auto;
-    width: 69.3%;
+    width: 75%;
     margin-left: 0;
     margin-right: 0;
-    padding-left: 12px;
+    padding-left: 14px;
   }
 
   .home-layout-row > .home-main-col > .col {
@@ -208,23 +208,33 @@ nav.navbar .nav-cv {
 
 @media (min-width: 992px) {
   .home-layout-row > #sidebar {
-    width: 18%;
+    width: 23%;
+    padding-right: 16px;
   }
 
   .home-layout-row > .home-main-col {
-    width: 71.1%;
+    width: 77%;
+    padding-left: 14px;
   }
 }
 
-@media (min-width: 1400px) {
+@media (min-width: 1200px) {
   .container {
-    max-width: 1280px;
+    max-width: 1160px;
+  }
+
+  .home-layout-row > #sidebar {
+    width: 21%;
+  }
+
+  .home-layout-row > .home-main-col {
+    width: 79%;
   }
 }
 
 #myFooter footer {
-  margin-top: 24px;
-  padding: 14px 0 22px;
+  margin-top: 30px;
+  padding: 16px 0 24px;
   border-top: 1px solid rgba(0, 0, 0, 0.12);
 }
 

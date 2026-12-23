@@ -35,12 +35,12 @@
 .pub-row {
   display: flex;
   align-items: flex-start;
-  gap: 16px;
+  gap: 22px;
 }
 
 .publications .pub-row .col-sm-3.abbr {
   width: auto;
-  max-width: 280px;
+  max-width: 260px;
   padding: 0;
 }
 
@@ -52,7 +52,7 @@
 }
 
 .publications {
-  margin-top: 0.35rem;
+  margin-top: 0.25rem;
 }
 
 .publications h1 {
@@ -71,27 +71,28 @@
   list-style: none;
   padding: 0;
   margin-top: 0;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0;
 }
 
 .publications ol.bibliography li {
   min-height: auto;
-  padding: 6px 0 8px;
+  padding: 6px 0 10px;
   border-bottom: 0;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
 .publications ol.bibliography li:last-child {
   border-bottom: 0;
+  padding-bottom: 2px;
   margin-bottom: 0;
 }
 
 .publications ol.bibliography li .abbr {
   position: relative;
-  height: 8rem;
-  margin-bottom: 0.5rem;
-  padding-right: 15px;
-  padding-left: 15px;
+  height: auto;
+  margin-bottom: 0;
+  padding-right: 0;
+  padding-left: 0;
   flex-shrink: 0;
 }
 
@@ -107,7 +108,7 @@
   padding-right: 1rem;
   position: absolute;
   top: 8px;
-  left: 16px;
+  left: 12px;
 }
 
 .publications ol.bibliography li .abbr abbr.badge-static {
@@ -124,14 +125,14 @@
 
 .publications ol.bibliography li .col-sm-9 {
   position: relative;
-  padding-right: 15px;
-  padding-left: 20px;
+  padding-right: 0;
+  padding-left: 0;
 }
 
 .publications ol.bibliography li .title {
   font-size: 0.98rem;
   font-weight: 700;
-  line-height: 1.38;
+  line-height: 1.4;
   color: var(--qw-ink, #0a0a0a);
 }
 
@@ -220,12 +221,12 @@
 .publications ol.bibliography li .teaser {
   border-radius: 4px;
   border: 1px solid #d6dce3;
-  box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.22);
-  height: 110px;
-  width: 245px;
-  margin-top: 3px;
-  margin-left: 3px;
-  margin-bottom: 3px;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.14);
+  height: 104px;
+  width: 232px;
+  margin-top: 2px;
+  margin-left: 0;
+  margin-bottom: 2px;
   object-fit: cover;
 }
 

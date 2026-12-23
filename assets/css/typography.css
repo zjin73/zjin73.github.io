@@ -88,16 +88,15 @@ hr {
 }
 
 .home-intro {
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .home-intro p {
   font-size: 15px;
-  line-height: 1.54;
+  line-height: 1.58;
   color: var(--qw-text);
-  text-align: justify;
-  text-justify: inter-word;
-  margin-bottom: 0.55em;
+  text-align: left;
+  margin-bottom: 0.62em;
 }
 
 .home-intro p:last-child {
@@ -109,17 +108,17 @@ hr {
   position: relative;
   color: var(--qw-accent);
   font-family: inherit;
-  font-size: 1.35rem;
+  font-size: 1.32rem;
   font-weight: 700;
   letter-spacing: 0;
   border-bottom: 1px solid var(--qw-line);
-  padding-bottom: 0.25em;
-  margin: 18px 0 8px 0;
+  padding-bottom: 0.28em;
+  margin: 24px 0 10px 0;
   scroll-margin-top: 20px;
 }
 
 .main-column .home-intro + h2[id] {
-  margin-top: 16px;
+  margin-top: 20px;
 }
 
 .main-column > .col > h2[id]:first-of-type {
@@ -132,26 +131,32 @@ hr {
   font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--qw-accent);
-  margin: 10px 0 4px;
+  margin: 12px 0 6px;
 }
 
 /* Compact dot vertical lists for Presentations, Education, and Experience */
 .main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) {
   list-style: none;
   padding-left: 1.2em;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.5rem;
 }
 
 .main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li {
   position: relative;
-  margin-bottom: 0.28rem;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  margin-bottom: 0.4rem;
+}
+
+.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li:last-child {
+  margin-bottom: 0;
 }
 
 .main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li::before {
   content: "";
   position: absolute;
   left: -0.92em;
-  top: 0.6em;
+  top: 0.62em;
   width: 0.34em;
   height: 0.34em;
   background: var(--qw-accent);
@@ -162,13 +167,17 @@ hr {
 .main-column ul.cv-list {
   list-style: none;
   padding-left: 1.2em;
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.5rem;
 }
 
 .main-column ul.cv-list > li {
   position: relative;
   padding: 0;
-  margin-bottom: 0.28rem;
+  margin-bottom: 0.4rem;
+}
+
+.main-column ul.cv-list > li:last-child {
+  margin-bottom: 0;
 }
 
 .cv-entry-head {
@@ -180,7 +189,7 @@ hr {
 }
 
 .cv-entry-head strong {
-  font-size: 0.96rem;
+  font-size: 0.97rem;
   font-weight: 700;
   color: var(--qw-ink);
 }
@@ -195,18 +204,18 @@ hr {
 }
 
 .cv-entry-sub {
-  font-size: 0.9rem;
-  line-height: 1.44;
+  font-size: 0.91rem;
+  line-height: 1.46;
   color: var(--qw-muted);
-  margin-top: 1px;
+  margin-top: 2px;
 }
 
 .cv-entry-org {
   font-style: normal;
   font-weight: 500;
   color: var(--qw-text);
-  font-size: 0.9rem;
-  margin-top: 1px;
+  font-size: 0.91rem;
+  margin-top: 2px;
 }
 
 .cv-entry-loc {
@@ -217,14 +226,14 @@ hr {
   font-size: 0.88rem;
   color: var(--qw-muted);
   line-height: 1.46;
-  margin-top: 1px;
+  margin-top: 2px;
 }
 
 .cv-entry-desc {
-  font-size: 0.9rem;
+  font-size: 0.91rem;
   color: var(--qw-text);
-  line-height: 1.46;
-  margin-top: 1px;
+  line-height: 1.48;
+  margin-top: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
