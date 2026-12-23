@@ -1,44 +1,53 @@
 <aside class="m-right-rail" aria-label="System identification, contact and resources">
   <div class="m-diagram-box">
-    <svg class="m-diagram-svg" viewBox="0 0 224 154" role="img" aria-labelledby="id-title id-desc" fill="none" stroke-linejoin="round" stroke-linecap="round">
-      <title id="id-title">SysID — System identification</title>
-      <desc id="id-desc">A smooth blue model response follows discrete measured samples. The amber segment marks a prediction error. The returning arrow represents model refinement.</desc>
+    <svg class="m-diagram-svg" viewBox="0 0 224 184" role="img" aria-labelledby="id-title id-desc" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <title id="id-title">System identification by prediction error</title>
+      <desc id="id-desc">Input u drives both the system and its model. The measured output y minus the prediction ŷ gives error e. The update uses u and e to adjust the model parameters θ.</desc>
       <defs>
-        <linearGradient id="sysid-stroke" x1="0" y1="0" x2="1" y2="0">
-          <stop stop-color="var(--qw-accent)"/>
-          <stop offset=".46" stop-color="#188fdc"/>
-          <stop offset="1" stop-color="var(--qw-accent)"/>
-        </linearGradient>
-        <linearGradient id="sysid-wash" x1="0" y1="0" x2="0" y2="1">
-          <stop stop-color="#27b5e0" stop-opacity=".28"/>
-          <stop offset=".57" stop-color="#27b5e0" stop-opacity=".04"/>
-          <stop offset="1" stop-color="var(--qw-accent)" stop-opacity=".19"/>
+        <linearGradient id="id-model" x2="1" y2="1">
+          <stop stop-color="#1979db"/>
+          <stop offset="1" stop-color="#0249cf"/>
         </linearGradient>
       </defs>
-      <!-- Keep the name above the plot, with room for the y descender. -->
-      <text x="9" y="51" font-family="Lato, sans-serif" font-size="64" font-weight="700" letter-spacing="-2" textLength="153" lengthAdjust="spacingAndGlyphs" fill="var(--qw-ink)">Sys<tspan fill="var(--qw-accent)">ID</tspan></text>
-      <!-- Fitted dynamics and the return path. -->
-      <path d="M39 110C65 110 70 80 94 80S119 132 143 132S160 110 181 110Z" fill="url(#sysid-wash)"/>
-      <path d="M37 110H181" stroke="var(--qw-muted)" stroke-width="1.2" stroke-dasharray="2 5" opacity=".46"/>
-      <path d="M175 30C225 30 225 110 181 110C160 110 167 132 143 132S118 80 94 80S65 110 39 110H35Q22 110 22 97V78" stroke="url(#sysid-stroke)" stroke-width="4.2"/>
-      <path d="M14 83L22 69L30 83Z" fill="var(--qw-accent)"/>
-      <circle cx="175" cy="30" r="4.2" fill="var(--qw-accent)"/>
-      <!-- The highlighted sample and model share a time coordinate. -->
-      <path d="M94 64V80" stroke="#db8c24" stroke-width="2.5"/>
-      <circle cx="94" cy="64" r="4.6" fill="#db8c24"/>
-      <circle cx="94" cy="80" r="3.8" fill="var(--qw-diagram-bg)" stroke="#188fdc" stroke-width="2.2"/>
-      <g fill="var(--qw-ink)" stroke="var(--qw-diagram-bg)" stroke-width="1.3">
-        <circle cx="40" cy="116" r="3.4"/>
-        <circle cx="54" cy="101" r="3.5"/>
-        <circle cx="67" cy="99" r="3.5"/>
-        <circle cx="80" cy="80" r="3.5"/>
-        <circle cx="106" cy="93" r="3.5"/>
-        <circle cx="117" cy="97" r="3.5"/>
-        <circle cx="130" cy="129" r="3.5"/>
-        <circle cx="143" cy="139" r="3.5"/>
-        <circle cx="155" cy="122" r="3.5"/>
-        <circle cx="170" cy="117" r="3.5"/>
-        <circle cx="183" cy="104" r="3.5"/>
+
+      <!-- The same input drives the plant, predictor, and estimation algorithm. -->
+      <g stroke="var(--qw-ink)" stroke-width="2.1">
+        <path d="M3 30H43M21 30V148Q21 158 31 158H43M21 94H43"/>
+        <path d="M131 30H161"/>
+      </g>
+      <g fill="var(--qw-ink)">
+        <circle cx="21" cy="30" r="3.6"/>
+        <circle cx="21" cy="94" r="3.6"/>
+        <path d="M46 30L37 25.8V34.2Z M46 94L37 89.8V98.2Z M46 158L37 153.8V162.2Z M163 30L154 25.8V34.2Z"/>
+      </g>
+
+      <!-- Blue paths carry the prediction, error and updated parameters. -->
+      <g stroke="var(--qw-accent)" stroke-width="2.5">
+        <path d="M131 94H162Q176 94 176 80V46"/>
+        <path d="M189 30H197Q216 30 216 49V139Q216 158 197 158H135"/>
+        <path d="M89 140V116"/>
+      </g>
+      <path fill="var(--qw-accent)" d="M176 43L171.5 53H180.5Z M132 158L142 153.5V162.5Z M89 113L84.5 123H93.5Z"/>
+
+      <!-- Output comparator: measured response minus the model response. -->
+      <circle cx="176" cy="30" r="12.5" fill="var(--qw-diagram-bg)" stroke="var(--qw-ink)" stroke-width="2"/>
+      <path d="M167.5 21.5L184.5 38.5M167.5 38.5L184.5 21.5M154 45H162M158 41V49" stroke="var(--qw-ink)" stroke-width="1.8"/>
+      <path d="M186 49H194" stroke="var(--qw-accent)" stroke-width="2"/>
+
+      <rect x="47" y="12" width="84" height="36" rx="5" fill="var(--qw-panel)" stroke="var(--qw-ink)" stroke-width="2"/>
+      <rect x="47" y="76" width="84" height="36" rx="5" fill="url(#id-model)"/>
+      <rect x="47" y="140" width="84" height="36" rx="5" fill="var(--qw-diagram-soft)" stroke="var(--qw-accent)" stroke-width="2"/>
+      <g font-family="Lato, sans-serif" font-size="18" font-weight="700" text-anchor="middle">
+        <text x="89" y="36" fill="var(--qw-ink)">System</text>
+        <text x="89" y="100" fill="#fff">Model</text>
+        <text x="89" y="164" fill="var(--qw-accent)">Update</text>
+      </g>
+      <g font-family="Georgia, serif" font-size="20" font-style="italic" text-anchor="middle">
+        <text x="10" y="21" fill="var(--qw-ink)">u</text>
+        <text x="145" y="20" fill="var(--qw-ink)">y</text>
+        <text x="150" y="84" fill="var(--qw-accent)">ŷ</text>
+        <text x="203" y="21" fill="var(--qw-accent)">e</text>
+        <text x="105" y="133" fill="var(--qw-accent)">θ</text>
       </g>
     </svg>
   </div>
@@ -62,11 +71,11 @@
 
   <section class="m-rail-section">
     <h2>Blog</h2>
-    <p>Read my <a href="{{ '/blog/' | relative_url }}">bilingual essays and notes</a>{% if site.substack_publication %} or subscribe on <a href="{{ site.substack_publication }}" target="_blank" rel="noopener">Substack</a>{% endif %}.</p>
+    <p>Read my <a href="{{ '/blog/' | relative_url }}">essays</a>{% if site.substack_publication %} or subscribe on <a href="{{ site.substack_publication }}" target="_blank" rel="noopener">Substack</a>{% endif %}.</p>
   </section>
 
   <section class="m-rail-section">
     <h2>Open Source</h2>
-    <p>Browse my <a href="{{ '/workspace/' | relative_url }}">control and robotics projects</a>{% if site.github_link %} or find the code on <a href="{{ site.github_link }}" target="_blank" rel="noopener">GitHub</a>{% endif %}.</p>
+    <p>Browse my <a href="{{ '/workspace/' | relative_url }}">control projects</a>{% if site.github_link %} or find the code on <a href="{{ site.github_link }}" target="_blank" rel="noopener">GitHub</a>{% endif %}.</p>
   </section>
 </aside>
