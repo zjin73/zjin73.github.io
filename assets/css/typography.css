@@ -12,6 +12,7 @@
   --qw-accent-soft: #eaf1fb;
   --qw-honor: #a36a12;
   --qw-diagram-bg: #ffffff;
+  --qw-diagram-soft: rgba(2, 73, 225, 0.045);
 }
 
 body {
@@ -221,6 +222,7 @@ hr {
     --qw-link: #60a5fa;
     --qw-accent-soft: rgba(96, 165, 250, 0.14);
     --qw-diagram-bg: #141820;
+    --qw-diagram-soft: rgba(96, 165, 250, 0.08);
   }
 
   .main-column a,

@@ -1,10 +1,7 @@
 <div id="navbar">
   <nav class="navbar navbar-expand-lg" aria-label="Primary navigation">
     <div class="container-fluid m-nav-inner">
-      <a class="navbar-brand m-brand" href="{{ '/' | relative_url }}">
-        <span class="m-brand-mark" aria-hidden="true">ZJ</span>
-        <span>{{ site.site_name }}</span>
-      </a>
+      <a class="navbar-brand m-brand" href="{{ '/' | relative_url }}">{{ site.site_name }}</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -16,12 +13,17 @@
               <li><a class="dropdown-item{% if page.url contains '/bio' %} active{% endif %}" href="{{ '/bio/' | relative_url }}">Bio</a></li>
             </ul>
           </li>
-          <li class="nav-item"><a class="nav-link{% if page.url contains '/research' %} active{% endif %}" href="{{ '/research/' | relative_url }}">Research</a></li>
-          <li class="nav-item"><a class="nav-link{% if page.url contains '/workspace' %} active{% endif %}" href="{{ '/workspace/' | relative_url }}">Open Source</a></li>
-          <li class="nav-item"><a class="nav-link{% if page.url contains '/blog' %} active{% endif %}" href="{{ '/blog/' | relative_url }}">Blog</a></li>
-          {% if site.cv_link %}
-          <li class="nav-item"><a class="nav-link" href="{% include pdf-href.html url=site.cv_link %}" target="_blank" rel="noopener">CV</a></li>
-          {% endif %}
+          <li class="nav-item nav-reveal-group">
+            <div class="nav-reveal-drawer">
+              <a class="nav-link{% if page.url contains '/research' %} active{% endif %}" href="{{ '/research/' | relative_url }}">Research</a>
+              <a class="nav-link{% if page.url contains '/workspace' %} active{% endif %}" href="{{ '/workspace/' | relative_url }}">Open Source</a>
+              <a class="nav-link{% if page.url contains '/blog' %} active{% endif %}" href="{{ '/blog/' | relative_url }}">Blog</a>
+              {% if site.cv_link %}
+              <a class="nav-link" href="{% include pdf-href.html url=site.cv_link %}" target="_blank" rel="noopener">CV</a>
+              {% endif %}
+            </div>
+            <span class="nav-reveal-hint d-none d-lg-inline-flex" aria-hidden="true">···</span>
+          </li>
         </ul>
       </div>
     </div>

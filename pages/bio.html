@@ -2,15 +2,63 @@
 layout: homepage
 title: Bio
 permalink: /bio/
-description: Education, research and engineering experience, and teaching activities of Zhiheng Jin.
+description: Current state, trajectory, education, experience, teaching, and personal interests of Zhiheng Jin.
 ---
-<p class="m-subpage-lead">Academic education, research and engineering internships, and undergraduate teaching activities.</p>
+<section class="bio-state-panel" aria-label="Current State">
+  <div class="bio-control-head">
+    <span class="bio-state-chip">STATE x(t)</span>
+    <h2 id="current-state">Current State</h2>
+  </div>
+  <div class="bio-state-grid">
+    <div class="bio-state-row">
+      <span class="bio-state-key">role</span>
+      <span class="bio-state-val"><strong>MSc Student</strong> · Control Science and Engineering</span>
+    </div>
+    <div class="bio-state-row">
+      <span class="bio-state-key">affiliation</span>
+      <span class="bio-state-val"><a href="https://www.nuaa.edu.cn/" target="_blank" rel="noopener">Nanjing University of Aeronautics and Astronautics</a></span>
+    </div>
+    <div class="bio-state-row">
+      <span class="bio-state-key">location</span>
+      <span class="bio-state-val">Nanjing, Jiangsu, China</span>
+    </div>
+    <div class="bio-state-row">
+      <span class="bio-state-key">focus</span>
+      <span class="bio-state-val">System Identification · Multi-Agent Control · Dynamical Systems · AI Agents</span>
+    </div>
+  </div>
+</section>
 
-{% include education.html %}
+<section class="bio-narrative" aria-label="Biography">
+  <div class="bio-control-head">
+    <span class="bio-state-chip">φ(t)</span>
+    <h2 id="trajectory">Biography</h2>
+  </div>
 
-{% include experience.html %}
+  <p>
+    Born and raised in China, I grew up curious about how mathematical structure governs physical motion and engineered systems. In September 2019, I entered <strong>Shenyang Aerospace University</strong> to major in <strong>Aircraft Design and Engineering</strong> (B.Eng., Jun 2023), building core training across flight mechanics, mechanics of materials, optimization, and aircraft control engineering. During my undergraduate years, I worked on an honors thesis studying population-based metaheuristic algorithms, led a microfluidic viscosity measurement project that won First Prize in the Liaoning Province Physics Competition, interned at <strong>Liaoning General Aviation Research Institute</strong> (Aug 2021) on structural modeling and carbon-fiber composite workflows, co-authored three introductory articles, and contributed to utility patent <code>CN217460494U</code>.
+  </p>
 
-{% include teaching.html %}
+  <p>
+    Seeking deeper theoretical grounding in feedback and autonomous decision-making, I started my Master’s studies in <strong>Control Science and Engineering</strong> at <strong>Nanjing University of Aeronautics and Astronautics (NUAA)</strong> in September 2024 under Lecturer Dan Yu (GPA: 4.19/5.00). My graduate research bridges dynamical system structure with modern learning and agentic methods—developing lightweight diffusion and reactive flow-matching motion planners for multi-arm manipulators, diffusion-initialized payload identification for predictive control, and UAV-swarm visual inspection tools. In October 2024, our intelligent robotic arm work for a digital drilling platform earned a National Third Prize in Xi’an. Alongside graduate research, I served as Teaching Assistant for <em>Automatic Control Theory</em> (Spring 2025) and joined <strong>Jiangsu Industrial Technology Research Institute</strong> (Oct 2025 – Present) as a Research Intern building experimental thermal-plate identification models and PID temperature-control loops.
+  </p>
+
+  <p>
+    Away from equations and simulations, I spend much of my spare time immersed in <strong>theatre and dramatic arts</strong>—drawn to how live stagecraft orchestrates timing, pacing, tension, and human response into a tightly coupled closed-loop dialogue between performers and audience. I am equally passionate about <strong>technical writing</strong> and open knowledge sharing, writing bilingual essays on research craft, control theory, and AI agents on <a href="https://substack.com/@zjin73" target="_blank" rel="noopener">HenTalk &amp; Substack</a> and this <a href="{{ '/blog/' | relative_url }}">Blog</a>, as well as recording self-paced <em>Automatic Control Theory</em> video lectures and structured courseware.
+  </p>
+</section>
+
+<div class="bio-trajectory-section">
+  {% include education.html %}
+</div>
+
+<div class="bio-trajectory-section">
+  {% include experience.html %}
+</div>
+
+<div class="bio-trajectory-section">
+  {% include teaching.html %}
+</div>
 
 <div class="subpage-bottom-nav">
   <a class="news-nav-button" href="{{ '/' | relative_url }}">&larr; Back to About me</a>

@@ -13,11 +13,11 @@ pages/
 ├── open-source.html             /workspace/ 导航栏 "Open Source" 页面（含 Online Courses 与 Projects）
 └── research.html                /research/ 学术研究页（Publication 与 Presentations & Talks）
 _includes/
-├── navigation.html              顶栏（About me ⌄ [Bio] | Research | Open Source | Blog | CV）
-├── sidebar.html                 左侧边栏（1:1 方形头像与 Feynman 名言）
-├── right-rail.html              右侧边栏（控制反馈框图、Contact、Interests、Research & Bio 指引）
+├── navigation.html              顶栏（默认精简隐藏多数菜单，鼠标悬停顶栏区域展开全菜单；About me ⌄ [Bio] | Research | Open Source | Blog | CV）
+├── sidebar.html                 左侧边栏（3:4 长方头像、原站图标外链与 Feynman 名言）
+├── right-rail.html              右侧边栏（Multi-Agent · System ID 闭环矢量框图、Contact Email、Interests、Research & Bio 指引）
 ├── about.md                     About me 简介正文
-├── about-links.html             About 最下方合作邀请与原站图标外链（GitHub · LinkedIn · X · Substack · YouTube）
+├── about-links.html             About 页面协作邀请提示语
 ├── news.html                    News 渲染模板（读取 _data/news.yml）
 ├── publications.md              Publication 渲染模板（读取 _data/publications.yml）
 ├── presentations.md             Presentations & Talks 内容
@@ -42,10 +42,10 @@ templates/                       Blog 与 Teaching 模板
 
 ## 当前设计规范
 
-- **导航栏**：借鉴 Michelle Chong 学术主页的吸顶顶栏（`About me ⌄（含 Bio 下拉） | Research | Open Source | Blog | CV`），顶部为白底，向下滚动自动切换为深炭灰（`#212121`），下拉菜单同样采用深炭灰卡片。
-- **首页三栏无框布局（`/`，`max-width: 1154px`）**：居中细字重钴蓝（`#0249e1`）大标题 `Zhiheng Jin`（不显示中文名）；左栏为按比例裁切的 `1:1` 方形头像（`assets/img/avatar.JPG`）与 `Merriweather` 衬线名言；中栏依次展示 `About me`、红色标题 `News`（最新 3 条动态）及最下方的合作邀请与原站品牌图标外链（`GitHub`、`LinkedIn`、`X`、`Substack`、`YouTube`）；右栏为 `CONTROL · AI AGENTS` 闭环反馈矢量图、`Contact`（含一键复制邮箱）、`Interests` 与 `Research & Bio` 指引。
+- **导航栏**：借鉴 Michelle Chong 学术主页的吸顶顶栏（无前缀徽标，仅保留 `Zhiheng Jin’s Homepage`），桌面端默认收起大部分导航项以保持极简，当鼠标进入导航栏区域时平滑展开全部菜单（`About me ⌄ [Bio] | Research | Open Source | Blog | CV`）；向下滚动后切换为 `#212121` 深炭灰底白字。
+- **首页三栏无框布局（`/`，`max-width: 1154px`）**：居中细字重钴蓝（`#0249e1`）大标题 `Zhiheng Jin`（不显示中文名）；左栏为按 `3:4` 比例裁切的长方形头像（`assets/img/avatar.JPG`）、头像下方依次排开的 5 个原站图标外链（`GitHub`、`LinkedIn`、`X`、`Substack`、`YouTube`）及 `Merriweather` 衬线名言；中栏依次展示 `About me`、红色标题 `News`（最新 3 条动态）及协作邀请；右栏为 `MULTI-AGENT · SYSTEM ID` 在线系统辨识与多智能体闭环矢量框图、`Contact` 邮箱、`Interests` 与 `Research & Bio` 指引。
 - **独立子页**：
-  - `Bio`（`/bio/`）：延续双栏布局（左栏方形头像与名言 + 右栏宽排版），展示 `Education → Experience → Teaching`。
+  - `Bio`（`/bio/`）：采用控制工程状态轨迹风格（`STATE x(t)` 当前身份与所在院系/城市、`φ(t)` 成长与本硕经历及戏剧/科技写作业余生活、`x₀ → x₁` Education、`u(t)` Experience、`y(t)` Teaching 轨迹线）。
   - `Research`（`/research/`）：居中展示 `Publication → Presentations & Talks`。
   - `Open Source`（`/workspace/`）与 `Blog`（`/blog/`）：与整站保持统一的居中大标题与无框论文式排版。
 - **动效开关（`_config.yml`）**：
