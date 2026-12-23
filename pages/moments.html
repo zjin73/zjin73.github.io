@@ -13,8 +13,10 @@ description: Chronological timeline of moments shared by Zhiheng Jin.
 .moment-node h2 {margin:0 0 .65rem !important}
 .moment-node-lead {margin:0 0 1.15rem;line-height:1.7}
 .moments-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:1.8rem 1.4rem}
+.moments-grid:has(> figure:only-child) {max-width:340px}
 .moments-grid figure {margin:0;min-width:0}
 .moments-grid img {display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 28%;border-radius:4px;cursor:zoom-in}
+.moments-grid:has(> figure:only-child) img {aspect-ratio:auto;object-position:center}
 .moments-grid figcaption {margin-top:.55rem;overflow-wrap:anywhere;font-size:.92rem;color:var(--qw-muted,#5c6570)}
 @media (prefers-color-scheme:dark) {
   .moments-timeline {border-left-color:rgba(255,255,255,.16)}

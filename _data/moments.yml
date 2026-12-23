@@ -13,3 +13,14 @@
       caption: Viewing emotional and psychological dynamics as a feedback loop responding to disturbances.
       width: 900
       height: 1200
+
+- date: "2001-01-01"
+  display_date: "2001"
+  title: Childhood Snapshot
+  summary: Earliest documented photograph of Zhiheng Jin.
+  photos:
+    - src: /assets/img/bio-childhood.jpg
+      alt: Earliest documented childhood photograph of Zhiheng Jin (2001)
+      caption: Earliest documented photograph of Zhiheng Jin.
+      width: 422
+      height: 524

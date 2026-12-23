@@ -237,6 +237,10 @@
   margin-bottom: 28px;
 }
 
+.bio-prose > h2[id]:first-child {
+  margin-top: 0;
+}
+
 .bio-prose p {
   margin: 0 0 13px;
   font-size: 0.97rem;
@@ -998,9 +1002,9 @@
 }
 
 .home-profile-right {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   gap: 28px;
   min-width: 0;
 }
@@ -1012,6 +1016,12 @@
   min-width: 0;
 }
 
+@media (max-width: 1120px) {
+  .home-state-lines > div {
+    white-space: normal;
+  }
+}
+
 .home-diagram-wrap {
   display: flex;
   flex-direction: column;
@@ -1020,7 +1030,7 @@
 }
 
 .home-diagram-wrap .m-diagram-box {
-  width: 224px;
+  width: 264px;
   max-width: 100%;
   margin: 0 0 10px;
 }
@@ -1064,34 +1074,9 @@
   margin-bottom: 0;
 }
 
-/* Childhood portrait integrated smoothly with Biography top after Current State moved to homepage */
-.bio-prose-top::after {
-  content: "";
-  display: table;
-  clear: both;
-}
-
-.bio-prose-top > h2[id] {
-  margin-top: 0;
-}
-
-.bio-childhood-float {
-  float: left;
-  width: 144px;
-  margin: 4px 26px 14px 0;
-}
-
-.bio-childhood-float img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 0;
-}
-
 @media (max-width: 991.98px) {
   .home-profile-right {
-    flex-direction: column;
-    align-items: flex-start;
+    grid-template-columns: 1fr;
     gap: 18px;
   }
 
@@ -1115,6 +1100,7 @@
   .home-profile-right,
   .home-diagram-wrap {
     align-items: center;
+    justify-items: center;
     width: 100%;
   }
 
@@ -1129,10 +1115,5 @@
 
   .m-home-col .home-intro p {
     text-align: left;
-  }
-
-  .bio-childhood-float {
-    float: none;
-    margin: 0 auto 18px;
   }
 }
