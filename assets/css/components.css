@@ -117,7 +117,23 @@
 }
 .section-index dt { font-size: 1.24rem; font-weight: 400; }
 .section-index dd { font-size: 1.04rem; margin: 0; }
-.inner-page .channel-links { justify-content: flex-start; margin: 0 0 1.6rem; }
+.m-left-rail .m-rail-section { margin-top: 20px; }
+.m-left-rail .m-rail-section h2 { font-size: 1.5rem; }
+.m-left-rail .channel-links {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  justify-content: space-between;
+  gap: 6px 4px;
+  max-width: 170px;
+  margin: 12px auto 0;
+  font-size: .81rem;
+}
+.m-left-rail .channel-links a { gap: 4px; min-height: 26px; }
+.m-left-rail .channel-links :is(i, svg) { width: 15px; height: 15px; font-size: 15px; text-align: center; }
+@media (max-width: 991.98px) {
+  .m-left-rail .headshot { margin-inline: auto; }
+  .m-left-rail .channel-links { max-width: 200px; font-size: .94rem; }
+}
 .inner-page .theme-figure-card { border: 0; padding: 0; background: transparent; }
 .inner-page .theme-figure-card figcaption { text-align: left; font-size: .94rem; }
 .inner-page .theme-figure-grid img { aspect-ratio: 4 / 3; object-fit: contain; }

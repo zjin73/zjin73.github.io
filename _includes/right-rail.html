@@ -1,4 +1,4 @@
-<aside class="m-right-rail" aria-label="Feedback control diagram, quote, interests, and collaboration">
+<aside class="m-right-rail" aria-label="Feedback control diagram and site guide">
   <div class="m-diagram-box">
     <svg class="m-diagram-svg" viewBox="0 0 220 132" role="img" aria-labelledby="loop-title loop-desc" fill="none">
       <title id="loop-title">Single-loop negative feedback</title>
@@ -52,19 +52,11 @@
     </svg>
   </div>
 
-  <blockquote class="m-quote m-quote-emphasis">
-      “Control performance is determined by model quality.”
-    </blockquote>
-
-  <div class="m-rail-section">
-    <h2>Interests</h2>
-    {% include research-interests.md %}
-  </div>
-
-  <div class="m-rail-section m-rail-cta">
-    <p class="m-rail-cta-text">I’m open to research discussions and collaboration—please feel free to get in touch!</p>
-    {% if site.email %}
-    <p class="m-rail-cta-email"><button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></p>
-    {% endif %}
-  </div>
+  <nav class="m-rail-section site-guide" aria-label="Explore">
+    <h2>Explore</h2>
+    <p>See my <a href="{{ '/bio/' | relative_url }}">bio</a> and <a href="{% include pdf-href.html url=site.cv_link %}" target="_blank" rel="noopener">CV</a> for my education and experience.</p>
+    <p>Explore my <a href="{{ '/research/themes/' | relative_url }}">research themes</a>, read my <a href="{{ '/research/publications/' | relative_url }}">papers</a>, or browse <a href="{{ '/research/talks/' | relative_url }}">talks and posters</a>.</p>
+    <p>Find lectures and notes in <a href="{{ '/teaching/courses/' | relative_url }}">Online Courses</a>, and tutoring roles in <a href="{{ '/teaching/experience/' | relative_url }}">Teaching Experience</a>.</p>
+    <p>Visit <a href="{{ '/workspace/' | relative_url }}">Open Source</a> for code and my <a href="{{ '/blog/' | relative_url }}">blog</a> for engineering notes.</p>
+  </nav>
 </aside>

@@ -1,14 +1,23 @@
-<aside id="sidebar" class="m-left-rail" aria-label="Portrait and site guide">
+<aside id="sidebar" class="m-left-rail" aria-label="Portrait, interests and contact">
   {% if site.avatar %}
   <img class="headshot" src="{{ site.avatar | relative_url }}?v=7" alt="Portrait of {{ site.title }}" width="150" height="150" decoding="async" fetchpriority="high">
   {% endif %}
 
-  <nav class="m-rail-section site-guide" aria-label="Guide to my work">
-    <h2>Explore</h2>
-    <p>My <a href="{{ '/bio/' | relative_url }}">biography</a> covers my education and internships. You can also download my <a href="{% include pdf-href.html url=site.cv_link %}" target="_blank" rel="noopener">CV</a>.</p>
-    <p>My <a href="{{ '/research/themes/' | relative_url }}">research themes</a> explain how I approach system identification, robot motion planning and temperature control.</p>
-    <p>Browse my <a href="{{ '/research/publications/' | relative_url }}">publications</a> for papers and manuscripts, or see <a href="{{ '/research/talks/' | relative_url }}">talks and posters</a> for slides and presentation materials.</p>
-    <p>My <a href="{{ '/teaching/courses/' | relative_url }}">online courses</a> include control theory lectures, slides and notes. My <a href="{{ '/teaching/experience/' | relative_url }}">teaching experience</a> covers university teaching and peer tutoring.</p>
-    <p>Find code for robotics and automation in <a href="{{ '/workspace/' | relative_url }}">Open Source</a>. I share engineering notes and essays in English and Chinese on my <a href="{{ '/blog/' | relative_url }}">blog</a>.</p>
-  </nav>
+  <blockquote class="m-quote m-quote-emphasis">
+      “Control performance is determined by model quality.”
+    </blockquote>
+
+  <div class="m-rail-section">
+    <h2>Interests</h2>
+    {% include research-interests.md %}
+  </div>
+
+  <div class="m-rail-section m-rail-cta">
+    <h2>Contact</h2>
+    <p class="m-rail-cta-text">I’m open to research discussions and collaboration—please feel free to get in touch!</p>
+    {% if site.email %}
+    <p class="m-rail-cta-email"><button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></p>
+    {% endif %}
+    {% include profile-links.html group="contact" %}
+  </div>
 </aside>
