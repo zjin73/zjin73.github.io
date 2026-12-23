@@ -1,0 +1,103 @@
+---
+layout: homepage
+title: Research Themes
+permalink: /research/themes/
+description: Detailed research themes of Zhiheng Jin in System Identification Methods and Motion Planning & MPC.
+---
+<p class="m-subpage-lead">
+  My research centers on turning mathematical dynamical structure and data-driven priors into reliable real-world control systems, spanning two coupled themes. See also <a href="{{ '/research/#publication' | relative_url }}">Publications</a> and <a href="{{ '/research/#presentations' | relative_url }}">Talks</a>.
+</p>
+
+<!-- Theme 1: System Identification Methods -->
+<section class="theme-block" aria-labelledby="theme-sysid">
+  <h2 id="theme-sysid">1. System Identification Methods</h2>
+
+  <div class="theme-figure-card">
+    <svg viewBox="0 0 720 190" class="theme-sysid-svg" role="img" aria-label="Closed-loop system identification and experiment testing workflow for predictive control">
+      <!-- Testing & Excitation -->
+      <rect x="16" y="58" width="128" height="58" rx="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.5"/>
+      <text x="80" y="81" text-anchor="middle" fill="var(--qw-accent)" font-size="11" font-weight="700" font-family="'Lato', sans-serif">Excitation &amp; Testing</text>
+      <text x="80" y="99" text-anchor="middle" fill="var(--qw-muted)" font-size="9.5" font-family="ui-monospace, monospace">u_test(t) · step / PRBS</text>
+
+      <!-- Arrow 1 -->
+      <line x1="144" y1="87" x2="180" y2="87" stroke="var(--qw-accent)" stroke-width="1.5"/>
+      <polygon points="180,87 174,83.5 174,90.5" fill="var(--qw-accent)"/>
+
+      <!-- Physical / Industrial Plant -->
+      <rect x="180" y="58" width="136" height="58" rx="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-crimson)" stroke-width="1.5"/>
+      <text x="248" y="81" text-anchor="middle" fill="var(--qw-crimson)" font-size="11" font-weight="700" font-family="'Lato', sans-serif">Physical System</text>
+      <text x="248" y="99" text-anchor="middle" fill="var(--qw-muted)" font-size="9.5" font-family="ui-monospace, monospace">Thermal / Payload G(s,θ)</text>
+
+      <!-- Arrow 2 -->
+      <line x1="316" y1="87" x2="352" y2="87" stroke="var(--qw-accent)" stroke-width="1.5"/>
+      <polygon points="352,87 346,83.5 346,90.5" fill="var(--qw-accent)"/>
+      <text x="334" y="79" text-anchor="middle" fill="var(--qw-muted)" font-size="9.5" font-family="ui-monospace, monospace">y(t)</text>
+
+      <!-- Diffusion Prior + Parameter Estimation -->
+      <rect x="352" y="42" width="174" height="90" rx="4" fill="var(--qw-diagram-soft)" stroke="var(--qw-honor)" stroke-width="1.5"/>
+      <text x="439" y="65" text-anchor="middle" fill="var(--qw-ink)" font-size="11" font-weight="700" font-family="'Lato', sans-serif">Identification Core</text>
+      <text x="439" y="84" text-anchor="middle" fill="var(--qw-honor)" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">θ̂ = argmin ‖y − ŷ(θ)‖</text>
+      <text x="439" y="102" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="'Lato', sans-serif">Diffusion Priors + FEA / ARX</text>
+      <text x="439" y="118" text-anchor="middle" fill="var(--qw-muted)" font-size="8.8" font-family="ui-monospace, monospace">Residual Check &amp; Validation</text>
+
+      <!-- Tap u_test downward into Identification Core -->
+      <circle cx="162" cy="87" r="2.5" fill="var(--qw-accent)"/>
+      <path d="M 162 87 V 156 H 439 V 132" fill="none" stroke="var(--qw-accent)" stroke-width="1.35"/>
+      <polygon points="439,132 435.5,138 442.5,138" fill="var(--qw-accent)"/>
+      <text x="300" y="150" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">input-output data pair (u, y)</text>
+
+      <!-- Arrow 3 to Downstream MPC -->
+      <line x1="526" y1="87" x2="564" y2="87" stroke="var(--qw-accent)" stroke-width="1.5"/>
+      <polygon points="564,87 558,83.5 558,90.5" fill="var(--qw-accent)"/>
+      <text x="545" y="79" text-anchor="middle" fill="var(--qw-honor)" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">θ̂</text>
+
+      <!-- Control Synthesis -->
+      <rect x="564" y="58" width="140" height="58" rx="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.5"/>
+      <text x="634" y="81" text-anchor="middle" fill="var(--qw-ink)" font-size="11" font-weight="700" font-family="'Lato', sans-serif">MPC &amp; PID Control</text>
+      <text x="634" y="99" text-anchor="middle" fill="var(--qw-muted)" font-size="9.2" font-family="'Lato', sans-serif">Verified Model Quality</text>
+
+      <!-- Top feedback arrow from MPC back to Physical System -->
+      <path d="M 634 58 V 22 H 248 V 58" fill="none" stroke="var(--qw-crimson)" stroke-width="1.35" stroke-dasharray="4 3"/>
+      <polygon points="248,58 244.5,52 251.5,52" fill="var(--qw-crimson)"/>
+      <text x="441" y="16" text-anchor="middle" fill="var(--qw-crimson)" font-size="9.2" font-style="italic" font-family="'Merriweather', Georgia, serif">closed-loop control performance determined by model quality</text>
+    </svg>
+    <figcaption>Figure 1. Experiment-driven system identification pipeline connecting informative excitation testing, prior-initialized estimation, and predictive control.</figcaption>
+  </div>
+
+  <p>
+    Control performance in physical systems is fundamentally bounded by model quality, and reliable identification begins with informative testing. My work in <strong>System Identification</strong> develops compact, control-oriented dynamical models that bridge physics-based structure with data-driven initialization:
+  </p>
+  <ul>
+    <li><strong>Diffusion-Initialized Payload Identification:</strong> In robotic manipulation and aerial/industrial transport under unknown loads, pure black-box regression struggles with scarce online excitation. By generating physically plausible initial parameter guesses via conditional diffusion priors and refining them with online prediction-error updates, the estimator converges rapidly to accurate inertial parameters for downstream Model Predictive Control (<em>Control Theory and Technology</em>, Under Review, 2026).</li>
+    <li><strong>Industrial Process &amp; Thermal Modeling:</strong> In applied engineering projects (JITRI, Taixing), I construct dynamic transfer-function and state-space models directly from experimental step/multi-sine test data on ceramic heating plates—combining finite-element thermal characterization, microchannel cooling analysis, and closed-loop PID parameter tuning under experimental disturbances.</li>
+  </ul>
+</section>
+
+<!-- Theme 2: Motion Planning & MPC -->
+<section class="theme-block" aria-labelledby="theme-motion">
+  <h2 id="theme-motion">2. Motion Planning &amp; MPC</h2>
+
+  <div class="theme-figure-grid">
+    <figure class="theme-figure-card">
+      <img src="{{ '/assets/img/theme-motion-scene.webp' | relative_url }}" alt="Four-arm Franka Panda cooperative collision-free planning workspace scene" width="900" height="675" loading="lazy" decoding="async">
+      <figcaption>Figure 2a. Four 7-DOF Franka Panda manipulators executing collision-free cooperative transport around workspace obstacles.</figcaption>
+    </figure>
+    <figure class="theme-figure-card">
+      <img src="{{ '/assets/img/theme-motion-traj.webp' | relative_url }}" alt="Smooth C2 end-effector spatial trajectories for four cooperative robotic arms" width="900" height="675" loading="lazy" decoding="async">
+      <figcaption>Figure 2b. Smooth C²-continuous quintic B-spline Cartesian trajectories refined by distributed Gauss–Seidel SQP.</figcaption>
+    </figure>
+  </div>
+
+  <p>
+    Multi-arm manipulators sharing dense workspaces face severe high-dimensional nonconvexity when solved as a single centralized nonlinear program, whereas pure deep generative planners lack hard guarantees on URDF-level collision clearance and torque bounds. My <strong>Motion Planning &amp; MPC</strong> framework unifies generative trajectory priors, spline optimization, and receding-horizon control (<a href="https://github.com/zjin73/Motion-Planning" target="_blank" rel="noopener">GitHub · Motion-Planning</a>):
+  </p>
+  <ul>
+    <li><strong>Generative Priors on Clamped Quintic B-Splines:</strong> Instead of optimizing raw discrete waypoints, trajectories are parameterized over low-dimensional free control points of clamped quintic B-splines (guaranteeing C² smoothness and exact zero-velocity/acceleration boundaries). A conditional 1D Temporal U-Net with DDIM / reactive flow matching samples diverse single-arm homotopy candidates to escape poor local minima.</li>
+    <li><strong>Distributed Gauss–Seidel Spline SQP &amp; Physical Audit:</strong> Rather than scaling joint optimization to 7<em>N</em> dimensions, sequential per-arm 7-DOF SQP blocks incorporate neighbor trajectory snapshots, exact PyBullet URDF witness-normal analytical Jacobians, adaptive phase mesh densification, and inverse-dynamics torque verification before admitting any plan as feasible.</li>
+    <li><strong>Receding-Horizon MPC &amp; Reactive Online QP:</strong> Global planned splines serve as dynamic references for online velocity quadratic programs (<code>osqp</code>) and predictive tracking controllers—handling identified payload shifts (linking back to Theme 1) and moving obstacles with tangential lift fields to prevent repulsive deadlocks.</li>
+  </ul>
+</section>
+
+<div class="subpage-bottom-nav">
+  <a class="news-nav-button" href="{{ '/research/' | relative_url }}">&larr; View Publications &amp; Talks</a>
+</div>

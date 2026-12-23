@@ -13,7 +13,7 @@ body {
   padding: 0 24px;
 }
 
-/* Sticky top bar: full white bar at top; squashes into a slim #212121 bar on scroll and expands on hover */
+/* Sticky top bar: clean white bar at top, compresses vertically into a slim #212121 bar when scrolled (all nav items remain visible) */
 #navbar {
   position: sticky;
   top: 0;
@@ -30,14 +30,14 @@ body {
   max-width: 1440px;
   margin: 0 auto;
   padding: 0.45rem 1.5rem;
-  transition: padding 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: padding 0.18s ease;
 }
 
 nav.navbar {
   min-height: 54px;
   padding: 0;
   background: transparent !important;
-  transition: min-height 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: min-height 0.18s ease;
 }
 
 .m-brand {
@@ -49,21 +49,20 @@ nav.navbar {
   text-decoration: none;
   margin-right: 1rem;
   white-space: nowrap;
-  transition: font-size 0.2s ease;
 }
 
 .m-nav-list {
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.2rem;
 }
 
 nav.navbar .nav-link {
   color: #555555 !important;
   font-size: 0.95rem;
   font-weight: 400;
-  padding: 0.55rem 0.72rem;
+  padding: 0.55rem 0.68rem;
   white-space: nowrap;
-  transition: padding 0.2s ease, font-size 0.2s ease;
+  transition: padding 0.18s ease;
 }
 
 nav.navbar .nav-link:hover,
@@ -90,26 +89,26 @@ nav.navbar .nav-link.active {
   filter: invert(1);
 }
 
-/* About me -> Bio dropdown matching M's dark #212121 menu card */
-.nav-about-dropdown {
+/* About me -> Bio & Research -> Themes/Publication/Talks dropdowns matching M's dark #212121 card */
+.nav-has-dropdown {
   position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
 }
 
-.nav-about-dropdown > a.nav-link {
+.nav-has-dropdown > a.nav-link {
   padding-right: 0.18rem;
 }
 
-.nav-about-dropdown > .nav-dropdown-caret {
+.nav-has-dropdown > .nav-dropdown-caret {
   border: 0;
   background: transparent;
   padding: 0.55rem 0.48rem 0.55rem 0.15rem;
   cursor: pointer;
 }
 
-.nav-about-dropdown > .nav-dropdown-caret::after {
+.nav-has-dropdown > .nav-dropdown-caret::after {
   vertical-align: 0.16em;
   border-top: 0.32em solid;
   border-right: 0.28em solid transparent;
@@ -142,62 +141,39 @@ nav.navbar .nav-link.active {
 }
 
 @media (min-width: 992px) {
-  .nav-about-dropdown {
+  .nav-has-dropdown {
     flex-wrap: nowrap;
   }
 
-  .nav-about-dropdown > .m-dropdown-menu {
+  .nav-has-dropdown > .m-dropdown-menu {
     position: absolute;
     top: 100%;
     left: 0;
   }
 
-  .nav-about-dropdown:hover > .m-dropdown-menu,
-  .nav-about-dropdown:focus-within > .m-dropdown-menu {
+  .nav-has-dropdown:hover > .m-dropdown-menu,
+  .nav-has-dropdown:focus-within > .m-dropdown-menu {
     display: block;
   }
-}
 
-/* Desktop scroll-squash effect: full bar at top, slims vertically & tucks extra links on scroll, expands on hover */
-@media (min-width: 992px) and (hover: hover) {
-  #navbar.m-nav-scrolled:not(:hover):not(:focus-within) .m-nav-inner {
-    padding-top: 0.08rem;
-    padding-bottom: 0.08rem;
+  /* Pure vertical height compression on scroll (no font shrinking or hidden nav items) */
+  #navbar.m-nav-scrolled .m-nav-inner {
+    padding-top: 0.14rem;
+    padding-bottom: 0.14rem;
   }
 
-  #navbar.m-nav-scrolled:not(:hover):not(:focus-within) nav.navbar {
-    min-height: 30px;
+  #navbar.m-nav-scrolled nav.navbar {
+    min-height: 38px;
   }
 
-  #navbar.m-nav-scrolled:not(:hover):not(:focus-within) .m-brand {
-    font-size: 0.88rem;
+  #navbar.m-nav-scrolled .nav-link {
+    padding-top: 0.28rem;
+    padding-bottom: 0.28rem;
   }
 
-  #navbar.m-nav-scrolled:not(:hover):not(:focus-within) .nav-link {
-    font-size: 0.86rem;
-    padding: 0.18rem 0.62rem;
-  }
-
-  #navbar.m-nav-scrolled:not(:hover):not(:focus-within) .nav-about-dropdown > a.nav-link {
-    padding-right: 0.14rem;
-  }
-
-  #navbar.m-nav-scrolled:not(:hover):not(:focus-within) .nav-about-dropdown > .nav-dropdown-caret {
-    padding: 0.18rem 0.42rem 0.18rem 0.12rem;
-  }
-
-  .nav-scroll-hide {
-    max-width: 140px;
-    opacity: 1;
-    overflow: hidden;
-    white-space: nowrap;
-    transition: max-width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-  }
-
-  #navbar.m-nav-scrolled:not(:hover):not(:focus-within) .nav-scroll-hide {
-    max-width: 0;
-    opacity: 0;
-    pointer-events: none;
+  #navbar.m-nav-scrolled .nav-has-dropdown > .nav-dropdown-caret {
+    padding-top: 0.28rem;
+    padding-bottom: 0.28rem;
   }
 }
 
@@ -250,43 +226,23 @@ nav.navbar .nav-link.active {
   min-width: 0;
 }
 
-/* 3:4 rectangular portrait photo with crisp minimal corners */
+/* 1:1 square upper-body portrait photo with crisp minimal corners */
 .headshot {
   width: 180px;
   max-width: 100%;
   height: auto;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 3px;
   display: block;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
-.sidebar-links {
+.m-quote-stack {
+  display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 11px;
   width: 100%;
-  padding-bottom: 14px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--qw-line, #e5e7eb);
-}
-
-.sidebar-links a {
-  text-decoration: none;
-  color: var(--qw-text, #212121);
-  font-size: 0.9rem;
-}
-
-.sidebar-links a span {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-  text-decoration-color: rgba(2, 73, 225, 0.3);
-}
-
-.sidebar-links a:hover span {
-  color: var(--qw-accent, #0249e1);
-  text-decoration-color: currentColor;
 }
 
 .m-quote {
@@ -294,16 +250,21 @@ nav.navbar .nav-link.active {
   padding: 0;
   border: 0;
   font-family: 'Merriweather', Georgia, 'Times New Roman', serif;
-  font-size: 0.84rem;
+  font-size: 0.78rem;
   font-weight: 400;
-  line-height: 1.82;
+  line-height: 1.66;
   color: var(--qw-quote, #181818);
 }
 
+.m-quote-emphasis {
+  font-weight: 700;
+  color: var(--qw-accent, #0249e1);
+}
+
 .m-quote footer {
-  margin-top: 6px;
+  margin-top: 4px;
   font-style: normal;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--qw-muted, #5c6570);
 }
 
@@ -351,12 +312,13 @@ nav.navbar .nav-link.active {
   color: var(--qw-text, #212121);
 }
 
-/* Icon social links styling (shared for About bottom row) */
+/* Icon social links styling (homepage footer links with restored original icons) */
 .link-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 18px;
-  font-size: 0.94rem;
+  justify-content: center;
+  gap: 10px 20px;
+  font-size: 0.92rem;
   line-height: 1.5;
 }
 
@@ -365,6 +327,20 @@ nav.navbar .nav-link.active {
   align-items: center;
   gap: 6px;
   white-space: nowrap;
+  text-decoration: none;
+  color: var(--qw-text, #212121);
+}
+
+.link-list a span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: rgba(2, 73, 225, 0.3);
+}
+
+.link-list a:hover span {
+  color: var(--qw-accent, #0249e1);
+  text-decoration-color: currentColor;
 }
 
 .link-list .link-github i { color: #1f2328; }
@@ -372,6 +348,9 @@ nav.navbar .nav-link.active {
 .link-list .link-x i { color: #111111; }
 .link-list .link-substack svg { color: #FF6719; width: 14px; height: 14px; flex-shrink: 0; }
 .link-list .link-youtube i { color: #ff0000; }
+.link-list .link-bilibili i { color: #00a1d6; }
+.link-list .link-zhihu i { color: #0066ff; }
+.link-list .link-xiaohongshu svg { width: 14px; height: 14px; flex-shrink: 0; }
 
 #myFooter footer {
   margin-top: 24px;
@@ -399,28 +378,16 @@ nav.navbar .nav-link.active {
     text-align: center;
   }
 
-  .sidebar-links {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 16px;
-  }
-
-  .nav-scroll-hide {
-    width: 100%;
-    text-align: center;
-  }
-
   .m-diagram-box {
     margin: 0 auto;
   }
 
-  .nav-about-dropdown {
+  .nav-has-dropdown {
     width: 100%;
     justify-content: center;
   }
 
-  .nav-about-dropdown > .m-dropdown-menu {
+  .nav-has-dropdown > .m-dropdown-menu {
     flex-basis: 100%;
     position: static;
     min-width: 0;
@@ -485,11 +452,15 @@ nav.navbar .nav-link.active {
     color: #cbd5e1;
   }
 
-  .sidebar-links a {
+  .m-quote-emphasis {
+    color: #60a5fa;
+  }
+
+  .link-list a {
     color: #d1d5db;
   }
 
-  .sidebar-links a span {
+  .link-list a span {
     text-decoration-color: rgba(96, 165, 250, 0.35);
   }
 

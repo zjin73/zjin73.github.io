@@ -8,10 +8,10 @@ description: Current state, step-response academic trajectory, education, experi
   System trajectory &amp; background · <em>x(k+1) = f(x(k), u(k))</em>
 </p>
 
-<!-- Current State: Clean Control Datasheet Hairline Strip -->
+<!-- Current State: Clean 3-Field Hairline Strip (Directions removed as requested) -->
 <section class="bio-current-strip" aria-label="Current State">
   <div class="bio-current-label">Current State</div>
-  <div class="bio-current-items">
+  <div class="bio-current-items bio-current-items-3">
     <div class="bio-current-item">
       <span class="bio-current-k">Position</span>
       <span class="bio-current-v"><strong>MSc Student</strong> · Control Science and Engineering</span>
@@ -24,62 +24,97 @@ description: Current state, step-response academic trajectory, education, experi
       <span class="bio-current-k">Location</span>
       <span class="bio-current-v">Nanjing, Jiangsu, China</span>
     </div>
-    <div class="bio-current-item">
-      <span class="bio-current-k">Directions</span>
-      <span class="bio-current-v">System Identification · Multi-Agent Control · Dynamical Systems · AI Agents</span>
-    </div>
   </div>
 </section>
 
-<!-- Bespoke Control-Theory Step-Response Trajectory Figure -->
-<figure class="bio-trajectory-figure" aria-label="Academic trajectory as a closed-loop step response curve">
-  <svg viewBox="0 0 680 156" class="bio-trajectory-svg" role="img" aria-label="Step-response trajectory from Tai'an (2001), SAU (2019), LGARI (2021), SAU Thesis (2023), NUAA MSc (2024), to JITRI & TA (2025-2026)">
-    <!-- Subtle reference setpoint r(t) -->
-    <line x1="42" y1="31" x2="656" y2="31" stroke="var(--qw-crimson)" stroke-width="1" stroke-dasharray="4 3" opacity="0.75"/>
-    <text x="48" y="23" fill="var(--qw-crimson)" font-size="9.5" font-style="italic" font-family="'Merriweather', Georgia, serif">r(t) · control, autonomy &amp; reliability</text>
+<!-- Detailed Control-Theory Trajectory Figure with Identity Y-Axis & Scaled Year X-Axis -->
+<figure class="bio-trajectory-figure" aria-label="Academic and career state trajectory with identity stages and year scale">
+  <svg viewBox="0 0 740 232" class="bio-trajectory-svg" role="img" aria-label="Detailed trajectory across identity stages from 2001 in Tai'an through SAU and LGARI in Shenyang to NUAA in Nanjing and JITRI in Taixing">
+    <!-- Horizontal identity-stage guide lines + Y-axis labels -->
+    <line x1="88" y1="48" x2="706" y2="48" stroke="var(--qw-line)" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="80" y="51" text-anchor="end" fill="var(--qw-accent)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">MSc &amp; TA</text>
 
-    <!-- Axes -->
-    <line x1="42" y1="16" x2="42" y2="126" stroke="var(--qw-line)" stroke-width="1.2"/>
-    <line x1="42" y1="126" x2="658" y2="126" stroke="var(--qw-line)" stroke-width="1.2"/>
-    <polygon points="660,126 654,123.2 654,128.8" fill="var(--qw-muted)" opacity="0.7"/>
-    <text x="16" y="76" transform="rotate(-90 16 76)" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-style="italic" font-family="'Merriweather', Georgia, serif">state x(t)</text>
+    <line x1="88" y1="92" x2="706" y2="92" stroke="var(--qw-line)" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="80" y="95" text-anchor="end" fill="var(--qw-honor)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">Intern</text>
 
-    <!-- Vertical milestone tick drops -->
-    <line x1="76" y1="117" x2="76" y2="126" stroke="var(--qw-line)" stroke-width="1"/>
-    <line x1="196" y1="92" x2="196" y2="126" stroke="var(--qw-line)" stroke-width="1" stroke-dasharray="2 2"/>
-    <line x1="312" y1="70" x2="312" y2="126" stroke="var(--qw-line)" stroke-width="1" stroke-dasharray="2 2"/>
-    <line x1="424" y1="50" x2="424" y2="126" stroke="var(--qw-line)" stroke-width="1" stroke-dasharray="2 2"/>
-    <line x1="530" y1="36" x2="530" y2="126" stroke="var(--qw-line)" stroke-width="1" stroke-dasharray="2 2"/>
-    <line x1="628" y1="32.5" x2="628" y2="126" stroke="var(--qw-line)" stroke-width="1" stroke-dasharray="2 2"/>
+    <line x1="88" y1="136" x2="706" y2="136" stroke="var(--qw-line)" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="80" y="139" text-anchor="end" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">B.Eng.</text>
 
-    <!-- Monotone step-response trajectory curve -->
-    <path d="M 76 117 C 134 114, 162 99, 196 92 C 242 82, 276 76, 312 70 C 358 62, 390 55, 424 50 C 466 43, 496 38, 530 36 C 570 34, 598 33, 650 32.5"
+    <line x1="88" y1="178" x2="706" y2="178" stroke="var(--qw-line)" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <text x="80" y="181" text-anchor="end" fill="var(--qw-muted)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">Origin</text>
+
+    <!-- Y-axis & broken proportional X-axis (2001 // 2019-2026) -->
+    <line x1="88" y1="18" x2="88" y2="196" stroke="var(--qw-muted)" stroke-width="1.2" opacity="0.75"/>
+    <line x1="88" y1="196" x2="152" y2="196" stroke="var(--qw-muted)" stroke-width="1.2" opacity="0.75"/>
+    <line x1="150" y1="201" x2="156" y2="191" stroke="var(--qw-muted)" stroke-width="1.2" opacity="0.8"/>
+    <line x1="157" y1="201" x2="163" y2="191" stroke="var(--qw-muted)" stroke-width="1.2" opacity="0.8"/>
+    <line x1="162" y1="196" x2="706" y2="196" stroke="var(--qw-muted)" stroke-width="1.2" opacity="0.75"/>
+    <polygon points="710,196 704,193.2 704,198.8" fill="var(--qw-muted)" opacity="0.8"/>
+
+    <!-- Year ticks on proportional scale: 2019=195 step 68px/yr -> 2026=671 -->
+    <line x1="120" y1="196" x2="120" y2="201" stroke="var(--qw-muted)" stroke-width="1.1"/>
+    <text x="120" y="213" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2001</text>
+
+    <line x1="195" y1="196" x2="195" y2="201" stroke="var(--qw-muted)" stroke-width="1.1"/>
+    <text x="195" y="213" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2019</text>
+
+    <line x1="263" y1="196" x2="263" y2="200" stroke="var(--qw-line)" stroke-width="1"/>
+    <text x="263" y="213" text-anchor="middle" fill="var(--qw-muted)" font-size="8.5" font-family="ui-monospace, monospace">2020</text>
+
+    <line x1="331" y1="196" x2="331" y2="201" stroke="var(--qw-muted)" stroke-width="1.1"/>
+    <text x="331" y="213" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2021</text>
+
+    <line x1="399" y1="196" x2="399" y2="200" stroke="var(--qw-line)" stroke-width="1"/>
+    <text x="399" y="213" text-anchor="middle" fill="var(--qw-muted)" font-size="8.5" font-family="ui-monospace, monospace">2022</text>
+
+    <line x1="467" y1="196" x2="467" y2="201" stroke="var(--qw-muted)" stroke-width="1.1"/>
+    <text x="467" y="213" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2023</text>
+
+    <line x1="535" y1="196" x2="535" y2="201" stroke="var(--qw-muted)" stroke-width="1.1"/>
+    <text x="535" y="213" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2024</text>
+
+    <line x1="603" y1="196" x2="603" y2="201" stroke="var(--qw-muted)" stroke-width="1.1"/>
+    <text x="603" y="213" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2025</text>
+
+    <line x1="671" y1="196" x2="671" y2="201" stroke="var(--qw-muted)" stroke-width="1.1"/>
+    <text x="671" y="213" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2026</text>
+
+    <text x="399" y="227" text-anchor="middle" fill="var(--qw-muted)" font-size="8.5" font-style="italic" font-family="'Merriweather', Georgia, serif">Time / Year (broken axis between 2001 and 2019; 1-year uniform scale thereafter)</text>
+
+    <!-- Continuous trajectory curve (broken-segment dotted across 2001->2019, solid thereafter) -->
+    <path d="M 120 178 C 142 172, 168 152, 195 136" fill="none" stroke="var(--qw-accent)" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.7"/>
+    <path d="M 195 136 C 248 124, 286 105, 331 94 C 378 86, 422 86, 467 84 C 500 72, 515 58, 535 50 C 562 46, 582 44, 603 43 C 628 42, 650 41, 678 40.5"
           fill="none" stroke="var(--qw-accent)" stroke-width="2.1"/>
 
-    <!-- Milestone Nodes & Strictly Chronological Annotations -->
-    <circle cx="76" cy="117" r="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2"/>
-    <text x="76" y="106" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">Tai’an</text>
-    <text x="76" y="141" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2001</text>
+    <!-- Milestone 1: 2001 Tai'an -->
+    <circle cx="120" cy="178" r="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2"/>
+    <text x="120" y="156" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">Tai’an</text>
+    <text x="120" y="168" text-anchor="middle" fill="var(--qw-muted)" font-size="8.2" font-family="'Lato', sans-serif">Born in 2001</text>
 
-    <circle cx="196" cy="92" r="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2"/>
-    <text x="196" y="81" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">SAU · B.Eng.</text>
-    <text x="196" y="141" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2019</text>
+    <!-- Milestone 2: 2019 SAU -->
+    <circle cx="195" cy="136" r="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2"/>
+    <text x="218" y="112" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">Shenyang · SAU</text>
+    <text x="218" y="124" text-anchor="middle" fill="var(--qw-muted)" font-size="8.2" font-family="'Lato', sans-serif">B.Eng. Aircraft Design</text>
 
-    <circle cx="312" cy="70" r="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-honor)" stroke-width="2"/>
-    <text x="312" y="59" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">LGARI Intern</text>
-    <text x="312" y="141" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2021</text>
+    <!-- Milestone 3: 2021 LGARI -->
+    <circle cx="331" cy="94" r="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-honor)" stroke-width="2"/>
+    <text x="331" y="68" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">Shenyang · LGARI</text>
+    <text x="331" y="80" text-anchor="middle" fill="var(--qw-muted)" font-size="8.2" font-family="'Lato', sans-serif">Eng. Intern · Composites</text>
 
-    <circle cx="424" cy="50" r="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2"/>
-    <text x="424" y="68" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">SAU Thesis</text>
-    <text x="424" y="141" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2023</text>
+    <!-- Milestone 4: 2023 Thesis & Graduation -->
+    <circle cx="467" cy="84" r="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="2"/>
+    <text x="456" y="106" text-anchor="middle" fill="var(--qw-ink)" font-size="9.2" font-weight="700" font-family="'Lato', sans-serif">SAU Graduation</text>
+    <text x="456" y="118" text-anchor="middle" fill="var(--qw-muted)" font-size="8" font-family="'Lato', sans-serif">Thesis &amp; Physics Prize</text>
 
-    <circle cx="530" cy="36" r="4.5" fill="var(--qw-accent)" stroke="var(--qw-diagram-bg)" stroke-width="1.5"/>
-    <text x="530" y="54" text-anchor="middle" fill="var(--qw-accent)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">NUAA · MSc</text>
-    <text x="530" y="141" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2024</text>
+    <!-- Milestone 5: 2024 NUAA -->
+    <circle cx="535" cy="50" r="4.5" fill="var(--qw-accent)" stroke="var(--qw-diagram-bg)" stroke-width="1.5"/>
+    <text x="526" y="24" text-anchor="middle" fill="var(--qw-accent)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">Nanjing · NUAA</text>
+    <text x="526" y="36" text-anchor="middle" fill="var(--qw-muted)" font-size="8.2" font-family="'Lato', sans-serif">MSc Control Sci. &amp; Eng.</text>
 
-    <circle cx="628" cy="32.5" r="4.5" fill="var(--qw-crimson)" stroke="var(--qw-diagram-bg)" stroke-width="1.5"/>
-    <text x="628" y="50" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="'Lato', sans-serif">JITRI &amp; TA</text>
-    <text x="628" y="141" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">2025–26</text>
+    <!-- Milestone 6: 2025-2026 JITRI & TA -->
+    <circle cx="603" cy="43" r="4.5" fill="var(--qw-crimson)" stroke="var(--qw-diagram-bg)" stroke-width="1.5"/>
+    <text x="618" y="65" text-anchor="middle" fill="var(--qw-ink)" font-size="9.2" font-weight="700" font-family="'Lato', sans-serif">Taixing · JITRI &amp; NUAA TA</text>
+    <text x="618" y="77" text-anchor="middle" fill="var(--qw-muted)" font-size="8" font-family="'Lato', sans-serif">System ID, PID &amp; Control Theory</text>
   </svg>
 </figure>
 

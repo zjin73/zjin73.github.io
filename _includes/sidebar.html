@@ -1,18 +1,24 @@
-<aside id="sidebar" class="m-left-rail" aria-label="Portrait, profile links, and quote">
+<aside id="sidebar" class="m-left-rail" aria-label="Portrait and quotes">
   {% if site.avatar %}
-  <img class="headshot" src="{{ site.avatar | relative_url }}?v=5" alt="Portrait of {{ site.title }}" width="180" height="240" decoding="async" fetchpriority="high">
+  <img class="headshot" src="{{ site.avatar | relative_url }}?v=6" alt="Portrait of {{ site.title }}" width="180" height="180" decoding="async" fetchpriority="high">
   {% endif %}
 
-  <div class="link-list sidebar-links" aria-label="Profile links">
-    {% if site.github_link %}<a class="link-github" href="{{ site.github_link }}" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span></a>{% endif %}
-    {% if site.linkedin %}<a class="link-linkedin" href="{{ site.linkedin }}" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>{% endif %}
-    {% if site.x_link %}<a class="link-x" href="{{ site.x_link }}" target="_blank" rel="noopener"><i class="fab fa-x-twitter" aria-hidden="true"></i><span>X</span></a>{% endif %}
-    {% if site.substack %}<a class="link-substack" href="{{ site.substack }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg><span>Substack</span></a>{% endif %}
-    {% if site.youtube %}<a class="link-youtube" href="{{ site.youtube }}" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i><span>YouTube</span></a>{% endif %}
-  </div>
+  <div class="m-quote-stack">
+    <blockquote class="m-quote">
+      “What I cannot create, I do not understand.”
+      <footer>— Richard Feynman</footer>
+    </blockquote>
 
-  <blockquote class="m-quote">
-    “What I cannot create, I do not understand.”
-    <footer>— Richard Feynman</footer>
-  </blockquote>
+    <blockquote class="m-quote">
+      “Maybe one day you will know my name—and I want to tell you that I was once just as lost as you are.”
+    </blockquote>
+
+    <blockquote class="m-quote">
+      “System identification is the essential tool for industrial modeling; and the key to system identification is testing.”
+    </blockquote>
+
+    <blockquote class="m-quote m-quote-emphasis">
+      “Control performance is determined by model quality.”
+    </blockquote>
+  </div>
 </aside>

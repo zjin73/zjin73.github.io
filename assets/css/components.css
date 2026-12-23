@@ -124,11 +124,15 @@
   gap: 8px 28px;
 }
 
+.bio-current-items-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 22px;
+}
+
 .bio-current-item {
-  display: grid;
-  grid-template-columns: 78px minmax(0, 1fr);
-  gap: 8px;
-  align-items: baseline;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   font-size: 0.92rem;
   line-height: 1.5;
 }
@@ -205,13 +209,60 @@
 
 @media (max-width: 767.98px) {
   .bio-current-items,
+  .bio-current-items-3,
   .bio-record-sections ul.cv-list > li {
     grid-template-columns: 1fr;
     gap: 4px;
   }
+}
 
-  .bio-current-item {
-    grid-template-columns: 74px minmax(0, 1fr);
+/* Research Themes detailed figure cards */
+.theme-block {
+  margin-bottom: 36px;
+}
+
+.theme-block p {
+  font-size: 0.96rem;
+  line-height: 1.72;
+  margin-bottom: 10px;
+}
+
+.theme-figure-card {
+  margin: 14px 0 18px;
+  padding: 14px;
+  border: 1px solid var(--qw-line, #e5e7eb);
+  border-radius: 4px;
+  background: var(--qw-diagram-bg, #ffffff);
+}
+
+.theme-figure-card img,
+.theme-sysid-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.theme-figure-card figcaption {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--qw-muted, #5c6570);
+}
+
+.theme-figure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 14px 0 18px;
+}
+
+.theme-figure-grid .theme-figure-card {
+  margin: 0;
+}
+
+@media (max-width: 767.98px) {
+  .theme-figure-grid {
+    grid-template-columns: 1fr;
   }
 }
 

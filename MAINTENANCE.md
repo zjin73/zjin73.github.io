@@ -8,14 +8,17 @@
 _config.yml                      网页标题、个人资料、链接及动效开关
 index.md                         首页栏目顺序装配
 pages/
-├── bio.html                       /bio/ 个人简历页（Education · Experience · Teaching，位于 About Me 下拉菜单）
-├── blog.html                    /blog/ 双语博客列表页
-├── open-source.html             /workspace/ 导航栏 "Open Source" 页面（含 Online Courses 与 Projects）
-└── research.html                /research/ 学术研究页（Publication 与 Presentations & Talks）
+├── bio.html                       /bio/ 个人简历页（Current State · 轨迹曲线 · 传记 · Education · Experience · Teaching，位于 About me 下拉）
+├── blog.html                    /blog/ 双语博客列表页（Substack 邮件订阅）
+├── open-source.html             /workspace/ 导航栏 "Open Source" 页面（Projects 开源项目）
+├── research.html                /research/ 学术研究总页（Publication 与 Presentations & Talks）
+├── research-themes.html         /research/themes/ 研究方向专题页（System Identification Methods · Motion Planning & MPC）
+└── teaching.html                /teaching/ 独立教学页（Online Courses 在线课程与 Teaching Experience）
 _includes/
-├── navigation.html              顶栏（页面顶部展示完整菜单；下滑时压缩变扁并收起多数菜单项，鼠标悬停展开全菜单；About me ⌄ [Bio] | Research | Open Source | Blog | CV）
-├── sidebar.html                 左侧边栏（3:4 长方头像、原站图标外链与 Feynman 名言）
-├── right-rail.html              右侧边栏（Multi-Agent · System ID 闭环矢量框图、Contact Email、Interests、Research & Bio 指引）
+├── navigation.html              顶栏（About me ⌄ [Bio] | Research ⌄ [Themes, Publication, Talks] | Teaching | Open Source | Blog | CV；下滑仅纵向压缩）
+├── sidebar.html                 左侧边栏（1:1 上半身方形头像 + Feynman 与 3 条研究/人生引文）
+├── right-rail.html              右侧边栏（Multi-Agent · System ID 闭环矢量框图、Contact Email、Interests、Research & Teaching 指引）
+├── profile-links.html           8 个原站图标外链（GitHub · LinkedIn · X · Substack · YouTube · Bilibili · 知乎 · 小红书），放置于首页底部页脚
 ├── about.md                     About me 简介正文
 ├── about-links.html             About 页面协作邀请提示语
 ├── news.html                    News 渲染模板（读取 _data/news.yml）
@@ -42,12 +45,13 @@ templates/                       Blog 与 Teaching 模板
 
 ## 当前设计规范
 
-- **导航栏**：借鉴 Michelle Chong 学术主页的吸顶顶栏（无前缀徽标，仅保留 `Zhiheng Jin’s Homepage`）：页面顶部展示完整菜单（`About me ⌄ [Bio] | Research | Open Source | Blog | CV`），向下滚动后顶栏压缩变扁为紧凑深炭灰（`#212121`）窄条并收起多数菜单项，鼠标进入顶栏区即重新展宽显示全部菜单。
-- **首页三栏无框布局（`/`，`max-width: 1154px`）**：居中细字重钴蓝（`#0249e1`）大标题 `Zhiheng Jin`（不显示中文名）；左栏为按 `3:4` 比例裁切的长方形头像（`assets/img/avatar.JPG`）、头像下方依次排开的 5 个原站图标外链（`GitHub`、`LinkedIn`、`X`、`Substack`、`YouTube`）及 `Merriweather` 衬线名言；中栏依次展示 `About me`、红色标题 `News`（最新 3 条动态）及协作邀请；右栏为 `MULTI-AGENT · SYSTEM ID` 在线系统辨识与多智能体闭环矢量框图、`Contact` 邮箱、`Interests` 与 `Research & Bio` 指引。
+- **导航栏**：吸顶顶栏（无 `ZJ` 徽标，保留 `Zhiheng Jin’s Homepage`），完整显示 `About me ⌄ [Bio] | Research ⌄ [Themes / Publication / Talks] | Teaching | Open Source | Blog | CV`；下滑时切换为 `#212121` 深炭灰并仅作纵向高度压缩，不隐藏菜单项。
+- **首页三栏无框布局（`/`，`max-width: 1154px`）**：居中细字重钴蓝（`#0249e1`）大标题 `Zhiheng Jin`；左栏为 `1:1` 方形上半身头像（`assets/img/avatar.JPG`）及 `Merriweather` 引言（含 Feynman 名言与 3 句个人/系统辨识英文寄语）；中栏展示 `About me`、红色 `News`（最新 3 条动态）及协作邀请；右栏为 `MULTI-AGENT · SYSTEM ID` 闭环框图、`Contact` 邮箱、`Interests` 与指引；首页页脚改为展示 8 个带图标外链（`GitHub`、`LinkedIn`、`X`、`Substack`、`YouTube`、`Bilibili`、`知乎`、`小红书`）。
 - **独立子页**：
-  - `Bio`（`/bio/`）：采用控制工程与论文社论风格（斜体系统状态方程副标题、极简双线 `Current State` 参数条、阶跃响应学术轨迹曲线图 `Tai’an 2001 → SAU → LGARI → NUAA → JITRI`、完整成长/本硕/戏剧与科技写作传记正文，以及双栏制表式 `Education` / `Experience` / `Teaching`）。
-  - `Research`（`/research/`）：居中展示 `Publication → Presentations & Talks`。
-  - `Open Source`（`/workspace/`）与 `Blog`（`/blog/`）：与整站保持统一的居中大标题与无框论文式排版。
+  - `Bio`（`/bio/`）：三栏简明 `Current State`、含身份纵轴与比例年份横轴（`2001` // `2019–2026`）的阶跃轨迹图、完整传记正文（2001 年生于泰安、沈航本科、南航硕士、戏剧与科技写作）及制表式 `Education` / `Experience` / `Teaching`。
+  - `Research`（`/research/` 与 `/research/themes/`）：下拉含 `Themes`（`System Identification Methods` 与 `Motion Planning & MPC` 图文专题）、`Publication` 与 `Talks`。
+  - `Teaching`（`/teaching/`）：独立一级导航栏，汇集 `Online Courses (Personal Sharing)` 与 `Teaching Experience`。
+  - `Open Source`（`/workspace/`）与 `Blog`（`/blog/`）：`Open Source` 聚焦开源 `Projects`；`Blog` 底部提供 `Substack` 邮件订阅入口。
 - **动效开关（`_config.yml`）**：
   - `enable_motion: true`：控制滚动渐显动画（`assets/css/motion.css`）。
   - `enable_topology_bg: false`：控制动态背景画布（`assets/js/topology.js`），需要时可改回 `true`。
@@ -55,7 +59,7 @@ templates/                       Blog 与 Teaching 模板
 ## 日常内容维护
 
 ### 1. 修改首页资料
-- **个人信息 / 邮箱 / 社交链接 / 标题**：个人信息编辑 `_config.yml` 或 `_includes/sidebar.html`（以及 `_includes/research-interests.md`）；首页底部的图标外链编辑 `_includes/about-links.html`。
+- **个人信息 / 邮箱 / 社交链接 / 标题**：个人信息编辑 `_config.yml` 或 `_includes/right-rail.html`（以及 `_includes/research-interests.md`）；首页底部外链编辑 `_includes/profile-links.html`。
 - **About Me 简介与 News**：简介正文编辑 `_includes/about.md`；动态更新编辑 `_data/news.yml` 与 `_includes/news.html`。
 - **Bio / Education / Experience / Teaching**：分别编辑 `_includes/education.html`、`_includes/experience.html`、`_includes/teaching.html`（汇总于 `pages/bio.html`）。
 - **Research / Presentations**：论文数据维护 `_data/publications.yml`，学术报告编辑 `_includes/presentations.md`（汇总于 `pages/research.html`）。资源按钮（`Note`、`Slides`、`Poster`）使用 `class="presentation-link"`（黑字黑方框白底样式）。
