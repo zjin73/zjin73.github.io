@@ -1,4 +1,16 @@
 :root {
+  /* Site-wide dimensions. The homepage grid keeps its own three-column proportions. */
+  --qw-sans: 'Lato', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --qw-serif: 'Merriweather', Georgia, serif;
+  --qw-body: clamp(1rem, 1.28vw, 1.1rem);
+  --qw-leading: 1.72;
+  --qw-small: .9375rem;
+  --qw-section: clamp(1.375rem, 2vw, 1.583rem);
+  --qw-subhead: clamp(1.1rem, 1.45vw, 1.25rem);
+  --qw-inner: 960px;
+  --qw-reading: 780px;
+  --qw-gap: clamp(24px, 3vw, 36px);
+  --qw-row: clamp(16px, 2vw, 24px);
   --qw-ink: #111827;
   --qw-text: #212121;
   --qw-muted: #5c6570;
@@ -24,7 +36,7 @@ body {
 
 .main-column,
 #myFooter {
-  font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-family: var(--qw-sans);
   font-size: 15.5px;
   line-height: 1.68;
   color: var(--qw-text);
@@ -93,13 +105,14 @@ hr {
 /* M-style borderless calm section headings */
 .main-column h2[id] {
   color: var(--qw-accent);
-  font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
-  font-size: 1.56rem;
+  font-family: var(--qw-sans);
+  font-size: var(--qw-section);
+  line-height: 1.36;
   font-weight: 400;
   letter-spacing: -0.01em;
   border-bottom: 0;
   padding-bottom: 0;
-  margin: 28px 0 12px 0;
+  margin: var(--qw-gap) 0 12px;
   scroll-margin-top: 72px;
 }
 
@@ -117,7 +130,7 @@ hr {
 
 .main-column h3 {
   font-family: inherit;
-  font-size: 1.05rem;
+  font-size: var(--qw-subhead);
   font-weight: 700;
   color: var(--qw-ink);
   margin: 16px 0 8px;
@@ -132,8 +145,8 @@ hr {
 
 .main-column ul:not(.bibliography):not(.m-news-feed):not(.cv-list) > li {
   position: relative;
-  font-size: 0.96rem;
-  line-height: 1.62;
+  font-size: inherit;
+  line-height: inherit;
   margin-bottom: 0.55rem;
 }
 
@@ -181,7 +194,7 @@ hr {
 }
 
 .cv-entry-head strong {
-  font-size: 1rem;
+  font-size: 1em;
   font-weight: 700;
   color: var(--qw-ink);
 }
@@ -197,8 +210,8 @@ hr {
 .cv-entry-sub,
 .cv-entry-org,
 .cv-entry-desc {
-  font-size: 0.93rem;
-  line-height: 1.55;
+  font-size: 1em;
+  line-height: 1.6;
   color: var(--qw-muted);
   margin-top: 3px;
 }
@@ -218,6 +231,7 @@ hr {
     --qw-line-soft: rgba(156, 163, 175, 0.14);
     --qw-panel: #1c222d;
     --qw-accent: #60a5fa;
+    --qw-crimson: #ff8585;
     --qw-crimson: #f87171;
     --qw-link: #60a5fa;
     --qw-accent-soft: rgba(96, 165, 250, 0.14);
@@ -229,4 +243,20 @@ hr {
   .m-right-rail a {
     text-decoration-color: rgba(96, 165, 250, 0.42);
   }
+}
+
+:where(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--qw-accent);
+  outline-offset: 3px;
+}
+main :where(h1, h2, h3, h4) {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 76px;
+}
+main :where(p, li, figcaption) { overflow-wrap: anywhere; }
+main :where(img, video, iframe) { max-width: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  #navbar, #navbar *, main *, .m-hero-social a { transition: none !important; }
 }

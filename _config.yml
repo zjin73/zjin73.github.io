@@ -66,3 +66,6 @@ exclude:
   - MAINTENANCE.md
   - MAINTENANCE_DETAILED_CN.md
   - templates/
+  - AGENTS.md
+  - SITE_GUIDE_CN.md
+  - _checks/

@@ -1,7 +1,7 @@
 /* Control-Academic broadsheet layout inspired by michellestchong.com */
 
 body {
-  font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-family: var(--qw-sans);
   background-color: #ffffff;
   color: #212121;
   margin: 0;
@@ -32,7 +32,7 @@ body {
 .m-nav-inner {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 0.45rem 1.5rem;
+  padding: 7px 1.5rem;
 }
 
 nav.navbar {
@@ -97,7 +97,7 @@ nav.navbar .nav-link.active {
   filter: invert(1);
 }
 
-/* About me -> Bio & Research -> Themes/Publication/Talks dropdowns matching M's dark #212121 card */
+/* Dropdowns share the same keyboard and pointer states. */
 .nav-has-dropdown {
   position: relative;
   display: flex;
@@ -181,7 +181,7 @@ nav.navbar .nav-link.active {
 
 /* Generous centered royal-blue display Hero H1 */
 .m-hero-banner {
-  padding: 40px 0 34px;
+  padding: clamp(32px, 4.6vw, 56px) 0 var(--qw-gap);
   text-align: center;
 }
 
@@ -199,8 +199,8 @@ nav.navbar .nav-link.active {
 
 .m-hero-title {
   margin: 0;
-  font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  font-size: clamp(2.55rem, 4.6vw, 3.3rem);
+  font-family: var(--qw-sans);
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
   font-weight: 300;
   line-height: 1.18;
   letter-spacing: -0.015em;
@@ -247,7 +247,7 @@ nav.navbar .nav-link.active {
 .m-hero-social .hero-icon-x { color: #111111; }
 
 .m-page-body {
-  padding-bottom: 36px;
+  padding-bottom: var(--qw-gap);
 }
 
 .m-page-body.no-hero {
@@ -285,7 +285,7 @@ nav.navbar .nav-link.active {
   margin: 0;
   padding: 0;
   border: 0;
-  font-family: 'Merriweather', Georgia, 'Times New Roman', serif;
+  font-family: var(--qw-serif);
   font-size: 0.78rem;
   font-weight: 400;
   line-height: 1.66;
@@ -615,4 +615,17 @@ nav.navbar .nav-link.active {
   #myFooter footer {
     border-top-color: rgba(255, 255, 255, 0.12);
   }
+}
+
+@media (min-width: 992px) {
+  .m-brand { font-size: 20px; font-weight: 300; padding-block: 0; }
+}
+@media (max-width: 991.98px) {
+  .navbar-collapse.show { max-height: calc(100dvh - 64px); overflow-y: auto; }
+  .nav-has-dropdown > .nav-dropdown-caret { min-width: 36px; min-height: 40px; }
+}
+@media (max-width: 540px) {
+  .m-nav-inner { padding-inline: 16px; }
+  .m-brand { font-size: .94rem; margin-right: 0; }
+  .m-page-shell { padding-inline: 16px; }
 }

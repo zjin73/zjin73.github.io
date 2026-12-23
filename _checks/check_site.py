@@ -1,0 +1,109 @@
+"""Run from the repository root: python3 _checks/check_site.py (requires PyYAML)."""
+from pathlib import Path
+import re
+import sys
+import yaml
+
+errors = []
+warnings = []
+
+def read(path):
+    return Path(path).read_text(encoding="utf-8")
+
+def check(ok, message):
+    if not ok:
+        errors.append(message)
+
+def asset(value, source):
+    if not value or "://" in str(value):
+        return
+    name = str(value).split("#")[0].split("?")[0].lstrip("/")
+    check(Path(name).is_file(), f"{source}: missing file {name}")
+
+def front(path):
+    parts = read(path).split("---", 2)
+    if len(parts) != 3 or parts[0].strip():
+        errors.append(f"{path}: missing YAML front matter")
+        return {}
+    return yaml.safe_load(parts[1]) or {}
+
+def collection(folder):
+    return sorted(Path(folder).glob("*.md"))
+
+config = yaml.safe_load(read("_config.yml"))
+for key in ("avatar", "cv_link", "favicon", "favicon_dark"):
+    asset(config.get(key), key)
+for key in ("linkedin", "github_link", "youtube", "email"):
+    check(config.get(key), f"_config.yml: missing {key}")
+
+pairs = {}
+for lang in ("en", "zh"):
+    index = {}
+    for path in collection("_blog_" + lang):
+        meta = front(path)
+        if meta.get("published") is False:
+            continue
+        key = meta.get("pair_id")
+        check(isinstance(key, str) and key.strip(), f"{path}: missing string pair_id")
+        check(key not in index, f"{path}: duplicate pair_id {key}")
+        check(meta.get("title") and meta.get("date"), f"{path}: title or date missing")
+        index[key] = str(meta.get("date"))
+        for img in re.findall(r"!\[[^\]]*\]\((/assets/[^)]+)\)", read(path)):
+            asset(img, path)
+    pairs[lang] = index
+for key in pairs["zh"].keys() - pairs["en"].keys():
+    errors.append(f"{key}: Chinese post has no English entry")
+for key in pairs["en"]:
+    if key not in pairs["zh"]:
+        warnings.append(f"{key}: English only")
+    elif pairs["en"][key] != pairs["zh"][key]:
+        warnings.append(f"{key}: different dates")
+
+for path in collection("_teaching"):
+    lesson = front(path)
+    if lesson.get("published") is False:
+        continue
+    check(lesson.get("title") and lesson.get("course"), f"{path}: missing course or title")
+    if lesson.get("course") != "Automatic Control Theory":
+        warnings.append(f"{path}: excluded by the current course filter")
+    for key in ("image", "notes_url", "materials_url"):
+        asset(lesson.get(key), path)
+
+news = yaml.safe_load(read("_data/news.yml")) or []
+dates = [str(row.get("date", "")) for row in news]
+check(dates == sorted(dates, reverse=True), "News must be ordered newest first")
+check(all(dates), "News entry without a date")
+papers = yaml.safe_load(read("_data/publications.yml"))["main"] or []
+for item in papers:
+    check(item.get("title") and item.get("year"), "Publication without title or year")
+    for key in ("image", "pdf", "supplement", "slides", "poster", "bibtex"):
+        asset(item.get(key), item.get("title"))
+moments = yaml.safe_load(read("_data/moments.yml")) or []
+seen = set()
+for item in moments:
+    date = str(item.get("date", ""))
+    check(date and date not in seen, f"Moments: missing or repeated date {date}")
+    seen.add(date)
+    for photo in item.get("photos") or []:
+        asset(photo.get("src"), date)
+for path in ("_includes/presentations.md", "_includes/teaching.html", "_data/news.yml"):
+    for url in re.findall(r"""['"](/assets/[^'"]+)['"]""", read(path)):
+        asset(url, path)
+
+layout = read("_layouts/homepage.html")
+check(layout.count("?v={{ css_version }}") == 4, "Check the four CSS version references")
+check("m-grid-3col" in layout and "include right-rail.html" in layout, "Homepage layout changed")
+check("limit: 3" in read("_includes/news.html"), "Homepage news limit changed")
+check(read("_includes/sidebar.html").count("<footer>—&nbsp;") == 4, "Check four quote credits")
+for path in ("assets/css/layout.css", "assets/css/typography.css",
+             "assets/css/components.css", "assets/css/publications.css"):
+    css = read(path)
+    check(css.count("{") == css.count("}"), f"{path}: unbalanced braces")
+for path in Path("pages").glob("*.html"):
+    check("<style" not in read(path), f"{path}: keep page styles in assets/css")
+for kind, messages in (("WARN", warnings), ("ERROR", errors)):
+    for message in messages:
+        print(kind, message)
+print(f"{len(pairs['en'])} posts, {len(papers)} papers, {len(moments)} moments, "
+      f"{len(warnings)} warnings, {len(errors)} errors")
+sys.exit(1 if errors else 0)

@@ -1,0 +1,134 @@
+# Zhiheng Jin 个人主页维护指南
+
+适用于当前 Jekyll 三栏主页和独立子页。正式站点为 [zjin73.github.io](https://zjin73.github.io/)，仓库为 [zjin73/zjin73.github.io](https://github.com/zjin73/zjin73.github.io)。旧说明保留。遇到描述不符时，先查看本指南和实际渲染代码。
+
+## 1. 每次更新的顺序
+
+1. 查看 main 的最新提交和当前线上页面，记录此次需要改变的内容、目标 URL 和不应变化的部分。确认本地没有会被覆盖的编辑。
+2. 在下表找实际数据源。按相邻记录填写，不要复制网站生成的 HTML。需要图片或附件时把资源和引用放在同一提交。文件名大小写必须完全一致。
+3. 运行第 5 节的检查，确认变更范围。只改内容时无需编辑 CSS、布局、导航或构建配置。
+4. 已获发布授权时，将核对过的改动提交到 main。检查 GitHub → Actions 中同一 SHA 的 Pages 构建、部署结果，再打开目标页面验证。连续提交时旧任务可能取消，应以最终 SHA 为准。
+
+## 2. 内容入口
+
+| 目标 | 编辑位置 | 影响与注意事项 |
+| --- | --- | --- |
+| 姓名、职位、学校、城市、邮箱、头像及平台 | `_config.yml` | `title` 控制英文名，中文名在 `_layouts/homepage.html`。站名用 `site_name`。Biography 会把职位中的第一个 ` in ` 换成间隔点，删去学校末尾的 ` (NUAA)`。新格式要复查这两处过滤器。 |
+| 首页 About me | `_includes/about.md` | 由 `index.md` 捕获后 markdownify。职位、学校等自然语言内容不会随着配置自动改写，换单位时同步核对。 |
+| 首页 News | `_data/news.yml` | 文件从新到旧排列，`_includes/news.html` 只取前三条，不自动排序。必填 date、title，可选 display_date。在 title 内放链接使用现有 HTML 写法。 |
+| 左栏、右栏、三个图标 | `_includes/sidebar.html`、`_includes/right-rail.html`、`_includes/home-profile.html` | 署名保持 `—&nbsp;` 后接姓名链接。右栏图只改 SVG，维持上下两路、金色比较点和回环，保留 title 和 desc。右栏只留邮箱，点击复制依赖 `.copy-email-btn`、`data-email`、`.email-text`、`.copy-icon`。 |
+| Biography | `pages/bio.html`、`_includes/education.html`、`_includes/experience.html` | `hide_hero: true` 和 `page_class: bio-page` 必须保留。照片及四行信息、传记、教育、实习、社交汇总依次排列。教育和实习共用日期列，保持日期、标题、机构与地点分行。 |
+| Publications | `_data/publications.yml` 下的 `main` | 见第 3 节。模板为 `_includes/publications.md`。状态只用站主提供的原文。 |
+| Talks & Posters | `_includes/presentations.md` | 按年份手工倒序，复制同年 li。新年份用现有 `talks-YYYY` 标题和列表，会议、日期和城市按当前换行。 |
+| Online Courses | `_teaching/*.md` | 只收个人公开课，模板 `templates/teaching.md`。下方有筛选细节。 |
+| Teaching Experience | `_includes/teaching.html` | 学校助教、辅导记录，不进课程搜索，也不与实习混放。 |
+| Blog | `_blog_en/*.md` 和 `_blog_zh/*.md` | 成对维护，见第 3 节。Substack 订阅地址是 `substack_publication`，个人档案是 `substack`，不要互换。 |
+| Open Source | `_includes/open-source.md` | 保留 Markdown 三级分类标题、标题前后空行、每个项目单独的列表项及原有星数图片。页面入口是 `/workspace/`。 |
+| Moments | `_data/moments.yml`、`assets/moments/` | 每天一个条目，同日照片放同一 photos 列表。按 date 倒序，display_date 只控制显示。未登记的目录图片会追加到末尾。 |
+| CV、导航和旧路径 | `assets/files/cv.pdf`、`_includes/navigation.html`、`_includes/section-nav.html` | 保留 More 下的 Moments 和 CV。站内 PDF 使用 `_includes/pdf-href.html` 生成 Fit 视图，不要自己再加第二个片段。 |
+
+## 3. 容易出现“已上传却没显示”的地方
+
+### 论文、报告和附件
+
+只上传文件不会生成论文或报告条目。下例演示字段，不能把示例数据当作真实成果发布。
+
+```yaml
+# 在已有 main 列表下插入一项，不重复写 main
+  - title: "Paper title"
+    year: 2026
+    authors: "<strong>Zhiheng Jin</strong>, Coauthor"
+    conference_short: "Venue"
+    conference: "Full venue name, 2026."
+    image: /assets/img/example.webp
+    pdf: /assets/publications/example/paper.pdf
+    keywords: ["System identification", "Control"]
+```
+
+- 总是显式填四位 year。同年按文件顺序。题名链接优先使用 pdf，其次 arxiv，最后 page。资源字段还有 code、doi、dataset、demo、supplement、slides、poster、bibtex、youtube、bilibili。DOI 用完整网址，keywords 写数组，notes 是论文状态。没有资源就省略该字段，空字符串也可能触发按钮。不要填写未经确认的状态。
+- 报告资料放 `assets/presentations/活动目录/`，在对应 li 的 `.presentation-actions` 内复制现有链接，选择 Slides、Poster 或视频。外部视频直接用完整 URL。本地 PDF 使用 `{% include pdf-href.html url='/assets/presentations/example/slides.pdf' %}`。路径不要加两次 assets。未公开文件不要放在公开仓库。
+
+### 双语 Blog
+
+复制 `templates/blog-en.md`、`templates/blog-zh.md` 到对应集合。两个文件的标题、正文和标签可不同，pair_id 必须相同且各语言内唯一。推荐同一天，英文文件名使用稳定的英文短名。下面两段分别是两份文件的开头。
+
+```yaml
+---
+title: "A note on identification"
+pair_id: identification-note
+date: 2026-12-24
+summary: "Notes on fitting a dynamical model."
+tags: [Control, Identification]
+---
+```
+
+```yaml
+---
+title: "系统辨识随笔"
+pair_id: identification-note
+date: 2026-12-24
+summary: "拟合动力学模型时的一些笔记。"
+tags: [控制, 系统辨识]
+---
+```
+
+英文集合生成 URL 和列表，中文集合只提供配对内容。中文单独上传不会出现，重复 pair_id 只会取第一条匹配项。英文文件改名可能改变已有链接。列表按英文 date 倒序，使用英文 summary，正文语言开关同步切换标签。模板中的 cover 当前不渲染。两种语言共享 `assets/blog/identification-note/`，正文用 `![图注](/assets/blog/identification-note/figure-01.png)`。不要把图片目录误当文章目录。
+
+### 公开课和照片
+
+- `pages/courses.html` 目前精确筛选 `course: Automatic Control Theory`。新增该课程讲次可直接用模板。开放其他课程是单独的功能调整，需要同步改筛选和检查脚本。搜索读取 course、title、topics，不搜正文。保留 `teaching_search: true`、搜索框 ID 及 data-search。period、image、badge 是展示项。youtube_url、materials_url、notes_url 控制单课按钮。Bilibili 目前是页面级频道入口，单填 bilibili_url 不会生成按钮。讲义放在 `assets/teaching/课程目录/`。
+- Moments 的 date 用引号包住的 YYYY-MM-DD，title 必填，summary 可选。每个照片对象写 src、alt，可加 caption、width、height。src 从 `/assets/` 开始。单图保持原比例，多图按 4:3 预览，点击原图。不要为同一张照片改用大小写不同的路径。
+- YAML 用空格缩进。标题里有冒号加空格或井号时用引号。Markdown 文件第一行应为三个短横线，前面不放 BOM 或空行。不要把其他网站的脚本或不可信 HTML 放进会直接渲染的字段。
+
+## 4. 视觉基线与不能顺手改动的细节
+
+保持原有学术主页的白底、细线、深色正文和蓝色标题。不要把内容重新分栏、改成面板或整组按钮，不要加重复导航。以下均为 CSS 像素，记录的是当前基准值，允许浏览器字体和子像素舍入差异。
+
+| 区域 | 基准与行为 |
+| --- | --- |
+| 样式加载 | Bootstrap 之后按 layout.css → typography.css → publications.css（仅研究和教学）→ components.css 加载。四个链接均使用构建时间 css_version，后续不再手改各页版本号。禁止在单页添加 style 块去覆盖全站。 |
+| 字体和颜色 | `assets/css/typography.css` 的 `--qw-*` 是通用变量。Lato 正文和标题，Merriweather 引言，中文使用系统字体。正文 #212121、强调 #111827、链接 #0249e1、次级文字 #5c6570，红色保留给 News 和论文状态。深色模式使用同名变量。 |
+| 首页 | 992px 起使用 1202px 外框、左右各 24px 内边距。等宽侧栏与正文比例 1∶4.43∶1，间距最大 37px。姓名 60px，社交行上方 86px、下方 56px。三个图标依次 LinkedIn、GitHub、YouTube，点击区域各 44px。不要把 H 图标放回站名旁。 |
+| 首页栏内排版 | 头像上限 168×219，保持矩形。引言 14px、1.7 倍行高，署名 14px 斜体靠右，横线和姓名不分开。正文 18.67px、1.667 倍行高。右栏图 viewBox 为 224×164，图中不加入可见公式或标题。保持邮箱、Research、Teaching、Blog、Open Source 顺序。 |
+| 内页 | 普通版心 960px，Biography 外框 1020px，博客文章阅读宽度 780px。正文 16–17.6px、行高 1.72，文章英文 1.78、中文 1.84。块间距 24–36px，条目间距 16–24px。标题沿用层级，研究和教学的二级导航采用下划线。 |
+| 图文与资源 | 论著和课程维持左图右文，图列 26%、最大 250px，论文预览 270∶123，课程 270∶168。按钮共享细边框、两像素圆角和键盘焦点。保留研究展示年份及讲义链接。Moments 仍是时间轴。 |
+| 小屏 | 小于 992px 折叠导航，首页照片、正文、右栏、引言依次显示。小于 768px 个人资料与履历改为上下排列，640px 及以下论文、课程和文章翻页按钮堆叠。540px 及以下首页右栏单列，520px 及以下个人资料字段居中。 |
+| 路径 | `/research/`、`/teaching/` 默认去论文、课程，旧的 #presentations 和 #teaching-experience 分别转去报告和教学经历。`/research/themes/` 保持旧链接跳转，不启用已关闭的主题页。不要移除现有锚点或隐藏标题，它们用于兼容旧链接。 |
+
+改样式时先查实际页面上生效的选择器。全站字号、颜色先改 typography.css，导航和外层布局改 layout.css，图文条目改 publications.css，栏目、侧栏、文章、时间轴和按钮改 components.css。不要通过添加更多 !important 掩盖层叠顺序问题。站点默认不启用拓扑背景，不要借更新内容开启它。
+
+## 5. 发布前后检查
+
+在仓库根目录执行。已有 Python 3 和 PyYAML 可以跳过前两行。虚拟环境放在仓库外。以下示例适用于 macOS / Linux。
+
+```sh
+python3 -m venv ../zjin-site-check
+../zjin-site-check/bin/python -m pip install PyYAML
+../zjin-site-check/bin/python _checks/check_site.py
+git diff --check
+git status --short
+```
+
+已安装依赖也可直接运行 `python3 _checks/check_site.py`。脚本只读源码，检查基本页面标记、配对、日期顺序、资源路径和常见样式问题。ERROR 返回非零值，WARN 表示要核对是否符合意图。它不校验远程网址、完整 CSS 语法或浏览器布局。
+
+有 Ruby 和 Bundler 时可以本地预览。不要为一次内容更新升级 Gemfile。
+
+```sh
+bundle install
+bundle exec jekyll build --strict_front_matter
+bundle exec jekyll serve
+```
+
+打开 `http://127.0.0.1:4000/`。改过 _config.yml 后重启服务。核对如下项目。
+
+- 1440px 和 1024px 检查导航、下拉、图标、三栏及正文边界。991px 和 992px 重点看断点。390px 和 320px 下无横向滚动，长标题、中文、日期和链接不互相遮挡。深浅色分别检查对比度，Tab 键可以看见焦点。
+- 首页检查邮箱可复制、三条以内的新闻、四句引言和四个署名。Biography 检查当前职位、学校链接、邮箱、两节履历及底部平台汇总。
+- 研究页检查年份、图文比例、状态、报告地点和附件。课程搜索各试一个存在的词和一个不存在的词，再清空。教学经历不混入课程。检查 Open Source 外链及 GitHub 图标。
+- Blog 检查列表合并、语言切换、文章图片、前后篇和订阅地址。Moments 核对时间、图注、原图、重复项。More 下的 CV 仍应打开原 PDF。
+- 如有 GitHub 推送权限并已获发布授权，只提交本次指定文件。核对 `git diff --cached`，禁止直接覆盖远程新增内容。Pages 部署成功后复查真实 URL。若样式没变，先核对部署 SHA、HTML 中的 CSS 查询参数、资源状态和大小写，再判断浏览器缓存。回退用单独的 revert 提交，避免强推。
+
+## 6. 交给下一位 Agent
+
+可直接使用下面的任务描述，替换方括号内的内容。
+
+> 先读取 AGENTS.md 与 SITE_GUIDE_CN.md，对照仓库最新 main，更新[栏目和条目]。允许改动[数据、资源与页面范围]。保持其余内容、相对位置、URL、字体、颜色、交互和断点。运行现有检查并复核对应页面。[是否授权发布]。报告改动文件、提交、验证结果及未验证部分。
