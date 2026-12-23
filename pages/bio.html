@@ -1,28 +1,16 @@
 ---
 layout: homepage
-title: Bio
+title: Biography
 permalink: /bio/
-description: Current state, biography, education, experience, and links of Zhiheng Jin.
+hide_hero: true
+description: Biography, education, experience, and links of Zhiheng Jin.
 ---
-<!-- Balanced Centered Intro: Proportionate Unframed Photo + 1-Line-Per-Field Current State -->
-<section class="bio-hero-row" aria-label="Current State">
-  <div class="bio-hero-photo">
+<!-- Biography with proportionate unframed childhood portrait -->
+<section class="bio-prose bio-prose-top" aria-label="Biography">
+  <div class="bio-childhood-float">
     <img src="{{ '/assets/img/bio-childhood.jpg' | relative_url }}?v=2" alt="Childhood portrait of {{ site.title }}" width="422" height="524" decoding="async" fetchpriority="high">
   </div>
 
-  <div class="bio-hero-info">
-    <h2 id="current-state">Current State</h2>
-    <div class="bio-state-lines">
-      <div><strong>Position:</strong> MSc Student · Control Science and Engineering</div>
-      <div><strong>Institution:</strong> <a href="https://www.nuaa.edu.cn/" target="_blank" rel="noopener">Nanjing University of Aeronautics and Astronautics</a></div>
-      <div><strong>City:</strong> Nanjing, Jiangsu, China</div>
-      {% if site.email %}<div><strong>Email:</strong> <button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></div>{% endif %}
-    </div>
-  </div>
-</section>
-
-<!-- Biography: 1 sentence per paragraph focused on identity, direction, hobbies & subscriptions -->
-<section class="bio-prose" aria-label="Biography">
   <h2 id="biography">Biography</h2>
 
   <p>

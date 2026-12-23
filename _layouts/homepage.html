@@ -28,12 +28,12 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
 
-  <link rel="stylesheet" href="{{ '/assets/css/layout.css' | relative_url }}?v={% if page.url == '/' %}26{% else %}22{% endif %}">
-  <link rel="stylesheet" href="{{ '/assets/css/typography.css' | relative_url }}?v=7">
+  <link rel="stylesheet" href="{{ '/assets/css/layout.css' | relative_url }}?v={% if page.url == '/' %}27{% else %}23{% endif %}">
+  <link rel="stylesheet" href="{{ '/assets/css/typography.css' | relative_url }}?v=8">
   {% if page.url contains '/research' or page.url contains '/teaching' %}
   <link rel="stylesheet" href="{{ '/assets/css/publications.css' | relative_url }}?v=16">
   {% endif %}
-  <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}?v=25">
+  <link rel="stylesheet" href="{{ '/assets/css/components.css' | relative_url }}?v=26">
 </head>
 <body>
   {% if site.enable_topology_bg %}
@@ -41,32 +41,18 @@
   {% endif %}
   {% include navigation.html %}
 
-  {% unless page.layout == 'blog-post' %}
+  {% unless page.layout == 'blog-post' or page.hide_hero %}
   <header class="m-hero-banner">
     <div class="m-page-shell">
       <h1 class="m-hero-title">{% if page.url == '/' %}{{ site.title }}<span class="m-hero-zh">（靳志衡）</span>{% else %}{{ page.hero_title | default: page.title }}{% endif %}</h1>
-      {% if page.url == '/' %}
-      <div class="m-hero-social" aria-label="Quick social icons">
-        {% if site.linkedin %}<a class="hero-icon-linkedin" href="{{ site.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>{% endif %}
-        {% if site.x_link %}<a class="hero-icon-x" href="{{ site.x_link }}" target="_blank" rel="noopener" aria-label="X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>{% endif %}
-        {% if site.github_link %}<a class="hero-icon-github" href="{{ site.github_link }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>{% endif %}
-        {% if site.youtube %}<a class="hero-icon-youtube" href="{{ site.youtube }}" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>{% endif %}
-      </div>
-      {% endif %}
     </div>
   </header>
   {% endunless %}
 
-  <main class="m-page-shell m-page-body">
+  <main class="m-page-shell m-page-body{% if page.hide_hero %} no-hero{% endif %}">
     {% if page.url == '/' %}
-    <div class="m-grid-3col">
-      {% include sidebar.html %}
-
-      <div class="main-column m-center-col">
-        {{ content }}
-      </div>
-
-      {% include right-rail.html %}
+    <div class="main-column m-home-col">
+      {{ content }}
     </div>
     {% else %}
     <div class="main-column m-single-col{% unless page.layout == 'blog-post' %} inner-page{% endunless %}">

@@ -179,9 +179,9 @@ nav.navbar .nav-link.active {
   }
 }
 
-/* Generous centered royal-blue display Hero H1 with bottom-right quick social icons */
+/* Generous centered royal-blue display Hero H1 */
 .m-hero-banner {
-  padding: 46px 0 42px;
+  padding: 40px 0 34px;
   text-align: center;
 }
 
@@ -240,6 +240,10 @@ nav.navbar .nav-link.active {
 
 .m-page-body {
   padding-bottom: 36px;
+}
+
+.m-page-body.no-hero {
+  padding-top: 36px;
 }
 
 /* Homepage grid */

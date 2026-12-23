@@ -957,3 +957,181 @@
   justify-content: flex-start;
   margin: 0 0 1.4rem;
 }
+
+/* Expanded single-column homepage layout */
+.m-home-col {
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+.m-home-col .home-intro p,
+.m-home-col .home-explore p,
+.m-home-col .m-news-feed > li {
+  font-size: clamp(16.5px, 1.35vw, 18.2px);
+  line-height: 1.66;
+}
+
+.m-home-col .home-intro p {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.home-profile-band {
+  display: grid;
+  grid-template-columns: 166px minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  margin: 0 0 32px;
+  padding: 0 0 28px;
+  border-bottom: 1px solid var(--qw-line, #e5e7eb);
+}
+
+.home-profile-photo .headshot {
+  width: 166px;
+  height: auto;
+  aspect-ratio: 167 / 218;
+  object-fit: cover;
+  border-radius: 0;
+  margin-bottom: 0;
+  display: block;
+}
+
+.home-profile-right {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 0;
+}
+
+.home-state-lines {
+  gap: 6px;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  min-width: 0;
+}
+
+.home-diagram-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.home-diagram-wrap .m-diagram-box {
+  width: 224px;
+  max-width: 100%;
+  margin: 0 0 10px;
+}
+
+.diagram-icon-link {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.diagram-icon-link:hover,
+.diagram-icon-link:focus-visible {
+  opacity: 0.82;
+  transform: translateY(-1.5px);
+  outline: none;
+}
+
+.home-diagram-quote {
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.45;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.home-explore {
+  margin: 30px 0 0;
+}
+
+.home-explore h2[id] {
+  margin-top: 0;
+}
+
+.home-explore p {
+  margin: 0 0 0.45em;
+  color: var(--qw-text, #212121);
+}
+
+.home-explore p:last-child {
+  margin-bottom: 0;
+}
+
+/* Childhood portrait integrated smoothly with Biography top after Current State moved to homepage */
+.bio-prose-top::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.bio-prose-top > h2[id] {
+  margin-top: 0;
+}
+
+.bio-childhood-float {
+  float: right;
+  width: 132px;
+  margin: 6px 0 14px 28px;
+}
+
+.bio-childhood-float img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+@media (max-width: 991.98px) {
+  .home-profile-right {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .home-diagram-wrap {
+    align-items: flex-start;
+  }
+
+  .home-diagram-quote {
+    text-align: left;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .home-profile-band {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .home-profile-right,
+  .home-diagram-wrap {
+    align-items: center;
+    width: 100%;
+  }
+
+  .home-state-lines > div {
+    white-space: normal;
+  }
+
+  .home-diagram-quote {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .m-home-col .home-intro p {
+    text-align: left;
+  }
+
+  .bio-childhood-float {
+    float: none;
+    margin: 0 auto 18px;
+  }
+}

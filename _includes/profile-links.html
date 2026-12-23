@@ -5,9 +5,6 @@
   {% if include.group == nil %}
     {% if site.linkedin %}<a class="link-linkedin" href="{{ site.linkedin }}" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i><span>LinkedIn</span></a>{% endif %}
   {% endif %}
-  {% if include.group == nil %}
-    {% if site.x_link %}<a class="link-x" href="{{ site.x_link }}" target="_blank" rel="noopener"><i class="fab fa-x-twitter" aria-hidden="true"></i><span>X</span></a>{% endif %}
-  {% endif %}
   {% if include.group == nil or include.group == 'platforms' %}
     {% if site.substack %}<a class="link-substack" href="{{ site.substack }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg><span>Substack</span></a>{% endif %}
   {% endif %}
