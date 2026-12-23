@@ -11,10 +11,7 @@
       <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
         <ul class="navbar-nav m-nav-list">
           <li class="nav-item dropdown nav-about-dropdown">
-            <div class="nav-split-group">
-              <a class="nav-link{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">About me</a>
-              <button type="button" class="nav-link dropdown-toggle nav-dropdown-caret{% if page.url contains '/bio' %} active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Toggle About me submenu"></button>
-            </div>
+            <a class="nav-link{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">About me</a><button type="button" class="nav-link dropdown-toggle nav-dropdown-caret{% if page.url contains '/bio' %} active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Toggle About me submenu"></button>
             <ul class="dropdown-menu m-dropdown-menu">
               <li><a class="dropdown-item{% if page.url contains '/bio' %} active{% endif %}" href="{{ '/bio/' | relative_url }}">Bio</a></li>
             </ul>
