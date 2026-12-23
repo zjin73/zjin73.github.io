@@ -204,7 +204,7 @@ nav.navbar .nav-link.active {
   font-weight: 300;
   line-height: 1.18;
   letter-spacing: -0.015em;
-  color: var(--qw-accent, #3F00FF);
+  color: var(--qw-accent, #0249e1);
 }
 
 .m-hero-zh {
@@ -294,7 +294,7 @@ nav.navbar .nav-link.active {
 
 .m-quote-emphasis {
   font-weight: 700;
-  color: var(--qw-accent, #3F00FF);
+  color: var(--qw-accent, #0249e1);
 }
 
 .m-quote footer {
@@ -327,7 +327,7 @@ nav.navbar .nav-link.active {
   font-family: 'Lato', sans-serif;
   font-size: 1.25rem;
   font-weight: 400;
-  color: var(--qw-accent, #3F00FF);
+  color: var(--qw-accent, #0249e1);
 }
 
 .m-rail-text {
@@ -371,11 +371,11 @@ nav.navbar .nav-link.active {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(63, 0, 255, 0.34);
+  text-decoration-color: rgba(2, 73, 225, 0.32);
 }
 
 .link-list a:hover span {
-  color: var(--qw-accent, #3F00FF);
+  color: var(--qw-accent, #0249e1);
   text-decoration-color: currentColor;
 }
 
@@ -524,7 +524,7 @@ nav.navbar .nav-link.active {
   .m-dropdown-menu .dropdown-item:hover,
   .m-dropdown-menu .dropdown-item.active {
     background-color: transparent;
-    color: var(--qw-accent, #3F00FF);
+    color: var(--qw-accent, #0249e1);
   }
 
   #navbar.m-nav-scrolled .m-dropdown-menu .dropdown-item {

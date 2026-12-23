@@ -1,59 +1,59 @@
 <aside class="m-right-rail" aria-label="System identification, contact and resources">
   <div class="m-diagram-box">
-    <svg class="m-diagram-svg" viewBox="0 0 256 184" role="img" aria-labelledby="id-title id-desc" fill="none" stroke-linecap="butt" stroke-linejoin="miter">
+    <svg class="m-diagram-svg" viewBox="0 0 256 157" role="img" aria-labelledby="id-title id-desc" fill="none" stroke-linecap="butt" stroke-linejoin="miter">
       <title id="id-title">Identification, control, Sys, approximation and optimization block diagram</title>
-      <desc id="id-desc">A crisp architectural control and identification badge: Identification sits at the top between excitation and response waveforms; Control sits directly on a thick black forward line leading into a rectangular Sys block and bold output arrow; a blue Approximation block runs in parallel into an output comparator; and a thick crimson feedback loop passes through Optimization back beneath the forward control line.</desc>
+      <desc id="id-desc">A compact architectural control and identification badge: Identification sits at the top between excitation and response waveforms; Control sits directly above a thick black forward line leading into a compact Sys block and bold output arrow; an elongated Approximation block runs in parallel below into an output comparator; and a thick crimson feedback loop passes through a large Optimization block back beneath the forward control line.</desc>
 
       <!-- Crisp bold outer badge frame -->
-      <rect class="sysid-badge-bg sysid-badge-frame" x="2.5" y="2.5" width="251" height="179" rx="10" stroke-width="4.5"/>
+      <rect class="sysid-badge-bg sysid-badge-frame" x="2.5" y="2.5" width="251" height="152" rx="10" stroke-width="4.5"/>
 
       <!-- Top band: crisp step excitation, bold Identification header, and response curve -->
-      <path d="M16 28.5H24V19H32V24H40V15.5H48" class="sysid-ink-stroke" stroke-width="2.4" stroke-linecap="square"/>
-      <text x="128" y="27.5" text-anchor="middle" font-family="Lato, sans-serif" font-size="17" font-weight="700">
+      <path d="M15 24H23V16H31V20.5H39V13H47" class="sysid-ink-stroke" stroke-width="2.4" stroke-linecap="square"/>
+      <text x="128" y="23.5" text-anchor="middle" font-family="Lato, sans-serif" font-size="17.5" font-weight="700">
         <tspan class="sysid-red-fill">Id</tspan><tspan class="sysid-ink-fill">entification</tspan>
       </text>
-      <path d="M206 28.5C212 28.5 215 16 222 16S230 24 235 22H240" class="sysid-blue-stroke" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M209 24C215 24 218 13.5 225 13.5S233 20 238 18.5H242" class="sysid-blue-stroke" stroke-width="2.4" stroke-linecap="round"/>
 
       <!-- Forward channel: Control on thick black line -> split -> [Sys] -> thick black output arrow -->
-      <text x="51" y="59.5" text-anchor="middle" font-family="Lato, sans-serif" font-size="15.5" font-weight="700" class="sysid-ink-fill">Control</text>
+      <text x="43" y="46.5" text-anchor="middle" font-family="Lato, sans-serif" font-size="15.5" font-weight="700" class="sysid-ink-fill">Control</text>
       <g class="sysid-ink-stroke" stroke-width="4.8">
-        <path d="M18 68H98"/>
-        <path d="M157 68H229"/>
+        <path d="M14 54H82"/>
+        <path d="M136 54H235"/>
       </g>
       <g class="sysid-ink-fill">
-        <circle cx="88" cy="68" r="3.8"/>
-        <path d="M96 63.5L104.5 68L96 72.5Z"/>
-        <circle cx="220" cy="68" r="3.8"/>
-        <path d="M227 62L239 68L227 74Z"/>
+        <circle cx="72" cy="54" r="3.6"/>
+        <path d="M79.5 49.5L87.5 54L79.5 58.5Z"/>
+        <circle cx="227" cy="54" r="3.6"/>
+        <path d="M233 48.5L245 54L233 59.5Z"/>
       </g>
 
-      <!-- Forward plant block: Sys -->
-      <rect x="105" y="52" width="52" height="32" rx="3" class="sysid-box-bg sysid-ink-stroke" stroke-width="2.8"/>
-      <text x="131" y="73.5" text-anchor="middle" font-family="Lato, sans-serif" font-size="15.5" font-weight="700" class="sysid-ink-fill">Sys</text>
+      <!-- Forward plant block: compact Sys -->
+      <rect x="88" y="40" width="48" height="28" rx="3" class="sysid-box-bg sysid-ink-stroke" stroke-width="2.8"/>
+      <text x="112" y="59.5" text-anchor="middle" font-family="Lato, sans-serif" font-size="15.5" font-weight="700" class="sysid-ink-fill">Sys</text>
 
-      <!-- Parallel Approximation branch -->
-      <path d="M88 68V105Q88 109 92 109H94" class="sysid-blue-stroke" stroke-width="2.8" stroke-linejoin="round"/>
-      <path d="M92.5 106L97.5 109L92.5 112Z" class="sysid-blue-fill"/>
-      <rect x="98" y="93" width="112" height="32" rx="3" class="sysid-box-bg sysid-blue-stroke" stroke-width="2.8"/>
-      <text x="154" y="114" text-anchor="middle" font-family="Lato, sans-serif" font-size="13.8" font-weight="700" class="sysid-blue-fill">Approximation</text>
+      <!-- Parallel Approximation branch: elongated box + larger bold label -->
+      <path d="M72 54V88Q72 92 76 92H78" class="sysid-blue-stroke" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M76.5 89L81.5 92L76.5 95Z" class="sysid-blue-fill"/>
+      <rect x="82" y="77.5" width="133" height="29" rx="3" class="sysid-box-bg sysid-blue-stroke" stroke-width="2.8"/>
+      <text x="148.5" y="97.5" text-anchor="middle" font-family="Lato, sans-serif" font-size="15.8" font-weight="700" class="sysid-blue-fill">Approximation</text>
 
       <!-- Output comparison into right mismatch comparator -->
-      <path d="M210 109H212.5" class="sysid-blue-stroke" stroke-width="2.8"/>
-      <path d="M211 106L215.5 109L211 112Z" class="sysid-blue-fill"/>
-      <path d="M220 68V101" class="sysid-ink-stroke" stroke-width="2.8"/>
-      <path d="M217 98.5L220 103.5L223 98.5Z" class="sysid-ink-fill"/>
+      <path d="M215 92H218" class="sysid-blue-stroke" stroke-width="2.8"/>
+      <path d="M216.5 89L221.5 92L216.5 95Z" class="sysid-blue-fill"/>
+      <path d="M227 54V83" class="sysid-ink-stroke" stroke-width="2.8"/>
+      <path d="M224 81.5L227 86.5L230 81.5Z" class="sysid-ink-fill"/>
 
       <!-- Optimization on thick crimson feedback loop back beneath forward line -->
-      <path d="M220 114V151Q220 155 215 155H182" class="sysid-red-stroke" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M185 151L178.5 155L185 159Z" class="sysid-red-fill"/>
-      <rect x="68" y="139" width="110" height="32" rx="3" class="sysid-box-bg sysid-red-stroke" stroke-width="2.8"/>
-      <text x="123" y="160" text-anchor="middle" font-family="Lato, sans-serif" font-size="14.5" font-weight="700" class="sysid-red-fill">Optimization</text>
-      <path d="M68 155H34Q29 155 29 150V79" class="sysid-red-stroke" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M24.5 82L29 73.5L33.5 82Z" class="sysid-red-fill"/>
+      <path d="M227 97V126Q227 130 223 130H194.5" class="sysid-red-stroke" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="M197 126.5L190.5 130L197 133.5Z" class="sysid-red-fill"/>
+      <rect x="64" y="115.5" width="126" height="29" rx="3" class="sysid-box-bg sysid-red-stroke" stroke-width="2.8"/>
+      <text x="127" y="135.5" text-anchor="middle" font-family="Lato, sans-serif" font-size="16.2" font-weight="700" class="sysid-red-fill">Optimization</text>
+      <path d="M64 130H32Q27 130 27 125V65" class="sysid-red-stroke" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="M22.5 67.5L27 59.5L31.5 67.5Z" class="sysid-red-fill"/>
 
       <!-- Right mismatch comparator -->
-      <circle cx="220" cy="109" r="5" class="sysid-box-bg sysid-ink-stroke" stroke-width="2.4"/>
-      <path d="M217.8 109H222.2" class="sysid-ink-stroke" stroke-width="1.7"/>
+      <circle cx="227" cy="92" r="5" class="sysid-box-bg sysid-ink-stroke" stroke-width="2.4"/>
+      <path d="M224.8 92H229.2" class="sysid-ink-stroke" stroke-width="1.7"/>
     </svg>
   </div>
 

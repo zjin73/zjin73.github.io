@@ -18,13 +18,13 @@
   --qw-line: #e5e7eb;
   --qw-line-soft: #f0f2f5;
   --qw-panel: #f7f9fb;
-  --qw-accent: #3F00FF;
+  --qw-accent: #0249e1;
   --qw-crimson: #cc0000;
-  --qw-link: #3F00FF;
-  --qw-accent-soft: #f0ebff;
+  --qw-link: #0249e1;
+  --qw-accent-soft: #eaf1fb;
   --qw-honor: #a36a12;
   --qw-diagram-bg: #ffffff;
-  --qw-diagram-soft: rgba(63, 0, 255, 0.05);
+  --qw-diagram-soft: rgba(2, 73, 225, 0.045);
 }
 
 body {
@@ -48,7 +48,7 @@ body {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(63, 0, 255, 0.36);
+  text-decoration-color: rgba(2, 73, 225, 0.35);
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
@@ -64,7 +64,7 @@ body {
 
 ::selection {
   color: #ffffff;
-  background: #3F00FF;
+  background: #0249e1;
 }
 
 hr {
@@ -230,18 +230,18 @@ hr {
     --qw-line: rgba(156, 163, 175, 0.22);
     --qw-line-soft: rgba(156, 163, 175, 0.14);
     --qw-panel: #1c222d;
-    --qw-accent: #a78bfa;
+    --qw-accent: #60a5fa;
     --qw-crimson: #ff8585;
     --qw-crimson: #f87171;
-    --qw-link: #a78bfa;
-    --qw-accent-soft: rgba(167, 139, 250, 0.14);
+    --qw-link: #60a5fa;
+    --qw-accent-soft: rgba(96, 165, 250, 0.14);
     --qw-diagram-bg: #141820;
-    --qw-diagram-soft: rgba(167, 139, 250, 0.08);
+    --qw-diagram-soft: rgba(96, 165, 250, 0.08);
   }
 
   .main-column a,
   .m-right-rail a {
-    text-decoration-color: rgba(167, 139, 250, 0.42);
+    text-decoration-color: rgba(96, 165, 250, 0.42);
   }
 }
 
