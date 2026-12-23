@@ -13,10 +13,11 @@ pages/
 ├── open-source.html             /workspace/ 导航栏 "Open Source" 页面（含 Online Courses 与 Projects）
 └── research.html                /research/ 学术研究页（Publication 与 Presentations & Talks）
 _includes/
-├── navigation.html              顶栏（About Me ⌄ [Bio] | Research | Open Source | Blog | CV / Resume）
-├── sidebar.html                 左侧固定信息栏（1:1 方形头像、英文姓名、单位、一键复制邮箱、Research Interests）
-├── about.md                     About Me 简介正文
-├── about-links.html             About 页面最下方合作邀请与外链图标栏（GitHub · LinkedIn · X · Substack · YouTube）
+├── navigation.html              顶栏（About me ⌄ [Bio] | Research | Open Source | Blog | CV）
+├── sidebar.html                 左侧边栏（1:1 方形头像与 Feynman 名言）
+├── right-rail.html              右侧边栏（控制反馈框图、Contact、Interests、Research & Bio 指引）
+├── about.md                     About me 简介正文
+├── about-links.html             About 最下方合作邀请与原站图标外链（GitHub · LinkedIn · X · Substack · YouTube）
 ├── news.html                    News 渲染模板（读取 _data/news.yml）
 ├── publications.md              Publication 渲染模板（读取 _data/publications.yml）
 ├── presentations.md             Presentations & Talks 内容
@@ -41,13 +42,12 @@ templates/                       Blog 与 Teaching 模板
 
 ## 当前设计规范
 
-- **导航栏**：`About Me ⌄（含 Bio 下拉） | Research | Open Source | Blog | CV / Resume`（非固定顶栏，随页面滚动）。
-- **左侧信息栏（`#sidebar`）**：桌面端 `21%–25%` 宽度、`position: sticky` 吸顶固定；包含 `1:1` 方形圆角头像（`assets/img/avatar.JPG`）、姓名（不显示中文名）、身份与学校、一键复制邮箱（`Copied` 单行防换行）以及 `Research Interests`。
-- **首页正文栏（`.home-main-col`）**：桌面端 `75%–79%` 宽度，紧贴左侧信息栏向右展开；字体以 `PingFang SC` 为主（`15px`、`#0047AB` 统一蓝色主色调），模块顺序为：
-  `About Me → News → 合作邀请与图标外链（GitHub · LinkedIn · X · Substack · YouTube）`。
+- **导航栏**：借鉴 Michelle Chong 学术主页的吸顶顶栏（`About me ⌄（含 Bio 下拉） | Research | Open Source | Blog | CV`），顶部为白底，向下滚动自动切换为深炭灰（`#212121`），下拉菜单同样采用深炭灰卡片。
+- **首页三栏无框布局（`/`，`max-width: 1154px`）**：居中细字重钴蓝（`#0249e1`）大标题 `Zhiheng Jin`（不显示中文名）；左栏为按比例裁切的 `1:1` 方形头像（`assets/img/avatar.JPG`）与 `Merriweather` 衬线名言；中栏依次展示 `About me`、红色标题 `News`（最新 3 条动态）及最下方的合作邀请与原站品牌图标外链（`GitHub`、`LinkedIn`、`X`、`Substack`、`YouTube`）；右栏为 `CONTROL · AI AGENTS` 闭环反馈矢量图、`Contact`（含一键复制邮箱）、`Interests` 与 `Research & Bio` 指引。
 - **独立子页**：
-  - `Bio`（`/bio/`）：通过 `About Me` 下拉菜单进入，展示 `Education → Experience → Teaching`。
-  - `Research`（`/research/`）：通过顶栏 `Research` 进入，展示 `Publication → Presentations & Talks`。
+  - `Bio`（`/bio/`）：延续双栏布局（左栏方形头像与名言 + 右栏宽排版），展示 `Education → Experience → Teaching`。
+  - `Research`（`/research/`）：居中展示 `Publication → Presentations & Talks`。
+  - `Open Source`（`/workspace/`）与 `Blog`（`/blog/`）：与整站保持统一的居中大标题与无框论文式排版。
 - **动效开关（`_config.yml`）**：
   - `enable_motion: true`：控制滚动渐显动画（`assets/css/motion.css`）。
   - `enable_topology_bg: false`：控制动态背景画布（`assets/js/topology.js`），需要时可改回 `true`。

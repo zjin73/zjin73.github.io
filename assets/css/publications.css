@@ -15,10 +15,10 @@
 
 :root {
   --global-bg-color: #ffffff;
-  --global-code-bg-color: rgba(0, 71, 171, 0.06);
-  --global-text-color: #2f353b;
+  --global-code-bg-color: rgba(2, 73, 225, 0.06);
+  --global-text-color: #212121;
   --global-text-color-light: #5c6570;
-  --global-theme-color: #0047AB;
+  --global-theme-color: #0249e1;
   --global-hover-color: #ffb81c;
   --global-footer-bg-color: #1c1c1c;
   --global-footer-text-color: #e8e8e8;
@@ -142,7 +142,7 @@
 }
 
 .publications ol.bibliography li .title a:hover {
-  color: #0047AB;
+  color: #0249e1;
   text-decoration: underline;
 }
 
@@ -176,8 +176,8 @@
 }
 
 .publications ol.bibliography li .links a.btn {
-  color: #0047AB;
-  border: 1px solid rgba(0, 71, 171, 0.45);
+  color: #0249e1;
+  border: 1px solid rgba(2, 73, 225, 0.45);
   padding: 0.14rem 0.66rem;
   font-size: 13.5px;
   font-weight: 600;
@@ -192,19 +192,19 @@
   }
 
   .publications ol.bibliography li .title a:hover {
-    color: #3eb7f0;
+    color: #60a5fa;
   }
 
   .publications ol.bibliography li .links a.btn {
-    color: #7ab8ff;
-    border-color: rgba(122, 184, 255, 0.4);
+    color: #60a5fa;
+    border-color: rgba(96, 165, 250, 0.45);
   }
 }
 
 .publications ol.bibliography li .links a.btn:hover {
   color: #ffffff;
-  background-color: #0047AB;
-  border-color: #0047AB;
+  background-color: #0249e1;
+  border-color: #0249e1;
 }
 
 .publications ol.bibliography li .links .notes {
@@ -219,9 +219,9 @@
 }
 
 .publications ol.bibliography li .teaser {
-  border-radius: 4px;
-  border: 1px solid #d6dce3;
-  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.14);
+  border-radius: 3px;
+  border: 1px solid #e5e7eb;
+  box-shadow: none;
   height: 104px;
   width: 232px;
   margin-top: 2px;

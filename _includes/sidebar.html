@@ -1,24 +1,10 @@
-<div id="sidebar" class="col-md-3 col-12 content-spacing" aria-label="Profile details">
+<aside id="sidebar" class="m-left-rail" aria-label="Portrait and quote">
   {% if site.avatar %}
-  <img class="img-fluid headshot" src="{{ site.avatar | relative_url }}?v=4" alt="Portrait of {{ site.title }}" width="170" height="170" decoding="async" fetchpriority="high">
+  <img class="headshot" src="{{ site.avatar | relative_url }}?v=4" alt="Portrait of {{ site.title }}" width="180" height="180" decoding="async" fetchpriority="high">
   {% endif %}
 
-  <div class="heading">{{ site.title }}</div>
-
-  <div class="info-text">
-    <i>MSc Student</i><br>
-    Control Science and Engineering<br>
-    {% if site.affiliation %}
-    <a href="{{ site.affiliation_link }}" target="_blank" rel="noopener">Nanjing University of Aeronautics and Astronautics</a><br>
-    {% endif %}
-    {% if site.location %}{{ site.location }}<br>{% endif %}
-    {% if site.email %}
-    <span class="email-line"><b>Email:</b> <button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></span>
-    {% endif %}
-  </div>
-
-  <div class="sidebar-interests" aria-label="Research interests">
-    <div class="sidebar-interests-title">Research Interests</div>
-    {% include research-interests.md %}
-  </div>
-</div>
+  <blockquote class="m-quote">
+    “What I cannot create, I do not understand.”
+    <footer>— Richard Feynman</footer>
+  </blockquote>
+</aside>

@@ -3,7 +3,7 @@ layout: homepage
 permalink: /
 ---
 
-<h2 id="about-me">About Me</h2>
+<h2 id="about-me">About me</h2>
 
 <div class="home-intro">
 {% capture about_content %}{% include about.md %}{% endcapture %}

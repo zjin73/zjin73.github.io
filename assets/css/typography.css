@@ -1,40 +1,46 @@
 :root {
-  --qw-ink: #0a0a0a;
-  --qw-text: #2f353b;
+  --qw-ink: #111827;
+  --qw-text: #212121;
   --qw-muted: #5c6570;
-  --qw-line: #d6dce3;
-  --qw-line-soft: #eaeef2;
+  --qw-quote: #181818;
+  --qw-line: #e5e7eb;
+  --qw-line-soft: #f0f2f5;
   --qw-panel: #f7f9fb;
-  --qw-accent: #0047AB;
-  --qw-link: #0047AB;
+  --qw-accent: #0249e1;
+  --qw-crimson: #cc0000;
+  --qw-link: #0249e1;
   --qw-accent-soft: #eaf1fb;
   --qw-honor: #a36a12;
+  --qw-diagram-bg: #ffffff;
 }
 
 body {
   color: var(--qw-text);
   position: relative;
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.65;
 }
 
-/* Main content column in PingFang SC with compact 15px academic style */
 .main-column,
 #myFooter {
-  font-family: "PingFang SC", "Hiragino Sans GB", "Trebuchet MS", -apple-system, BlinkMacSystemFont, "Roboto", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  font-size: 15px;
-  line-height: 1.52;
+  font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 15.5px;
+  line-height: 1.68;
   color: var(--qw-text);
 }
 
-.main-column a {
+.main-column a,
+.m-right-rail a {
   color: var(--qw-accent);
+  text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-  text-decoration-color: rgba(0, 71, 171, 0.35);
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(2, 73, 225, 0.35);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
-.main-column a:hover {
+.main-column a:hover,
+.m-right-rail a:hover {
   color: var(--qw-accent);
   text-decoration-color: currentColor;
 }
@@ -43,31 +49,9 @@ body {
   color: var(--qw-ink);
 }
 
-a {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-  text-decoration-color: rgba(0, 71, 171, 0.35);
-  transition: color 0.15s ease, text-decoration-color 0.15s ease;
-}
-
-a:hover {
-  text-decoration-color: currentColor;
-}
-
-#sidebar .info-text a,
-#sidebar .link-list a {
-  text-decoration: none;
-  border-bottom: 1px solid rgba(0, 71, 171, 0.32);
-}
-
-#sidebar .info-text a:hover,
-#sidebar .link-list a:hover {
-  border-bottom-color: currentColor;
-}
-
 ::selection {
   color: #ffffff;
-  background: #0047AB;
+  background: #0249e1;
 }
 
 hr {
@@ -75,108 +59,115 @@ hr {
   opacity: 1;
 }
 
-.home-page-heading {
-  position: relative;
-  color: var(--qw-accent);
-  font-family: inherit;
-  font-size: 1.38rem;
-  font-weight: 700;
-  line-height: 1.24;
-  margin: 0 0 12px;
-  padding-bottom: 0.35em;
-  border-bottom: 1px solid var(--qw-line);
+.m-subpage-lead {
+  margin: 0 0 24px;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--qw-muted);
+}
+
+.m-subpage-lead p {
+  margin: 0 0 8px;
+}
+
+.m-subpage-lead p:last-child {
+  margin-bottom: 0;
 }
 
 .home-intro {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .home-intro p {
-  font-size: 15px;
-  line-height: 1.58;
+  font-size: 15.5px;
+  line-height: 1.7;
   color: var(--qw-text);
-  text-align: left;
-  margin-bottom: 0.62em;
+  margin-bottom: 0.72em;
 }
 
 .home-intro p:last-child {
   margin-bottom: 0;
 }
 
-/* Section headings: unified blue headings with a single clean bottom divider */
+/* M-style borderless calm section headings */
 .main-column h2[id] {
-  position: relative;
   color: var(--qw-accent);
-  font-family: inherit;
-  font-size: 1.32rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  border-bottom: 1px solid var(--qw-line);
-  padding-bottom: 0.28em;
-  margin: 24px 0 10px 0;
-  scroll-margin-top: 20px;
+  font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin: 28px 0 12px 0;
+  scroll-margin-top: 72px;
+}
+
+.main-column > h2[id]:first-child {
+  margin-top: 0;
 }
 
 .main-column .home-intro + h2[id] {
-  margin-top: 20px;
+  margin-top: 26px;
 }
 
-.main-column > .col > h2[id]:first-of-type {
-  margin-top: 0;
+.main-column h2#news.m-news-heading {
+  color: var(--qw-crimson);
 }
 
 .main-column h3 {
   font-family: inherit;
-  font-size: 1.02rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--qw-accent);
-  margin: 12px 0 6px;
+  color: var(--qw-ink);
+  margin: 16px 0 8px;
 }
 
-/* Compact dot vertical lists for Presentations, Education, and Experience */
-.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) {
+/* Clean vertical dot lists for Presentations and subpages */
+.main-column ul:not(.bibliography):not(.m-news-feed):not(.cv-list) {
   list-style: none;
   padding-left: 1.2em;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
 }
 
-.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li {
+.main-column ul:not(.bibliography):not(.m-news-feed):not(.cv-list) > li {
   position: relative;
-  font-size: 0.94rem;
-  line-height: 1.5;
-  margin-bottom: 0.4rem;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  margin-bottom: 0.55rem;
 }
 
-.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li:last-child {
+.main-column ul:not(.bibliography):not(.m-news-feed):not(.cv-list) > li:last-child {
   margin-bottom: 0;
 }
 
-.main-column ul:not(.bibliography):not(.news-list-minimal):not(.news-list-full) > li::before {
+.main-column ul:not(.bibliography):not(.m-news-feed):not(.cv-list) > li::before {
   content: "";
   position: absolute;
   left: -0.92em;
-  top: 0.62em;
+  top: 0.68em;
   width: 0.34em;
   height: 0.34em;
   background: var(--qw-accent);
   border-radius: 50%;
 }
 
-/* Compact borderless CV modules avoiding redundant stacked lines */
+/* Borderless CV entries on /bio/ */
 .main-column ul.cv-list {
   list-style: none;
-  padding-left: 1.2em;
-  margin: 0 0 0.5rem;
+  padding-left: 0;
+  margin: 0 0 0.75rem;
 }
 
 .main-column ul.cv-list > li {
   position: relative;
-  padding: 0;
-  margin-bottom: 0.4rem;
+  padding: 0 0 0.72rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 1px solid var(--qw-line-soft);
 }
 
 .main-column ul.cv-list > li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
   margin-bottom: 0;
 }
 
@@ -185,87 +176,55 @@ hr {
   flex-wrap: wrap;
   justify-content: flex-start;
   align-items: baseline;
-  gap: 2px 6px;
+  gap: 2px 8px;
 }
 
 .cv-entry-head strong {
-  font-size: 0.97rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--qw-ink);
 }
 
 .cv-period {
-  font-family: inherit;
   font-size: 0.88rem;
-  font-weight: 500;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
   color: var(--qw-muted);
   white-space: nowrap;
 }
 
-.cv-entry-sub {
-  font-size: 0.91rem;
-  line-height: 1.46;
-  color: var(--qw-muted);
-  margin-top: 2px;
-}
-
-.cv-entry-org {
-  font-style: normal;
-  font-weight: 500;
-  color: var(--qw-text);
-  font-size: 0.91rem;
-  margin-top: 2px;
-}
-
-.cv-entry-loc {
-  color: var(--qw-muted);
-}
-
-.cv-entry-meta {
-  font-size: 0.88rem;
-  color: var(--qw-muted);
-  line-height: 1.46;
-  margin-top: 2px;
-}
-
+.cv-entry-sub,
+.cv-entry-org,
 .cv-entry-desc {
-  font-size: 0.91rem;
-  color: var(--qw-text);
-  line-height: 1.48;
-  margin-top: 2px;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--qw-muted);
+  margin-top: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  a,
-  .main-column ul.cv-list > li {
-    transition: none;
-  }
+.cv-entry-org,
+.cv-entry-desc {
+  color: var(--qw-text);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --qw-ink: #f8fafc;
-    --qw-text: #dadbdf;
-    --qw-muted: #a1aab8;
-    --qw-line: rgba(122, 184, 255, 0.22);
-    --qw-line-soft: rgba(122, 184, 255, 0.12);
-    --qw-panel: rgba(255, 255, 255, 0.04);
-    --qw-accent: #4aa8ff;
-    --qw-link: #4aa8ff;
-    --qw-accent-soft: rgba(62, 183, 240, 0.14);
+    --qw-ink: #f3f4f6;
+    --qw-text: #d1d5db;
+    --qw-muted: #9ca3af;
+    --qw-quote: #cbd5e1;
+    --qw-line: rgba(156, 163, 175, 0.22);
+    --qw-line-soft: rgba(156, 163, 175, 0.14);
+    --qw-panel: #1c222d;
+    --qw-accent: #60a5fa;
+    --qw-crimson: #f87171;
+    --qw-link: #60a5fa;
+    --qw-accent-soft: rgba(96, 165, 250, 0.14);
+    --qw-diagram-bg: #141820;
   }
 
-  .main-column a:hover {
-    color: var(--qw-accent);
-  }
-
-  .main-column a {
-    text-decoration-color: rgba(122, 184, 255, 0.35);
-  }
-
-  #sidebar .info-text a,
-  #sidebar .link-list a {
-    border-bottom-color: rgba(122, 184, 255, 0.35);
+  .main-column a,
+  .m-right-rail a {
+    text-decoration-color: rgba(96, 165, 250, 0.42);
   }
 }

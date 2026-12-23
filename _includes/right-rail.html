@@ -1,0 +1,60 @@
+<aside class="m-right-rail" aria-label="Control diagram, contact, and research summary">
+  <div class="m-diagram-box">
+    <svg viewBox="0 0 210 118" class="m-diagram-svg" aria-label="Control Systems and AI Agents diagram">
+      <text x="105" y="13" text-anchor="middle" fill="var(--qw-accent)" font-size="11" font-weight="700" font-family="'Lato', sans-serif">CONTROL · AI AGENTS</text>
+
+      <circle cx="30" cy="52" r="8" fill="none" stroke="var(--qw-accent)" stroke-width="1.5"/>
+      <text x="30" y="55.5" text-anchor="middle" fill="var(--qw-ink)" font-size="10" font-family="ui-monospace, monospace">+</text>
+
+      <line x1="6" y1="52" x2="22" y2="52" stroke="var(--qw-accent)" stroke-width="1.4"/>
+      <polygon points="22,52 17,49 17,55" fill="var(--qw-accent)"/>
+      <text x="10" y="45" fill="var(--qw-muted)" font-size="9.5" font-family="ui-monospace, monospace">r</text>
+
+      <line x1="38" y1="52" x2="56" y2="52" stroke="var(--qw-accent)" stroke-width="1.4"/>
+      <polygon points="56,52 51,49 51,55" fill="var(--qw-accent)"/>
+      <rect x="56" y="36" width="54" height="32" rx="3" fill="var(--qw-diagram-bg, #ffffff)" stroke="var(--qw-accent)" stroke-width="1.5"/>
+      <text x="83" y="50" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">C(s)</text>
+      <text x="83" y="61" text-anchor="middle" fill="var(--qw-crimson)" font-size="8.5" font-weight="700" font-family="'Lato', sans-serif">Agent</text>
+
+      <line x1="110" y1="52" x2="128" y2="52" stroke="var(--qw-accent)" stroke-width="1.4"/>
+      <polygon points="128,52 123,49 123,55" fill="var(--qw-accent)"/>
+      <rect x="128" y="36" width="48" height="32" rx="3" fill="var(--qw-diagram-bg, #ffffff)" stroke="var(--qw-crimson)" stroke-width="1.5"/>
+      <text x="152" y="50" text-anchor="middle" fill="var(--qw-ink)" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">G(s)</text>
+      <text x="152" y="61" text-anchor="middle" fill="var(--qw-muted)" font-size="8" font-family="'Lato', sans-serif">System</text>
+
+      <line x1="176" y1="52" x2="202" y2="52" stroke="var(--qw-accent)" stroke-width="1.4"/>
+      <polygon points="202,52 197,49 197,55" fill="var(--qw-accent)"/>
+      <text x="196" y="45" fill="var(--qw-muted)" font-size="9.5" font-family="ui-monospace, monospace">y</text>
+
+      <circle cx="187" cy="52" r="2.2" fill="var(--qw-accent)"/>
+      <path d="M187 52 V92 H30 V60" fill="none" stroke="var(--qw-accent)" stroke-width="1.4"/>
+      <polygon points="30,60 27,65 33,65" fill="var(--qw-accent)"/>
+      <text x="36" y="70" fill="var(--qw-crimson)" font-size="10" font-weight="700" font-family="ui-monospace, monospace">−</text>
+      <text x="108" y="106" text-anchor="middle" fill="var(--qw-muted)" font-size="8.5" font-style="italic" font-family="'Merriweather', Georgia, serif">feedback &amp; reliability</text>
+    </svg>
+  </div>
+
+  <div class="m-rail-section">
+    <h2>Contact</h2>
+    <p class="m-rail-text">
+      {% if site.email %}
+      <span class="email-line">Email: <button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></span><br>
+      {% endif %}
+      MSc Student · Control Science and Engineering<br>
+      <a href="{{ site.affiliation_link }}" target="_blank" rel="noopener">Nanjing University of Aeronautics and Astronautics</a><br>
+      {{ site.location }}
+    </p>
+  </div>
+
+  <div class="m-rail-section">
+    <h2>Interests</h2>
+    {% include research-interests.md %}
+  </div>
+
+  <div class="m-rail-section">
+    <h2>Research &amp; Bio</h2>
+    <p class="m-rail-text">
+      See <a href="{{ '/research/' | relative_url }}">Research</a> for manuscripts and talks, and <a href="{{ '/bio/' | relative_url }}">Bio</a> for education, experience, and teaching.
+    </p>
+  </div>
+</aside>

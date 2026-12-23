@@ -1,8 +1,8 @@
 {% if site.data.news %}
-<h2 id="news">News</h2>
-<ul class="news-list-minimal">
+<h2 id="news" class="m-news-heading">News</h2>
+<ul class="m-news-feed">
   {% for item in site.data.news limit: 3 %}
-  <li><strong>[{% if item.display_date %}{{ item.display_date }}{% else %}{{ item.date | date: '%b %-d, %Y' }}{% endif %}]</strong> {{ item.title }}</li>
+  <li><span class="m-news-date">{% if item.display_date %}{{ item.display_date }}{% else %}{{ item.date | date: '%B %Y' }}{% endif %}</span> — {{ item.title }}</li>
   {% endfor %}
 </ul>
 {% endif %}
