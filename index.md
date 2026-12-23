@@ -3,8 +3,6 @@ layout: homepage
 permalink: /
 ---
 
-{% include home-profile.html %}
-
 <h2 id="about-me">About me</h2>
 
 <div class="home-intro">

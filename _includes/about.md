@@ -1,4 +1,4 @@
-I am currently an MSc student in **Control Science and Engineering** at Nanjing University of Aeronautics and Astronautics.
+I am currently an MSc student in **Control Science and Engineering** at [Nanjing University of Aeronautics and Astronautics]({{ site.affiliation_link }}).
 
 My research interests lie in **Systems and Control**, **Automation**, and **AI Agents**.
 

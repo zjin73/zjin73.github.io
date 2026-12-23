@@ -1,4 +1,4 @@
-<aside class="m-right-rail" aria-label="System identification graphic and site guide">
+<aside class="m-right-rail" aria-label="System identification, contact and resources">
   <div class="m-diagram-box">
     <svg class="m-diagram-svg" viewBox="0 0 224 142" role="img" aria-labelledby="id-title id-desc" fill="none">
       <title id="id-title">SysID · System identification</title>
@@ -22,16 +22,21 @@
     </svg>
   </div>
 
-  <nav class="m-rail-section site-guide" aria-label="Explore">
-    <h2>Explore</h2>
-    <p>My <a href="{{ '/bio/' | relative_url }}">bio</a> covers my education and work experience.</p>
-    <p>Browse my <a href="{{ '/research/publications/' | relative_url }}">publications</a> and <a href="{{ '/research/talks/' | relative_url }}">talks</a>.</p>
-    <p>Find lectures and notes in my <a href="{{ '/teaching/courses/' | relative_url }}">online courses</a>.</p>
-  </nav>
+  <section class="m-rail-section">
+    <h2>Contact</h2>
+    {% if site.email %}<p><button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></p>{% endif %}
+    <p>{{ site.position }}</p>
+    <p><a href="{{ site.affiliation_link }}" target="_blank" rel="noopener">{{ site.affiliation }}</a><br>{{ site.location }}</p>
+  </section>
 
-  <section class="m-rail-section other-platforms" aria-labelledby="other-links">
-    <h2 id="other-links">Link</h2>
-    <p class="m-rail-text">You can also find me on these platforms.</p>
-    {% include profile-links.html group="platforms" %}
+  <section class="m-rail-section">
+    <h2>Research</h2>
+    <p>Read my <a href="{{ '/research/publications/' | relative_url }}">publications</a> or browse my <a href="{{ '/research/talks/' | relative_url }}">talks and posters</a>.</p>
+  </section>
+
+  <section class="m-rail-section">
+    <h2>Teaching</h2>
+    <p>Find lectures and notes in my <a href="{{ '/teaching/courses/' | relative_url }}">online courses</a>.</p>
+    {% if site.youtube and site.bilibili %}<p>Watch on <a href="{{ site.youtube }}" target="_blank" rel="noopener">YouTube</a> or <a href="{{ site.bilibili }}" target="_blank" rel="noopener">Bilibili</a>.</p>{% endif %}
   </section>
 </aside>
