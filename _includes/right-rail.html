@@ -65,4 +65,14 @@
     <p>Find lectures and notes in my <a href="{{ '/teaching/courses/' | relative_url }}">online courses</a>.</p>
     {% if site.youtube and site.bilibili %}<p>Watch on <a href="{{ site.youtube }}" target="_blank" rel="noopener">YouTube</a> or <a href="{{ site.bilibili }}" target="_blank" rel="noopener">Bilibili</a>.</p>{% endif %}
   </section>
+
+  <section class="m-rail-section">
+    <h2>Blog</h2>
+    <p>Read my <a href="{{ '/blog/' | relative_url }}">bilingual essays and notes</a>{% if site.substack_publication %} or subscribe on <a href="{{ site.substack_publication }}" target="_blank" rel="noopener">Substack</a>{% endif %}.</p>
+  </section>
+
+  <section class="m-rail-section">
+    <h2>Open Source</h2>
+    <p>Browse my <a href="{{ '/workspace/' | relative_url }}">control and robotics projects</a>{% if site.github_link %} or find the code on <a href="{{ site.github_link }}" target="_blank" rel="noopener">GitHub</a>{% endif %}.</p>
+  </section>
 </aside>
