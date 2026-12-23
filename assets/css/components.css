@@ -89,7 +89,8 @@
 .site-guide a { color: var(--qw-accent); text-underline-offset: 3px; }
 .inner-page { max-width: 960px; margin-inline: auto; }
 .inner-page.bio-page { max-width: 1020px; padding-inline: 8px; }
-.inner-page .m-subpage-lead, .inner-page .theme-block p, .inner-page .bio-prose p {
+.inner-page .m-subpage-lead, .inner-page .theme-block p,
+.inner-page .bio-prose p, .inner-page .bio-record-sections {
   font-size: clamp(1rem, 1.28vw, 1.1rem);
   line-height: 1.72;
 }
@@ -247,36 +248,36 @@
 }
 
 .bio-record-sections ul.cv-list {
-  margin-bottom: 1.5rem;
+  margin-bottom: 28px;
 }
 
 .bio-record-sections ul.cv-list > li {
   display: grid;
-  grid-template-columns: 152px minmax(0, 1fr);
-  gap: 6px 20px;
+  grid-template-columns: 11em minmax(0, 1fr);
+  column-gap: 1.4em;
   align-items: baseline;
-  padding: 0 0 0.78rem;
-  margin-bottom: 0.72rem;
-  border-bottom: 1px solid var(--qw-line-soft, #f0f2f5);
+  padding: 0;
+  border: 0;
+  margin-bottom: 1em;
 }
 
-.bio-record-sections ul.cv-list > li:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-  margin-bottom: 0;
-}
-
-.cv-entry-period {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.8rem;
+.bio-record-sections .cv-entry-period {
+  color: var(--qw-muted);
   font-variant-numeric: tabular-nums;
-  color: var(--qw-muted, #5c6570);
   white-space: nowrap;
 }
 
-.cv-entry-body {
-  min-width: 0;
+.bio-record-sections .cv-entry-body { min-width: 0; }
+.bio-record-sections .cv-entry-head { display: block; }
+.bio-record-sections .cv-entry-head strong,
+.bio-record-sections .cv-entry-sub,
+.bio-record-sections .cv-entry-org {
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0;
 }
+.bio-record-sections .cv-entry-sub { color: var(--qw-text); }
+.bio-record-sections .cv-entry-loc { white-space: nowrap; }
 
 @media (max-width: 767.98px) {
   .bio-hero-row {
