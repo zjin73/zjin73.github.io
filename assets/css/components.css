@@ -889,7 +889,6 @@
 }
 
 /* Homepage: portrait and quotes | main text | identification badge and resources */
-body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: transparent; }
 .m-portrait-block { width: 100%; max-width: 168px; }
 .m-profile-links .m-hero-social {
   position: static;

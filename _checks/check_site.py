@@ -135,6 +135,11 @@ check(svg.get("viewBox") == "0 0 264 181"
       "Check badge dimensions and labels")
 home_css = read("assets/css/components.css")
 layout_css = read("assets/css/layout.css")
+check(layout.count("{% include navigation.html %}") == 1
+      and "#navbar nav.navbar .nav-link" in layout_css
+      and not re.search(r"body:has\(\.m-grid-3col\)\s+(?:#navbar|nav\.navbar|\.m-nav-|\.m-brand)",
+                        layout_css + home_css),
+      "Keep the primary navigation shared across the homepage, sections and blog posts")
 check("padding: 42px 0 186px" in layout_css and "letter-spacing: 2px" in layout_css,
       "Check the desktop name spacing")
 check("max-width: 1280px" in layout_css and "padding-inline: 48px" in layout_css

@@ -13,13 +13,16 @@ body {
   padding: 0 24px;
 }
 
+/* Keep the header aligned when switching between short and scrolling pages. */
+html { scrollbar-gutter: stable; }
+
 /* Sticky top navigation bar: turns black and stays pinned on scroll with all links visible */
 #navbar {
   position: sticky;
   top: 0;
   z-index: 1030;
   background-color: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid transparent;
   transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -46,7 +49,7 @@ nav.navbar {
   align-items: center;
   font-size: 1rem;
   font-weight: 400;
-  color: var(--home-brand, #212121) !important;
+  color: var(--nav-brand-color, #212121) !important;
   text-decoration: none;
   margin-right: 1rem;
   white-space: nowrap;
@@ -58,7 +61,7 @@ nav.navbar {
 }
 
 nav.navbar .nav-link {
-  color: var(--home-nav, #555555) !important;
+  color: var(--nav-link-color, #555555) !important;
   font-size: 0.95rem;
   font-weight: 400;
   padding: 0.55rem 0.68rem;
@@ -67,7 +70,7 @@ nav.navbar .nav-link {
 
 nav.navbar .nav-link:hover,
 nav.navbar .nav-link.active {
-  color: var(--home-current, #212121) !important;
+  color: var(--nav-current-color, #212121) !important;
   font-weight: 700;
 }
 
@@ -157,7 +160,41 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
   font-weight: 700;
 }
 
+/* Primary navigation is shared by the homepage, all sections and articles. */
+@media (min-width: 992px) and (prefers-color-scheme: light) {
+  #navbar:not(.m-nav-scrolled) {
+    --nav-brand-color: rgb(0 0 0 / 80%);
+    --nav-link-color: rgb(0 0 0 / 64%);
+    --nav-current-color: rgb(0 0 0 / 82%);
+  }
+}
 @media (min-width: 992px) {
+  #navbar { border-bottom: 0; }
+  #navbar .m-nav-inner {
+    max-width: none;
+    padding: 6px clamp(16px, 2vw, 28px);
+  }
+  #navbar .m-brand { font-size: 20px; font-weight: 300; line-height: 1; padding-block: 0; }
+  #navbar .m-nav-list { gap: clamp(0px, 5vw - 50px, 12px); }
+  #navbar nav.navbar .nav-link {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 300;
+    padding-block: 10px;
+  }
+  #navbar nav.navbar .nav-link:is(:hover, :focus-visible, .active) {
+    font-weight: 400;
+  }
+  #navbar nav.navbar .m-nav-list > .nav-has-dropdown > .dropdown-toggle::after {
+    width: 8px;
+    height: 8px;
+    margin: 0 2px 2px 6px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    vertical-align: middle;
+    transform: rotate(45deg);
+  }
+
   .nav-has-dropdown {
     flex-wrap: nowrap;
   }
@@ -389,32 +426,6 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
 /* Homepage only. The two outside columns each span two of twelve units.
    Each inner edge has 1.25% of the full row as gutter plus 8px for text. */
 @media (min-width: 992px) {
-  body:has(.m-grid-3col) #navbar { border-bottom: 0; }
-  body:has(.m-grid-3col) .m-nav-inner {
-    max-width: none;
-    padding: 6px clamp(16px, 2vw, 28px);
-  }
-  body:has(.m-grid-3col) .m-brand { line-height: 1; }
-  body:has(.m-grid-3col) .m-nav-list { gap: clamp(0px, 5vw - 50px, 12px); }
-  body:has(.m-grid-3col) nav.navbar .nav-link {
-    font-size: 16px;
-    line-height: 24px;
-    font-weight: 300;
-    padding-block: 10px;
-  }
-  body:has(.m-grid-3col) nav.navbar .nav-link:is(:hover, :focus-visible, .active) {
-    font-weight: 400;
-  }
-  body:has(.m-grid-3col) nav.navbar .m-nav-list > .nav-has-dropdown > .dropdown-toggle::after {
-    width: 8px;
-    height: 8px;
-    margin: 0 2px 2px 6px;
-    border: solid currentColor;
-    border-width: 0 2px 2px 0;
-    vertical-align: middle;
-    transform: rotate(45deg);
-  }
-
   .m-page-body:has(> .m-grid-3col),
   .m-hero-banner:has(.m-hero-zh) .m-page-shell {
     max-width: 1280px;
@@ -441,13 +452,6 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
   .m-grid-3col .m-right-rail .m-rail-section {
     padding-inline: 8px;
     overflow-wrap: anywhere;
-  }
-}
-@media (min-width: 992px) and (prefers-color-scheme: light) {
-  body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) {
-    --home-brand: rgb(0 0 0 / 80%);
-    --home-nav: rgb(0 0 0 / 64%);
-    --home-current: rgb(0 0 0 / 82%);
   }
 }
 
@@ -590,13 +594,8 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
   }
 }
 
-@media (min-width: 992px) {
-  .m-brand { font-size: 20px; font-weight: 300; padding-block: 0; }
-}
 @media (min-width: 992px) and (max-width: 1080px) {
-  .m-nav-inner { padding-inline: 1rem; }
   .m-brand { margin-right: .5rem; }
-  .m-nav-list { gap: 0; }
   nav.navbar .m-nav-list .nav-link { padding-inline: .45rem; }
 }
 @media (max-width: 991.98px) {
