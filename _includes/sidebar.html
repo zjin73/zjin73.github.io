@@ -2,7 +2,7 @@
   <div class="m-diagram-box">
     <svg class="m-diagram-svg" viewBox="0 0 264 166" role="img" aria-labelledby="id-title id-desc" fill="none" stroke-linecap="butt" stroke-linejoin="miter">
       <title id="id-title">System identification and control · power grid crest</title>
-      <desc id="id-desc">A gold-edged enamel shield. Excitation and response flank Identification. The Control path drives a cooling tower, transmission pylon and substation. The parallel Approximation path meets the measured output at a comparator, and the red Optimization loop returns the error.</desc>
+      <desc id="id-desc">A rectangular gold-edged enamel badge. Excitation and response flank Identification. The Control path drives a cooling tower, transmission pylon and substation. The parallel Approximation path meets the measured output at a comparator, and the red Optimization loop returns the error.</desc>
       <defs>
         <!-- Outer medal cast shadow & relief elevation filters (userSpaceOnUse avoids 1D bbox clipping) -->
         <filter id="sysid-medal-shadow" filterUnits="userSpaceOnUse" x="-16" y="-16" width="288" height="192">
@@ -117,31 +117,29 @@
           <stop stop-color="#395983"/><stop offset=".38" stop-color="#183858"/>
           <stop offset="1" stop-color="#081932"/>
         </linearGradient>
-        <path id="crest-shield" d="M14 22Q85 23 132 6Q179 23 250 22L246 82C243 132 186 139 132 160C78 139 21 132 18 82Z"/>
-        <path id="crest-scroll" d="M28 16Q132 1 236 16V41Q132 29 28 41Z"/>
+        <rect id="crest-frame" x="7" y="6" width="250" height="151" rx="7"/>
+        <path id="crest-scroll" d="M12 38V13Q12 11 15 11H249Q252 11 252 14V38Z"/>
         <path id="crest-star" d="M0-6L1.7-1.7L6 0L1.7 1.7L0 6L-1.7 1.7L-6 0L-1.7-1.7Z"/>
       </defs>
 
       <g stroke-linejoin="round" filter="url(#sysid-medal-shadow)">
-        <use href="#crest-shield" fill="url(#sysid-tray-grad)" stroke="url(#sysid-bezel-grad)" stroke-width="7"/>
-        <use href="#crest-shield" stroke="url(#crest-gilt)" stroke-width="4"/>
-        <use href="#crest-shield" transform="translate(132 82) scale(.964 .935) translate(-132 -82)" stroke="#94703c" stroke-opacity=".72" stroke-width="1.4"/>
-        <path d="M23 30L25 78Q26 98 42 109L124 33Z" fill="#fff" fill-opacity=".075"/>
-        <path d="M79 137Q105 145 132 155Q159 145 185 137Z" fill="url(#crest-navy)"/>
-        <path d="M96 140L121 143M143 143L168 140" stroke="#ebc579" stroke-width="1.8"/>
+        <use href="#crest-frame" fill="url(#sysid-tray-grad)" stroke="url(#sysid-bezel-grad)" stroke-width="7"/>
+        <use href="#crest-frame" stroke="url(#crest-gilt)" stroke-width="4"/>
+        <use href="#crest-frame" transform="translate(132 82) scale(.964 .935) translate(-132 -82)" stroke="#94703c" stroke-opacity=".72" stroke-width="1.4"/>
+        <path d="M13 39H128L13 130Z" fill="#fff" fill-opacity=".075"/>
+        <path d="M15 141H249V149Q249 151 247 151H17Q15 151 15 149Z" fill="url(#crest-navy)"/>
+        <path d="M28 146H119M145 146H236" stroke="#eac88a" stroke-width="1.7"/>
         <use href="#crest-star" x="132" y="146" fill="#ffdc84"/>
       </g>
 
       <g filter="url(#sysid-relief-cast)" stroke-linejoin="round">
-        <path d="M30 22L3 27L12 37L5 51L36 44L31 36M234 22L261 27L252 37L259 51L228 44L233 36" fill="url(#crest-navy)" stroke="url(#crest-gilt)" stroke-width="2.3"/>
-        <path d="M28 41L36 44V37M236 41L228 44V37" fill="#061226" stroke="#bd944d" stroke-width="1.4"/>
         <use href="#crest-scroll" fill="url(#crest-navy)" stroke="url(#crest-gilt)" stroke-width="3"/>
-        <path d="M37 31H44V23H51V27H58V20H65M199 30C204 30 207 19 213 21S220 28 227 25" stroke="#f4d899" stroke-width="2.6"/>
-        <text x="132" y="28.4" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="20" fill="#fff3ce">Identification</text>
+        <path d="M25 30H34V22H43V27H52V19H62M202 30C209 30 211 17 218 19S228 28 239 25" stroke="#f4d899" stroke-width="2.6"/>
+        <text x="132" y="31" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="20" fill="#fff3ce">Identification</text>
       </g>
 
       <!-- The pylon carries the forward path. The lower blue path shares its input. -->
-      <g transform="translate(16.8 15) scale(.90 .87)" font-family="Lato, sans-serif" font-weight="700" text-anchor="middle">
+      <g transform="translate(12.96 15) scale(.93 .88)" font-family="Lato, sans-serif" font-weight="700" text-anchor="middle">
         <!-- Forward channel: embossed Control -> raised metal bus -> fused grid plant -> output arrow -->
         <text x="53" y="48.5" text-anchor="middle" font-family="Lato, sans-serif" font-size="17" font-weight="700" fill="url(#sysid-ink-grad)" filter="url(#sysid-text-emboss)">Control</text>
         <g filter="url(#sysid-relief-cast)">

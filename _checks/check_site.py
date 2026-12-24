@@ -96,6 +96,7 @@ check("m-grid-3col" in layout and "include right-rail.html" in layout, "Homepage
 check(0 <= layout.find("include right-rail.html") < layout.find("main-column m-center-col")
       < layout.find("include sidebar.html"), "Expected profile, main text, then badge on desktop")
 badge = read("_includes/sidebar.html")
+check('<rect id="crest-frame"' in badge, "Keep the rectangular enamel frame")
 check('viewBox="0 0 264 166"' in badge and all(label in badge for label in
       (">Identification<", ">Control<", ">Approximation<", ">Optimization<")),
       "Check badge dimensions and labels")
