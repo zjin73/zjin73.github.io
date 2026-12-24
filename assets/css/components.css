@@ -1073,67 +1073,22 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
 .moments-grid:has(> figure:only-child) img { aspect-ratio: auto; object-position: center; }
 .moments-grid figcaption { margin-top: 8px; font-size: var(--qw-small); color: var(--qw-muted); }
 
-/* Right-rail abstracted IMC + System Identification badge palette */
+/* Flat system identification diagram. Geometry lives in right-rail.html. */
 .m-diagram-svg {
-  --medal-rim-1: #2f4e6d;
-  --medal-rim-2: #0c2136;
-  --medal-rim-3: #030e1a;
-  --medal-tray-1: #f2f8ff;
-  --medal-tray-2: #dfeefc;
-  --medal-tray-3: #c4dcf5;
-  --medal-plaque-1: #ffffff;
-  --medal-plaque-2: #f4f8fd;
-  --medal-plaque-3: #e3ecf6;
-  --medal-ink-1: #223346;
-  --medal-ink-2: #03070c;
-  --medal-blue-1: #166ed4;
-  --medal-blue-2: #033f8a;
-  --medal-red-1: #de1e1e;
-  --medal-red-2: #8a0000;
+  color: #080c10;
+  --badge-face: #deebf7;
+  --badge-edge: #0c2836;
+  --badge-blue: #075996;
+  --badge-red: #c10008;
 }
-.sysid-badge-bg { fill: #dfeefc; }
-.sysid-badge-frame { stroke: #041320; }
-.sysid-box-bg,
-.sysid-comp-bg { fill: #ffffff; }
-.sysid-ink-fill { fill: #000000; }
-.sysid-ink-stroke { stroke: #000000; }
-.sysid-blue-fill { fill: #0550a3; }
-.sysid-blue-stroke { stroke: #0550a3; }
-.sysid-red-fill { fill: #b80000; }
-.sysid-red-stroke { stroke: #b80000; }
-.sysid-circuit { stroke: #9fb8d4; }
-.sysid-circuit-dot { fill: #9fb8d4; }
-
 @media (prefers-color-scheme: dark) {
   .m-diagram-svg {
-    --medal-rim-1: #cbd5e1;
-    --medal-rim-2: #64748b;
-    --medal-rim-3: #334155;
-    --medal-tray-1: #223349;
-    --medal-tray-2: #172334;
-    --medal-tray-3: #0f1722;
-    --medal-plaque-1: #283446;
-    --medal-plaque-2: #1c2432;
-    --medal-plaque-3: #141a24;
-    --medal-ink-1: #f8fafc;
-    --medal-ink-2: #cbd5e1;
-    --medal-blue-1: #7cb8ff;
-    --medal-blue-2: #69aafa;
-    --medal-red-1: #fb8585;
-    --medal-red-2: #ff7373;
+    color: #f6f9fc;
+    --badge-face: #192f43;
+    --badge-edge: #afcbe1;
+    --badge-blue: #8dcaff;
+    --badge-red: #ff8585;
   }
-  .sysid-badge-bg { fill: #182332; }
-  .sysid-badge-frame { stroke: #94a3b8; }
-  .sysid-box-bg,
-  .sysid-comp-bg { fill: #141820; }
-  .sysid-ink-fill { fill: #f3f4f6; }
-  .sysid-ink-stroke { stroke: #f3f4f6; }
-  .sysid-blue-fill { fill: #60a5fa; }
-  .sysid-blue-stroke { stroke: #60a5fa; }
-  .sysid-red-fill { fill: #f87171; }
-  .sysid-red-stroke { stroke: #f87171; }
-  .sysid-circuit { stroke: rgba(148, 163, 184, 0.22); }
-  .sysid-circuit-dot { fill: rgba(148, 163, 184, 0.22); }
 }
 @media (max-width: 540px) {
   .moments-timeline { padding-left: 16px; }

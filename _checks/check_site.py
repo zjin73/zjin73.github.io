@@ -2,6 +2,7 @@
 from pathlib import Path
 import re
 import sys
+import xml.etree.ElementTree as ET
 import yaml
 
 errors = []
@@ -111,18 +112,25 @@ check(0 <= badge.find('class="m-diagram-box"') < badge.find("copy-email-btn"),
 check(0 <= badge.find("copy-email-btn") < badge.find("<h2>Link</h2>")
       < badge.find("include home-profile.html") < badge.find("<h2>Research</h2>")
       and badge.count("include home-profile.html") == 1, "Check Contact, Link and Research order")
-check('<rect id="crest-frame"' in badge and badge.count('href="#crest-frame"') == 1
-      and 'id="crest-scroll"' in badge and 'id="crest-star"' in badge
-      and 'sysid-medal-shadow' not in badge,
-      "Keep the single light badge frame, nameplate and star without outer shadow")
-check('id="system-wordmark" aria-label="System"' in badge
-      and '<title>System</title>' in badge and 'id="crest-frame"' in badge,
+# SVG labels can contain differently coloured tspans. Check their combined text.
+svg = ET.fromstring(re.search(r"<svg\b.*?</svg>", badge, re.S)[0])
+nodes = {node.get("id"): node for node in svg.iter() if "id" in node.attrib}
+check(len(svg.findall(".//rect")) == 1 and "crest-frame" in nodes
+      and nodes["crest-frame"].get("rx") == "22"
+      and not any(node.tag in {"filter", "linearGradient", "radialGradient"} for node in svg.iter()),
+      "Keep one rounded flat badge without shadows, plaques or gradients")
+check("system-wordmark" in nodes and nodes["system-wordmark"].get("aria-label") == "System"
+      and nodes["system-wordmark"].findtext("title") == "System",
       "Keep the unboxed System lettering in the main path")
-for branch in ("model-branch", "error-feedback"):
-    route = re.search(rf'<path id="{branch}" d="([^"]+)"', badge)
-    check(route and re.fullmatch(r"(?:M[\d.]+ [\d.]+(?:[HV][\d.]+){2})+", route[1]),
-          f"Keep the {branch} route orthogonal")
-check('viewBox="0 0 264 181"' in badge and sorted(re.findall(r"<text [^>]*>([^<]+)</text>", badge)) ==
+check({"excitation", "response", "comparator"} <= nodes.keys(),
+      "Preserve stimulus, response and the mismatch comparator")
+check("model-branch" in nodes and re.fullmatch(r"M[\d.]+ [\d.]+V[\d.]+H[\d.]+",
+      nodes["model-branch"].get("d", "")), "Keep the right-angle model input")
+check("error-feedback" in nodes and nodes["error-feedback"].get("d", "").count("Q") == 2
+      and nodes["error-feedback"].get("stroke") == "var(--badge-red)",
+      "Keep the two curved red feedback segments around Optimization")
+check(svg.get("viewBox") == "0 0 264 181"
+      and sorted("".join(label.itertext()) for label in svg.iter("text")) ==
       ["Approximation", "Control", "Identification", "Optimization"],
       "Check badge dimensions and labels")
 home_css = read("assets/css/components.css")
