@@ -2,7 +2,7 @@
   <div class="m-diagram-box">
     <svg class="m-diagram-svg" viewBox="0 0 264 181" role="img" aria-labelledby="id-title id-desc" fill="none" stroke-linecap="butt" stroke-linejoin="miter">
       <title id="id-title">System identification and control · power grid crest</title>
-      <desc id="id-desc">A rectangular gold-edged enamel badge. Excitation and response flank Identification. The Control path drives a cooling tower, transmission pylon and substation. The parallel Approximation path meets the measured output at a comparator, and the red Optimization loop returns the error.</desc>
+      <desc id="id-desc">A rectangular gold-edged enamel badge. Excitation and response flank Identification. The Control input leads to System, drawn with a transmission tower for the letter t and overhead wires across the lettering. The parallel Approximation path meets the measured output at a comparator, and the red Optimization loop returns the error.</desc>
       <defs>
         <filter id="sysid-relief-cast" filterUnits="userSpaceOnUse" x="-8" y="-8" width="272" height="174">
           <feOffset dx="0.45" dy="1.05" in="SourceAlpha" result="off"/>
@@ -111,9 +111,9 @@
         <text x="132" y="27" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="19" fill="#fff3ce">Identification</text>
       </g>
 
-      <!-- The pylon carries the forward path. The lower blue path shares its input. -->
+      <!-- The control path and model share the same input. -->
       <g transform="translate(-2 12) scale(1.035)" font-family="Lato, sans-serif" font-weight="700" text-anchor="middle">
-        <!-- Forward channel: embossed Control -> raised metal bus -> fused grid plant -> output arrow -->
+        <!-- Control → System → output -->
         <text x="53" y="48.5" text-anchor="middle" font-family="Lato, sans-serif" font-size="18" font-weight="700" fill="url(#sysid-ink-grad)" filter="url(#sysid-text-emboss)">Control</text>
         <g filter="url(#sysid-relief-cast)">
           <g stroke="url(#sysid-ink-stroke-grad)" stroke-width="4.8">
@@ -129,26 +129,27 @@
           </g>
         </g>
 
-        <!-- Fused physical power-grid plant in crisp solid-line relief -->
-        <g filter="url(#sysid-relief-cast)">
-          <path d="M88 65H206" stroke="url(#sysid-ink-stroke-grad)" stroke-width="2.2"/>
-          <path d="M91 65Q95.5 51 95 38H107Q106.5 51 111 65Z" fill="url(#sysid-plaque-grad)" stroke="url(#sysid-ink-stroke-grad)" stroke-width="2.3"/>
-          <path d="M93 38H109" stroke="url(#sysid-ink-stroke-grad)" stroke-width="2.8"/>
-
-          <!-- Abstract solid-line transmission tower + overhead conductors -->
-          <path d="M107 43Q118 47 129 41" stroke="url(#sysid-ink-stroke-grad)" stroke-width="1.6"/>
-          <path d="M131 65L144 33L157 65" stroke="url(#sysid-ink-stroke-grad)" stroke-width="2.6" stroke-linejoin="round"/>
-          <path d="M129 41H159M125 50H163" stroke="url(#sysid-ink-stroke-grad)" stroke-width="2.4"/>
-          <path d="M140.8 41L150.8 50M147.2 41L137.2 50M137 50L153 61M151 50L135 61" stroke="url(#sysid-ink-stroke-grad)" stroke-width="1.8"/>
-          <path d="M159 41Q169 47 177 45M163 50Q170 53 177 51" stroke="url(#sysid-ink-stroke-grad)" stroke-width="1.6"/>
-        </g>
-
-        <!-- Embossed Substation plaque -->
-        <g filter="url(#sysid-plaque-shadow)">
-          <rect x="177" y="43" width="27" height="22" rx="2.5" fill="url(#sysid-plaque-grad)" stroke="url(#sysid-ink-grad)" stroke-width="2.4"/>
-          <path d="M179 44.8H202" stroke="#ffffff" stroke-opacity="0.72" stroke-width="0.9"/>
-          <path d="M182 51H199" stroke="url(#sysid-blue-stroke-grad)" stroke-width="2.8"/>
-          <path d="M182 57H199" stroke="url(#sysid-red-stroke-grad)" stroke-width="2.8"/>
+        <!-- Hand-drawn System lettering. The t carries the two spans of the line. -->
+        <g id="system-wordmark" aria-label="System" filter="url(#sysid-relief-cast)" stroke="url(#sysid-ink-stroke-grad)" stroke-linejoin="round">
+          <title>System</title>
+          <g stroke-width="1.65">
+            <path d="M114 42Q129 49 145 38M157 38Q178 48 199 41"/>
+            <path d="M114 38Q129 45 146 34M156 34Q178 44 199 37" stroke-opacity=".58"/>
+            <path d="M114 37V46M199 36V46"/>
+          </g>
+          <g stroke-width="3.9">
+            <!-- S, y, s -->
+            <path d="M109 45C105 40 96 41 96 47C96 54 109 50 109 57C109 64 99 65 95 60"/>
+            <path d="M113 48L120 63M126 48L119 65Q117 70 112 68"/>
+            <path d="M141 51C137 47 130 48 130 52C130 57 141 54 141 59C141 64 133 65 129 61"/>
+            <!-- e, m -->
+            <path d="M161 56H174C174 46 161 46 161 56C161 64 170 65 174 61"/>
+            <path d="M179 48V64M179 54C179 47 189 47 189 54V64M189 54C189 47 199 47 199 54V64"/>
+          </g>
+          <!-- The crossbar and lattice stem double as a transmission tower. -->
+          <path d="M145 38H157M144 44H158" stroke-width="2.25"/>
+          <path d="M147 44L151 30L155 44M149 38L154 44M153 38L148 44" stroke-width="1.85"/>
+          <path d="M143.5 50H158M151 44V58Q151 65 158 62" stroke-width="4"/>
         </g>
 
         <!-- Parallel Approximation branch + embossed ceramic-enamel plaque -->

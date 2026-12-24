@@ -9,6 +9,21 @@
   padding-top: var(--qw-row);
   border-top: 1px solid var(--qw-line);
 }
+/* Full-width paper citations. Keep the thumbnail grid for course records. */
+.paper-list h3.title { margin: 0 0 5px; overflow-wrap: anywhere; }
+.paper-list .periodical {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 16px;
+  margin-top: 2px;
+}
+.paper-list .periodical em { overflow-wrap: anywhere; }
+.paper-list .notes {
+  color: var(--qw-crimson);
+  font-size: var(--qw-small);
+  font-weight: 600;
+}
 .pub-row {
   display: flex;
   align-items: flex-start;

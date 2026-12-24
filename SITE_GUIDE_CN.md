@@ -40,12 +40,11 @@
     authors: "<strong>Zhiheng Jin</strong>, Coauthor"
     conference_short: "Venue"
     conference: "Full venue name, 2026."
-    image: /assets/img/example.webp
     pdf: /assets/publications/example/paper.pdf
     keywords: ["System identification", "Control"]
 ```
 
-- 总是显式填四位 year。同年按文件顺序。题名链接优先使用 pdf，其次 arxiv，最后 page。资源字段还有 code、doi、dataset、demo、supplement、slides、poster、bibtex、youtube、bilibili。DOI 用完整网址，keywords 写数组，notes 是论文状态。没有资源就省略该字段，空字符串也可能触发按钮。不要填写未经确认的状态。
+- 总是显式填四位 year。按年份倒序，同年按文件顺序。论文条目仅展示文字和资源，旧 image 字段和图片文件保留，新增论文无需配图。conference_short 已包含在刊名中时不重复展示。题名链接优先使用 pdf，其次 arxiv，最后 page。资源字段还有 code、doi、dataset、demo、supplement、slides、poster、bibtex、youtube、bilibili。DOI 用完整网址，keywords 写数组，notes 是论文状态。没有资源就省略该字段，空字符串也可能触发按钮。不要填写未经确认的状态。
 - 报告资料放 `assets/presentations/活动目录/`，在对应 li 的 `.presentation-actions` 内复制现有链接，选择 Slides、Poster 或视频。外部视频直接用完整 URL。本地 PDF 使用 `{% include pdf-href.html url='/assets/presentations/example/slides.pdf' %}`。路径不要加两次 assets。未公开文件不要放在公开仓库。
 
 ### 双语 Blog
@@ -90,10 +89,10 @@ tags: [控制, 系统辨识]
 | 字体和颜色 | `assets/css/typography.css` 的 `--qw-*` 是通用变量。Lato 正文和标题，Merriweather 引言，中文使用系统字体。正文 #212121、强调 #111827、链接 #0249e1、次级文字 #5c6570，红色保留给 News 和论文状态。深色模式使用同名变量。 |
 | 首页 | 992px 起使用 1202px 外框、左右各 24px 内边距。等宽侧栏与正文比例 1∶4.43∶1，间距最大 37px。姓名 60px，居中，保留姓名区 `padding: 41px 0 clamp(138px, 17vh, 166px)`。三栏整体上内边距 26px。左右图片顶端对齐，中栏 `About me` 从图片顶端下移 14px。五个社交图标（LinkedIn、X、GitHub、Substack、YouTube）置于右栏 Contact 和 Research 之间的 Link 下，最大宽度 152px，单行等间距。用 `.m-profile-links .m-hero-social a` 的 19px 基准整体缩放，图标依次为 1、0.91、1、0.86、1.27em，点击区域至少 24×30px。不要把 H 图标放回站名旁。 |
 | 首页栏内排版 | 左栏矩形照片上限 168×219，下方留 44px 后为四条引言（14px、1.75 倍行高，间距 34px，署名 14px 斜体靠右，横线和姓名不分开）。正文 18.67px、1.667 倍行高。右栏框图下方留 14px，接 Contact、Link、Research、Teaching、Blog、Open Source。栏目间距 20px，文字两侧各 8px，栏目标题下留 12px。 |
-| 框图 | SVG 的 viewBox 为 0 0 264 181，桌面最大宽 168px（约高 115px），小屏最大宽 196px，高度自适应。勋章用单层低对比度金边（SVG 描边宽 1.7、透明度 0.72），不加外投影。顶部保留 Identification、激励与响应，底部为浅金细线和四角星。中央 Control、冷却塔、输电塔、变电站、蓝色 Approximation 与红色 Optimization 使用同一组变换 `translate(-2 12) scale(1.035)`，红蓝框与支路保持直角。保持画布比例与 Contact 的位置。颜色来自 components.css 的 --medal-* 变量及 SVG 内的装饰色。检查 150px、168px 和 196px 三种宽度下的标签与箭头。 |
+| 框图 | SVG 的 viewBox 为 0 0 264 181，桌面最大宽 168px（约高 115px），小屏最大宽 196px，高度自适应。勋章用单层低对比度金边（SVG 描边宽 1.7、透明度 0.72），不加外投影。顶部保留 Identification、激励与响应，底部为浅金细线和四角星。中央 Control、无框 System 艺术字（`#system-wordmark` 中用 SVG 路径绘制，字母 t 兼作输电塔，两侧悬挂双线）、蓝色 Approximation 与红色 Optimization 使用同一组变换 `translate(-2 12) scale(1.035)`，红蓝框与支路保持直角。保持画布比例与 Contact 的位置。颜色来自 components.css 的 --medal-* 变量及 SVG 内的装饰色。检查 150px、168px 和 196px 三种宽度下的标签与箭头。 |
 | 内页 | 普通版心 960px，Biography 外框 1020px，博客文章阅读宽度 780px。正文 16–17.6px、行高 1.72，文章英文 1.78、中文 1.84。块间距 24–36px，条目间距 16–24px。标题沿用层级，研究和教学的二级导航采用下划线。 |
-| 图文与资源 | 论著和课程维持左图右文，图列 26%、最大 250px，论文预览 270∶123，课程 270∶168。按钮共享细边框、两像素圆角和键盘焦点。保留研究展示年份及讲义链接。Moments 仍是时间轴。 |
-| 小屏 | 小于 992px 折叠导航，首页姓名区内边距 34px 0 24px，顺序为框图、正文、照片、Contact、Link、其余资源、引言。两侧 aside 使用 display: contents，平板上照片跨两行，与右侧 Contact、Link 对齐。小于 768px 个人资料与履历改为上下排列，640px 及以下论文、课程和文章翻页按钮堆叠。540px 及以下首页单列，520px 及以下个人资料字段居中。 |
+| 图文与资源 | 论文按年份分组，在 `.paper-list` 下通栏显示题名、作者、刊名与状态、可选资源和关键词，条目用细线分隔。课程维持左图右文，图列 26%、最大 250px，预览比例 270∶168。按钮共享细边框、两像素圆角和键盘焦点。保留研究展示年份及讲义链接。Moments 仍是时间轴。 |
+| 小屏 | 小于 992px 折叠导航，首页姓名区内边距 34px 0 24px，顺序为框图、正文、照片、Contact、Link、其余资源、引言。两侧 aside 使用 display: contents，平板上照片跨两行，与右侧 Contact、Link 对齐。小于 768px 个人资料与履历改为上下排列，640px 及以下课程图文和文章翻页按钮堆叠。540px 及以下首页单列，520px 及以下个人资料字段居中。 |
 | 路径 | `/research/`、`/teaching/` 默认去论文、课程，旧的 #presentations 和 #teaching-experience 分别转去报告和教学经历。`/research/themes/` 保持旧链接跳转，不启用已关闭的主题页。不要移除现有锚点或隐藏标题，它们用于兼容旧链接。 |
 
 `_layouts/homepage.html` 内三栏按 `sidebar.html`（`.m-left-rail`，左）、正文、`right-rail.html`（`.m-right-rail`，右）的源码顺序排列。小屏由 CSS 控制顺序。保持社交图标仅在 `.m-profile-links` 中引用一次，不要复制到照片下方或姓名区。
@@ -126,7 +125,7 @@ bundle exec jekyll serve
 
 - 1440px 和 1024px 检查导航、下拉、图标、三栏及正文边界。991px 和 992px 重点看断点。390px 和 320px 下无横向滚动，长标题、中文、日期和链接不互相遮挡。深浅色分别检查对比度，Tab 键可以看见焦点。
 - 首页检查邮箱可复制、三条以内的新闻、四句引言和四个署名。Biography 检查当前职位、学校链接、邮箱、两节履历及底部平台汇总。
-- 研究页检查年份、图文比例、状态、报告地点和附件。课程搜索各试一个存在的词和一个不存在的词，再清空。教学经历不混入课程。检查 Open Source 外链及 GitHub 图标。
+- 研究页检查年份、通栏题名、状态、报告地点和附件。课程搜索各试一个存在的词和一个不存在的词，再清空。教学经历不混入课程。检查 Open Source 外链及 GitHub 图标。
 - Blog 检查列表合并、语言切换、文章图片、前后篇和订阅地址。Moments 核对时间、图注、原图、重复项。More 下的 CV 仍应打开原 PDF。
 - 如有 GitHub 推送权限并已获发布授权，只提交本次指定文件。核对 `git diff --cached`，禁止直接覆盖远程新增内容。Pages 部署成功后复查真实 URL。若样式没变，先核对部署 SHA、HTML 中的 CSS 查询参数、资源状态和大小写，再判断浏览器缓存。回退用单独的 revert 提交，避免强推。
 

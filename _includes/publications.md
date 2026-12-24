@@ -4,26 +4,19 @@
 {% assign paper_groups = site.data.publications.main | group_by_exp: "paper", "paper.year | default: paper.conference | remove: '.' | split: ' ' | last" | sort: 'name' | reverse %}
 {% for paper_group in paper_groups %}
 <h2 id="publications-{{ paper_group.name | slugify }}">{{ paper_group.name | escape }}</h2>
-<div class="publications">
+<div class="publications paper-list">
 <ol class="bibliography">
 
 {% for link in paper_group.items %}
 
 <li>
-<div class="pub-row">
-  <div class="col-sm-3 abbr{% unless link.image %} no-teaser{% endunless %}">
-    {% if link.image %}
-    <img src="{{ link.image | relative_url }}" class="teaser img-fluid z-depth-1" alt="{{ link.title | strip_html | escape }}" width="270" height="123" loading="lazy" decoding="async">
-    {% endif %}
-    {% if link.conference_short %}
-    <abbr class="badge{% unless link.image %} badge-static{% endunless %}">{{ link.conference_short }}</abbr>
-    {% endif %}
-  </div>
-  <div class="col-sm-9">
-    <div class="title">{% if link.pdf %}<a href="{% include pdf-href.html url=link.pdf title=link.title %}" target="_blank" rel="noopener">{{ link.title }}</a>{% elsif link.arxiv %}<a href="{{ link.arxiv }}" target="_blank" rel="noopener">{{ link.title }}</a>{% elsif link.page %}<a href="{{ link.page }}" target="_blank" rel="noopener">{{ link.title }}</a>{% else %}{{ link.title }}{% endif %}</div>
+    <h3 class="title">{% if link.pdf %}<a href="{% include pdf-href.html url=link.pdf title=link.title %}" target="_blank" rel="noopener">{{ link.title }}</a>{% elsif link.arxiv %}<a href="{{ link.arxiv }}" target="_blank" rel="noopener">{{ link.title }}</a>{% elsif link.page %}<a href="{{ link.page }}" target="_blank" rel="noopener">{{ link.title }}</a>{% else %}{{ link.title }}{% endif %}</h3>
     <div class="author">{{ link.authors }}</div>
-    <div class="periodical"><em>{{ link.conference }}</em></div>
-    <div class="links">
+    <div class="periodical">
+      <em>{% if link.conference_short and link.conference_short != blank %}{% unless link.conference contains link.conference_short %}{{ link.conference_short }} · {% endunless %}{% endif %}{{ link.conference }}</em>
+      {% if link.notes %}<span class="notes">{{ link.notes }}</span>{% endif %}
+    </div>
+    {% capture paper_links %}
       {% if link.arxiv %}
       <a href="{{ link.arxiv }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">arXiv</a>
       {% endif %}
@@ -66,18 +59,15 @@
       {% if link.bilibili %}
       <a href="{{ link.bilibili }}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Bilibili Replay</a>
       {% endif %}
-      {% if link.notes %}
-      <strong><i class="notes">{{ link.notes }}</i></strong>
-      {% endif %}
       {% if link.others %}
       {{ link.others }}
       {% endif %}
-    </div>
+    {% endcapture %}
+    {% assign paper_links = paper_links | strip %}
+    {% if paper_links != empty %}<div class="links">{{ paper_links }}</div>{% endif %}
     {% if link.keywords %}
     <div class="pub-keywords"><strong>Keywords:</strong> {{ link.keywords | join: " · " }}</div>
     {% endif %}
-  </div>
-</div>
 </li>
 
 {% endfor %}

@@ -76,8 +76,15 @@ check(all(dates), "News entry without a date")
 papers = yaml.safe_load(read("_data/publications.yml"))["main"] or []
 for item in papers:
     check(item.get("title") and item.get("year"), "Publication without title or year")
-    for key in ("image", "pdf", "supplement", "slides", "poster", "bibtex"):
+    for key in ("pdf", "supplement", "slides", "poster", "bibtex"):
         asset(item.get(key), item.get("title"))
+paper_template = read("_includes/publications.md")
+check("group_by_exp" in paper_template and "paper.year" in paper_template
+      and "| sort: 'name' | reverse" in paper_template,
+      "Group publications by year, newest first")
+check("paper-list" in paper_template and "link.image" not in paper_template
+      and "<img" not in paper_template and "col-sm-" not in paper_template,
+      "Use the full text width for papers, without a thumbnail column")
 moments = yaml.safe_load(read("_data/moments.yml")) or []
 seen = set()
 for item in moments:
@@ -108,6 +115,9 @@ check('<rect id="crest-frame"' in badge and badge.count('href="#crest-frame"') =
       and 'id="crest-scroll"' in badge and 'id="crest-star"' in badge
       and 'sysid-medal-shadow' not in badge,
       "Keep the single light badge frame, nameplate and star without outer shadow")
+check('id="system-wordmark" aria-label="System"' in badge
+      and '<title>System</title>' in badge and 'id="crest-frame"' in badge,
+      "Keep the unboxed System lettering in the main path")
 for branch in ("model-branch", "error-feedback"):
     route = re.search(rf'<path id="{branch}" d="([^"]+)"', badge)
     check(route and re.fullmatch(r"(?:M[\d.]+ [\d.]+(?:[HV][\d.]+){2})+", route[1]),
