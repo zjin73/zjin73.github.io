@@ -119,9 +119,9 @@ check(len(svg.findall(".//rect")) == 1 and "crest-frame" in nodes
       and nodes["crest-frame"].get("rx") == "22"
       and not any(node.tag in {"filter", "linearGradient", "radialGradient"} for node in svg.iter()),
       "Keep one rounded flat badge without shadows, plaques or gradients")
-check("system-wordmark" in nodes and nodes["system-wordmark"].get("aria-label") == "System"
-      and nodes["system-wordmark"].findtext("title") == "System",
-      "Keep the unboxed System lettering in the main path")
+check(any(label.text == "System" and len(label) == 0 for label in svg.iter("text"))
+      and "system-wordmark" not in nodes,
+      "Keep System as plain text without transmission-line artwork")
 check({"excitation", "response", "comparator"} <= nodes.keys(),
       "Preserve stimulus, response and the mismatch comparator")
 check("model-branch" in nodes and re.fullmatch(r"M[\d.]+ [\d.]+V[\d.]+H[\d.]+",
@@ -131,7 +131,7 @@ check("error-feedback" in nodes and nodes["error-feedback"].get("d", "").count("
       "Keep the two curved red feedback segments around Optimization")
 check(svg.get("viewBox") == "0 0 264 181"
       and sorted("".join(label.itertext()) for label in svg.iter("text")) ==
-      ["Approximation", "Control", "Identification", "Optimization"],
+      ["Approximation", "Control", "Identification", "Optimization", "System"],
       "Check badge dimensions and labels")
 home_css = read("assets/css/components.css")
 check("padding: 41px 0 clamp(138px, 17vh, 166px)" in home_css,
