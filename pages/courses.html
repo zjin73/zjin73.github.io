@@ -41,7 +41,8 @@ teaching_search: true
               {% if lesson.notes_url %}<a href="{% include pdf-href.html url=lesson.notes_url %}" class="btn btn-sm z-depth-0" role="button" target="_blank" rel="noopener">Notes</a>{% endif %}
             </div>
             {% if lesson.topics %}
-            <div class="pub-keywords"><strong>Topics:</strong> {{ lesson.topics }}</div>
+            {% assign topics = lesson.topics | split: ' · ' %}
+              <div class="pub-keywords"><strong>Topics:</strong> {% for topic in topics %}<span class="topic">{{ topic }}</span> {% endfor %}</div>
             {% endif %}
           </div>
         </div>

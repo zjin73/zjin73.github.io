@@ -198,6 +198,8 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
 }
 
 .m-hero-title {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
   margin: 0;
   font-family: var(--qw-sans);
   font-size: clamp(2rem, 4.2vw, 3.25rem);
@@ -619,6 +621,12 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
 
 @media (min-width: 992px) {
   .m-brand { font-size: 20px; font-weight: 300; padding-block: 0; }
+}
+@media (min-width: 992px) and (max-width: 1080px) {
+  .m-nav-inner { padding-inline: 1rem; }
+  .m-brand { margin-right: .5rem; }
+  .m-nav-list { gap: 0; }
+  nav.navbar .m-nav-list .nav-link { padding-inline: .45rem; }
 }
 @media (max-width: 991.98px) {
   .navbar-collapse.show { max-height: calc(100dvh - 64px); overflow-y: auto; }

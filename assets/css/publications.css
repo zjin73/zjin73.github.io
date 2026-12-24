@@ -18,7 +18,8 @@
   gap: 3px 16px;
   margin-top: 2px;
 }
-.paper-list .periodical em { overflow-wrap: anywhere; }
+.paper-list .periodical em { overflow-wrap: anywhere; text-wrap: balance; }
+.paper-list .author strong { display: inline-block; max-width: 100%; }
 .paper-list .notes {
   color: var(--qw-crimson);
   font-size: var(--qw-small);
@@ -71,6 +72,7 @@
 }
 .publications .abbr .badge-static { position: static; max-width: 100%; }
 .publications .title {
+  text-wrap: balance;
   font-size: var(--qw-subhead);
   line-height: 1.36;
   font-weight: 700;
@@ -90,8 +92,11 @@
   margin-top: 10px;
 }
 .publications .links .notes { color: var(--qw-crimson); font-size: var(--qw-small); }
-.publications .pub-keywords { margin-top: 8px; font-size: var(--qw-small); }
+.publications .pub-keywords { text-wrap: pretty; margin-top: 8px; font-size: var(--qw-small); }
 .teaching-publications { margin-top: 1rem; }
+.teaching-publications .topic { display: inline-block; max-width: 100%; }
+.teaching-publications .topic:not(:last-child)::after { content: " ·"; color: var(--qw-muted); }
+.teaching-publications .periodical { text-wrap: balance; }
 
 @media (max-width: 640px) {
   .pub-row { display: block; }

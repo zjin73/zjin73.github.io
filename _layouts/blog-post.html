@@ -7,7 +7,7 @@ layout: homepage
   <p class="back-link"><a href="{{ '/blog/' | relative_url }}">← All posts</a></p>
   <div class="post-header">
     <p class="post-date">{{ page.date | date: '%B %-d, %Y' }}</p>
-    <h1>{{ page.title }}{% if zh %}<span class="paired-title">（{{ zh.title }}）</span>{% endif %}</h1>
+    <h1><span class="primary-title">{{ page.title }}</span>{% if zh %}<span class="paired-title" lang="zh-CN">（{{ zh.title }}）</span>{% endif %}</h1>
     {% if page.tags %}<p class="tag-row language-panel active" data-panel="en">{% for tag in page.tags %}<span>{{ tag }}</span>{% endfor %}</p>{% endif %}
     {% if zh.tags %}<p class="tag-row language-panel" data-panel="zh">{% for tag in zh.tags %}<span>{{ tag }}</span>{% endfor %}</p>{% endif %}
   </div>
@@ -39,22 +39,18 @@ layout: homepage
       {% assign zh_newer = site.blog_zh | where: 'pair_id', newer_post.pair_id | first %}
       <a class="post-pager-card prev" href="{{ newer_post.url | relative_url }}">
         <span class="post-pager-label">&larr; Newer Post</span>
-        <span class="post-pager-title">{{ newer_post.title }}{% if zh_newer %}（{{ zh_newer.title }}）{% endif %}</span>
+        <span class="post-pager-title"><span class="primary-title">{{ newer_post.title }}</span>{% if zh_newer %}<span class="paired-title" lang="zh-CN">（{{ zh_newer.title }}）</span>{% endif %}</span>
         <span class="post-pager-date">{{ newer_post.date | date: '%B %-d, %Y' }}</span>
       </a>
-      {% else %}
-      <div class="post-pager-spacer" aria-hidden="true"></div>
       {% endif %}
 
       {% if older_post %}
       {% assign zh_older = site.blog_zh | where: 'pair_id', older_post.pair_id | first %}
       <a class="post-pager-card next" href="{{ older_post.url | relative_url }}">
         <span class="post-pager-label">Older Post &rarr;</span>
-        <span class="post-pager-title">{{ older_post.title }}{% if zh_older %}（{{ zh_older.title }}）{% endif %}</span>
+        <span class="post-pager-title"><span class="primary-title">{{ older_post.title }}</span>{% if zh_older %}<span class="paired-title" lang="zh-CN">（{{ zh_older.title }}）</span>{% endif %}</span>
         <span class="post-pager-date">{{ older_post.date | date: '%B %-d, %Y' }}</span>
       </a>
-      {% else %}
-      <div class="post-pager-spacer" aria-hidden="true"></div>
       {% endif %}
     </div>
     {% endif %}

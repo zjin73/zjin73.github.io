@@ -2,8 +2,8 @@
   /* Site-wide dimensions. The homepage grid keeps its own three-column proportions. */
   --qw-sans: 'Lato', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --qw-serif: 'Merriweather', Georgia, serif;
-  --qw-body: clamp(1rem, 1.28vw, 1.1rem);
-  --qw-leading: 1.72;
+  --qw-body: clamp(1rem, 1.37vw, 1.167rem);
+  --qw-leading: 1.667;
   --qw-small: .9375rem;
   --qw-section: clamp(1.375rem, 2vw, 1.583rem);
   --qw-subhead: clamp(1.1rem, 1.45vw, 1.25rem);
@@ -103,7 +103,8 @@ hr {
 }
 
 /* M-style borderless calm section headings */
-.main-column h2[id] {
+.main-column h2[id],
+.main-column .blog-post h2 {
   color: var(--qw-accent);
   font-family: var(--qw-sans);
   font-size: var(--qw-section);
@@ -231,7 +232,6 @@ hr {
     --qw-line-soft: rgba(156, 163, 175, 0.14);
     --qw-panel: #1c222d;
     --qw-accent: #60a5fa;
-    --qw-crimson: #ff8585;
     --qw-crimson: #f87171;
     --qw-link: #60a5fa;
     --qw-accent-soft: rgba(96, 165, 250, 0.14);
@@ -254,7 +254,21 @@ main :where(h1, h2, h3, h4) {
   overflow-wrap: anywhere;
   scroll-margin-top: 76px;
 }
-main :where(p, li, figcaption) { overflow-wrap: anywhere; }
+/* Keep normal word boundaries. Break an unspaced string only if it cannot fit. */
+main :where(p, li, figcaption, dd, .cv-entry-desc, .periodical, .author) {
+  text-wrap: pretty;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+main :lang(zh) { line-break: strict; }
+main :where(.m-news-date, .post-date, .moment-node-date, .cv-entry-period) {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+main :where(.cv-entry-head, .cv-entry-head strong, .bio-state-lines > div > span) {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
 main :where(img, video, iframe) { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }

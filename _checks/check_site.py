@@ -130,6 +130,13 @@ check("padding: 41px 0 clamp(138px, 17vh, 166px)" in home_css,
       "Check the desktop name spacing")
 check("limit: 3" in read("_includes/news.html"), "Homepage news limit changed")
 check(read("_includes/sidebar.html").count("<footer>—&nbsp;") == 4, "Check four quote credits")
+for path in ("pages/blog.html", "_layouts/blog-post.html"):
+    template = read(path)
+    check('class="primary-title"' in template and 'class="paired-title" lang="zh-CN"' in template,
+          f"{path}: keep the two title languages independently wrappable")
+for path in ("_includes/education.html", "_includes/experience.html"):
+    check(not re.search(r'·\s*<span class="cv-entry-loc"', read(path)),
+          f"{path}: the location separator comes from CSS and disappears on small screens")
 for path in ("assets/css/layout.css", "assets/css/typography.css",
              "assets/css/components.css", "assets/css/publications.css"):
     css = read(path)
