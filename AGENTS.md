@@ -6,8 +6,8 @@
 
 - 只更新信息时，先找数据文件、Markdown 或现有 include。沿用邻近条目，保留作者的拼写、年份、状态、原有链接和 DOM 顺序。不要在模板另抄一份数据。上传文件和注册展示记录通常是两步。
 - 只更新样式时，保留页面路径、锚点、导航、集合、排序、移动端顺序和交互。禁止顺便调整文章、履历、研究结论、发表状态或外链。样式放进现有 CSS，新增局部样式用页面类限定。
-- 全站主导航共用 `_includes/navigation.html` 与 `assets/css/layout.css` 的 `#navbar` 样式，首页、内页和博客文章保持同一套尺寸、颜色、箭头及交互。不要把导航样式限定到首页三栏。Biography 归入 About me，Moments 归入 More。
-- 首页桌面端左栏为照片和四条引言。中间是 About me 和 News。右栏为系统辨识框图、Contact 与可复制邮箱、Link（LinkedIn、X、GitHub、Substack、YouTube 单行排列）、Research、Teaching、Blog、Open Source。桌面外框最大 1280px，左右各 48px，三栏按 2∶8∶2 分配并扣除栏内留白。照片和框图顶端对齐，正文标题下移 14px。姓名用 60px、字距 2px，标题蓝 #0249E1 与正文链接蓝 #023AB4 分开。保留姓名下方大留白、原导航及 favicon。站名旁不加图标，不重复学校和城市。
+- 全站主导航共用 `_includes/navigation.html` 与 `assets/css/layout.css` 的 `#navbar` 样式，首页、内页和博客文章保持同一套尺寸、颜色、箭头及交互。不要把导航样式限定到首页三栏。About me 下依次为 Homepage（返回 `/`）和 Biography，Moments 归入 More。
+- 首页桌面端左栏为照片和四条引言。中间是 About me 和 News。右栏为系统辨识框图、Contact 与可复制邮箱、Link（LinkedIn、X、GitHub、Substack、YouTube 单行排列）、Research、Teaching、Blog、Open Source。桌面外框最大 1280px，左右各 48px，三栏按 2∶8∶2 分配并扣除栏内留白。照片和框图顶端对齐，正文标题下移 14px。姓名用 60px、字距 2px，标题蓝 #0249E1 与正文链接蓝 #023AB4 分开。保留姓名下方大留白、原导航及 favicon。导航栏左侧不显示站名和图标，不重复学校和城市。
 - 左栏用 `_includes/sidebar.html`，右栏用 `_includes/right-rail.html`。系统辨识勋章保持 264×181 的 SVG 坐标和桌面最大宽 168px。浅蓝底、深色圆角单边框，颜色随深色模式切换。顶部保留激励波形、Identification（Id 标红）与响应波形。保留 Control 主通道、无框粗体纯文字 System（不加输电塔和导线）、蓝色 Approximation 直角支路、比较节点与红色 Optimization 弧形反馈回路。保持扁平线图，不添加金边、铭牌、渐变或投影。
 - Publications 按年倒序、同年按数据顺序，采用纯文字通栏。保留状态与资源，不显示论文配图或预留图列。课程仍为左图右文。
 - 保留子页结构、课程与教学经历的区别、英文文章与中文配对方式、分类年份和已有跳转。除非任务明确改变设计，勿增加首页快捷导航、卡片或新的框架、字体、图标库。

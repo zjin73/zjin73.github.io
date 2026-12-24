@@ -1,8 +1,7 @@
 <div id="navbar">
   <nav class="navbar navbar-expand-lg" aria-label="Primary navigation">
     <div class="container-fluid m-nav-inner">
-      <a class="navbar-brand m-brand" href="{{ '/' | relative_url }}">{{ site.site_name }}</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
@@ -10,6 +9,7 @@
           <li class="nav-item dropdown nav-has-dropdown nav-about-dropdown">
             <a class="nav-link{% if page.url == '/' or page.url contains '/bio/' %} active{% endif %}" href="{{ '/' | relative_url }}">About me</a><button type="button" class="nav-link dropdown-toggle nav-dropdown-caret{% if page.url == '/' or page.url contains '/bio/' %} active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Toggle About me submenu"></button>
             <ul class="dropdown-menu m-dropdown-menu">
+              <li><a class="dropdown-item{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}">Homepage</a></li>
               <li><a class="dropdown-item{% if page.url contains '/bio' %} active{% endif %}" href="{{ '/bio/' | relative_url }}">Biography</a></li>
             </ul>
           </li>

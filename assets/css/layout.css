@@ -44,17 +44,6 @@ nav.navbar {
   background: transparent !important;
 }
 
-.m-brand {
-  display: inline-flex;
-  align-items: center;
-  font-size: 1rem;
-  font-weight: 400;
-  color: var(--nav-brand-color, #212121) !important;
-  text-decoration: none;
-  margin-right: 1rem;
-  white-space: nowrap;
-}
-
 .m-nav-list {
   align-items: center;
   gap: 0.2rem;
@@ -78,7 +67,6 @@ nav.navbar .nav-link.active {
   color: #555555;
 }
 
-#navbar.m-nav-scrolled .m-brand,
 #navbar.m-nav-scrolled nav.navbar .nav-link {
   color: rgba(255, 255, 255, 0.88) !important;
 }
@@ -163,7 +151,7 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
 /* Primary navigation is shared by the homepage, all sections and articles. */
 @media (min-width: 992px) and (prefers-color-scheme: light) {
   #navbar:not(.m-nav-scrolled) {
-    --nav-brand-color: rgb(0 0 0 / 80%);
+
     --nav-link-color: rgb(0 0 0 / 64%);
     --nav-current-color: rgb(0 0 0 / 82%);
   }
@@ -174,7 +162,6 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
     max-width: none;
     padding: 6px clamp(16px, 2vw, 28px);
   }
-  #navbar .m-brand { font-size: 20px; font-weight: 300; line-height: 1; padding-block: 0; }
   #navbar .m-nav-list { gap: clamp(0px, 5vw - 50px, 12px); }
   #navbar nav.navbar .nav-link {
     font-size: 16px;
@@ -538,10 +525,6 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
     color: #a1aab8;
   }
 
-  .m-brand {
-    color: #f3f4f6 !important;
-  }
-
   nav.navbar .nav-link {
     color: #a1aab8 !important;
   }
@@ -595,7 +578,6 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
 }
 
 @media (min-width: 992px) and (max-width: 1080px) {
-  .m-brand { margin-right: .5rem; }
   nav.navbar .m-nav-list .nav-link { padding-inline: .45rem; }
 }
 @media (max-width: 991.98px) {
@@ -611,6 +593,5 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
 }
 @media (max-width: 540px) {
   .m-nav-inner { padding-inline: 16px; }
-  .m-brand { font-size: .94rem; margin-right: 0; }
   .m-page-shell { padding-inline: 16px; }
 }
