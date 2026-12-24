@@ -136,9 +136,11 @@ check(svg.get("viewBox") == "0 0 264 181"
 home_css = read("assets/css/components.css")
 layout_css = read("assets/css/layout.css")
 navigation = read("_includes/navigation.html")
-check("navbar-brand" not in navigation and "site.site_name" not in navigation
-      and 0 <= navigation.find("""href="{{ '/' | relative_url }}">Homepage</a>""")
-      < navigation.find(">Biography</a>"), "Check the About me submenu and unbranded navigation")
+check(bool(config.get("site_name")) and "navbar-brand" in navigation
+      and """href="{{ '/' | relative_url }}">{{ site.site_name | escape }}</a>""" in navigation,
+      "Use the configured site name as the navbar home link")
+check(0 <= navigation.find("""href="{{ '/' | relative_url }}">Homepage</a>""")
+      < navigation.find(">Biography</a>"), "Check the About me submenu order")
 check(layout.count("{% include navigation.html %}") == 1
       and "#navbar nav.navbar .nav-link" in layout_css
       and not re.search(r"body:has\(\.m-grid-3col\)\s+(?:#navbar|nav\.navbar|\.m-nav-|\.m-brand)",

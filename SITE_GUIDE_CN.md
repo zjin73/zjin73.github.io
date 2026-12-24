@@ -13,7 +13,7 @@
 
 | 目标 | 编辑位置 | 影响与注意事项 |
 | --- | --- | --- |
-| 姓名、职位、学校、城市、邮箱、头像及平台 | `_config.yml` | `title` 控制英文名，中文名在 `_layouts/homepage.html`。站名用 `site_name`。Biography 会把职位中的第一个 ` in ` 换成间隔点，删去学校末尾的 ` (NUAA)`。新格式要复查这两处过滤器。 |
+| 姓名、职位、学校、城市、邮箱、头像及平台 | `_config.yml` | `title` 控制英文名，中文名在 `_layouts/homepage.html`。`site_name` 统一控制左上角首页链接、浏览器标签页站名和页脚。Biography 会把职位中的第一个 ` in ` 换成间隔点，删去学校末尾的 ` (NUAA)`。新格式要复查这两处过滤器。 |
 | 首页 About me | `_includes/about.md` | 由 `index.md` 捕获后 markdownify。职位、学校等自然语言内容不会随着配置自动改写，换单位时同步核对。 |
 | 首页 News | `_data/news.yml` | 文件从新到旧排列，`_includes/news.html` 只取前三条，不自动排序。必填 date、title，可选 display_date。在 title 内放链接使用现有 HTML 写法。 |
 | 个人栏、框图、引言 | `_includes/sidebar.html` 是桌面左栏，`_includes/home-profile.html` 是右栏 Link 的五个社交图标。`_includes/right-rail.html` 是桌面右栏。 | 只换框图就只改 SVG，保留 title、desc 和署名前的 `—&nbsp;`。邮箱上方保留 Contact 标题，点击复制依赖 `.copy-email-btn`、`data-email`、`.email-text`、`.copy-icon`。 |
@@ -87,7 +87,7 @@ tags: [控制, 系统辨识]
 | --- | --- |
 | 样式加载 | Bootstrap 之后按 layout.css → typography.css → publications.css（仅研究和教学）→ components.css 加载。四个链接均使用构建时间 css_version，后续不再手改各页版本号。禁止在单页添加 style 块去覆盖全站。 |
 | 字体和颜色 | `assets/css/typography.css` 的 `--qw-*` 是通用变量。Lato 正文和标题，Merriweather 引言，中文使用系统字体。正文 #212121、强调 #111827、标题 #0249e1、首页正文及侧栏文字链接 #023ab4（实色下划线）、次级文字 #5c6570，红色保留给 News 和论文状态。深色模式使用同名变量。 |
-| 全站主导航 | 首页、各栏目和文章共用 `_includes/navigation.html`，样式集中在 `assets/css/layout.css`。992px 起，导航高 56px，菜单 16px / 300，当前项 400，白底下分别用 64%、82% 的黑色。导航左侧不显示站名，手机菜单按钮靠右。About me 下拉菜单第一项 Homepage 直达 `/`，第二项 Biography 进入 `/bio/`。下拉箭头、滚动时的黑底和折叠菜单全站一致。保留滚动条占位，避免短页和长页切换时导航横移。不要给主导航添加首页专属选择器。Biography 高亮 About me，文章高亮 Blog，Moments 高亮 More。研究和教学的二级导航独立维护。 |
+| 全站主导航 | 首页、各栏目和文章共用 `_includes/navigation.html`，样式集中在 `assets/css/layout.css`。992px 起，导航高 56px，菜单 16px / 300，当前项 400，白底下分别用 64%、82% 的黑色。导航左侧显示 Homepage of Zhiheng Jin，点击返回 `/`，不加图标。桌面站名为 20px / 300，手机端为 15–18px，折叠按钮靠右。About me 下拉菜单第一项 Homepage 直达 `/`，第二项 Biography 进入 `/bio/`。下拉箭头、滚动时的黑底和折叠菜单全站一致。保留滚动条占位，避免短页和长页切换时导航横移。不要给主导航添加首页专属选择器。Biography 高亮 About me，文章高亮 Blog，Moments 高亮 More。研究和教学的二级导航独立维护。 |
 | 首页 | 桌面版心最大 1280px，左右各留 48px，内宽最大 1184px。三栏按 2∶8∶2 分配。侧栏两边各留该栏宽的 7.5%，中栏两边各留该栏宽的 1.875% 再加 8px。满宽时可见图、正文、图分别约 168、744、168px。窄桌面侧栏至少保留 148px 给图和联系区。英文姓名居中，60px / 300，行高 66px，字距 2px，中文保留 0.78em。姓名区 `padding: 42px 0 186px`，桌面未滚动时图顶距窗口顶端 350px。左右图片顶端对齐，中栏 `About me` 从图片顶端下移 14px。五个社交图标（LinkedIn、X、GitHub、Substack、YouTube）置于右栏 Contact 和 Research 之间的 Link 下，最大宽度 152px，单行等间距。用 `.m-profile-links .m-hero-social a` 的 19px 基准整体缩放，图标依次为 1、0.91、1、0.86、1.27em，点击区域至少 24×30px。导航栏不放 H 图标。 |
 | 首页栏内排版 | 左栏照片约 168×220，下方留 44px 后为四条引言（14px、1.8 倍行高，间距 44px，署名与引言同字体、正体靠左，保留横线和下划线）。标题 19pt（约 25.33px），1.4 倍行高。中栏 14pt（约 18.67px），右栏 11pt（约 14.67px），正文行高 1.6667，段距 12px。About me 正文两端对齐，News 左对齐，间隔 46px。右栏框图下方留 14px，接 Contact、Link、Research、Teaching、Blog、Open Source。栏目间距 20px，文字两侧各 8px，栏目标题下留 12px。 |
 | 框图 | SVG 的 viewBox 为 0 0 264 181，桌面最大宽 168px（约高 115px），小屏最大宽 196px，高度自适应。浅蓝底 #deebf7，主通道 #000000，支路 #005a9c，反馈 #c00000，深色单边框 #0c2836（圆角 22、线宽 4.6，均为 SVG 坐标单位）。顶部 Identification 的 Id 标红，两侧保留激励和响应。黑色 Control 通过无框的粗体 System（单个 SVG `text` 标签，字宽 101，不加图形或导线）指向输出。蓝色 Approximation 支路保持直角，与输出在比较节点相交。红色 Optimization 放在弧形返回路径中央。保持纯色平面风格，不加金边、阴影或铭牌。配色在 components.css 的 `.m-diagram-svg` 中，用 `color` 和 `--badge-*` 随明暗模式切换。标签用 `textLength` 限制宽度，更换文字时同步检查箭头和两侧间距。分别以 150px、168px、196px 预览，不改 Contact 的相对位置。 |

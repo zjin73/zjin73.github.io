@@ -44,6 +44,17 @@ nav.navbar {
   background: transparent !important;
 }
 
+#navbar .m-brand {
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--nav-brand-color, rgb(0 0 0 / 80%));
+  padding-block: 0;
+  text-decoration: none;
+}
+
+#navbar.m-nav-scrolled .m-brand { color: rgb(255 255 255 / 88%); }
+
 .m-nav-list {
   align-items: center;
   gap: 0.2rem;
@@ -151,7 +162,6 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
 /* Primary navigation is shared by the homepage, all sections and articles. */
 @media (min-width: 992px) and (prefers-color-scheme: light) {
   #navbar:not(.m-nav-scrolled) {
-
     --nav-link-color: rgb(0 0 0 / 64%);
     --nav-current-color: rgb(0 0 0 / 82%);
   }
@@ -508,6 +518,7 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
   }
 
   #navbar {
+    --nav-brand-color: #f3f4f6;
     background-color: #141820;
     border-bottom-color: rgba(255, 255, 255, 0.12);
   }
@@ -581,6 +592,7 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
   nav.navbar .m-nav-list .nav-link { padding-inline: .45rem; }
 }
 @media (max-width: 991.98px) {
+  #navbar .m-brand { font-size: clamp(15px, 4vw, 18px); margin-right: 0; }
   .navbar-collapse.show { max-height: calc(100dvh - 64px); overflow-y: auto; }
   nav.navbar .m-nav-list > .nav-has-dropdown > .nav-dropdown-caret {
     display: inline-flex;
