@@ -97,6 +97,10 @@ check(0 <= layout.find("include right-rail.html") < layout.find("main-column m-c
       < layout.find("include sidebar.html"), "Expected profile, main text, then badge on desktop")
 badge = read("_includes/sidebar.html")
 check('<rect id="crest-frame"' in badge, "Keep the rectangular enamel frame")
+for branch in ("model-branch", "error-feedback"):
+    route = re.search(rf'<path id="{branch}" d="([^"]+)"', badge)
+    check(route and re.fullmatch(r"(?:M[\d.]+ [\d.]+(?:[HV][\d.]+){2})+", route[1]),
+          f"Keep the {branch} route orthogonal")
 check('viewBox="0 0 264 166"' in badge and all(label in badge for label in
       (">Identification<", ">Control<", ">Approximation<", ">Optimization<")),
       "Check badge dimensions and labels")

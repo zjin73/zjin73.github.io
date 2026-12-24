@@ -149,7 +149,7 @@
           </g>
           <path d="M14.5 52.3H85M204.5 52.3H234.5" stroke="#ffffff" stroke-opacity="0.34" stroke-width="0.9"/>
           <g fill="url(#sysid-ink-grad)">
-            <circle cx="72" cy="54" r="3.6"/>
+            <circle cx="66" cy="54" r="3.6"/>
             <path d="M84 49.5L92.5 54L84 58.5Z"/>
             <circle cx="226" cy="54" r="3.6"/>
             <path d="M233 48.5L245 54L233 59.5Z"/>
@@ -180,29 +180,29 @@
 
         <!-- Parallel Approximation branch + embossed ceramic-enamel plaque -->
         <g filter="url(#sysid-relief-cast)">
-          <path d="M72 54V88Q72 92 76 92H78" stroke="url(#sysid-blue-stroke-grad)" stroke-width="2.8" stroke-linejoin="round"/>
-          <path d="M76.5 89L81.5 92L76.5 95Z" fill="url(#sysid-blue-grad)"/>
+          <path id="model-branch" d="M66 54V92H76" stroke="url(#sysid-blue-stroke-grad)" stroke-width="2.8" stroke-linejoin="miter"/>
+          <path d="M73 88L80 92L73 96Z" fill="url(#sysid-blue-grad)"/>
         </g>
         <g filter="url(#sysid-plaque-shadow)">
-          <rect x="80" y="75.5" width="137" height="33" rx="5" fill="url(#crest-gilt)"/>
-          <rect x="82" y="77.5" width="133" height="29" rx="3.5" fill="url(#sysid-plaque-grad)" stroke="url(#sysid-blue-grad)" stroke-width="2.8"/>
-          <path d="M84.5 79.6H212.5" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1"/>
-          <text x="148.5" y="98" text-anchor="middle" font-family="Lato, sans-serif" font-size="17.6" font-weight="700" fill="url(#sysid-blue-grad)" filter="url(#sysid-text-emboss)">Approximation</text>
+          <rect x="80" y="75.5" width="131" height="33" fill="url(#crest-gilt)"/>
+          <rect x="82" y="77.5" width="127" height="29" fill="url(#sysid-plaque-grad)" stroke="url(#sysid-blue-grad)" stroke-width="2.8"/>
+          <path d="M84.5 79.6H207.5" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1"/>
+          <text x="145.5" y="98" text-anchor="middle" font-family="Lato, sans-serif" font-size="17.6" font-weight="700" fill="url(#sysid-blue-grad)" filter="url(#sysid-text-emboss)">Approximation</text>
         </g>
 
         <!-- Comparison links + raised crimson feedback loop through beveled Optimization plaque -->
         <g filter="url(#sysid-relief-cast)">
-          <path d="M215 92H217.5" stroke="url(#sysid-blue-stroke-grad)" stroke-width="2.8"/>
-          <path d="M216 89L220.5 92L216 95Z" fill="url(#sysid-blue-grad)"/>
+          <path d="M210 92H216" stroke="url(#sysid-blue-stroke-grad)" stroke-width="2.8"/>
+          <path d="M214 88L221 92L214 96Z" fill="url(#sysid-blue-grad)"/>
           <path d="M226 54V83" stroke="url(#sysid-ink-stroke-grad)" stroke-width="2.8"/>
           <path d="M223 81.5L226 86.5L229 81.5Z" fill="url(#sysid-ink-grad)"/>
 
-          <path d="M226 97Q222 116 191 127M65 127Q27 117 27 68" stroke="url(#sysid-red-stroke-grad)" stroke-width="4"/>
-          <path d="M198 120L188 128L201 129ZM22 69L27 60L32 69Z" fill="url(#sysid-red-grad)"/>
+          <path id="error-feedback" d="M226 97V125H202M60 125H27V68" stroke-linejoin="miter" stroke="url(#sysid-red-stroke-grad)" stroke-width="4"/>
+          <path d="M206 120L197 125L206 130ZM22 69L27 60L32 69Z" fill="url(#sysid-red-grad)"/>
         </g>
         <g filter="url(#sysid-plaque-shadow)">
-          <path d="M60 113H196L191 125L196 137H60L65 125Z" fill="url(#sysid-plaque-grad)" stroke="url(#crest-gilt)" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M60 113H196L191 125L196 137H60L65 125Z" stroke="url(#sysid-red-grad)" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="58" y="111" width="140" height="28" fill="url(#crest-gilt)"/>
+          <rect x="60" y="113" width="136" height="24" fill="url(#sysid-plaque-grad)" stroke="url(#sysid-red-grad)" stroke-width="2.6"/>
           <text x="128" y="131" font-size="17.8" fill="url(#sysid-red-grad)" filter="url(#sysid-text-emboss)">Optimization</text>
         </g>
 
