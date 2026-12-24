@@ -101,13 +101,14 @@ check(0 <= profile.find('class="headshot"') < profile.find("include home-profile
 badge = read("_includes/right-rail.html")
 check(0 <= badge.find('class="m-diagram-box"') < badge.find("copy-email-btn"),
       "Expected the badge above contact")
-check('<rect id="crest-frame"' in badge, "Keep the rectangular enamel frame")
+check("crest-frame" not in badge and badge.count("<rect ") == 3,
+      "Keep only the three internal blocks and no outer badge frame")
 for branch in ("model-branch", "error-feedback"):
     route = re.search(rf'<path id="{branch}" d="([^"]+)"', badge)
     check(route and re.fullmatch(r"(?:M[\d.]+ [\d.]+(?:[HV][\d.]+){2})+", route[1]),
           f"Keep the {branch} route orthogonal")
-check('viewBox="0 0 264 181"' in badge and all(label in badge for label in
-      (">Identification<", ">Control<", ">Approximation<", ">Optimization<")),
+check('viewBox="0 0 264 181"' in badge and sorted(re.findall(r"<text [^>]*>([^<]+)</text>", badge)) ==
+      ["Control", "Identification", "Optimization", "System"],
       "Check badge dimensions and labels")
 home_css = read("assets/css/components.css")
 check("padding: 41px 0 clamp(138px, 17vh, 166px)" in home_css,
