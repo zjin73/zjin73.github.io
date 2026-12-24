@@ -6,7 +6,7 @@
 
 - 只更新信息时，先找数据文件、Markdown 或现有 include。沿用邻近条目，保留作者的拼写、年份、状态、原有链接和 DOM 顺序。不要在模板另抄一份数据。上传文件和注册展示记录通常是两步。
 - 只更新样式时，保留页面路径、锚点、导航、集合、排序、移动端顺序和交互。禁止顺便调整文章、履历、研究结论、发表状态或外链。样式放进现有 CSS，新增局部样式用页面类限定。
-- 首页桌面端左栏为照片、紧贴照片下方的五个社交图标（LinkedIn、X、GitHub、Substack、YouTube）和四条引言。中间是 About me 和 News。右栏为系统辨识框图、Contact 与可复制邮箱、Research、Teaching、Blog、Open Source。照片和框图顶端对齐，正文标题下移 14px。保留姓名下方大留白、原导航及 favicon。站名旁不加图标，不重复学校和城市。
+- 首页桌面端左栏为照片和四条引言。中间是 About me 和 News。右栏为系统辨识框图、Contact 与可复制邮箱、Link（LinkedIn、X、GitHub、Substack、YouTube 单行排列）、Research、Teaching、Blog、Open Source。照片和框图顶端对齐，正文标题下移 14px。保留姓名下方大留白、原导航及 favicon。站名旁不加图标，不重复学校和城市。
 - 左栏用 `_includes/sidebar.html`，右栏用 `_includes/right-rail.html`。框图保持 264×181 的 SVG 坐标和桌面最大宽 168px。透明底、无外框、无独立标题，让内部图充分占用画布。Control 输入连到 System，蓝色 Identification 支路与红色 Optimization 回路保持直角走线，三个功能块均为直角矩形。
 - 保留子页结构、课程与教学经历的区别、英文文章与中文配对方式、分类年份和已有跳转。除非任务明确改变设计，勿增加首页快捷导航、卡片或新的框架、字体、图标库。
 - 四条引言署名前用长横线和不换行空格。保留出处链接、title 和 aria-label 中的归属限定。不要把相关论述改写成已确认的逐字引文。

@@ -1,9 +1,8 @@
-<aside id="sidebar" class="m-left-rail" aria-label="Portrait, social profiles and quotations">
+<aside id="sidebar" class="m-left-rail" aria-label="Portrait and quotations">
   <div class="m-portrait-block">
     {% if site.avatar %}
     <img class="headshot" src="{{ site.avatar | relative_url }}?v=7" alt="Portrait of {{ site.title }}" width="168" height="219" decoding="async" fetchpriority="high">
     {% endif %}
-    {% include home-profile.html %}
   </div>
 
   <div class="m-quote-stack">

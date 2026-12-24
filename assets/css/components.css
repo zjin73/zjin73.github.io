@@ -993,28 +993,28 @@
 
 /* Homepage: portrait and quotes | main text | identification badge and resources */
 body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: transparent; }
-.m-portrait-block {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 100%;
-  max-width: 168px;
-}
-.m-portrait-block .m-hero-social {
+.m-portrait-block { width: 100%; max-width: 168px; }
+.m-profile-links .m-hero-social {
   position: static;
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
+  width: min(100%, 152px);
   margin: 0;
-  padding: 0 2px;
+  padding: 0;
   gap: 0;
 }
-.m-hero-social a { width: auto; min-width: 24px; padding: 0 2px; height: 30px; }
-.m-hero-social svg { width: 22px; height: auto; }
-.m-hero-social a[aria-label="X"] svg { width: 20px; }
-.m-hero-social a[aria-label="Substack"] svg { width: 19px; }
-.m-hero-social a[aria-label="YouTube"] svg { width: 28px; }
+.m-profile-links .m-hero-social a {
+  font-size: 19px;
+  min-width: 24px;
+  padding: 0;
+  height: 30px;
+}
+.m-profile-links svg { width: 1em; height: auto; }
+.m-profile-links a[aria-label="X"] svg { width: .91em; }
+.m-profile-links a[aria-label="Substack"] svg { width: .86em; }
+.m-profile-links a[aria-label="YouTube"] svg { width: 1.27em; }
 .m-hero-social a:focus-visible,
 .m-grid-3col :is(a,button):focus-visible { outline: 2px solid var(--qw-accent); outline-offset: 3px; }
 .m-grid-3col { gap: 36px; }
@@ -1114,12 +1114,13 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
   .m-grid-3col :is(.m-diagram-box, .m-center-col, .m-quote-stack) { grid-column: 1 / -1; }
   .m-grid-3col .m-center-col { order: -1; margin-block: 8px; }
   .m-grid-3col .headshot { margin: 0 auto; }
-  .m-portrait-block { margin: 0 auto; align-self: center; }
+  .m-portrait-block { margin: 0 auto; align-self: center; grid-row: span 2; }
   .m-quote-stack { order: 1; gap: 22px; padding: 8px 0; width: min(100%, 32rem); margin: auto; }
   .m-grid-3col .m-diagram-box { order: -2; margin: 0 auto; max-width: 196px; }
 }
 @media (max-width: 540px) {
   .m-grid-3col { grid-template-columns: minmax(0, 1fr); }
+  .m-portrait-block { grid-row: auto; }
   .m-center-col .home-intro + h2#news { margin-top: 30px; }
 }
 

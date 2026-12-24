@@ -96,11 +96,14 @@ check("m-grid-3col" in layout and "include right-rail.html" in layout, "Homepage
 check(0 <= layout.find("include sidebar.html") < layout.find("main-column m-center-col")
       < layout.find("include right-rail.html"), "Expected profile, main text, then badge on desktop")
 profile = read("_includes/sidebar.html")
-check(0 <= profile.find('class="headshot"') < profile.find("include home-profile.html")
-      < profile.find('class="m-quote-stack"'), "Expected portrait, social links, then quotes")
+check(0 <= profile.find('class="headshot"') < profile.find('class="m-quote-stack"')
+      and "include home-profile.html" not in profile, "Keep portrait and quotes together")
 badge = read("_includes/right-rail.html")
 check(0 <= badge.find('class="m-diagram-box"') < badge.find("copy-email-btn"),
       "Expected the badge above contact")
+check(0 <= badge.find("copy-email-btn") < badge.find("<h2>Link</h2>")
+      < badge.find("include home-profile.html") < badge.find("<h2>Research</h2>")
+      and badge.count("include home-profile.html") == 1, "Check Contact, Link and Research order")
 check("crest-frame" not in badge and badge.count("<rect ") == 3,
       "Keep only the three internal blocks and no outer badge frame")
 for branch in ("model-branch", "error-feedback"):
