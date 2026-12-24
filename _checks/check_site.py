@@ -93,15 +93,20 @@ for path in ("_includes/presentations.md", "_includes/teaching.html", "_data/new
 layout = read("_layouts/homepage.html")
 check(layout.count("?v={{ css_version }}") == 4, "Check the four CSS version references")
 check("m-grid-3col" in layout and "include right-rail.html" in layout, "Homepage layout changed")
-check(0 <= layout.find("include right-rail.html") < layout.find("main-column m-center-col")
-      < layout.find("include sidebar.html"), "Expected profile, main text, then badge on desktop")
-badge = read("_includes/sidebar.html")
+check(0 <= layout.find("include sidebar.html") < layout.find("main-column m-center-col")
+      < layout.find("include right-rail.html"), "Expected profile, main text, then badge on desktop")
+profile = read("_includes/sidebar.html")
+check(0 <= profile.find('class="headshot"') < profile.find("include home-profile.html")
+      < profile.find('class="m-quote-stack"'), "Expected portrait, social links, then quotes")
+badge = read("_includes/right-rail.html")
+check(0 <= badge.find('class="m-diagram-box"') < badge.find("copy-email-btn"),
+      "Expected the badge above contact")
 check('<rect id="crest-frame"' in badge, "Keep the rectangular enamel frame")
 for branch in ("model-branch", "error-feedback"):
     route = re.search(rf'<path id="{branch}" d="([^"]+)"', badge)
     check(route and re.fullmatch(r"(?:M[\d.]+ [\d.]+(?:[HV][\d.]+){2})+", route[1]),
           f"Keep the {branch} route orthogonal")
-check('viewBox="0 0 264 166"' in badge and all(label in badge for label in
+check('viewBox="0 0 264 181"' in badge and all(label in badge for label in
       (">Identification<", ">Control<", ">Approximation<", ">Optimization<")),
       "Check badge dimensions and labels")
 home_css = read("assets/css/components.css")

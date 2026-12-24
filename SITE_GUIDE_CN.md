@@ -16,7 +16,7 @@
 | 姓名、职位、学校、城市、邮箱、头像及平台 | `_config.yml` | `title` 控制英文名，中文名在 `_layouts/homepage.html`。站名用 `site_name`。Biography 会把职位中的第一个 ` in ` 换成间隔点，删去学校末尾的 ` (NUAA)`。新格式要复查这两处过滤器。 |
 | 首页 About me | `_includes/about.md` | 由 `index.md` 捕获后 markdownify。职位、学校等自然语言内容不会随着配置自动改写，换单位时同步核对。 |
 | 首页 News | `_data/news.yml` | 文件从新到旧排列，`_includes/news.html` 只取前三条，不自动排序。必填 date、title，可选 display_date。在 title 内放链接使用现有 HTML 写法。 |
-| 个人栏、勋章、引言 | `_includes/right-rail.html` 是桌面左栏，`_includes/home-profile.html` 是照片下的五个社交图标。`_includes/sidebar.html` 是桌面右栏。 | 只换勋章就只改 SVG，保留 title、desc 和署名前的 `—&nbsp;`。邮箱上方保留 Contact 标题，点击复制依赖 `.copy-email-btn`、`data-email`、`.email-text`、`.copy-icon`。 |
+| 个人栏、勋章、引言 | `_includes/sidebar.html` 是桌面左栏，`_includes/home-profile.html` 是照片下的五个社交图标。`_includes/right-rail.html` 是桌面右栏。 | 只换勋章就只改 SVG，保留 title、desc 和署名前的 `—&nbsp;`。邮箱上方保留 Contact 标题，点击复制依赖 `.copy-email-btn`、`data-email`、`.email-text`、`.copy-icon`。 |
 | Biography | `pages/bio.html`、`_includes/education.html`、`_includes/experience.html` | `hide_hero: true` 和 `page_class: bio-page` 必须保留。照片及四行信息、传记、教育、实习、社交汇总依次排列。教育和实习共用日期列，保持日期、标题、机构与地点分行。 |
 | Publications | `_data/publications.yml` 下的 `main` | 见第 3 节。模板为 `_includes/publications.md`。状态只用站主提供的原文。 |
 | Talks & Posters | `_includes/presentations.md` | 按年份手工倒序，复制同年 li。新年份用现有 `talks-YYYY` 标题和列表，会议、日期和城市按当前换行。 |
@@ -88,15 +88,15 @@ tags: [控制, 系统辨识]
 | --- | --- |
 | 样式加载 | Bootstrap 之后按 layout.css → typography.css → publications.css（仅研究和教学）→ components.css 加载。四个链接均使用构建时间 css_version，后续不再手改各页版本号。禁止在单页添加 style 块去覆盖全站。 |
 | 字体和颜色 | `assets/css/typography.css` 的 `--qw-*` 是通用变量。Lato 正文和标题，Merriweather 引言，中文使用系统字体。正文 #212121、强调 #111827、链接 #0249e1、次级文字 #5c6570，红色保留给 News 和论文状态。深色模式使用同名变量。 |
-| 首页 | 992px 起使用 1202px 外框、左右各 24px 内边距。等宽侧栏与正文比例 1∶4.43∶1，间距最大 37px。姓名 60px，居中，保留姓名区 `padding: 41px 0 clamp(138px, 17vh, 166px)`。左栏单独下移 36–42px、中栏 `About me` 上内边距 78–92px（落在左栏照片垂直约 1/4 处）、右栏上内边距 84–98px 与 `About me` 首行视觉齐平。五个社交图标（LinkedIn、X、GitHub、Substack、YouTube）置于左栏个人照片正下方（`168px` 内均匀排布，点击高 30px）。不要把 H 图标放回站名旁。 |
-| 首页栏内排版 | 左栏矩形照片上限 168×219，接五个社交图标、Contact、Research、Teaching、Blog、Open Source。文字两侧 2px，栏目标题下留 6px。正文 18.67px、1.667 倍行高。右栏勋章下方留 22px，然后是四条引言（14px、1.7 倍行高，间距 32px，署名 14px 斜体靠右，横线和姓名不分开）。 |
-| 勋章 | SVG 的 viewBox 为 0 0 264 166，桌面最大宽 168px（约高 106px），小屏最大宽 196px，高度自适应。保持横向矩形外框，四边平直、小圆角，底边不收尖。深蓝铭牌刻 Identification，左右为激励和响应。浅蓝珐琅底面、金属包边、下方四角星。Control 黑色主通道贯通冷却塔、输电塔及变电站，蓝色 Approximation 并联支路经比较点接红色 Optimization 回路。红蓝走线只用水平段、竖直段与直角折点，两个色框用直角矩形。保留响应波形和电网图标自身的曲线。调色先看 components.css 的 --medal-* 变量，金边与铭牌在 SVG 内。缩小后检查四处文字和箭头不相碰。 |
+| 首页 | 992px 起使用 1202px 外框、左右各 24px 内边距。等宽侧栏与正文比例 1∶4.43∶1，间距最大 37px。姓名 60px，居中，保留姓名区 `padding: 41px 0 clamp(138px, 17vh, 166px)`。三栏整体上内边距 26px。左右图片顶端对齐，中栏 `About me` 从图片顶端下移 14px。五个社交图标（LinkedIn、X、GitHub、Substack、YouTube）置于左栏个人照片正下方（`168px` 内均匀排布，点击高 30px）。不要把 H 图标放回站名旁。 |
+| 首页栏内排版 | 左栏矩形照片上限 168×219，下方 12px 放五个社交图标，整组下面 44px 后为四条引言（14px、1.75 倍行高，间距 34px，署名 14px 斜体靠右，横线和姓名不分开）。正文 18.67px、1.667 倍行高。右栏勋章下方留 14px，接 Contact、Research、Teaching、Blog、Open Source。栏目间距 20px，文字两侧各 8px，栏目标题下留 12px。 |
+| 勋章 | SVG 的 viewBox 为 0 0 264 181，桌面最大宽 168px（约高 115px），小屏最大宽 196px，高度自适应。保持横向矩形外框，四边平直、小圆角，底边不收尖。深蓝铭牌刻 Identification，左右为激励和响应。浅蓝珐琅底面、金属包边、下方四角星。Control 黑色主通道贯通冷却塔、输电塔及变电站，蓝色 Approximation 并联支路经比较点接红色 Optimization 回路。红蓝走线只用水平段、竖直段与直角折点，两个色框用直角矩形。保留响应波形和电网图标自身的曲线。调色先看 components.css 的 --medal-* 变量，金边与铭牌在 SVG 内。缩小后检查四处文字和箭头不相碰。 |
 | 内页 | 普通版心 960px，Biography 外框 1020px，博客文章阅读宽度 780px。正文 16–17.6px、行高 1.72，文章英文 1.78、中文 1.84。块间距 24–36px，条目间距 16–24px。标题沿用层级，研究和教学的二级导航采用下划线。 |
 | 图文与资源 | 论著和课程维持左图右文，图列 26%、最大 250px，论文预览 270∶123，课程 270∶168。按钮共享细边框、两像素圆角和键盘焦点。保留研究展示年份及讲义链接。Moments 仍是时间轴。 |
-| 小屏 | 小于 992px 折叠导航，首页姓名区内边距 34px 0 24px，勋章、正文、个人栏和引言依次显示（order 分别为 -2、-1、0、1）。小于 768px 个人资料与履历改为上下排列，640px 及以下论文、课程和文章翻页按钮堆叠。540px 及以下首页个人栏单列，520px 及以下个人资料字段居中。 |
+| 小屏 | 小于 992px 折叠导航，首页姓名区内边距 34px 0 24px，顺序为勋章、正文、照片与社交图标、联系和资源、引言。两侧 aside 使用 display: contents，照片与图标始终为一组，与五个资源区块排成两列。小于 768px 个人资料与履历改为上下排列，640px 及以下论文、课程和文章翻页按钮堆叠。540px 及以下首页单列，520px 及以下个人资料字段居中。 |
 | 路径 | `/research/`、`/teaching/` 默认去论文、课程，旧的 #presentations 和 #teaching-experience 分别转去报告和教学经历。`/research/themes/` 保持旧链接跳转，不启用已关闭的主题页。不要移除现有锚点或隐藏标题，它们用于兼容旧链接。 |
 
-首页左右栏的文件名和 CSS 类名沿用历史命名。`_layouts/homepage.html` 内三栏按 `right-rail.html`（`.m-right-rail`，左）、正文、`sidebar.html`（`.m-left-rail`，右）的源码顺序排列。小屏由 CSS 控制顺序。勿按类名再次对调，也不要用调整姓名区留白的方式修正侧栏高度。
+`_layouts/homepage.html` 内三栏按 `sidebar.html`（`.m-left-rail`，左）、正文、`right-rail.html`（`.m-right-rail`，右）的源码顺序排列。小屏由 CSS 控制顺序。保持社交图标在 `.m-portrait-block` 内的照片下方，不要移入姓名区。
 
 改样式时先查实际页面上生效的选择器。全站字号、颜色先改 typography.css，导航和外层布局改 layout.css，图文条目改 publications.css，栏目、侧栏、文章、时间轴和按钮改 components.css。不要通过添加更多 !important 掩盖层叠顺序问题。站点默认不启用拓扑背景，不要借更新内容开启它。
 

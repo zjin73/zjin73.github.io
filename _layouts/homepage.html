@@ -53,11 +53,11 @@
   <main class="m-page-shell m-page-body{% if page.hide_hero %} no-hero{% endif %}">
     {% if page.url == '/' %}
     <div class="m-grid-3col">
-      {% include right-rail.html %}
+      {% include sidebar.html %}
       <div class="main-column m-center-col">
         {{ content }}
       </div>
-      {% include sidebar.html %}
+      {% include right-rail.html %}
     </div>
     {% else %}
     <div class="main-column m-single-col{% unless page.layout == 'blog-post' %} inner-page{% endunless %}{% if page.page_class %} {{ page.page_class }}{% endif %}">

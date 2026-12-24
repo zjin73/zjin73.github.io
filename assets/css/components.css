@@ -991,17 +991,16 @@
   margin: 0 0 1.4rem;
 }
 
-/* Historical selectors are kept for compatibility. Desktop follows the include order:
-   .m-right-rail = profile on the left, .m-left-rail = crest and quotes on the right. */
+/* Homepage: portrait and quotes | main text | identification badge and resources */
 body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: transparent; }
-.m-right-rail-profile {
+.m-portrait-block {
   display: flex;
   flex-direction: column;
   gap: 12px;
   width: 100%;
   max-width: 168px;
 }
-.m-right-rail .m-hero-social {
+.m-portrait-block .m-hero-social {
   position: static;
   display: flex;
   align-items: center;
@@ -1029,10 +1028,10 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
 }
 .m-quote-stack {
   padding-inline: 8px;
-  gap: 32px;
+  gap: 34px;
 }
 .m-quote-stack .m-quote {
-  font: 400 14px/1.7 var(--qw-serif);
+  font: 400 14px/1.75 var(--qw-serif);
   text-align: left;
   text-wrap: pretty;
 }
@@ -1076,7 +1075,6 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
   margin: 0 0 12px;
 }
 .m-center-col .home-intro + h2#news { margin-top: 46px; }
-.m-grid-3col .m-right-rail { gap: 18px; }
 .m-right-rail .m-rail-section p {
   font-size: 14.67px;
   line-height: 1.667;
@@ -1093,32 +1091,35 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
   .m-grid-3col {
     grid-template-columns: minmax(150px, 1fr) minmax(0, 4.43fr) minmax(150px, 1fr);
     column-gap: clamp(24px, 2.75vw, 37px);
+    padding-top: 26px;
   }
-  .m-grid-3col .m-left-rail { padding-top: clamp(84px, 8.1vw, 98px); }
-  .m-grid-3col .m-center-col { padding-top: clamp(78px, 7.6vw, 92px); }
-  .m-grid-3col .m-right-rail { padding-top: clamp(36px, 3.5vw, 42px); }
+  .m-grid-3col .m-center-col { padding-top: 14px; }
+  .m-grid-3col .m-portrait-block { margin-bottom: 44px; }
   .m-center-col .home-intro p, .m-center-col .m-news-feed > li {
     font-size: 18.67px;
     text-align: justify;
   }
-  .m-left-rail .m-diagram-box { max-width: 168px; margin-bottom: 22px; }
-  .m-grid-3col .m-right-rail .m-rail-section { padding-inline: 2px; }
-  .m-grid-3col .m-right-rail .m-rail-section h2 { margin-bottom: 6px; }
+  .m-right-rail .m-diagram-box { max-width: 168px; }
+  .m-grid-3col .m-right-rail { gap: 0; }
+  .m-right-rail .m-diagram-box + .m-rail-section { margin-top: 14px; }
+  .m-right-rail .m-rail-section + .m-rail-section { margin-top: 20px; }
+  .m-grid-3col .m-right-rail .m-rail-section { padding-inline: 8px; }
 }
 @media (max-width: 991.98px) {
   body:has(.m-grid-3col) .m-hero-banner { padding: 34px 0 24px; }
   body:has(.m-grid-3col) .m-hero-banner .m-hero-title { font-size: clamp(1.85rem, 7vw, 3rem); }
-  .m-grid-3col { max-width: 700px; margin: auto; grid-template-columns: minmax(0, 1fr); gap: 30px; }
-  .m-left-rail { display: contents; }
-  .m-grid-3col .m-center-col { order: -1; }
+  /* Keep the mobile sequence independent of the two desktop rails. */
+  .m-grid-3col { max-width: 700px; margin: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .m-grid-3col .m-left-rail, .m-grid-3col .m-right-rail { display: contents; }
+  .m-grid-3col :is(.m-diagram-box, .m-center-col, .m-quote-stack) { grid-column: 1 / -1; }
+  .m-grid-3col .m-center-col { order: -1; margin-block: 8px; }
   .m-grid-3col .headshot { margin: 0 auto; }
-  .m-right-rail-profile { margin: 0 auto; align-self: center; }
+  .m-portrait-block { margin: 0 auto; align-self: center; }
   .m-quote-stack { order: 1; gap: 22px; padding: 8px 0; width: min(100%, 32rem); margin: auto; }
-  .m-grid-3col .m-right-rail { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
   .m-grid-3col .m-diagram-box { order: -2; margin: 0 auto; max-width: 196px; }
 }
 @media (max-width: 540px) {
-  .m-grid-3col .m-right-rail { grid-template-columns: minmax(0, 1fr); }
+  .m-grid-3col { grid-template-columns: minmax(0, 1fr); }
   .m-center-col .home-intro + h2#news { margin-top: 30px; }
 }
 
