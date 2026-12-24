@@ -104,14 +104,16 @@ check(0 <= badge.find('class="m-diagram-box"') < badge.find("copy-email-btn"),
 check(0 <= badge.find("copy-email-btn") < badge.find("<h2>Link</h2>")
       < badge.find("include home-profile.html") < badge.find("<h2>Research</h2>")
       and badge.count("include home-profile.html") == 1, "Check Contact, Link and Research order")
-check("crest-frame" not in badge and badge.count("<rect ") == 3,
-      "Keep only the three internal blocks and no outer badge frame")
+check('<rect id="crest-frame"' in badge and badge.count('href="#crest-frame"') == 1
+      and 'id="crest-scroll"' in badge and 'id="crest-star"' in badge
+      and 'sysid-medal-shadow' not in badge,
+      "Keep the single light badge frame, nameplate and star without outer shadow")
 for branch in ("model-branch", "error-feedback"):
     route = re.search(rf'<path id="{branch}" d="([^"]+)"', badge)
     check(route and re.fullmatch(r"(?:M[\d.]+ [\d.]+(?:[HV][\d.]+){2})+", route[1]),
           f"Keep the {branch} route orthogonal")
 check('viewBox="0 0 264 181"' in badge and sorted(re.findall(r"<text [^>]*>([^<]+)</text>", badge)) ==
-      ["Control", "Identification", "Optimization", "System"],
+      ["Approximation", "Control", "Identification", "Optimization"],
       "Check badge dimensions and labels")
 home_css = read("assets/css/components.css")
 check("padding: 41px 0 clamp(138px, 17vh, 166px)" in home_css,
