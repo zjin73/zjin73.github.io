@@ -914,35 +914,27 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
 .m-profile-links a[aria-label="YouTube"] svg { width: 1.27em; }
 .m-hero-social a:focus-visible,
 .m-grid-3col :is(a,button):focus-visible { outline: 2px solid var(--qw-accent); outline-offset: 3px; }
-.m-grid-3col { gap: 36px; }
-.m-grid-3col .headshot {
-  width: 100%;
-  max-width: 168px;
-  height: auto;
-  aspect-ratio: 168 / 219;
-  border-radius: 0;
-  margin-bottom: 0;
-}
 .m-quote-stack {
   padding-inline: 8px;
-  gap: 34px;
+  gap: 44px;
 }
 .m-quote-stack .m-quote {
-  font: 400 14px/1.75 var(--qw-serif);
+  font: 400 14px/1.8 var(--qw-serif);
   text-align: left;
   text-wrap: pretty;
 }
+.m-quote-stack .m-quote:first-child { color: var(--qw-text); }
 .m-quote-stack footer {
-  margin-top: 8px;
-  text-align: right;
-  font: italic 14px/1.5 var(--qw-sans);
-  color: var(--qw-muted);
+  margin-top: 0;
+  text-align: start;
+  font: inherit;
+  color: inherit;
 }
 .m-quote-stack footer a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--qw-line);
-  text-underline-offset: 3px;
+  text-decoration-color: currentColor;
+  text-underline-offset: auto;
 }
 .m-quote-stack footer a:is(:hover,:focus-visible) {
   color: var(--qw-accent);
@@ -952,7 +944,7 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
 .m-center-col .home-intro strong { font-weight: inherit; color: inherit; }
 .m-center-col .home-intro p,
 .m-center-col .m-news-feed > li {
-  line-height: 1.667;
+  line-height: 1.6667;
   hyphens: none;
   word-break: normal;
   overflow-wrap: break-word;
@@ -964,43 +956,32 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
   font-weight: inherit;
   color: inherit;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: auto;
 }
 .m-center-col h2[id], .m-right-rail .m-rail-section h2 {
-  font-size: 25.33px;
-  line-height: 1.38;
+  font-size: 19pt;
+  line-height: 1.4;
+  letter-spacing: normal;
   margin: 0 0 12px;
 }
 .m-center-col .home-intro + h2#news { margin-top: 46px; }
 .m-right-rail .m-rail-section p {
-  font-size: 14.67px;
-  line-height: 1.667;
+  font-size: 11pt;
+  line-height: 1.6667;
   margin: 0 0 12px;
   text-wrap: balance;
 }
 .m-right-rail .m-rail-section p:last-child { margin-bottom: 0; }
 .m-right-rail .copy-email-btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 @media (min-width: 992px) {
-  .m-page-body:has(> .m-grid-3col),
-  body:has(.m-grid-3col) .m-hero-banner .m-page-shell { max-width: 1202px; }
-  body:has(.m-grid-3col) .m-hero-banner { padding: 41px 0 clamp(138px, 17vh, 166px); }
-  body:has(.m-grid-3col) .m-hero-banner .m-hero-title { font-size: 60px; line-height: 1.1; }
-  .m-grid-3col {
-    grid-template-columns: minmax(150px, 1fr) minmax(0, 4.43fr) minmax(150px, 1fr);
-    column-gap: clamp(24px, 2.75vw, 37px);
-    padding-top: 26px;
-  }
-  .m-grid-3col .m-center-col { padding-top: 14px; }
   .m-grid-3col .m-portrait-block { margin-bottom: 44px; }
-  .m-center-col .home-intro p, .m-center-col .m-news-feed > li {
-    font-size: 18.67px;
-    text-align: justify;
-  }
+  .m-center-col .home-intro p, .m-center-col .m-news-feed > li { font-size: 14pt; }
+  .m-center-col .home-intro p { text-align: justify; }
+  .m-center-col .m-news-feed > li { text-align: start; }
   .m-right-rail .m-diagram-box { max-width: 168px; }
-  .m-grid-3col .m-right-rail { gap: 0; }
   .m-right-rail .m-diagram-box + .m-rail-section { margin-top: 14px; }
   .m-right-rail .m-rail-section + .m-rail-section { margin-top: 20px; }
-  .m-grid-3col .m-right-rail .m-rail-section { padding-inline: 8px; }
+  .m-right-rail .copy-email-btn { font-size: clamp(13px, 8.75cqi, 11pt); gap: 3px; }
 }
 @media (max-width: 991.98px) {
   body:has(.m-grid-3col) .m-hero-banner { padding: 34px 0 24px; }
@@ -1075,11 +1056,11 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
 
 /* Flat system identification diagram. Geometry lives in right-rail.html. */
 .m-diagram-svg {
-  color: #080c10;
+  color: #000000;
   --badge-face: #deebf7;
   --badge-edge: #0c2836;
-  --badge-blue: #075996;
-  --badge-red: #c10008;
+  --badge-blue: #005a9c;
+  --badge-red: #c00000;
 }
 @media (prefers-color-scheme: dark) {
   .m-diagram-svg {

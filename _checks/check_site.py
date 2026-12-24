@@ -134,8 +134,14 @@ check(svg.get("viewBox") == "0 0 264 181"
       ["Approximation", "Control", "Identification", "Optimization", "System"],
       "Check badge dimensions and labels")
 home_css = read("assets/css/components.css")
-check("padding: 41px 0 clamp(138px, 17vh, 166px)" in home_css,
+layout_css = read("assets/css/layout.css")
+check("padding: 42px 0 186px" in layout_css and "letter-spacing: 2px" in layout_css,
       "Check the desktop name spacing")
+check("max-width: 1280px" in layout_css and "padding-inline: 48px" in layout_css
+      and "minmax(0, 4fr)" in layout_css and "font-size: 14pt" in home_css,
+      "Check homepage grid proportions and body type")
+check("--qw-link: #023ab4" in read("assets/css/typography.css"),
+      "Keep the homepage text link blue distinct from the heading blue")
 check("limit: 3" in read("_includes/news.html"), "Homepage news limit changed")
 check(read("_includes/sidebar.html").count("<footer>—&nbsp;") == 4, "Check four quote credits")
 for path in ("pages/blog.html", "_layouts/blog-post.html"):

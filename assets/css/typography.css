@@ -20,7 +20,7 @@
   --qw-panel: #f7f9fb;
   --qw-accent: #0249e1;
   --qw-crimson: #cc0000;
-  --qw-link: #0249e1;
+  --qw-link: #023ab4;
   --qw-accent-soft: #eaf1fb;
   --qw-honor: #a36a12;
   --qw-diagram-bg: #ffffff;
@@ -61,6 +61,19 @@ body {
 .main-column strong {
   color: var(--qw-ink);
 }
+
+/* Darker link blue and full-strength underlines in homepage prose only. */
+.m-grid-3col :is(.m-center-col, .m-rail-section p) a {
+  color: var(--qw-link);
+  text-decoration: underline currentColor;
+  text-decoration-thickness: auto;
+  text-underline-offset: auto;
+}
+.m-grid-3col :is(.m-center-col, .m-rail-section p) a:is(:hover, :focus-visible) {
+  color: var(--qw-accent);
+}
+.m-grid-3col .m-right-rail .copy-email-btn { color: var(--qw-link); }
+.m-grid-3col .m-right-rail .copy-email-btn:is(:hover, :focus-visible) { color: var(--qw-accent); }
 
 ::selection {
   color: #ffffff;
