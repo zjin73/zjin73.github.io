@@ -6,7 +6,8 @@
 
 - 只更新信息时，先找数据文件、Markdown 或现有 include。沿用邻近条目，保留作者的拼写、年份、状态、原有链接和 DOM 顺序。不要在模板另抄一份数据。上传文件和注册展示记录通常是两步。
 - 只更新样式时，保留页面路径、锚点、导航、集合、排序、移动端顺序和交互。禁止顺便调整文章、履历、研究结论、发表状态或外链。样式放进现有 CSS，新增局部样式用页面类限定。
-- 首页固定为左侧系统辨识勋章与四条引言，中间 About me 和 News，右侧个人照片与五个社交图标（LinkedIn、X、GitHub、Substack、YouTube）、Contact 标题与可复制邮箱、Research、Teaching、Blog、Open Source。站名字样前没有图标，保留 favicon。不要重复学校和城市。
+- 首页桌面端从左至右依次为个人照片、五个社交图标（LinkedIn、X、GitHub、Substack、YouTube）、Contact 与可复制邮箱及 Research、Teaching、Blog、Open Source 所在的个人栏，中间 About me 和 News，右侧系统辨识勋章与四条引言。保留姓名下方大留白、原导航及 favicon。站名旁不加图标，不重复学校和城市。
+- 旧文件名与当前左右位置相反。左栏用 `_includes/right-rail.html`，右栏用 `_includes/sidebar.html`。不要按文件名推断位置。勋章保持 264×166 的 SVG 坐标、桌面最大宽 168px、盾形金边与深蓝卷带，保留四个标签、电网图和红蓝回路。
 - 保留子页结构、课程与教学经历的区别、英文文章与中文配对方式、分类年份和已有跳转。除非任务明确改变设计，勿增加首页快捷导航、卡片或新的框架、字体、图标库。
 - 四条引言署名前用长横线和不换行空格。保留出处链接、title 和 aria-label 中的归属限定。不要把相关论述改写成已确认的逐字引文。
 

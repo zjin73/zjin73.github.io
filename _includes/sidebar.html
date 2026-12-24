@@ -1,9 +1,8 @@
 <aside id="sidebar" class="m-left-rail" aria-label="System identification badge and quotations">
   <div class="m-diagram-box">
     <svg class="m-diagram-svg" viewBox="0 0 264 166" role="img" aria-labelledby="id-title id-desc" fill="none" stroke-linecap="butt" stroke-linejoin="miter">
-      <title id="id-title">Identification, control, power-grid system, approximation and optimization embossed badge</title>
-      <desc id="id-desc">A three-dimensional brushed-metal and cloisonne-enamel identification badge with sculpted relief: Identification sits at the top between excitation and response waveforms; Control sits above a raised black forward rail leading into a fused cooling tower, transmission pylon, and substation assembly and bold output arrow; an elongated embossed Approximation plaque runs in parallel below; and a raised crimson feedback loop passes through a beveled Optimization plaque back beneath the forward rail.</desc>
-
+      <title id="id-title">System identification and control · power grid crest</title>
+      <desc id="id-desc">A gold-edged enamel shield. Excitation and response flank Identification. The Control path drives a cooling tower, transmission pylon and substation. The parallel Approximation path meets the measured output at a comparator, and the red Optimization loop returns the error.</desc>
       <defs>
         <!-- Outer medal cast shadow & relief elevation filters (userSpaceOnUse avoids 1D bbox clipping) -->
         <filter id="sysid-medal-shadow" filterUnits="userSpaceOnUse" x="-16" y="-16" width="288" height="192">
@@ -62,11 +61,6 @@
           <stop offset="100%" style="stop-color: var(--medal-rim-3);"/>
         </linearGradient>
 
-        <linearGradient id="sysid-bezel-highlight" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" style="stop-color: var(--medal-rim-spec);"/>
-          <stop offset="55%" stop-color="rgba(255, 255, 255, 0.14)"/>
-          <stop offset="100%" stop-color="rgba(0, 0, 0, 0.35)"/>
-        </linearGradient>
 
         <linearGradient id="sysid-tray-grad" x1="12%" y1="0%" x2="88%" y2="100%">
           <stop offset="0%" style="stop-color: var(--medal-tray-1);"/>
@@ -74,11 +68,6 @@
           <stop offset="100%" style="stop-color: var(--medal-tray-3);"/>
         </linearGradient>
 
-        <linearGradient id="sysid-enamel-sheen" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" style="stop-color: var(--medal-sheen-top);"/>
-          <stop offset="58%" style="stop-color: var(--medal-sheen-mid);"/>
-          <stop offset="100%" stop-color="rgba(255, 255, 255, 0)"/>
-        </linearGradient>
 
         <linearGradient id="sysid-plaque-grad" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" style="stop-color: var(--medal-plaque-1);"/>
@@ -117,36 +106,44 @@
           <stop offset="100%" style="stop-color: var(--medal-red-2);"/>
         </linearGradient>
 
-        <clipPath id="sysid-tray-clip">
-          <rect x="6.5" y="6.5" width="243" height="144" rx="7.5"/>
-        </clipPath>
+        <!-- Cast rim and navy enamel scroll. The same metal is used for the two model plaques. -->
+        <linearGradient id="crest-gilt" x1="0%" y1="10%" x2="95%" y2="85%">
+          <stop stop-color="#83531d"/><stop offset=".14" stop-color="#fff0b7"/>
+          <stop offset=".31" stop-color="#b07a34"/><stop offset=".5" stop-color="#ffe7a3"/>
+          <stop offset=".71" stop-color="#956124"/><stop offset=".9" stop-color="#ffdf90"/>
+          <stop offset="1" stop-color="#976120"/>
+        </linearGradient>
+        <linearGradient id="crest-navy" x2="0%" y2="100%">
+          <stop stop-color="#395983"/><stop offset=".38" stop-color="#183858"/>
+          <stop offset="1" stop-color="#081932"/>
+        </linearGradient>
+        <path id="crest-shield" d="M14 22Q85 23 132 6Q179 23 250 22L246 82C243 132 186 139 132 160C78 139 21 132 18 82Z"/>
+        <path id="crest-scroll" d="M28 16Q132 1 236 16V41Q132 29 28 41Z"/>
+        <path id="crest-star" d="M0-6L1.7-1.7L6 0L1.7 1.7L0 6L-1.7 1.7L-6 0L-1.7-1.7Z"/>
       </defs>
 
-      <g transform="translate(4, 2.5)">
-        <!-- Outer sculpted brushed-metal medal bezel -->
-        <rect x="1.5" y="1.5" width="253" height="154" rx="12" fill="url(#sysid-bezel-grad)" filter="url(#sysid-medal-shadow)"/>
-        <rect x="2.6" y="2.6" width="250.8" height="151.8" rx="11" stroke="url(#sysid-bezel-highlight)" stroke-width="1.2"/>
+      <g stroke-linejoin="round" filter="url(#sysid-medal-shadow)">
+        <use href="#crest-shield" fill="url(#sysid-tray-grad)" stroke="url(#sysid-bezel-grad)" stroke-width="7"/>
+        <use href="#crest-shield" stroke="url(#crest-gilt)" stroke-width="4"/>
+        <use href="#crest-shield" transform="translate(132 82) scale(.964 .935) translate(-132 -82)" stroke="#94703c" stroke-opacity=".72" stroke-width="1.4"/>
+        <path d="M23 30L25 78Q26 98 42 109L124 33Z" fill="#fff" fill-opacity=".075"/>
+        <path d="M79 137Q105 145 132 155Q159 145 185 137Z" fill="url(#crest-navy)"/>
+        <path d="M96 140L121 143M143 143L168 140" stroke="#ebc579" stroke-width="1.8"/>
+        <use href="#crest-star" x="132" y="146" fill="#ffdc84"/>
+      </g>
 
-        <!-- Sunken cloisonne enamel face with inner recessed shadow & glossy catchlight -->
-        <rect x="6.5" y="6.5" width="243" height="144" rx="7.5" fill="url(#sysid-tray-grad)"/>
-        <g clip-path="url(#sysid-tray-clip)">
-          <polygon points="6.5,6.5 196,6.5 96,150.5 6.5,150.5" fill="url(#sysid-enamel-sheen)"/>
-          <path d="M6.5 148V12Q6.5 6.5 12 6.5H247" stroke="#030f1e" stroke-opacity="0.22" stroke-width="3.6"/>
-          <path d="M6.5 148V12Q6.5 6.5 12 6.5H247" stroke="#030f1e" stroke-opacity="0.34" stroke-width="1.6"/>
-          <path d="M11 149.8H243Q249 149.8 249 143.8V11" stroke="#ffffff" stroke-opacity="0.58" stroke-width="1.4"/>
-        </g>
+      <g filter="url(#sysid-relief-cast)" stroke-linejoin="round">
+        <path d="M30 22L3 27L12 37L5 51L36 44L31 36M234 22L261 27L252 37L259 51L228 44L233 36" fill="url(#crest-navy)" stroke="url(#crest-gilt)" stroke-width="2.3"/>
+        <path d="M28 41L36 44V37M236 41L228 44V37" fill="#061226" stroke="#bd944d" stroke-width="1.4"/>
+        <use href="#crest-scroll" fill="url(#crest-navy)" stroke="url(#crest-gilt)" stroke-width="3"/>
+        <path d="M37 31H44V23H51V27H58V20H65M199 30C204 30 207 19 213 21S220 28 227 25" stroke="#f4d899" stroke-width="2.6"/>
+        <text x="132" y="28.4" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="20" fill="#fff3ce">Identification</text>
+      </g>
 
-        <!-- Top band: embossed step excitation, stamped Identification header, and response curve -->
-        <g filter="url(#sysid-relief-cast)">
-          <path d="M15 24H23V16H31V20.5H39V13H47" stroke="url(#sysid-ink-stroke-grad)" stroke-width="2.4" stroke-linecap="square"/>
-          <path d="M209 24C215 24 218 13.5 225 13.5S233 20 238 18.5H242" stroke="url(#sysid-blue-stroke-grad)" stroke-width="2.4" stroke-linecap="round"/>
-        </g>
-        <text x="128" y="23.5" text-anchor="middle" font-family="Lato, sans-serif" font-size="17.5" font-weight="700" filter="url(#sysid-text-emboss)">
-          <tspan fill="url(#sysid-red-grad)">Id</tspan><tspan fill="url(#sysid-ink-grad)">entification</tspan>
-        </text>
-
+      <!-- The pylon carries the forward path. The lower blue path shares its input. -->
+      <g transform="translate(16.8 15) scale(.90 .87)" font-family="Lato, sans-serif" font-weight="700" text-anchor="middle">
         <!-- Forward channel: embossed Control -> raised metal bus -> fused grid plant -> output arrow -->
-        <text x="43" y="45.5" text-anchor="middle" font-family="Lato, sans-serif" font-size="15.5" font-weight="700" fill="url(#sysid-ink-grad)" filter="url(#sysid-text-emboss)">Control</text>
+        <text x="53" y="48.5" text-anchor="middle" font-family="Lato, sans-serif" font-size="17" font-weight="700" fill="url(#sysid-ink-grad)" filter="url(#sysid-text-emboss)">Control</text>
         <g filter="url(#sysid-relief-cast)">
           <g stroke="url(#sysid-ink-stroke-grad)" stroke-width="4.8">
             <path d="M14 54H86"/>
@@ -189,9 +186,10 @@
           <path d="M76.5 89L81.5 92L76.5 95Z" fill="url(#sysid-blue-grad)"/>
         </g>
         <g filter="url(#sysid-plaque-shadow)">
+          <rect x="80" y="75.5" width="137" height="33" rx="5" fill="url(#crest-gilt)"/>
           <rect x="82" y="77.5" width="133" height="29" rx="3.5" fill="url(#sysid-plaque-grad)" stroke="url(#sysid-blue-grad)" stroke-width="2.8"/>
           <path d="M84.5 79.6H212.5" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1"/>
-          <text x="148.5" y="97.5" text-anchor="middle" font-family="Lato, sans-serif" font-size="15.8" font-weight="700" fill="url(#sysid-blue-grad)" filter="url(#sysid-text-emboss)">Approximation</text>
+          <text x="148.5" y="98" text-anchor="middle" font-family="Lato, sans-serif" font-size="17.6" font-weight="700" fill="url(#sysid-blue-grad)" filter="url(#sysid-text-emboss)">Approximation</text>
         </g>
 
         <!-- Comparison links + raised crimson feedback loop through beveled Optimization plaque -->
@@ -201,16 +199,13 @@
           <path d="M226 54V83" stroke="url(#sysid-ink-stroke-grad)" stroke-width="2.8"/>
           <path d="M223 81.5L226 86.5L229 81.5Z" fill="url(#sysid-ink-grad)"/>
 
-          <path d="M226 97V126Q226 130 222 130H194.5" stroke="url(#sysid-red-stroke-grad)" stroke-width="3.8" stroke-linejoin="round"/>
-          <path d="M197 126.5L190.5 130L197 133.5Z" fill="url(#sysid-red-grad)"/>
-          <path d="M64 130H32Q27 130 27 125V65" stroke="url(#sysid-red-stroke-grad)" stroke-width="3.8" stroke-linejoin="round"/>
-          <path d="M22.5 67.5L27 59.5L31.5 67.5Z" fill="url(#sysid-red-grad)"/>
-          <path d="M224 128.7H195M63.5 128.7H32.5" stroke="#ffffff" stroke-opacity="0.28" stroke-width="0.8"/>
+          <path d="M226 97Q222 116 191 127M65 127Q27 117 27 68" stroke="url(#sysid-red-stroke-grad)" stroke-width="4"/>
+          <path d="M198 120L188 128L201 129ZM22 69L27 60L32 69Z" fill="url(#sysid-red-grad)"/>
         </g>
         <g filter="url(#sysid-plaque-shadow)">
-          <rect x="64" y="115.5" width="126" height="29" rx="3.5" fill="url(#sysid-plaque-grad)" stroke="url(#sysid-red-grad)" stroke-width="2.8"/>
-          <path d="M66.5 117.6H187.5" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1"/>
-          <text x="127" y="135.5" text-anchor="middle" font-family="Lato, sans-serif" font-size="16.2" font-weight="700" fill="url(#sysid-red-grad)" filter="url(#sysid-text-emboss)">Optimization</text>
+          <path d="M60 113H196L191 125L196 137H60L65 125Z" fill="url(#sysid-plaque-grad)" stroke="url(#crest-gilt)" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M60 113H196L191 125L196 137H60L65 125Z" stroke="url(#sysid-red-grad)" stroke-width="2" stroke-linejoin="round"/>
+          <text x="128" y="131" font-size="17.8" fill="url(#sysid-red-grad)" filter="url(#sysid-text-emboss)">Optimization</text>
         </g>
 
         <!-- Raised mismatch comparator jewel -->

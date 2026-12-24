@@ -991,7 +991,8 @@
   margin: 0 0 1.4rem;
 }
 
-/* Homepage: portrait, main text, and contact column */
+/* Historical selectors are kept for compatibility. Desktop follows the include order:
+   .m-right-rail = profile on the left, .m-left-rail = crest and quotes on the right. */
 body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: transparent; }
 .m-right-rail-profile {
   display: flex;
@@ -1028,7 +1029,7 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
 }
 .m-quote-stack {
   padding-inline: 8px;
-  gap: 26px;
+  gap: 32px;
 }
 .m-quote-stack .m-quote {
   font: 400 14px/1.7 var(--qw-serif);
@@ -1100,19 +1101,21 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
     font-size: 18.67px;
     text-align: justify;
   }
-  .m-left-rail .m-diagram-box { max-width: 168px; margin-bottom: 14px; }
-  .m-grid-3col .m-right-rail .m-rail-section { padding-inline: 8px; }
+  .m-left-rail .m-diagram-box { max-width: 168px; margin-bottom: 22px; }
+  .m-grid-3col .m-right-rail .m-rail-section { padding-inline: 2px; }
+  .m-grid-3col .m-right-rail .m-rail-section h2 { margin-bottom: 6px; }
 }
 @media (max-width: 991.98px) {
   body:has(.m-grid-3col) .m-hero-banner { padding: 34px 0 24px; }
   body:has(.m-grid-3col) .m-hero-banner .m-hero-title { font-size: clamp(1.85rem, 7vw, 3rem); }
   .m-grid-3col { max-width: 700px; margin: auto; grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .m-left-rail { display: contents; }
+  .m-grid-3col .m-center-col { order: -1; }
   .m-grid-3col .headshot { margin: 0 auto; }
   .m-right-rail-profile { margin: 0 auto; align-self: center; }
   .m-quote-stack { order: 1; gap: 22px; padding: 8px 0; width: min(100%, 32rem); margin: auto; }
   .m-grid-3col .m-right-rail { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  .m-grid-3col .m-diagram-box { margin: 0 auto; max-width: 196px; }
+  .m-grid-3col .m-diagram-box { order: -2; margin: 0 auto; max-width: 196px; }
 }
 @media (max-width: 540px) {
   .m-grid-3col .m-right-rail { grid-template-columns: minmax(0, 1fr); }
@@ -1176,12 +1179,9 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
   --medal-rim-1: #2f4e6d;
   --medal-rim-2: #0c2136;
   --medal-rim-3: #030e1a;
-  --medal-rim-spec: rgba(214, 234, 255, 0.58);
   --medal-tray-1: #f2f8ff;
   --medal-tray-2: #dfeefc;
   --medal-tray-3: #c4dcf5;
-  --medal-sheen-top: rgba(255, 255, 255, 0.42);
-  --medal-sheen-mid: rgba(255, 255, 255, 0.14);
   --medal-plaque-1: #ffffff;
   --medal-plaque-2: #f4f8fd;
   --medal-plaque-3: #e3ecf6;
@@ -1210,21 +1210,18 @@ body:has(.m-grid-3col) #navbar:not(.m-nav-scrolled) { border-bottom-color: trans
     --medal-rim-1: #cbd5e1;
     --medal-rim-2: #64748b;
     --medal-rim-3: #334155;
-    --medal-rim-spec: rgba(255, 255, 255, 0.72);
     --medal-tray-1: #223349;
     --medal-tray-2: #172334;
     --medal-tray-3: #0f1722;
-    --medal-sheen-top: rgba(255, 255, 255, 0.14);
-    --medal-sheen-mid: rgba(255, 255, 255, 0.04);
     --medal-plaque-1: #283446;
     --medal-plaque-2: #1c2432;
     --medal-plaque-3: #141a24;
     --medal-ink-1: #f8fafc;
     --medal-ink-2: #cbd5e1;
     --medal-blue-1: #7cb8ff;
-    --medal-blue-2: #3b82f6;
+    --medal-blue-2: #69aafa;
     --medal-red-1: #fb8585;
-    --medal-red-2: #dc2626;
+    --medal-red-2: #ff7373;
   }
   .sysid-badge-bg { fill: #182332; }
   .sysid-badge-frame { stroke: #94a3b8; }

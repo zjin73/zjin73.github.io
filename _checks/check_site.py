@@ -93,6 +93,15 @@ for path in ("_includes/presentations.md", "_includes/teaching.html", "_data/new
 layout = read("_layouts/homepage.html")
 check(layout.count("?v={{ css_version }}") == 4, "Check the four CSS version references")
 check("m-grid-3col" in layout and "include right-rail.html" in layout, "Homepage layout changed")
+check(0 <= layout.find("include right-rail.html") < layout.find("main-column m-center-col")
+      < layout.find("include sidebar.html"), "Expected profile, main text, then badge on desktop")
+badge = read("_includes/sidebar.html")
+check('viewBox="0 0 264 166"' in badge and all(label in badge for label in
+      (">Identification<", ">Control<", ">Approximation<", ">Optimization<")),
+      "Check badge dimensions and labels")
+home_css = read("assets/css/components.css")
+check("padding: 41px 0 clamp(138px, 17vh, 166px)" in home_css,
+      "Check the desktop name spacing")
 check("limit: 3" in read("_includes/news.html"), "Homepage news limit changed")
 check(read("_includes/sidebar.html").count("<footer>—&nbsp;") == 4, "Check four quote credits")
 for path in ("assets/css/layout.css", "assets/css/typography.css",
