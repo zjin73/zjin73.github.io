@@ -1,142 +1,74 @@
 ---
 layout: homepage
-published: false
 title: Research Themes
 permalink: /research/themes/
-description: Concise overview of System Identification, Motion Planning & MPC, and Ceramic Plate Temperature Control.
+description: My research on identifying robot payloads and coordinating the motion of multiple robotic arms.
 ---
-<p class="m-subpage-lead">
-  My work connects experimental modeling, trajectory planning and feedback control. See <a href="{{ '/research/publications/' | relative_url }}">Publications</a> and <a href="{{ '/research/talks/' | relative_url }}">Talks</a>.
-</p>
-
-<!-- Theme 1: System Identification -->
 <section class="theme-block" aria-labelledby="theme-sysid">
-  <h2 id="theme-sysid">1. System Identification</h2>
-  <div class="theme-meta">
-    <div><strong>Duration:</strong> 2026 – Present</div>
-    <div><strong>Institution:</strong> Nanjing University of Aeronautics and Astronautics (NUAA)</div>
+  <div>
+    <h2 id="theme-sysid">System Identification</h2>
+    <p>I study how to identify a system’s dynamics from limited measurements. When a robot picks up an unfamiliar object, I use a diffusion model to estimate its mass, center of mass, and inertia from the first moments of motion. I then refine these estimates online for model predictive control.</p>
   </div>
-
-  <figure class="theme-figure-card theme-figure-compact">
-    <svg viewBox="0 0 680 218" class="theme-sysid-svg" role="img" aria-label="System identification closed-loop architecture linking informative test excitation, physical system G0, parameterized model G-hat, prediction-error estimation, and downstream control synthesis">
+  <figure>
+    <svg viewBox="0 0 360 240" role="img" aria-labelledby="payload-title payload-desc" fill="none" stroke-linejoin="round">
+      <title id="payload-title">Identifying an unknown payload</title>
+      <desc id="payload-desc">The measured and predicted joint torques are compared. Their difference helps update the payload parameters in the robot model.</desc>
       <defs>
-        <marker id="sid-arr-blue" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="5.5" markerHeight="4.5" orient="auto">
-          <path d="M 0 0.5 L 7.5 3 L 0 5.5 z" fill="var(--qw-accent)"/>
-        </marker>
-        <marker id="sid-arr-amber" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="5.5" markerHeight="4.5" orient="auto">
-          <path d="M 0 0.5 L 7.5 3 L 0 5.5 z" fill="var(--qw-honor)"/>
-        </marker>
-        <marker id="sid-arr-crimson" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="5.5" markerHeight="4.5" orient="auto">
-          <path d="M 0 0.5 L 7.5 3 L 0 5.5 z" fill="var(--qw-crimson)"/>
+        <marker id="id-arrow" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto">
+          <path d="M0 0L8 4L0 8Z" fill="var(--qw-accent)"/>
         </marker>
       </defs>
-
-      <!-- Informative Excitation Input u(t) -->
-      <path d="M 24 38 H 34 V 26 H 44 V 38 H 56" fill="none" stroke="var(--qw-accent)" stroke-width="1.35"/>
-      <text x="40" y="19" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">PRBS / Step</text>
-      <line x1="18" y1="54" x2="108" y2="54" stroke="var(--qw-accent)" stroke-width="1.6" marker-end="url(#sid-arr-blue)"/>
-      <text x="64" y="47" text-anchor="middle" fill="var(--qw-accent)" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">u(t)</text>
-
-      <!-- Physical System G0 -->
-      <rect x="108" y="30" width="154" height="48" rx="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-accent)" stroke-width="1.6"/>
-      <rect x="109" y="31" width="152" height="5" rx="1.5" fill="var(--qw-accent)" opacity="0.14"/>
-      <text x="185" y="52" text-anchor="middle" fill="var(--qw-ink)" font-size="11.5" font-weight="700" font-family="'Lato', sans-serif">Physical System G₀(s)</text>
-      <text x="185" y="68" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">Experimental Plant Data</text>
-
-      <!-- Measurement Noise + Output y(t) -->
-      <line x1="262" y1="54" x2="346" y2="54" stroke="var(--qw-accent)" stroke-width="1.6" marker-end="url(#sid-arr-blue)"/>
-      <text x="304" y="46" text-anchor="middle" fill="var(--qw-ink)" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">y(t)</text>
-      <line x1="304" y1="22" x2="304" y2="49" stroke="var(--qw-muted)" stroke-width="1.2" stroke-dasharray="2.5 2" marker-end="url(#sid-arr-amber)"/>
-      <text x="304" y="16" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">noise v(t)</text>
-
-      <!-- Parallel Branch to Candidate Model -->
-      <circle cx="80" cy="54" r="3" fill="var(--qw-accent)"/>
-      <polyline points="80,54 80,142 108,142" fill="none" stroke="var(--qw-accent)" stroke-width="1.5" marker-end="url(#sid-arr-blue)"/>
-
-      <!-- Parameterized Model G-hat -->
-      <rect x="108" y="118" width="154" height="48" rx="4" fill="var(--qw-diagram-soft)" stroke="var(--qw-honor)" stroke-width="1.6"/>
-      <rect x="109" y="119" width="152" height="5" rx="1.5" fill="var(--qw-honor)" opacity="0.16"/>
-      <text x="185" y="140" text-anchor="middle" fill="var(--qw-ink)" font-size="11.5" font-weight="700" font-family="'Lato', sans-serif">Model Ĝ(s, θ̂)</text>
-      <text x="185" y="156" text-anchor="middle" fill="var(--qw-honor)" font-size="9" font-family="ui-monospace, monospace">Generative Prior + Structure</text>
-
-      <!-- Model Output y-hat(t) -> Summer -->
-      <polyline points="262,142 356,142 356,64" fill="none" stroke="var(--qw-honor)" stroke-width="1.5" marker-end="url(#sid-arr-amber)"/>
-      <text x="308" y="134" text-anchor="middle" fill="var(--qw-honor)" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">ŷ(t)</text>
-
-      <!-- Prediction Error Comparator Summer -->
-      <circle cx="356" cy="54" r="10" fill="var(--qw-diagram-bg)" stroke="var(--qw-crimson)" stroke-width="1.6"/>
-      <text x="356" y="58" text-anchor="middle" fill="var(--qw-ink)" font-size="12" font-family="ui-monospace, monospace">+</text>
-      <text x="368" y="77" fill="var(--qw-crimson)" font-size="11" font-weight="700" font-family="ui-monospace, monospace">−</text>
-
-      <!-- Residual e(t) -> Parameter Estimator -->
-      <line x1="366" y1="54" x2="434" y2="54" stroke="var(--qw-crimson)" stroke-width="1.6" marker-end="url(#sid-arr-crimson)"/>
-      <text x="400" y="45" text-anchor="middle" fill="var(--qw-crimson)" font-size="10" font-weight="700" font-family="ui-monospace, monospace">e = y − ŷ</text>
-
-      <!-- Estimator Block -->
-      <rect x="434" y="30" width="122" height="48" rx="4" fill="var(--qw-diagram-bg)" stroke="var(--qw-crimson)" stroke-width="1.55"/>
-      <text x="495" y="51" text-anchor="middle" fill="var(--qw-ink)" font-size="11" font-weight="700" font-family="'Lato', sans-serif">Update θ̂</text>
-      <text x="495" y="67" text-anchor="middle" fill="var(--qw-muted)" font-size="9" font-family="ui-monospace, monospace">min ‖y − ŷ‖² + Reg.</text>
-
-      <!-- Iterative Update Loop back to Model -->
-      <polyline points="495,78 495,188 185,188 185,166" fill="none" stroke="var(--qw-crimson)" stroke-width="1.35" stroke-dasharray="4 3" marker-end="url(#sid-arr-crimson)"/>
-      <text x="342" y="182" text-anchor="middle" fill="var(--qw-crimson)" font-size="9" font-style="italic" font-family="'Merriweather', Georgia, serif">parameter refinement &amp; residual validation</text>
-
-      <!-- Validated Model -> Downstream Control Synthesis -->
-      <line x1="556" y1="54" x2="588" y2="54" stroke="var(--qw-accent)" stroke-width="1.6" marker-end="url(#sid-arr-blue)"/>
-      <rect x="588" y="30" width="76" height="48" rx="4" fill="var(--qw-diagram-soft)" stroke="var(--qw-accent)" stroke-width="1.55"/>
-      <text x="626" y="51" text-anchor="middle" fill="var(--qw-accent)" font-size="11" font-weight="700" font-family="'Lato', sans-serif">Control</text>
-      <text x="626" y="66" text-anchor="middle" fill="var(--qw-muted)" font-size="8.8" font-family="ui-monospace, monospace">MPC / PID</text>
+      <g stroke="var(--qw-muted)" stroke-width="2">
+        <path d="M14 110H156" opacity=".35"/>
+        <path d="M28 109L32 94H62L66 109Z" fill="var(--qw-diagram-soft)"/>
+        <path d="M47 90L80 29L138 54" stroke-width="16" stroke-linecap="round"/>
+        <path d="M47 90L80 29L138 54" stroke-width="11" stroke="var(--qw-line)"/>
+        <g fill="var(--qw-diagram-bg)">
+          <circle cx="47" cy="90" r="11"/><circle cx="80" cy="29" r="11"/><circle cx="138" cy="54" r="8"/>
+        </g>
+        <path d="M138 62V69M120 81V69H156V81"/>
+      </g>
+      <g fill="var(--qw-accent)">
+        <circle cx="47" cy="90" r="4"/><circle cx="80" cy="29" r="4"/><circle cx="138" cy="54" r="3"/>
+        <rect x="123" y="74" width="30" height="25" rx="2"/>
+      </g>
+      <g stroke="var(--qw-accent)" stroke-width="1.8">
+        <rect x="23" y="144" width="137" height="54" rx="4" fill="var(--qw-diagram-soft)"/>
+        <path d="M171 65H294" marker-end="url(#id-arrow)"/>
+        <path d="M160 171H310V81" marker-end="url(#id-arrow)"/>
+        <path d="M310 50V34H273" marker-end="url(#id-arrow)"/>
+        <circle cx="310" cy="65" r="14"/>
+      </g>
+      <g stroke="var(--qw-crimson)" stroke-width="1.8">
+        <rect x="162" y="8" width="110" height="36" rx="4"/>
+        <path d="M272 17H346V222H92V199"/>
+        <path d="M87 206L92 199L97 206"/>
+      </g>
+      <g font-size="15" text-anchor="middle" fill="var(--qw-ink)">
+        <text x="138" y="92" fill="white" font-weight="700">?</text>
+        <text x="91" y="166">Robot model</text>
+        <text x="91" y="185" fill="var(--qw-muted)">with payload</text>
+        <text x="228" y="86">Measured</text><text x="228" y="104">torque</text>
+        <text x="228" y="143">Predicted</text><text x="228" y="161">torque</text>
+        <text x="310" y="70" font-size="19">Σ</text>
+        <text x="284" y="59">+</text><text x="298" y="94">−</text>
+        <text x="217" y="31" fill="var(--qw-crimson)">Estimator</text>
+        <text x="237" y="214" fill="var(--qw-crimson)">Payload update</text>
+      </g>
     </svg>
-    <figcaption>Figure 1. From test inputs and measured outputs to model refinement and controller design.</figcaption>
+    <figcaption>Estimating a payload from joint torque measurements.</figcaption>
   </figure>
-
-  <p>
-    When a physical model is incomplete or changes over time, how can we infer the dynamics from measured inputs and outputs? I focus on designing informative experiments and finding low-order models that retain the dynamics needed for prediction and feedback control.
-  </p>
 </section>
 
-<!-- Theme 2: Motion Planning & MPC -->
 <section class="theme-block" aria-labelledby="theme-motion">
-  <h2 id="theme-motion">2. Motion Planning &amp; MPC</h2>
-  <div class="theme-meta">
-    <div><strong>Duration:</strong> 2024 – 2027</div>
-    <div><strong>Institution:</strong> Nanjing University of Aeronautics and Astronautics (NUAA)</div>
+  <div>
+    <h2 id="theme-motion">Motion Planning and Control</h2>
+    <p>In a shared workspace, a clear path for one robot arm can put it in the way of another. I use diffusion to plan coordinated trajectories and flow matching to adjust them as obstacles move. I also study how model predictive control can help the arms track these paths within their joint and torque limits.</p>
   </div>
-
-  <div class="theme-figure-grid">
-    <figure class="theme-figure-card">
-      <img src="{{ '/assets/img/theme-motion-scene.webp' | relative_url }}" alt="Four-arm Franka Panda cooperative planning scene" width="900" height="675" loading="lazy" decoding="async">
-      <figcaption>Figure 2a. Four seven-axis Panda arms following coordinated, collision-free paths.</figcaption>
-    </figure>
-    <figure class="theme-figure-card">
-      <img src="{{ '/assets/img/theme-rf-benchmark.webp' | relative_url }}" alt="RF-Diffusion planning time scaling across 1 to 8 robotic arms" width="518" height="315" loading="lazy" decoding="async">
-      <figcaption>Figure 2b. Planning time for RF-Diffusion and the baseline as the number of arms increases from one to eight.</figcaption>
-    </figure>
-  </div>
-
-  <p>
-    Several robots sharing a workspace must move smoothly without colliding. I study how motion planning and model predictive control (MPC) can coordinate their trajectories while respecting physical and kinematic limits and responding to moving obstacles.
-  </p>
-</section>
-
-<!-- Theme 3: Ceramic Plate Temperature Control (Semiconductor Manufacturing) -->
-<section class="theme-block" aria-labelledby="theme-ceramic">
-  <h2 id="theme-ceramic">3. Temperature Control of Ceramic Heating Plates</h2>
-  <div class="theme-meta">
-    <div><strong>Duration:</strong> 2025 – 2026</div>
-    <div><strong>Institution:</strong> Jiangsu Industrial Technology Research Institute (JITRI)</div>
-  </div>
-
-  <figure class="theme-figure-card theme-figure-compact">
-    <img src="{{ '/assets/img/theme-ceramic-plate.webp' | relative_url }}" alt="Thermal surface temperature distribution on a ceramic heating plate during closed-loop heating simulation" width="640" height="477" loading="lazy" decoding="async">
-    <figcaption>Figure 3. Simulated surface temperature (°C) of a ceramic heating plate under closed-loop control.</figcaption>
+  <figure>
+    <img src="{{ '/assets/img/theme-motion-scene.webp' | relative_url }}" width="900" height="694" decoding="async" alt="Four robot arms reaching around obstacles, with colored paths showing each arm’s motion.">
+    <figcaption>Four simulated Panda arms sharing a workspace.</figcaption>
   </figure>
-
-  <p>
-    In semiconductor wafer processing, heating one zone of a ceramic plate also affects its neighbors. I study how to track a target temperature profile while keeping the surface uniform despite thermal inertia, coupling between zones and process disturbances.
-  </p>
 </section>
 
-<div class="subpage-bottom-nav">
-  <a class="news-nav-button" href="{{ '/' | relative_url }}">&larr; Back to About me</a>
-</div>
+<div class="subpage-bottom-nav"><a href="{{ '/' | relative_url }}">&larr; Back to About me</a></div>

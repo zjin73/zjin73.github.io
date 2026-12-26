@@ -13,12 +13,13 @@
 
 | 目标 | 编辑位置 | 影响与注意事项 |
 | --- | --- | --- |
-| 姓名、职位、学校、城市、邮箱、头像及平台 | `_config.yml` | `title` 控制英文名，中文名在 `_layouts/homepage.html`。`site_name` 统一控制左上角首页链接与浏览器标签页站名。全站可见页脚由 `_layouts/homepage.html` 统一维护，邀请合作、提问与寻求指导，Get in touch 链接到 `site.email`。Biography 会把职位中的第一个 ` in ` 换成间隔点，删去学校末尾的 ` (NUAA)`。新格式要复查这两处过滤器。 |
+| 姓名、职位、学校、城市、邮箱、头像及平台 | `_config.yml` | `title` 控制英文名，中文名在 `_layouts/homepage.html`。`site_name` 统一控制左上角首页链接与浏览器标签页站名。仅首页底部显示合作与联系邀请，不指定读者身份，前面不加横线。在 `_layouts/homepage.html` 维护，get in touch 链接到 `site.email`。Biography 会把职位中的第一个 ` in ` 换成间隔点，删去学校末尾的 ` (NUAA)`。新格式要复查这两处过滤器。 |
 | 首页 About me | `_includes/about.md` | 由 `index.md` 捕获后 markdownify。职位、学校等自然语言内容不会随着配置自动改写，换单位时同步核对。 |
 | 首页 News | `_data/news.yml` | 文件从新到旧排列，`_includes/news.html` 只取前三条，不自动排序。必填 date、title，可选 display_date。在 title 内放链接使用现有 HTML 写法。 |
 | 个人栏、框图、引言 | `_includes/sidebar.html` 输出照片和联系方式，五个图标在 `_includes/home-profile.html`。`_includes/right-rail.html` 输出框图与四项资源，引言在 `_includes/home-quotes.html`。 | 只换框图就只改 SVG。保留引言的 title、aria-label 和署名前的 `—&nbsp;`。邮箱复制依赖 `.copy-email-btn`、`data-email`、`.email-text`、`.copy-icon`。 |
 | Biography 联系平台 | `pages/bio.html` 的 Other Ways to Reach Me 调用 `_includes/profile-links.html`，URL 统一在 `_config.yml`。 | network 为 GitHub、LinkedIn、X，writing 为 Substack、知乎、小红书，video 为 YouTube、Bilibili。保留 #another-side。通讯订阅用 substack_publication，个人主页用 substack。 |
 | Biography | `pages/bio.html`、`_includes/education.html`、`_includes/experience.html` | `hide_hero: true` 和 `page_class: bio-page` 必须保留。照片及四行信息、传记、教育、实习、社交汇总依次排列。教育和实习共用日期列，保持日期、标题、机构与地点分行。 |
+| Research Themes | `pages/research-themes.html` | 两项依次为 System Identification、Motion Planning and Control。每项一个 theme-block，保留标题锚点、简短说明、配图、替代文本和图注。辨识示意图为内嵌 SVG，四臂仿真图在 `assets/img/theme-motion-scene.webp`。桌面左图右文，小于 768px 时先文后图。 |
 | Publications | `_data/publications.yml` 下的 `main` | 见第 3 节。模板为 `_includes/publications.md`。状态只用站主提供的原文。 |
 | Talks & Posters | `_includes/presentations.md` | 按年份手工倒序，复制同年 li。新年份用现有 `talks-YYYY` 标题和列表，会议、日期和城市按当前换行。 |
 | Online Courses | `_teaching/*.md` | 只收个人公开课，模板 `templates/teaching.md`。下方有筛选细节。 |
@@ -90,12 +91,12 @@ tags: [控制, 系统辨识]
 | 字体和颜色 | `assets/css/typography.css` 的 `--qw-*` 是通用变量。Lato 正文和标题，Merriweather 引言，中文使用系统字体。正文 #212121、强调 #111827、标题 #0249e1、首页正文及侧栏文字链接 #023ab4（实色下划线）、次级文字 #5c6570，红色保留给 News 和论文状态。深色模式使用同名变量。 |
 | 全站主导航 | 首页、各栏目和文章共用 `_includes/navigation.html`，样式集中在 `assets/css/layout.css`。992px 起，导航高 56px，菜单 16px / 300，当前项 400，白底下分别用 64%、82% 的黑色。导航左侧显示 Homepage of Zhiheng Jin，点击返回 `/`，不加图标。桌面站名为 20px / 300，手机端为 15–18px，折叠按钮靠右。About me 下拉菜单第一项 Homepage 直达 `/`，第二项 Biography 进入 `/bio/`。下拉箭头、滚动时的黑底和折叠菜单全站一致。保留滚动条占位，避免短页和长页切换时导航横移。不要给主导航添加首页专属选择器。Biography 高亮 About me，文章高亮 Blog，Moments 高亮 More。研究和教学的二级导航独立维护。 |
 | 首页 | 992px 起三栏，版心最大 1280px，左右内边距 32–56px，侧栏 156–180px，栏距 28–48px，中栏自适应。姓名居中，60px / 300，行高 66px，字距 2px，中文 0.78em。调整空间时保持字号不变。上留白为 clamp(60px, 9vh, 100px)，下留白为 clamp(186px, 22vh, 240px)。照片与框图顶端对齐，最大宽均为 168px，中栏上内边距 8px。 |
-| 首页栏内排版 | 桌面左栏引言与右栏 Research 起点对齐。引言 Merriweather 斜体 15px，行高 1.65，间距 32px。署名 Lato 正体 14px，前距 8px，保留横线和下划线。中栏标题 19pt，正文 14pt，1120px 起简介两端对齐。右栏标题 22px，正文 15px。框图下方依次是 Contact、Link、Research、Teaching、Blog、Open Source。五个图标在桌面宽 152px 以内单行均布，基准为 19px。 |
+| 首页栏内排版 | 桌面首条引言距头像下沿约 26px（16px 栏间距加 10px 顶部内边距），独立于右栏 Research 的位置。引言 Merriweather 斜体 15px，行高 1.65，间距 32px。署名 Lato 正体 14px，前距 8px，保留横线和下划线。中栏标题 19pt，正文 14pt，1120px 起简介两端对齐。右栏标题 22px，正文 15px。框图下方依次是 Contact、Link、Research、Teaching、Blog、Open Source。五个图标在桌面宽 152px 以内单行均布，基准为 19px。 |
 | 框图 | SVG 的 viewBox 为 0 0 264 181，桌面最大宽 168px（约高 115px），小屏最大宽 196px，高度自适应。浅蓝底 #deebf7，主通道 #000000，支路 #005a9c，反馈 #c00000，深色单边框 #0c2836（圆角 22、线宽 4.6，均为 SVG 坐标单位）。顶部 Identification 的 Id 标红，两侧保留激励和响应。黑色 Control 通过无框的粗体 System（单个 SVG `text` 标签，字宽 101，不加图形或导线）指向输出。蓝色 Approximation 支路保持直角，与输出在比较节点相交。红色 Optimization 放在弧形返回路径中央。保持纯色平面风格，不加金边、阴影或铭牌。配色在 components.css 的 `.m-diagram-svg` 中，用 `color` 和 `--badge-*` 随明暗模式切换。标签用 `textLength` 限制宽度，更换文字时同步检查箭头和两侧间距。分别以 150px、168px、196px 预览，不改 Contact 的相对位置。 |
-| 内页 | 普通版心 960px，Biography 外框 1020px，博客文章阅读宽度 780px。正文 16–18.67px、行高 1.667，文章英文 1.78、中文 1.84。块间距 24–36px，条目间距 16–24px。标题沿用层级，研究和教学的二级导航采用下划线。 |
+| 内页 | 普通版心 960px，Biography 外框 1020px，博客文章阅读宽度 780px。正文 16–18.67px、行高 1.667，文章英文 1.78、中文 1.84。块间距 24–36px，条目间距 16–24px。标题沿用层级，研究和教学在大标题下显示同栏目其他页面的文字链接，隐藏当前页链接，不加整行横线或重复导语。二级导航在 `_includes/section-nav.html` 中按顺序配对路径与名称。 |
 | 图文与资源 | 论文按年份分组，在 `.paper-list` 下通栏显示题名、作者、刊名与状态、可选资源和关键词，条目用细线分隔。课程维持左图右文，图列 26%、最大 250px，预览比例 270∶168。按钮共享细边框、两像素圆角和键盘焦点。保留研究展示年份及讲义链接。Moments 仍是时间轴。 |
 | 小屏 | 小于 992px 折叠导航。600–991px 照片与联系方式并排，资源和引言各自两列。小于 600px 首页单列，照片下居中显示邮箱和五个 44px 点击区，Contact 和 Link 标题仅向辅助技术提供。小于 360px 中文名单独成行。移动端正文 17px、引言 16px。小于 768px 个人资料与履历上下排列，640px 及以下课程图文和文章翻页按钮堆叠，520px 及以下个人资料字段居中。 |
-| 路径 | `/research/`、`/teaching/` 默认去论文、课程，旧的 #presentations 和 #teaching-experience 分别转去报告和教学经历。`/research/themes/` 保持旧链接跳转，不启用已关闭的主题页。不要移除现有锚点或隐藏标题，它们用于兼容旧链接。 |
+| 路径 | `/research/`、`/teaching/` 默认去论文、课程，旧的 #presentations 和 #teaching-experience 分别转去报告和教学经历。`/research/themes/` 直接打开研究方向页，禁止在同一路径另建跳转。不要移除现有锚点或隐藏标题，它们用于兼容旧链接。 |
 
 `_layouts/homepage.html` 按手机阅读和键盘顺序渲染。姓名后依次为照片、邮箱、社交图标、About me、News、框图、Research、Teaching、Blog、Open Source、四条引言。桌面通过 layout.css 的 grid-template-areas 分配位置。不要重复渲染社交图标或用 order 重排内容。
 

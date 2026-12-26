@@ -113,7 +113,22 @@ check(0 <= badge.find('class="m-diagram-box"') < badge.find("<h2>Research</h2>")
       < badge.find("<h2>Teaching</h2>") < badge.find("<h2>Blog</h2>") < badge.find("<h2>Open Source</h2>"),
       "Check the diagram and resource order")
 check('href="mailto:{{ site.email | escape }}"' in layout and 'class="site-footnote"' in layout,
-      "Keep the contact invitation in the shared footer")
+      "Keep the contact invitation and email link")
+check(layout.count('class="site-footnote"') == 1 and
+      re.search(r"""{% if page.url == '/' %}\s*<footer[^>]*>[^{}]*site-footnote.*?</footer>\s*{% endif %}""", layout, re.S),
+      "The contact invitation belongs only on the homepage")
+themes = read("pages/research-themes.html")
+check(front("pages/research-themes.html").get("published", True) and
+      front("pages/research-themes.html").get("permalink") == "/research/themes/" and
+      sum("permalink: /research/themes/" in read(p) for p in Path("pages").glob("*.html")) == 1,
+      "Use a single active research themes page")
+check(0 <= themes.find("System Identification</h2>") < themes.find("Motion Planning and Control</h2>")
+      and themes.count("<figure>") == themes.count("<figcaption>") == 2,
+      "Keep two illustrated research themes in order")
+asset("/assets/img/theme-motion-scene.webp", "Motion planning")
+section_nav = read("_includes/section-nav.html")
+check("/research/themes/" in section_nav and "/research/themes/" in read("_includes/navigation.html")
+      and "unless page.url == path" in section_nav, "Keep Themes accessible and skip the current subpage")
 bio = read("pages/bio.html")
 profiles = read("_includes/profile-links.html")
 check('id="another-side"' in bio and all(f'profile-links.html group="{name}"' in bio
@@ -159,7 +174,7 @@ check("font-size: 60px" in layout_css and "letter-spacing: 2px" in layout_css
       "Keep desktop name size and responsive whitespace")
 check("max-width: 1280px" in layout_css and "font-size: 14pt" in home_css
       and "var(--rail) minmax(0, 1fr) var(--rail)" in layout_css
-      and all(row in layout_css for row in ('"portrait main badge"', '"portrait main contact"',
+      and all(row in layout_css for row in ('"portrait main badge"', '"portrait main contact"', '"quotes   main contact"',
                                          '"quotes   main resources"')),
       "Check desktop grid areas and body type")
 check("--qw-link: #023ab4" in read("assets/css/typography.css"),

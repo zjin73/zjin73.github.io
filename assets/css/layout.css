@@ -377,11 +377,7 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
 .link-list .link-zhihu i { color: #0066ff; }
 .link-list .link-xiaohongshu svg { width: 17px; height: 17px; flex-shrink: 0; }
 
-#myFooter footer {
-  margin-top: 24px;
-  padding: 18px 0 28px;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
-}
+#myFooter { padding-block: 12px 32px; }
 
 
 /* Two independent side tracks around the reading column. */
@@ -405,22 +401,24 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
     grid-template-areas:
       "portrait main badge"
       "portrait main contact"
+      "quotes   main contact"
       "quotes   main resources";
-    grid-template-rows: auto auto 1fr;
+    /* End the portrait track at the photo, independent of contact height. */
+    grid-template-rows: auto auto auto 1fr;
     gap: 16px clamp(28px, 3.5vw, 48px);
   }
   .m-portrait-block { grid-area: portrait; }
-  .m-contact { grid-area: contact; container-type: inline-size; }
+  .m-contact { grid-area: contact; align-self: center; container-type: inline-size; }
   .m-center-col { grid-area: main; padding-top: 8px; }
   .m-diagram-box { grid-area: badge; }
   .m-resources { grid-area: resources; }
-  .m-quote-stack { grid-area: quotes; }
+  .m-quote-stack { grid-area: quotes; padding-top: 10px; }
   .m-right-rail { padding-inline: 4px; }
 }
 
 @media (max-width: 991.98px) {
   .m-nav-inner { padding: 0.4rem 1rem; }
-  .m-page-shell { padding: 0 18px; }
+  .m-page-shell { padding-inline: 18px; }
 
   .m-hero-banner:has(.m-hero-zh) {
     padding-block: clamp(40px, 7svh, 72px) clamp(36px, 6svh, 64px);
@@ -552,10 +550,6 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
   .link-list .link-github i,
   .link-list .link-x i {
     color: #e2e4e8;
-  }
-
-  #myFooter footer {
-    border-top-color: rgba(255, 255, 255, 0.12);
   }
 }
 

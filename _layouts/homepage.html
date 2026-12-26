@@ -43,9 +43,13 @@
   {% include navigation.html %}
 
   {% unless page.layout == 'blog-post' or page.hide_hero %}
-  <header class="m-hero-banner">
+  {% if page.url contains '/research/' or page.url contains '/teaching/' %}
+    {% assign section_header = true %}
+  {% endif %}
+  <header class="m-hero-banner{% if section_header %} section-header{% endif %}">
     <div class="m-page-shell">
       <h1 class="m-hero-title">{% if page.url == '/' %}{{ site.title }}<span class="m-hero-zh">（靳志衡）</span>{% else %}{{ page.hero_title | default: page.title }}{% endif %}</h1>
+      {% if section_header %}{% include section-nav.html %}{% endif %}
     </div>
   </header>
   {% endunless %}
@@ -62,21 +66,16 @@
     </div>
     {% else %}
     <div class="main-column m-single-col{% unless page.layout == 'blog-post' %} inner-page{% endunless %}{% if page.page_class %} {{ page.page_class }}{% endif %}">
-      {% if page.url contains '/research/' or page.url contains '/teaching/' %}
-      {% include section-nav.html %}
-      {% endif %}
       {{ content }}
     </div>
     {% endif %}
   </main>
 
-  <div id="myFooter">
-    <div class="m-page-shell">
-      <footer>
-        <p class="site-footnote">I’m always open to research collaborations and happy to answer questions. <span>Students and early-career researchers are welcome to <a href="mailto:{{ site.email | escape }}">get in touch</a> for advice.</span></p>
-      </footer>
-    </div>
-  </div>
+  {% if page.url == '/' %}
+  <footer id="myFooter" class="m-page-shell">
+    <p class="site-footnote">I’m always open to research collaborations and happy to answer questions. <span>Please feel free to <a href="mailto:{{ site.email | escape }}">get in touch</a>.</span></p>
+  </footer>
+  {% endif %}
 
   {% if site.enable_topology_bg %}
   <script src="{{ '/assets/js/topology.js' | relative_url }}?v=6" defer></script>

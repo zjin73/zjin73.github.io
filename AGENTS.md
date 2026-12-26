@@ -9,8 +9,9 @@
 - 全站主导航共用 `_includes/navigation.html` 与 `assets/css/layout.css` 的 `#navbar` 样式，首页、内页和博客文章保持同一套尺寸、颜色、箭头及交互。不要把导航样式限定到首页三栏。About me 下依次为 Homepage（返回 `/`）和 Biography，Moments 归入 More。
 - 首页桌面端左栏为照片和四条引言。中间是 About me 和 News。右栏为系统辨识框图、Contact 与可复制邮箱、Link（LinkedIn、X、GitHub、Substack、YouTube 单行排列）、Research、Teaching、Blog、Open Source。桌面版心最大 1280px，侧栏 156–180px，照片和框图顶端对齐。英文姓名 60px / 300，字距 2px。调整姓名区占比只动上下留白。标题蓝 #0249E1 与正文链接蓝 #023AB4 分开。导航栏左侧显示 `_config.yml` 中的 `site_name` 并链接到首页，不加图标，保留 favicon。
 - 首页按手机阅读顺序输出，依次是 `_includes/sidebar.html`（照片、邮箱和社交链接）、正文（About me 和 News）、`_includes/right-rail.html`（框图与资源）、`_includes/home-quotes.html`（引言）。小于 600px 单列，600–991px 按组并排，992px 起按命名网格区排三栏。禁止用 order 调换阅读顺序或复制节点。
-- Biography 的 Other Ways to Reach Me 按 network、writing、video 展示八个平台，保留 #another-side。全站可见页脚写学术合作、答疑及学生与青年研究者指导的邀请，Get in touch 使用 site.email。
+- Biography 的 Other Ways to Reach Me 按 network、writing、video 展示八个平台，保留 #another-side。仅首页底部显示面向所有人的合作、答疑及联系邀请，不加分隔线，get in touch 使用 site.email。桌面照片下至首条引言约 26px，不与右栏 Research 强制对齐。
 - 系统辨识勋章保持 264×181 的 SVG 坐标和桌面最大宽 168px。浅蓝底、深色圆角单边框，颜色随深色模式切换。顶部保留激励波形、Identification（Id 标红）与响应波形。保留 Control 主通道、无框粗体纯文字 System（不加输电塔和导线）、蓝色 Approximation 直角支路、比较节点与红色 Optimization 弧形反馈回路。保持扁平线图，不添加金边、铭牌、渐变或投影。
+- Research 保持 Publications 为默认入口，另有 Talks、Themes。研究方向只在 `pages/research-themes.html` 维护，每个方向一图一段说明。Research 和 Teaching 大标题下只放同栏其他分页的文字链接，不重复当前页名。
 - Publications 按年倒序、同年按数据顺序，采用纯文字通栏。保留状态与资源，不显示论文配图或预留图列。课程仍为左图右文。
 - 保留子页结构、课程与教学经历的区别、英文文章与中文配对方式、分类年份和已有跳转。除非任务明确改变设计，勿增加首页快捷导航、卡片或新的框架、字体、图标库。
 - 内页沿用首页蓝色标题与正文变量。标题和导语均衡换行，段落减少孤词，短日期与按钮保持完整。双语标题分行，履历地点在窄屏单列。按 SITE_GUIDE_CN.md 第 4 节的示例维护，不为特定屏宽在文案中硬断行。
