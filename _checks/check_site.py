@@ -168,8 +168,8 @@ check(layout.count("{% include navigation.html %}") == 1
                         layout_css + home_css),
       "Keep the primary navigation shared across the homepage, sections and blog posts")
 check("font-size: 60px" in layout_css and "letter-spacing: 2px" in layout_css
-      and "clamp(60px, 9vh, 100px) clamp(186px, 22vh, 240px)" in layout_css,
-      "Keep desktop name size and responsive whitespace")
+      and "padding-block: 42px 186px;" in layout_css,
+      "Keep the desktop name at 60px with 42px above and 186px below")
 check("max-width: 1280px" in layout_css and "font-size: 14pt" in home_css
       and "var(--rail) minmax(0, 1fr) var(--rail)" in layout_css
       and all(row in layout_css for row in ('"portrait main badge"', '"portrait main contact"', '"quotes   main contact"',

@@ -388,7 +388,7 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
     padding-inline: clamp(32px, 4vw, 56px);
   }
   .m-hero-banner:has(.m-hero-zh) {
-    padding-block: clamp(60px, 9vh, 100px) clamp(186px, 22vh, 240px);
+    padding-block: 42px 186px;
   }
   .m-hero-banner:has(.m-hero-zh) .m-hero-title {
     font-size: 60px;
