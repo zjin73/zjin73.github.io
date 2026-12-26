@@ -123,7 +123,12 @@ check(front("pages/research-themes.html").get("permalink") == "/research/themes/
       and 'http-equiv="refresh"' in legacy and "/research/publications/" in legacy,
       "Redirect the former research themes URL to Publications")
 section_nav = read("_includes/section-nav.html")
-for source in (section_nav, read("_includes/navigation.html"), badge):
+check(layout.count("include section-nav.html") == 1 and
+      re.search(r"{% if page.url contains '/teaching/' %}\s*{% include section-nav.html %}\s*{% endif %}", layout),
+      "Only Teaching should have links beneath the page title")
+check("/research/" not in section_nav and "/teaching/courses/" in section_nav
+      and "/teaching/experience/" in section_nav, "Keep both teaching destinations")
+for source in (read("_includes/navigation.html"), badge):
     check("/research/themes/" not in source and "/research/publications/" in source
           and "/research/talks/" in source, "Research links should offer Publications and Talks only")
 check("unless page.url == path" in section_nav, "Skip the current subpage")
