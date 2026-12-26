@@ -122,16 +122,20 @@ check(front("pages/research-themes.html").get("permalink") == "/research/themes/
       sum("permalink: /research/themes/" in read(p) for p in Path("pages").glob("*.html")) == 1
       and 'http-equiv="refresh"' in legacy and "/research/publications/" in legacy,
       "Redirect the former research themes URL to Publications")
-section_nav = read("_includes/section-nav.html")
-check(layout.count("include section-nav.html") == 1 and
-      re.search(r"{% if page.url contains '/teaching/' %}\s*{% include section-nav.html %}\s*{% endif %}", layout),
-      "Only Teaching should have links beneath the page title")
-check("/research/" not in section_nav and "/teaching/courses/" in section_nav
-      and "/teaching/experience/" in section_nav, "Keep both teaching destinations")
-for source in (read("_includes/navigation.html"), badge):
+navigation = read("_includes/navigation.html")
+banner = re.search(r"<header\b.*?</header>", layout, re.S)
+check(banner and "section-nav" not in layout and "<a " not in banner.group(),
+      "Keep subpage links out of the title banner")
+workspace_intro = read("pages/open-source.html").split("</p>", 1)[0]
+check("/teaching/" not in workspace_intro and "/research/" not in workspace_intro,
+      "Keep the Open Source introduction free of cross-links")
+for source in (navigation, badge):
     check("/research/themes/" not in source and "/research/publications/" in source
-          and "/research/talks/" in source, "Research links should offer Publications and Talks only")
-check("unless page.url == path" in section_nav, "Skip the current subpage")
+          and "/research/talks/" in source, "Keep Publications and Talks & Posters in Research")
+check(">Talks &amp; Posters</a>" in navigation and front("pages/talks.html").get("title") == "Talks & Posters",
+      "Match the Talks & Posters menu label to the page title")
+check("/teaching/courses/" in navigation and "/teaching/experience/" in navigation,
+      "Keep both teaching destinations in the main menu")
 bio = read("pages/bio.html")
 bio_meta = front("pages/bio.html")
 check(bio_meta.get("hero_title") == "Bio" and not bio_meta.get("hide_hero")
@@ -169,7 +173,6 @@ check(svg.get("viewBox") == "0 0 264 181"
       "Check badge dimensions and labels")
 home_css = read("assets/css/components.css")
 layout_css = read("assets/css/layout.css")
-navigation = read("_includes/navigation.html")
 check(bool(config.get("site_name")) and "navbar-brand" in navigation
       and """href="{{ '/' | relative_url }}">{{ site.site_name | escape }}</a>""" in navigation,
       "Use the configured site name as the navbar home link")

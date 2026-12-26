@@ -1,9 +1,0 @@
-{% assign section_paths = '/teaching/courses/|/teaching/experience/' | split: '|' %}
-{% assign section_names = 'Online Courses|Teaching Experience' | split: '|' %}
-<nav class="section-nav" aria-label="Other teaching pages">
-  {% for path in section_paths %}
-    {% unless page.url == path %}
-      <a href="{{ path | relative_url }}">{{ section_names[forloop.index0] | escape }}</a>
-    {% endunless %}
-  {% endfor %}
-</nav>

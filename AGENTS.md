@@ -11,7 +11,7 @@
 - 首页按手机阅读顺序输出，依次是 `_includes/sidebar.html`（照片、邮箱和社交链接）、正文（About me 和 News）、`_includes/right-rail.html`（框图与资源）、`_includes/home-quotes.html`（引言）。小于 600px 单列，600–991px 按组并排，992px 起按命名网格区排三栏。禁止用 order 调换阅读顺序或复制节点。
 - Biography 页用共享内页标题样式在照片上方居中显示 Bio，导航和浏览器标签仍用 Biography。保留 #profile 锚点和照片上方的留白，不显示 Profile 小标题。中英文姓名与首页共用 title 和 name_zh，放在职位上方，手机端在照片下居中。Other Ways to Reach Me 按 network、writing、video 展示八个平台，保留 #another-side。仅首页底部显示面向所有人的合作、答疑及联系邀请，不加分隔线，get in touch 使用 site.email。桌面照片下至首条引言约 26px，不与右栏 Research 强制对齐。
 - 系统辨识勋章保持 264×181 的 SVG 坐标和桌面最大宽 168px。浅蓝底、深色圆角单边框，颜色随深色模式切换。顶部保留激励波形、Identification（Id 标红）与响应波形。保留 Control 主通道、无框粗体纯文字 System（不加输电塔和导线）、蓝色 Approximation 直角支路、比较节点与红色 Optimization 弧形反馈回路。保持扁平线图，不添加金边、铭牌、渐变或投影。
-- Research 只保留 Publications 和 Talks，默认打开 Publications。旧地址 /research/themes/ 只跳转到论文页。Research 各页大标题下不设互跳链接，使用顶部 Research 菜单切换。Teaching 大标题下只显示另一教学分页的链接。
+- Research 只保留 Publications 和 Talks & Posters，默认打开 Publications。旧地址 /research/themes/ 只跳转到论文页。Research、Teaching 和 Open Source 大标题下不设分页跳转，切换页面使用顶部导航。保留正文中的课程视频、讲义和 GitHub 链接。
 - Publications 按年倒序、同年按数据顺序，采用纯文字通栏。保留状态与资源，不显示论文配图或预留图列。课程仍为左图右文。
 - 保留子页结构、课程与教学经历的区别、英文文章与中文配对方式、分类年份和已有跳转。除非任务明确改变设计，勿增加首页快捷导航、卡片或新的框架、字体、图标库。
 - 内页沿用首页蓝色标题与正文变量。标题和导语均衡换行，段落减少孤词，短日期与按钮保持完整。双语标题分行，履历地点在窄屏单列。按 SITE_GUIDE_CN.md 第 4 节的示例维护，不为特定屏宽在文案中硬断行。
