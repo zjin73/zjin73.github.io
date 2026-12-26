@@ -133,6 +133,9 @@ for source in (read("_includes/navigation.html"), badge):
           and "/research/talks/" in source, "Research links should offer Publications and Talks only")
 check("unless page.url == path" in section_nav, "Skip the current subpage")
 bio = read("pages/bio.html")
+bio_meta = front("pages/bio.html")
+check(bio_meta.get("hero_title") == "Bio" and not bio_meta.get("hide_hero")
+      and bio_meta.get("title") == "Biography", "Keep the Bio heading and Biography page title")
 profiles = read("_includes/profile-links.html")
 check('id="another-side"' in bio and all(f'profile-links.html group="{name}"' in bio
       for name in ("network", "writing", "video")), "Check Biography contact groups")

@@ -18,7 +18,7 @@
 | 首页 News | `_data/news.yml` | 文件从新到旧排列，`_includes/news.html` 只取前三条，不自动排序。必填 date、title，可选 display_date。在 title 内放链接使用现有 HTML 写法。 |
 | 个人栏、框图、引言 | `_includes/sidebar.html` 输出照片和联系方式，五个图标在 `_includes/home-profile.html`。`_includes/right-rail.html` 输出框图与四项资源，引言在 `_includes/home-quotes.html`。 | 只换框图就只改 SVG。保留引言的 title、aria-label 和署名前的 `—&nbsp;`。邮箱复制依赖 `.copy-email-btn`、`data-email`、`.email-text`、`.copy-icon`。 |
 | Biography 联系平台 | `pages/bio.html` 的 Other Ways to Reach Me 调用 `_includes/profile-links.html`，URL 统一在 `_config.yml`。 | network 为 GitHub、LinkedIn、X，writing 为 Substack、知乎、小红书，video 为 YouTube、Bilibili。保留 #another-side。通讯订阅用 substack_publication，个人主页用 substack。 |
-| Biography | `pages/bio.html`、`_includes/education.html`、`_includes/experience.html` | `hide_hero: true` 和 `page_class: bio-page` 必须保留。照片及四行信息、传记、教育、实习、社交汇总依次排列。教育和实习共用日期列，保持日期、标题、机构与地点分行。 |
+| Biography | `pages/bio.html`、`_includes/education.html`、`_includes/experience.html` | `hero_title: Bio` 在照片上方显示居中的大标题，保留 `title: Biography` 和 `page_class: bio-page`，不设置 `hide_hero`。照片及四行信息、传记、教育、实习、社交汇总依次排列。教育和实习共用日期列，保持日期、标题、机构与地点分行。 |
 | Publications | `_data/publications.yml` 下的 `main` | 见第 3 节。模板为 `_includes/publications.md`。状态只用站主提供的原文。 |
 | Talks & Posters | `_includes/presentations.md` | 按年份手工倒序，复制同年 li。新年份用现有 `talks-YYYY` 标题和列表，会议、日期和城市按当前换行。 |
 | Online Courses | `_teaching/*.md` | 只收个人公开课，模板 `templates/teaching.md`。下方有筛选细节。 |
