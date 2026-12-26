@@ -215,6 +215,19 @@
   object-fit: cover;
 }
 .bio-hero-info { min-width: 0; }
+.bio-profile-name {
+  margin: 0 0 2px;
+  color: var(--qw-ink);
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+  font-weight: 400;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.bio-profile-name span {
+  display: inline-block;
+  font-size: 0.76em;
+  white-space: nowrap;
+}
 .bio-state-lines {
   display: flex;
   flex-direction: column;
@@ -320,6 +333,8 @@
     gap: 18px;
     align-items: center;
   }
+
+  .bio-profile-name { text-align: center; }
 
   .bio-hero-info {
     width: fit-content;

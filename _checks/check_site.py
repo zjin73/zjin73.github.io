@@ -137,6 +137,9 @@ bio_meta = front("pages/bio.html")
 check(bio_meta.get("hero_title") == "Bio" and not bio_meta.get("hide_hero")
       and bio_meta.get("title") == "Biography", "Keep the Bio heading and Biography page title")
 profiles = read("_includes/profile-links.html")
+check(0 <= bio.find('id="profile"') < bio.find('class="bio-profile-name"') < bio.find("site.position")
+      and all("site.title" in src and "site.name_zh" in src for src in (layout, bio))
+      and config.get("name_zh"), "Check the Profile name and its shared Chinese spelling")
 check('id="another-side"' in bio and all(f'profile-links.html group="{name}"' in bio
       for name in ("network", "writing", "video")), "Check Biography contact groups")
 for key in ("github_link", "linkedin", "x_link", "substack", "zhihu", "xiaohongshu", "youtube", "bilibili"):

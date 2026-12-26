@@ -48,7 +48,7 @@
   {% endif %}
   <header class="m-hero-banner{% if section_header %} section-header{% endif %}">
     <div class="m-page-shell">
-      <h1 class="m-hero-title">{% if page.url == '/' %}{{ site.title }}<span class="m-hero-zh">（靳志衡）</span>{% else %}{{ page.hero_title | default: page.title }}{% endif %}</h1>
+      <h1 class="m-hero-title">{% if page.url == '/' %}{{ site.title }}{% if site.name_zh %}<span class="m-hero-zh" lang="zh-Hans">（{{ site.name_zh | escape }}）</span>{% endif %}{% else %}{{ page.hero_title | default: page.title }}{% endif %}</h1>
       {% if page.url contains '/teaching/' %}{% include section-nav.html %}{% endif %}
     </div>
   </header>

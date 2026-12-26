@@ -13,12 +13,12 @@
 
 | 目标 | 编辑位置 | 影响与注意事项 |
 | --- | --- | --- |
-| 姓名、职位、学校、城市、邮箱、头像及平台 | `_config.yml` | `title` 控制英文名，中文名在 `_layouts/homepage.html`。`site_name` 统一控制左上角首页链接与浏览器标签页站名。仅首页底部显示合作与联系邀请，不指定读者身份，前面不加横线。在 `_layouts/homepage.html` 维护，get in touch 链接到 `site.email`。Biography 会把职位中的第一个 ` in ` 换成间隔点，删去学校末尾的 ` (NUAA)`。新格式要复查这两处过滤器。 |
+| 姓名、职位、学校、城市、邮箱、头像及平台 | `_config.yml` | 首页和 Bio 共用 `title`（英文名）和 `name_zh`（中文名）。`site_name` 统一控制左上角首页链接与浏览器标签页站名。仅首页底部显示合作与联系邀请，不指定读者身份，前面不加横线。在 `_layouts/homepage.html` 维护，get in touch 链接到 `site.email`。Biography 会把职位中的第一个 ` in ` 换成间隔点，删去学校末尾的 ` (NUAA)`。新格式要复查这两处过滤器。 |
 | 首页 About me | `_includes/about.md` | 由 `index.md` 捕获后 markdownify。职位、学校等自然语言内容不会随着配置自动改写，换单位时同步核对。 |
 | 首页 News | `_data/news.yml` | 文件从新到旧排列，`_includes/news.html` 只取前三条，不自动排序。必填 date、title，可选 display_date。在 title 内放链接使用现有 HTML 写法。 |
 | 个人栏、框图、引言 | `_includes/sidebar.html` 输出照片和联系方式，五个图标在 `_includes/home-profile.html`。`_includes/right-rail.html` 输出框图与四项资源，引言在 `_includes/home-quotes.html`。 | 只换框图就只改 SVG。保留引言的 title、aria-label 和署名前的 `—&nbsp;`。邮箱复制依赖 `.copy-email-btn`、`data-email`、`.email-text`、`.copy-icon`。 |
 | Biography 联系平台 | `pages/bio.html` 的 Other Ways to Reach Me 调用 `_includes/profile-links.html`，URL 统一在 `_config.yml`。 | network 为 GitHub、LinkedIn、X，writing 为 Substack、知乎、小红书，video 为 YouTube、Bilibili。保留 #another-side。通讯订阅用 substack_publication，个人主页用 substack。 |
-| Biography | `pages/bio.html`、`_includes/education.html`、`_includes/experience.html` | `hero_title: Bio` 在照片上方显示居中的大标题，保留 `title: Biography` 和 `page_class: bio-page`，不设置 `hide_hero`。照片及四行信息、传记、教育、实习、社交汇总依次排列。教育和实习共用日期列，保持日期、标题、机构与地点分行。 |
+| Biography | `pages/bio.html`、`_includes/education.html`、`_includes/experience.html` | `hero_title: Bio` 在照片上方显示居中的大标题，保留 `title: Biography` 和 `page_class: bio-page`，不设置 `hide_hero`。首节 Profile 在照片右侧先显示中英文姓名，再列出四行资料。窄屏时姓名在照片下居中。之后依次是传记、教育、实习、社交汇总。教育和实习共用日期列，保持日期、标题、机构与地点分行。 |
 | Publications | `_data/publications.yml` 下的 `main` | 见第 3 节。模板为 `_includes/publications.md`。状态只用站主提供的原文。 |
 | Talks & Posters | `_includes/presentations.md` | 按年份手工倒序，复制同年 li。新年份用现有 `talks-YYYY` 标题和列表，会议、日期和城市按当前换行。 |
 | Online Courses | `_teaching/*.md` | 只收个人公开课，模板 `templates/teaching.md`。下方有筛选细节。 |
