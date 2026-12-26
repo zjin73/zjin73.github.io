@@ -93,7 +93,12 @@
   font-size: var(--qw-body);
   line-height: var(--qw-leading);
 }
-.inner-page.bio-page { max-width: 1020px; padding-inline: 8px; }
+.inner-page.bio-page {
+  max-width: 1020px;
+  padding-inline: 8px;
+  /* Preserve one section heading line of space above the portrait. */
+  padding-top: calc(var(--qw-section) * 1.36);
+}
 .inner-page .m-subpage-lead,
 .inner-page .bio-prose p, .inner-page .bio-record-sections {
   font-size: var(--qw-body);
