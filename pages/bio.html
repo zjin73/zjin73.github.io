@@ -45,7 +45,7 @@ description: Biography, education, experience, and links of Zhiheng Jin.
   </p>
 
   <p>
-    I record both my everyday life and ongoing studies through videos, notes, and articles—from visual explanations of control intuition to personal essays on life and learning. If you are curious to discover more sides of me, you are warmly welcome to subscribe to my <a href="https://www.youtube.com/@zjin73" target="_blank" rel="noopener">YouTube</a> channel and <a href="https://substack.com/@zjin73" target="_blank" rel="noopener">Substack</a> newsletter, or explore my <a href="{{ '/blog/' | relative_url }}">Blog</a> and platforms below.
+    I record both my everyday life and ongoing studies through videos, notes, and articles—from visual explanations of control intuition to personal essays on life and learning. You can subscribe to my <a href="{{ site.youtube }}" target="_blank" rel="noopener">YouTube channel</a> or <a href="{{ site.substack_publication }}" target="_blank" rel="noopener">Substack newsletter</a>, or read my <a href="{{ '/blog/' | relative_url }}">blog</a>.
   </p>
 </section>
 
@@ -55,10 +55,23 @@ description: Biography, education, experience, and links of Zhiheng Jin.
   {% include experience.html %}
 </div>
 
-<section class="bio-links-section" aria-label="Discover another side">
-  <h2 id="another-side">Discover Another Side</h2>
-  <p class="bio-links-intro">Explore more essays, engineering notes, lecture videos, and daily creative perspectives—discover another side of me across these platforms:</p>
-  {% include profile-links.html %}
+<section class="bio-links-section" aria-labelledby="another-side">
+  <h2 id="another-side">Other Ways to Reach Me</h2>
+  <p class="bio-links-intro">You can also reach me through these platforms. Feel free to send me a message, discuss a project on GitHub, or leave a question under an article or video.</p>
+  <dl class="bio-channels">
+    <div>
+      <dt>Projects and networking</dt>
+      <dd>{% include profile-links.html group="network" %}</dd>
+    </div>
+    <div>
+      <dt>Writing and daily life</dt>
+      <dd>{% include profile-links.html group="writing" %}</dd>
+    </div>
+    <div>
+      <dt>Lectures and videos</dt>
+      <dd>{% include profile-links.html group="video" %}</dd>
+    </div>
+  </dl>
 </section>
 
 <div class="subpage-bottom-nav">

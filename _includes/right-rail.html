@@ -1,62 +1,48 @@
-<aside class="m-right-rail" aria-label="System identification badge, contact, social profiles and resources">
-  <div class="m-diagram-box">
-    <svg class="m-diagram-svg" viewBox="0 0 264 181" role="img" aria-labelledby="id-title id-desc" fill="none" font-family="Lato, Arial, sans-serif" text-anchor="middle">
-      <title id="id-title">System identification and control</title>
-      <desc id="id-desc">Excitation and response flank Identification. The Control input leads to System. The parallel Approximation path meets the measured output at a comparator, and the red Optimization loop returns the error.</desc>
-      <rect id="crest-frame" x="5" y="5" width="254" height="171" rx="22" fill="var(--badge-face)" stroke="var(--badge-edge)" stroke-width="4.6"/>
+<div class="m-diagram-box">
+  <svg class="m-diagram-svg" viewBox="0 0 264 181" role="img" aria-labelledby="id-title id-desc" fill="none" font-family="Lato, Arial, sans-serif" text-anchor="middle">
+    <title id="id-title">System identification and control</title>
+    <desc id="id-desc">Excitation and response flank Identification. The Control input leads to System. The parallel Approximation path meets the measured output at a comparator, and the red Optimization loop returns the error.</desc>
+    <rect id="crest-frame" x="5" y="5" width="254" height="171" rx="22" fill="var(--badge-face)" stroke="var(--badge-edge)" stroke-width="4.6"/>
 
-      <!-- Excitation and response flank the title. -->
-      <g stroke="var(--badge-blue)" stroke-width="2.6">
-        <path id="excitation" d="M20 33H28V24H36V29H44V19H52"/>
-        <path id="response" d="M212 33C218 33 220 18 227 20S235 29 244 26"/>
-      </g>
-      <text x="132" y="35" textLength="140" lengthAdjust="spacingAndGlyphs" font-size="23.5" font-weight="700" fill="currentColor"><tspan fill="var(--badge-red)">Id</tspan>entification</text>
+    <!-- Excitation and response flank the title. -->
+    <g stroke="var(--badge-blue)" stroke-width="2.6">
+      <path id="excitation" d="M20 33H28V24H36V29H44V19H52"/>
+      <path id="response" d="M212 33C218 33 220 18 227 20S235 29 244 26"/>
+    </g>
+    <text x="132" y="35" textLength="140" lengthAdjust="spacingAndGlyphs" font-size="23.5" font-weight="700" fill="currentColor"><tspan fill="var(--badge-red)">Id</tspan>entification</text>
 
-      <!-- The Control input drives the system and the model. -->
-      <text x="50" y="66" textLength="68" lengthAdjust="spacingAndGlyphs" font-size="21" fill="currentColor">Control</text>
-      <path d="M16 78H75M200 78H236" stroke="currentColor" stroke-width="6"/>
-      <path d="M73 71L85 78L73 85ZM233 70L249 78L233 86Z" fill="currentColor"/>
-      <text x="142" y="85" font-size="30" font-weight="700" textLength="101" lengthAdjust="spacingAndGlyphs" fill="currentColor">System</text>
+    <!-- The Control input drives the system and the model. -->
+    <text x="50" y="66" textLength="68" lengthAdjust="spacingAndGlyphs" font-size="21" fill="currentColor">Control</text>
+    <path d="M16 78H75M200 78H236" stroke="currentColor" stroke-width="6"/>
+    <path d="M73 71L85 78L73 85ZM233 70L249 78L233 86Z" fill="currentColor"/>
+    <text x="142" y="85" font-size="30" font-weight="700" textLength="101" lengthAdjust="spacingAndGlyphs" fill="currentColor">System</text>
 
-      <!-- The model takes the same input. Both outputs reach the comparator. -->
-      <g stroke="var(--badge-blue)" stroke-width="3.2">
-        <path id="model-branch" d="M57 78V116H68"/>
-        <path d="M207 116H216"/>
-      </g>
-      <path d="M66 111L75 116L66 121ZM213 111L222 116L213 121Z" fill="var(--badge-blue)"/>
-      <text x="141" y="122" textLength="121" lengthAdjust="spacingAndGlyphs" font-size="18.2" font-weight="700" fill="var(--badge-blue)">Approximation</text>
-      <path d="M229 78V103" stroke="currentColor" stroke-width="3"/>
-      <path d="M224 100H234L229 109Z" fill="currentColor"/>
-      <g fill="currentColor">
-        <circle cx="57" cy="78" r="4.2"/>
-        <circle cx="229" cy="78" r="4.2"/>
-      </g>
+    <!-- The model takes the same input. Both outputs reach the comparator. -->
+    <g stroke="var(--badge-blue)" stroke-width="3.2">
+      <path id="model-branch" d="M57 78V116H68"/>
+      <path d="M207 116H216"/>
+    </g>
+    <path d="M66 111L75 116L66 121ZM213 111L222 116L213 121Z" fill="var(--badge-blue)"/>
+    <text x="141" y="122" textLength="121" lengthAdjust="spacingAndGlyphs" font-size="18.2" font-weight="700" fill="var(--badge-blue)">Approximation</text>
+    <path d="M229 78V103" stroke="currentColor" stroke-width="3"/>
+    <path d="M224 100H234L229 109Z" fill="currentColor"/>
+    <g fill="currentColor">
+      <circle cx="57" cy="78" r="4.2"/>
+      <circle cx="229" cy="78" r="4.2"/>
+    </g>
 
-      <!-- Return the error to the control input through Optimization. -->
-      <path id="error-feedback" d="M229 123Q225 153 202 153H198M62 153Q31 153 31 99" stroke="var(--badge-red)" stroke-width="5.6"/>
-      <path d="M201 146L189 153L201 160ZM23 101L31 85L39 101Z" fill="var(--badge-red)"/>
-      <text x="126" y="159.5" textLength="114" lengthAdjust="spacingAndGlyphs" font-size="19.4" font-weight="700" fill="var(--badge-red)">Optimization</text>
-      <g id="comparator" stroke="currentColor">
-        <circle cx="229" cy="116" r="7" fill="var(--badge-face)" stroke-width="2.6"/>
-        <path d="M225 116H233" stroke-width="2.4"/>
-      </g>
-    </svg>
-  </div>
+    <!-- Return the error to the control input through Optimization. -->
+    <path id="error-feedback" d="M229 123Q225 153 202 153H198M62 153Q31 153 31 99" stroke="var(--badge-red)" stroke-width="5.6"/>
+    <path d="M201 146L189 153L201 160ZM23 101L31 85L39 101Z" fill="var(--badge-red)"/>
+    <text x="126" y="159.5" textLength="114" lengthAdjust="spacingAndGlyphs" font-size="19.4" font-weight="700" fill="var(--badge-red)">Optimization</text>
+    <g id="comparator" stroke="currentColor">
+      <circle cx="229" cy="116" r="7" fill="var(--badge-face)" stroke-width="2.6"/>
+      <path d="M225 116H233" stroke-width="2.4"/>
+    </g>
+  </svg>
+</div>
 
-  {% if site.email %}
-  <section class="m-rail-section">
-    <h2>Contact</h2>
-    <p><button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></p>
-  </section>
-  {% endif %}
-
-  {% if site.linkedin or site.x_link or site.github_link or site.substack or site.youtube %}
-  <section class="m-rail-section m-profile-links">
-    <h2>Link</h2>
-    {% include home-profile.html %}
-  </section>
-  {% endif %}
-
+<aside class="m-right-rail m-resources" aria-label="Resources">
   <section class="m-rail-section">
     <h2>Research</h2>
     <p>Read my <a href="{{ '/research/publications/' | relative_url }}">publications</a> or browse my <a href="{{ '/research/talks/' | relative_url }}">talks and posters</a>.</p>

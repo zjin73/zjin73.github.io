@@ -282,62 +282,26 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
   padding-top: 36px;
 }
 
-/* Homepage grid */
-.m-grid-3col {
+/* Homepage source order is the single-column reading order. */
+.m-grid-3col, .m-right-rail, .m-quote-stack {
   display: grid;
+  align-content: start;
   align-items: start;
+  grid-template-columns: minmax(0, 1fr);
 }
-
-/* Homepage portrait */
+.m-grid-3col { gap: 36px; }
+.m-grid-3col > * { min-width: 0; }
+.m-portrait-block, .m-diagram-box {
+  width: 100%;
+  max-width: 168px;
+  justify-self: center;
+}
 .headshot {
   display: block;
   width: 100%;
-  max-width: 168px;
   height: auto;
   aspect-ratio: 168 / 220;
   object-fit: cover;
-}
-
-.m-quote-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  width: 100%;
-}
-
-.m-quote {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-family: var(--qw-serif);
-  font-size: 0.78rem;
-  font-weight: 400;
-  line-height: 1.66;
-  color: var(--qw-quote, #181818);
-}
-
-.m-quote-emphasis {
-  font-weight: 700;
-  color: var(--qw-accent, #0249e1);
-}
-
-.m-quote footer {
-  margin-top: 4px;
-  font-style: normal;
-  font-size: 0.75rem;
-  color: var(--qw-muted, #5c6570);
-}
-
-.m-right-rail {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-width: 0;
-}
-
-.m-diagram-box {
-  width: 100%;
-  max-width: 225px;
 }
 
 .m-diagram-svg {
@@ -370,7 +334,7 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
   color: var(--qw-text, #212121);
 }
 
-/* Enlarged icon social links styling (homepage footer & Bio "Discover Another Side") */
+/* Shared text and icon links for platform directories. */
 .link-list {
   display: flex;
   flex-wrap: wrap;
@@ -420,16 +384,15 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
 }
 
 
-/* Homepage only. The two outside columns each span two of twelve units.
-   Each inner edge has 1.25% of the full row as gutter plus 8px for text. */
+/* Two independent side tracks around the reading column. */
 @media (min-width: 992px) {
   .m-page-body:has(> .m-grid-3col),
   .m-hero-banner:has(.m-hero-zh) .m-page-shell {
     max-width: 1280px;
-    padding-inline: 48px;
+    padding-inline: clamp(32px, 4vw, 56px);
   }
   .m-hero-banner:has(.m-hero-zh) {
-    padding: 42px 0 186px;
+    padding-block: clamp(60px, 9vh, 100px) clamp(186px, 22vh, 240px);
   }
   .m-hero-banner:has(.m-hero-zh) .m-hero-title {
     font-size: 60px;
@@ -437,44 +400,60 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
     letter-spacing: 2px;
   }
   .m-grid-3col {
-    grid-template-columns: minmax(166px, 1fr) minmax(0, 4fr) minmax(166px, 1fr);
-    gap: 0;
+    --rail: clamp(156px, 14vw, 180px);
+    grid-template-columns: var(--rail) minmax(0, 1fr) var(--rail);
+    grid-template-areas:
+      "portrait main badge"
+      "portrait main contact"
+      "quotes   main resources";
+    grid-template-rows: auto auto 1fr;
+    gap: 16px clamp(28px, 3.5vw, 48px);
   }
-  .m-grid-3col > :is(.m-left-rail, .m-right-rail) {
-    /* Keep at least 148px for the contact line on narrow desktops. */
-    padding-inline: min(7.5%, 50% - 74px);
-  }
-  .m-grid-3col .m-center-col { padding: 14px calc(1.875% + 8px) 0; }
-  .m-grid-3col .m-right-rail { gap: 0; container-type: inline-size; }
-  .m-grid-3col .m-right-rail .m-rail-section {
-    padding-inline: 8px;
-    overflow-wrap: anywhere;
-  }
+  .m-portrait-block { grid-area: portrait; }
+  .m-contact { grid-area: contact; container-type: inline-size; }
+  .m-center-col { grid-area: main; padding-top: 8px; }
+  .m-diagram-box { grid-area: badge; }
+  .m-resources { grid-area: resources; }
+  .m-quote-stack { grid-area: quotes; }
+  .m-right-rail { padding-inline: 4px; }
 }
 
 @media (max-width: 991.98px) {
-  .m-nav-inner {
-    padding: 0.4rem 1rem;
-  }
+  .m-nav-inner { padding: 0.4rem 1rem; }
+  .m-page-shell { padding: 0 18px; }
 
-  .m-page-shell {
-    padding: 0 18px;
+  .m-hero-banner:has(.m-hero-zh) {
+    padding-block: clamp(40px, 7svh, 72px) clamp(36px, 6svh, 64px);
   }
-
+  .m-hero-banner:has(.m-hero-zh) .m-hero-title {
+    font-size: clamp(1.85rem, 7vw, 3rem);
+  }
+  .m-grid-3col { max-width: 680px; margin: auto; }
+  .m-portrait-block { max-width: 144px; }
+  .m-diagram-box { margin-bottom: -8px; }
+  .m-contact { justify-items: center; text-align: center; gap: 0; }
+  .m-profile-links { width: 100%; }
+  .m-resources { gap: 24px; }
+  .m-quote-stack { border-top: 1px solid var(--qw-line); padding-top: 32px; }
+}
+@media (min-width: 600px) and (max-width: 991.98px) {
   .m-grid-3col {
-    grid-template-columns: 1fr;
-    gap: 28px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 32px;
   }
-
-  .m-left-rail {
-    align-items: center;
-    text-align: center;
-  }
-
-  .m-diagram-box {
-    margin: 0 auto;
-  }
-
+  .m-portrait-block { justify-self: end; }
+  .m-contact { justify-items: start; text-align: left; align-self: center; }
+  .m-grid-3col > :is(.m-center-col, .m-diagram-box, .m-resources, .m-quote-stack) { grid-column: 1 / -1; }
+  .m-resources, .m-quote-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 599.98px) {
+  .m-page-body:has(> .m-grid-3col) { padding-inline: clamp(18px, 5.6vw, 30px); }
+  .m-portrait-block { width: clamp(118px, 34vw, 144px); margin-bottom: -22px; }
+}
+@media (max-width: 359.98px) {
+  .m-hero-zh { display: block; margin-top: 6px; }
+}
+@media (max-width: 991.98px) {
   .nav-has-dropdown {
     width: 100%;
     justify-content: center;
@@ -551,14 +530,6 @@ nav.navbar .m-nav-list > .nav-has-dropdown > button.dropdown-toggle:not(.nav-dro
 
   nav.navbar .navbar-toggler-icon {
     filter: invert(1);
-  }
-
-  .m-quote {
-    color: #cbd5e1;
-  }
-
-  .m-quote-emphasis {
-    color: #60a5fa;
   }
 
   .link-list a {

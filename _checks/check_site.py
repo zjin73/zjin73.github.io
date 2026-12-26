@@ -102,16 +102,24 @@ layout = read("_layouts/homepage.html")
 check(layout.count("?v={{ css_version }}") == 4, "Check the four CSS version references")
 check("m-grid-3col" in layout and "include right-rail.html" in layout, "Homepage layout changed")
 check(0 <= layout.find("include sidebar.html") < layout.find("main-column m-center-col")
-      < layout.find("include right-rail.html"), "Expected profile, main text, then badge on desktop")
+      < layout.find("include right-rail.html") < layout.find("include home-quotes.html"),
+      "Keep the mobile sequence: portrait and contact, text, badge and resources, quotes")
 profile = read("_includes/sidebar.html")
-check(0 <= profile.find('class="headshot"') < profile.find('class="m-quote-stack"')
-      and "include home-profile.html" not in profile, "Keep portrait and quotes together")
 badge = read("_includes/right-rail.html")
-check(0 <= badge.find('class="m-diagram-box"') < badge.find("copy-email-btn"),
-      "Expected the badge above contact")
-check(0 <= badge.find("copy-email-btn") < badge.find("<h2>Link</h2>")
-      < badge.find("include home-profile.html") < badge.find("<h2>Research</h2>")
-      and badge.count("include home-profile.html") == 1, "Check Contact, Link and Research order")
+check(0 <= profile.find('class="headshot"') < profile.find("copy-email-btn")
+      < profile.find("<h2>Link</h2>") < profile.find("include home-profile.html")
+      and profile.count("include home-profile.html") == 1, "Check portrait, Contact and Link order")
+check(0 <= badge.find('class="m-diagram-box"') < badge.find("<h2>Research</h2>")
+      < badge.find("<h2>Teaching</h2>") < badge.find("<h2>Blog</h2>") < badge.find("<h2>Open Source</h2>"),
+      "Check the diagram and resource order")
+check('href="mailto:{{ site.email | escape }}"' in layout and 'class="site-footnote"' in layout,
+      "Keep the contact invitation in the shared footer")
+bio = read("pages/bio.html")
+profiles = read("_includes/profile-links.html")
+check('id="another-side"' in bio and all(f'profile-links.html group="{name}"' in bio
+      for name in ("network", "writing", "video")), "Check Biography contact groups")
+for key in ("github_link", "linkedin", "x_link", "substack", "zhihu", "xiaohongshu", "youtube", "bilibili"):
+    check(config.get(key) and "site." + key in profiles, f"Missing Biography platform: {key}")
 # SVG labels can contain differently coloured tspans. Check their combined text.
 svg = ET.fromstring(re.search(r"<svg\b.*?</svg>", badge, re.S)[0])
 nodes = {node.get("id"): node for node in svg.iter() if "id" in node.attrib}
@@ -146,15 +154,18 @@ check(layout.count("{% include navigation.html %}") == 1
       and not re.search(r"body:has\(\.m-grid-3col\)\s+(?:#navbar|nav\.navbar|\.m-nav-|\.m-brand)",
                         layout_css + home_css),
       "Keep the primary navigation shared across the homepage, sections and blog posts")
-check("padding: 42px 0 186px" in layout_css and "letter-spacing: 2px" in layout_css,
-      "Check the desktop name spacing")
-check("max-width: 1280px" in layout_css and "padding-inline: 48px" in layout_css
-      and "minmax(0, 4fr)" in layout_css and "font-size: 14pt" in home_css,
-      "Check homepage grid proportions and body type")
+check("font-size: 60px" in layout_css and "letter-spacing: 2px" in layout_css
+      and "clamp(60px, 9vh, 100px) clamp(186px, 22vh, 240px)" in layout_css,
+      "Keep desktop name size and responsive whitespace")
+check("max-width: 1280px" in layout_css and "font-size: 14pt" in home_css
+      and "var(--rail) minmax(0, 1fr) var(--rail)" in layout_css
+      and all(row in layout_css for row in ('"portrait main badge"', '"portrait main contact"',
+                                         '"quotes   main resources"')),
+      "Check desktop grid areas and body type")
 check("--qw-link: #023ab4" in read("assets/css/typography.css"),
       "Keep the homepage text link blue distinct from the heading blue")
 check("limit: 3" in read("_includes/news.html"), "Homepage news limit changed")
-check(read("_includes/sidebar.html").count("<footer>—&nbsp;") == 4, "Check four quote credits")
+check(read("_includes/home-quotes.html").count("<footer>—&nbsp;") == 4, "Check four quote credits")
 for path in ("pages/blog.html", "_layouts/blog-post.html"):
     template = read(path)
     check('class="primary-title"' in template and 'class="paired-title" lang="zh-CN"' in template,

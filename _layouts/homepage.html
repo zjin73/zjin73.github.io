@@ -58,6 +58,7 @@
         {{ content }}
       </div>
       {% include right-rail.html %}
+      {% include home-quotes.html %}
     </div>
     {% else %}
     <div class="main-column m-single-col{% unless page.layout == 'blog-post' %} inner-page{% endunless %}{% if page.page_class %} {{ page.page_class }}{% endif %}">
@@ -72,7 +73,7 @@
   <div id="myFooter">
     <div class="m-page-shell">
       <footer>
-        <p class="site-footnote"><small>{{ site.site_name }}</small></p>
+        <p class="site-footnote">I’m always open to research collaborations and happy to answer questions. <span>Students and early-career researchers are welcome to <a href="mailto:{{ site.email | escape }}">get in touch</a> for advice.</span></p>
       </footer>
     </div>
   </div>

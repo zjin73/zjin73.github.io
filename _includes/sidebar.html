@@ -1,26 +1,21 @@
-<aside id="sidebar" class="m-left-rail" aria-label="Portrait and quotations">
-  <div class="m-portrait-block">
-    {% if site.avatar %}
-    <img class="headshot" src="{{ site.avatar | relative_url }}?v=7" alt="Portrait of {{ site.title }}" width="168" height="219" decoding="async" fetchpriority="high">
-    {% endif %}
-  </div>
+<div class="m-portrait-block">
+  {% if site.avatar %}
+  <img class="headshot" src="{{ site.avatar | relative_url }}?v=7" alt="Portrait of {{ site.title }}" width="168" height="219" decoding="async" fetchpriority="high">
+  {% endif %}
+</div>
 
-  <div class="m-quote-stack">
-    <blockquote class="m-quote">
-      “All models are wrong, but some are useful.”
-      <footer>—&nbsp;<a href="https://gwern.net/doc/statistics/decision/1979-box.pdf#page=2" title="George E. P. Box, Robustness in the Strategy of Scientific Model Building (1979)" aria-label="George E. P. Box, Robustness in the Strategy of Scientific Model Building (1979)">George E. P. Box</a></footer>
-    </blockquote>
-    <blockquote class="m-quote">
-      “Let the data speak for themselves.”
-      <footer>—&nbsp;<a href="https://ian.umces.edu/blog/what-are-these-data-trying-to-tell-us/" title="Commonly attributed to R. A. Fisher. Original wording unverified." aria-label="Commonly attributed to R. A. Fisher. Original wording unverified.">R. A. Fisher</a></footer>
-    </blockquote>
-    <blockquote class="m-quote">
-      “The best model for control is not necessarily the best open-loop prediction model.”
-      <footer>—&nbsp;<a href="https://perso.uclouvain.be/michel.gevers/PublisMig/Ch10.pdf#page=2" title="Related reading by Michel Gevers, Modelling, Identification and Control. This is a summary, not a direct quotation." aria-label="Related reading by Michel Gevers, Modelling, Identification and Control. This is a summary, not a direct quotation.">Michel Gevers</a></footer>
-    </blockquote>
-    <blockquote class="m-quote">
-      “Entities should not be multiplied without necessity.”
-      <footer>—&nbsp;<a href="https://plato.stanford.edu/entries/simplicity/" title="A modern formulation of the principle associated with William of Ockham." aria-label="A modern formulation of the principle associated with William of Ockham.">William of Ockham</a></footer>
-    </blockquote>
-  </div>
+<aside class="m-right-rail m-contact" aria-label="Contact and social profiles">
+  {% if site.email %}
+  <section class="m-rail-section">
+    <h2>Contact</h2>
+    <p><button type="button" class="copy-email-btn" data-email="{{ site.email }}" title="Click to copy email" aria-label="Copy email {{ site.email }}"><span class="email-text">{{ site.email }}</span><i class="fa-regular fa-copy copy-icon" aria-hidden="true"></i></button></p>
+  </section>
+  {% endif %}
+
+  {% if site.linkedin or site.x_link or site.github_link or site.substack or site.youtube %}
+  <section class="m-rail-section m-profile-links">
+    <h2>Link</h2>
+    {% include home-profile.html %}
+  </section>
+  {% endif %}
 </aside>
