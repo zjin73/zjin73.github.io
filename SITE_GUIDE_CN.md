@@ -76,7 +76,7 @@ tags: [控制, 系统辨识]
 
 ### 公开课和照片
 
-- `pages/courses.html` 目前精确筛选 `course: Automatic Control Theory`。新增该课程讲次可直接用模板。开放其他课程是单独的功能调整，需要同步改筛选和检查脚本。搜索读取 course、title、topics，不搜正文。保留 `teaching_search: true`、搜索框 ID 及 data-search。period、image、badge 是展示项。youtube_url、materials_url、notes_url 控制单课按钮。Bilibili 目前是页面级频道入口，单填 bilibili_url 不会生成按钮。讲义放在 `assets/teaching/课程目录/`。
+- `pages/courses.html` 目前精确筛选 `course: Automatic Control Theory`。新增该课程讲次可直接用模板。开放其他课程是单独的功能调整，需要同步改筛选和检查脚本。搜索读取 course、title、topics，不搜正文。保留 `teaching_search: true`、搜索框 ID 及 data-search。period、image、badge 是展示项。youtube_url、materials_url、notes_url 控制单课按钮。频道链接在课程页导语中随文显示，读取 site.youtube 和 site.bilibili，图标和平台名保持同一行。Bilibili 目前是页面级频道入口，单填 bilibili_url 不会生成按钮。讲义放在 `assets/teaching/课程目录/`。
 - Moments 的 date 用引号包住的 YYYY-MM-DD，title 必填，summary 可选。每个照片对象写 src、alt，可加 caption、width、height。src 从 `/assets/` 开始。单图保持原比例，多图按 4:3 预览，点击原图。不要为同一张照片改用大小写不同的路径。
 - YAML 用空格缩进。标题里有冒号加空格或井号时用引号。Markdown 文件第一行应为三个短横线，前面不放 BOM 或空行。不要把其他网站的脚本或不可信 HTML 放进会直接渲染的字段。
 

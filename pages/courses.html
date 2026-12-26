@@ -5,8 +5,17 @@ permalink: /teaching/courses/
 description: Personal lectures and study materials by Zhiheng Jin.
 teaching_search: true
 ---
-<p class="m-subpage-lead">My recorded lectures, slides, and study notes are available below.</p>
-{% include profile-links.html group="video" %}
+<p class="m-subpage-lead course-intro">
+  {% if site.youtube or site.bilibili %}
+    Watch lectures on
+    {% if site.youtube %}<a href="{{ site.youtube }}" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i> <span>YouTube</span></a>{% endif %}
+    {% if site.youtube and site.bilibili %}or{% endif %}
+    {% if site.bilibili %}<a href="{{ site.bilibili }}" target="_blank" rel="noopener"><i class="fab fa-bilibili" aria-hidden="true"></i> <span>Bilibili</span></a>{% endif %}
+    and find slides and study notes below.
+  {% else %}
+    Find lecture slides and study notes below.
+  {% endif %}
+</p>
 <div class="course-search">
   <label for="course-search-input">Search by course name or topic</label>
   <input id="course-search-input" type="search" placeholder="e.g. Automatic Control Theory" autocomplete="off">

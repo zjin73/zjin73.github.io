@@ -751,6 +751,11 @@
   .post-pager-card.next { text-align: left; }
 }
 
+.course-intro a { white-space: nowrap; text-decoration: none; }
+.course-intro a span { text-decoration: underline; text-underline-offset: 3px; }
+.course-intro .fa-youtube { color: #f00; }
+.course-intro .fa-bilibili { color: #00a1d6; }
+
 .course-search {
   margin-bottom: 24px;
 }
