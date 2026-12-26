@@ -117,18 +117,16 @@ check('href="mailto:{{ site.email | escape }}"' in layout and 'class="site-footn
 check(layout.count('class="site-footnote"') == 1 and
       re.search(r"""{% if page.url == '/' %}\s*<footer[^>]*>[^{}]*site-footnote.*?</footer>\s*{% endif %}""", layout, re.S),
       "The contact invitation belongs only on the homepage")
-themes = read("pages/research-themes.html")
-check(front("pages/research-themes.html").get("published", True) and
-      front("pages/research-themes.html").get("permalink") == "/research/themes/" and
-      sum("permalink: /research/themes/" in read(p) for p in Path("pages").glob("*.html")) == 1,
-      "Use a single active research themes page")
-check(0 <= themes.find("System Identification</h2>") < themes.find("Motion Planning and Control</h2>")
-      and themes.count("<figure>") == themes.count("<figcaption>") == 2,
-      "Keep two illustrated research themes in order")
-asset("/assets/img/theme-motion-scene.webp", "Motion planning")
+legacy = read("pages/research-themes.html")
+check(front("pages/research-themes.html").get("permalink") == "/research/themes/" and
+      sum("permalink: /research/themes/" in read(p) for p in Path("pages").glob("*.html")) == 1
+      and 'http-equiv="refresh"' in legacy and "/research/publications/" in legacy,
+      "Redirect the former research themes URL to Publications")
 section_nav = read("_includes/section-nav.html")
-check("/research/themes/" in section_nav and "/research/themes/" in read("_includes/navigation.html")
-      and "unless page.url == path" in section_nav, "Keep Themes accessible and skip the current subpage")
+for source in (section_nav, read("_includes/navigation.html"), badge):
+    check("/research/themes/" not in source and "/research/publications/" in source
+          and "/research/talks/" in source, "Research links should offer Publications and Talks only")
+check("unless page.url == path" in section_nav, "Skip the current subpage")
 bio = read("pages/bio.html")
 profiles = read("_includes/profile-links.html")
 check('id="another-side"' in bio and all(f'profile-links.html group="{name}"' in bio

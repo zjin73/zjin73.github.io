@@ -19,7 +19,6 @@
 | 个人栏、框图、引言 | `_includes/sidebar.html` 输出照片和联系方式，五个图标在 `_includes/home-profile.html`。`_includes/right-rail.html` 输出框图与四项资源，引言在 `_includes/home-quotes.html`。 | 只换框图就只改 SVG。保留引言的 title、aria-label 和署名前的 `—&nbsp;`。邮箱复制依赖 `.copy-email-btn`、`data-email`、`.email-text`、`.copy-icon`。 |
 | Biography 联系平台 | `pages/bio.html` 的 Other Ways to Reach Me 调用 `_includes/profile-links.html`，URL 统一在 `_config.yml`。 | network 为 GitHub、LinkedIn、X，writing 为 Substack、知乎、小红书，video 为 YouTube、Bilibili。保留 #another-side。通讯订阅用 substack_publication，个人主页用 substack。 |
 | Biography | `pages/bio.html`、`_includes/education.html`、`_includes/experience.html` | `hide_hero: true` 和 `page_class: bio-page` 必须保留。照片及四行信息、传记、教育、实习、社交汇总依次排列。教育和实习共用日期列，保持日期、标题、机构与地点分行。 |
-| Research Themes | `pages/research-themes.html` | 两项依次为 System Identification、Motion Planning and Control。每项一个 theme-block，保留标题锚点、简短说明、配图、替代文本和图注。辨识示意图为内嵌 SVG，四臂仿真图在 `assets/img/theme-motion-scene.webp`。桌面左图右文，小于 768px 时先文后图。 |
 | Publications | `_data/publications.yml` 下的 `main` | 见第 3 节。模板为 `_includes/publications.md`。状态只用站主提供的原文。 |
 | Talks & Posters | `_includes/presentations.md` | 按年份手工倒序，复制同年 li。新年份用现有 `talks-YYYY` 标题和列表，会议、日期和城市按当前换行。 |
 | Online Courses | `_teaching/*.md` | 只收个人公开课，模板 `templates/teaching.md`。下方有筛选细节。 |
@@ -96,7 +95,7 @@ tags: [控制, 系统辨识]
 | 内页 | 普通版心 960px，Biography 外框 1020px，博客文章阅读宽度 780px。正文 16–18.67px、行高 1.667，文章英文 1.78、中文 1.84。块间距 24–36px，条目间距 16–24px。标题沿用层级，研究和教学在大标题下显示同栏目其他页面的文字链接，隐藏当前页链接，不加整行横线或重复导语。二级导航在 `_includes/section-nav.html` 中按顺序配对路径与名称。 |
 | 图文与资源 | 论文按年份分组，在 `.paper-list` 下通栏显示题名、作者、刊名与状态、可选资源和关键词，条目用细线分隔。课程维持左图右文，图列 26%、最大 250px，预览比例 270∶168。按钮共享细边框、两像素圆角和键盘焦点。保留研究展示年份及讲义链接。Moments 仍是时间轴。 |
 | 小屏 | 小于 992px 折叠导航。600–991px 照片与联系方式并排，资源和引言各自两列。小于 600px 首页单列，照片下居中显示邮箱和五个 44px 点击区，Contact 和 Link 标题仅向辅助技术提供。小于 360px 中文名单独成行。移动端正文 17px、引言 16px。小于 768px 个人资料与履历上下排列，640px 及以下课程图文和文章翻页按钮堆叠，520px 及以下个人资料字段居中。 |
-| 路径 | `/research/`、`/teaching/` 默认去论文、课程，旧的 #presentations 和 #teaching-experience 分别转去报告和教学经历。`/research/themes/` 直接打开研究方向页，禁止在同一路径另建跳转。不要移除现有锚点或隐藏标题，它们用于兼容旧链接。 |
+| 路径 | `/research/`、`/teaching/` 默认去论文、课程，旧的 #presentations 和 #teaching-experience 分别转去报告和教学经历。`/research/themes/` 仅用于旧链接，自动转到 Publications。Research 菜单只保留 Publications 和 Talks。不要移除现有锚点或隐藏标题，它们用于兼容旧链接。 |
 
 `_layouts/homepage.html` 按手机阅读和键盘顺序渲染。姓名后依次为照片、邮箱、社交图标、About me、News、框图、Research、Teaching、Blog、Open Source、四条引言。桌面通过 layout.css 的 grid-template-areas 分配位置。不要重复渲染社交图标或用 order 重排内容。
 

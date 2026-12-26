@@ -1,74 +1,15 @@
 ---
-layout: homepage
-title: Research Themes
+layout: null
 permalink: /research/themes/
-description: My research on identifying robot payloads and coordinating the motion of multiple robotic arms.
+sitemap: false
 ---
-<section class="theme-block" aria-labelledby="theme-sysid">
-  <div>
-    <h2 id="theme-sysid">System Identification</h2>
-    <p>I study how to identify a system’s dynamics from limited measurements. When a robot picks up an unfamiliar object, I use a diffusion model to estimate its mass, center of mass, and inertia from the first moments of motion. I then refine these estimates online for model predictive control.</p>
-  </div>
-  <figure>
-    <svg viewBox="0 0 360 240" role="img" aria-labelledby="payload-title payload-desc" fill="none" stroke-linejoin="round">
-      <title id="payload-title">Identifying an unknown payload</title>
-      <desc id="payload-desc">The measured and predicted joint torques are compared. Their difference helps update the payload parameters in the robot model.</desc>
-      <defs>
-        <marker id="id-arrow" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto">
-          <path d="M0 0L8 4L0 8Z" fill="var(--qw-accent)"/>
-        </marker>
-      </defs>
-      <g stroke="var(--qw-muted)" stroke-width="2">
-        <path d="M14 110H156" opacity=".35"/>
-        <path d="M28 109L32 94H62L66 109Z" fill="var(--qw-diagram-soft)"/>
-        <path d="M47 90L80 29L138 54" stroke-width="16" stroke-linecap="round"/>
-        <path d="M47 90L80 29L138 54" stroke-width="11" stroke="var(--qw-line)"/>
-        <g fill="var(--qw-diagram-bg)">
-          <circle cx="47" cy="90" r="11"/><circle cx="80" cy="29" r="11"/><circle cx="138" cy="54" r="8"/>
-        </g>
-        <path d="M138 62V69M120 81V69H156V81"/>
-      </g>
-      <g fill="var(--qw-accent)">
-        <circle cx="47" cy="90" r="4"/><circle cx="80" cy="29" r="4"/><circle cx="138" cy="54" r="3"/>
-        <rect x="123" y="74" width="30" height="25" rx="2"/>
-      </g>
-      <g stroke="var(--qw-accent)" stroke-width="1.8">
-        <rect x="23" y="144" width="137" height="54" rx="4" fill="var(--qw-diagram-soft)"/>
-        <path d="M171 65H294" marker-end="url(#id-arrow)"/>
-        <path d="M160 171H310V81" marker-end="url(#id-arrow)"/>
-        <path d="M310 50V34H273" marker-end="url(#id-arrow)"/>
-        <circle cx="310" cy="65" r="14"/>
-      </g>
-      <g stroke="var(--qw-crimson)" stroke-width="1.8">
-        <rect x="162" y="8" width="110" height="36" rx="4"/>
-        <path d="M272 17H346V222H92V199"/>
-        <path d="M87 206L92 199L97 206"/>
-      </g>
-      <g font-size="15" text-anchor="middle" fill="var(--qw-ink)">
-        <text x="138" y="92" fill="white" font-weight="700">?</text>
-        <text x="91" y="166">Robot model</text>
-        <text x="91" y="185" fill="var(--qw-muted)">with payload</text>
-        <text x="228" y="86">Measured</text><text x="228" y="104">torque</text>
-        <text x="228" y="143">Predicted</text><text x="228" y="161">torque</text>
-        <text x="310" y="70" font-size="19">Σ</text>
-        <text x="284" y="59">+</text><text x="298" y="94">−</text>
-        <text x="217" y="31" fill="var(--qw-crimson)">Estimator</text>
-        <text x="237" y="214" fill="var(--qw-crimson)">Payload update</text>
-      </g>
-    </svg>
-    <figcaption>Estimating a payload from joint torque measurements.</figcaption>
-  </figure>
-</section>
-
-<section class="theme-block" aria-labelledby="theme-motion">
-  <div>
-    <h2 id="theme-motion">Motion Planning and Control</h2>
-    <p>In a shared workspace, a clear path for one robot arm can put it in the way of another. I use diffusion to plan coordinated trajectories and flow matching to adjust them as obstacles move. I also study how model predictive control can help the arms track these paths within their joint and torque limits.</p>
-  </div>
-  <figure>
-    <img src="{{ '/assets/img/theme-motion-scene.webp' | relative_url }}" width="900" height="694" decoding="async" alt="Four robot arms reaching around obstacles, with colored paths showing each arm’s motion.">
-    <figcaption>Four simulated Panda arms sharing a workspace.</figcaption>
-  </figure>
-</section>
-
-<div class="subpage-bottom-nav"><a href="{{ '/' | relative_url }}">&larr; Back to About me</a></div>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Publications</title>
+  <link rel="canonical" href="{{ '/research/publications/' | absolute_url }}">
+  <meta http-equiv="refresh" content="0; url={{ '/research/publications/' | relative_url }}">
+</head>
+<body><a href="{{ '/research/publications/' | relative_url }}">Publications</a></body>
+</html>

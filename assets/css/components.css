@@ -94,7 +94,7 @@
   line-height: var(--qw-leading);
 }
 .inner-page.bio-page { max-width: 1020px; padding-inline: 8px; }
-.inner-page .m-subpage-lead, .inner-page .theme-block p,
+.inner-page .m-subpage-lead,
 .inner-page .bio-prose p, .inner-page .bio-record-sections {
   font-size: var(--qw-body);
   line-height: var(--qw-leading);
@@ -363,35 +363,6 @@
   .bio-channels > div { grid-template-columns: minmax(0, 1fr); padding-block: 8px; }
   .bio-channels .footer-link-list { gap: 0 16px; font-size: 1rem; }
   .bio-channels a { min-height: 44px; }
-}
-
-/* Keep the heading and explanation together on narrow screens. */
-.theme-block {
-  display: grid;
-  grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
-  align-items: center;
-  gap: var(--qw-gap);
-}
-.theme-block + .theme-block {
-  margin-top: var(--qw-gap);
-  padding-top: var(--qw-gap);
-  border-top: 1px solid var(--qw-line);
-}
-.theme-block figure { grid-area: 1 / 1; margin: 0; }
-.theme-block :is(svg, img) { display: block; width: 100%; height: auto; }
-.theme-block figcaption {
-  margin-top: 8px;
-  color: var(--qw-muted);
-  font-size: .875rem;
-  line-height: 1.45;
-  text-align: center;
-  text-wrap: balance;
-}
-.main-column .theme-block h2[id] { margin: 0 0 10px; }
-.theme-block p { margin: 0; }
-@media (max-width: 767.98px) {
-  .theme-block { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .theme-block figure { grid-area: auto; width: min(100%, 360px); margin-inline: auto; }
 }
 
 .teaching-intro {
